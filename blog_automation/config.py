@@ -138,3 +138,50 @@ TRUSTED_EXTERNAL_SOURCES = [
         "topic": "Güvenlik kamerası kayıt sistemleri ve lens teknolojileri",
     },
 ]
+
+# Kullanıcının Google arama önerilerinden derlenen yüksek aranma hacimli Türkçe sorgular ve site içi ana konular
+HIGH_DEMAND_KEYWORDS = [
+    # Dinleme Cihazları & Fiyat/Satın Alma
+    {"keyword": "uzaktan ses dinleme cihazı böcek fiyatları", "category_slug": "dinleme-cihazlari", "topic_type": "kategori_rehberi", "secondary": ["uzaktan dinleme cihazı", "sim kartlı dinleme cihazı", "ses dinleme cihazı fiyatları", "anlık ses dinleme"], "product_hint": "uzaktan|dinleme|sim"},
+    {"keyword": "uzaktan dinleme cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "nasil_secilir", "secondary": ["uzaktan ses dinleme", "mesafe sınırsız dinleme", "anlık ses dinleme cihazı"], "product_hint": "uzaktan|dinleme"},
+    {"keyword": "anlık ses dinleme cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "tek_urun_inceleme", "secondary": ["uzaktan dinleme cihazı", "gsm ses dinleme", "net ses iletimi"], "product_hint": "anlık|uzaktan|ortam"},
+    {"keyword": "mini ses dinleme cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["mini dinleme cihazları", "kompakt ses dinleme", "uzun pil ömrü"], "product_hint": "mini|casus|bebek"},
+    {"keyword": "ses dinleme cihazları", "category_slug": "dinleme-cihazlari", "topic_type": "kategori_rehberi", "secondary": ["ses dinleme cihazı fiyatları", "ortam dinleme cihazı", "dinleme cihazı çeşitleri"], "product_hint": "dinleme"},
+    {"keyword": "ses dinleme ve kayıt cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["hem dinleme hem kayıt", "ses aktivasyonlu cihaz", "ortam dinleme"], "product_hint": "dinleme|kayıt"},
+    {"keyword": "dinleme cihazı kolye", "category_slug": "ses-kayit-cihazlari", "topic_type": "tek_urun_inceleme", "secondary": ["kolye tipi ses kayıt cihazı", "giyilebilir ses kaydedici", "mıknatıslı ses kayıt"], "product_hint": "kolye|rozet"},
+    {"keyword": "böcek dinleme cihazı kullanıcı yorumları", "category_slug": "dinleme-cihazlari", "topic_type": "sss_rehberi", "secondary": ["böcek cihazı yorumları", "ses dinleme deneyimleri", "garantili dinleme cihazı"], "product_hint": "dinleme|böcek"},
+    {"keyword": "toplu iğne dinleme cihazı nerede satılır", "category_slug": "dinleme-cihazlari", "topic_type": "nasil_secilir", "secondary": ["mini mikrofonlu dinleme cihazı", "orijinal dinleme cihazı nereden alınır", "kapıda ödeme güvenlik"], "product_hint": "mini|uzaktan|elbiseye"},
+    {"keyword": "dinleme cihazı çeşitleri", "category_slug": "dinleme-cihazlari", "topic_type": "kategori_rehberi", "secondary": ["sim kartlı dinleme", "ortam dinleme", "araç içi dinleme cihazı"], "product_hint": "dinleme"},
+    {"keyword": "ses dinleme cihazı fiyatları", "category_slug": "dinleme-cihazlari", "topic_type": "nasil_secilir", "secondary": ["fiyat performans dinleme cihazı", "uzaktan dinleme fiyatları", "24 ay garantili cihaz"], "product_hint": "dinleme"},
+    {"keyword": "gizli ortam dinleme cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "kullanim_ipuclari", "secondary": ["ortam dinleme cihazı kullanımı", "ses netliği ayarları", "uzun bekleme süresi"], "product_hint": "ortam|gizli"},
+    # Ses Kayıt Cihazları
+    {"keyword": "ses kayıt cihazı", "category_slug": "ses-kayit-cihazlari", "topic_type": "kategori_rehberi", "secondary": ["profesyonel ses kayıt cihazı", "ses aktivasyonlu kayıt", "wav stüdyo ses"], "product_hint": "ses-kayit"},
+    {"keyword": "ses kayıt cihazı fiyatları", "category_slug": "ses-kayit-cihazlari", "topic_type": "nasil_secilir", "secondary": ["mini ses kayıt fiyatları", "32 gb 64 gb ses kaydedici", "kapıda ödeme ses kayıt"], "product_hint": "ses-kayit"},
+    {"keyword": "ses kayıt cihazı mini", "category_slug": "ses-kayit-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["ultra ince ses kayıt cihazı", "anahtarlık ses kaydedici", "gizli ses kayıt"], "product_hint": "mini|ince|7mm|flash"},
+    {"keyword": "ses kayıt cihazı küçük", "category_slug": "ses-kayit-cihazlari", "topic_type": "tek_urun_inceleme", "secondary": ["cüzdan tipi ses kaydedici", "kompakt dijital ses kayıt", "vox özellikli kaydedici"], "product_hint": "mini|ince|flash|kalem"},
+    {"keyword": "ses kayıt cihazı nerede satılır", "category_slug": "ses-kayit-cihazlari", "topic_type": "nasil_secilir", "secondary": ["güvenilir ses kayıt mağazası", "faturalı ses kayıt cihazı", "türkçe kılavuzlu cihaz"], "product_hint": "ses-kayit"},
+    {"keyword": "ses kayıt cihazı kaç saat kayıt yapar", "category_slug": "ses-kayit-cihazlari", "topic_type": "kullanim_ipuclari", "secondary": ["30 gün kayıt yapan cihaz", "vad bekleme süresi", "batarya kapasitesi rehberi"], "product_hint": "gun|saat|vad|365"},
+    {"keyword": "ses kaydedici cihaz", "category_slug": "ses-kayit-cihazlari", "topic_type": "tek_urun_inceleme", "secondary": ["dijital ses kaydedici", "yapay zeka not alma", "toplantı ses kaydı"], "product_hint": "yapay-zeka|ses"},
+    {"keyword": "gizli ses kayıt cihazı", "category_slug": "ses-kayit-cihazlari", "topic_type": "mevsimsel_guncel", "secondary": ["fark edilmeyen ses kaydedici", "powerbank flash ses kayıt", "sesle tetiklenen kayıt"], "product_hint": "gizli|powerbank|flash|kalem"},
+    {"keyword": "gizli ses kayıt cihazı fiyatları", "category_slug": "ses-kayit-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["gizli ses kaydedici modelleri", "uzun kayıt süreli cihazlar", "garantili ses kayıt"], "product_hint": "gizli|kalem|usb"},
+    # Böcek / Dinleme Cihazı Bulma & Tespit (Dedektör)
+    {"keyword": "dinleme cihazı bulma", "category_slug": "dinleme-cihazlari", "topic_type": "kullanim_ipuclari", "secondary": ["böcek tespit cihazı", "rf sinyal tarama", "gizli kamera bulma"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı nasıl bulunur", "category_slug": "dinleme-cihazlari", "topic_type": "nasil_secilir", "secondary": ["böcek arama yöntemi", "lazer lens tarama", "frekans dedektörü kullanımı"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı tespit cihazı", "category_slug": "dinleme-cihazlari", "topic_type": "tek_urun_inceleme", "secondary": ["rf böcek dedektörü", "manyetik alan tarayıcı", "ofis güvenlik taraması"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı bulma dedektörü", "category_slug": "dinleme-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["böcek arama dedektörü", "gizli kamera dedektörü", "kızılötesi tarayıcı"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı nasıl tespit edilir", "category_slug": "dinleme-cihazlari", "topic_type": "kullanim_ipuclari", "secondary": ["toplantı odası tarama", "araç içi böcek kontrolü", "sinyal analizi"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı böcek nasıl tespit edilir", "category_slug": "dinleme-cihazlari", "topic_type": "sss_rehberi", "secondary": ["böcek bulma adımları", "rf ve lazer kontrolü", "profesyonel dedektör"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "dinleme cihazı bulucu fiyatları", "category_slug": "dinleme-cihazlari", "topic_type": "nasil_secilir", "secondary": ["böcek tespit cihazı fiyatı", "rf dedektör modelleri", "garantili sinyal dedektörü"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "gizli ses kayıt cihazı nasıl bulunur", "category_slug": "dinleme-cihazlari", "topic_type": "kullanim_ipuclari", "secondary": ["manyetik alan sensörü", "fiziksel ortam tarama", "böcek tespit dedektörü"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    {"keyword": "gizli dinleme cihazı nasıl anlaşılır", "category_slug": "dinleme-cihazlari", "topic_type": "sss_rehberi", "secondary": ["şüpheli sinyal belirtileri", "dedektörle kontrol", "oda ve araç güvenliği"], "product_hint": "tespit|dedektor|bocek|bulucu"},
+    # Hukuki / KVKK Bilgilendirme (Yüksek Trafikli GEO Rehberleri)
+    {"keyword": "gizli ses kaydı almak suç mu", "category_slug": "ses-kayit-cihazlari", "topic_type": "sss_rehberi", "secondary": ["tck haberleşmenin gizliliği", "kvkk kişisel veriler", "yasal ses kayıt sınırları"], "product_hint": "ses-kayit"},
+    {"keyword": "gizli ses kaydı mahkemede delil sayılır mı", "category_slug": "ses-kayit-cihazlari", "topic_type": "sss_rehberi", "secondary": ["hukuka uygun delil", "yargıtay ses kaydı kararları", "toplantı ses arşivi"], "product_hint": "ses-kayit"},
+    {"keyword": "gizli dinleme cezası", "category_slug": "dinleme-cihazlari", "topic_type": "sss_rehberi", "secondary": ["kvkk ve mahremiyet hakları", "yasal kullanım alanları", "böcek tespit önlemleri"], "product_hint": "tespit|dedektor|bocek"},
+    # Site Ana Kategorileri (Dönüşümlü Denge İçin)
+    {"keyword": "motosiklet takip cihazı", "category_slug": "motosiklet-takip-cihazlari", "topic_type": "kategori_rehberi", "secondary": ["su geçirmez motor gps", "uzaktan motor blokaj", "4g motosiklet takip"], "product_hint": "motosiklet|moto"},
+    {"keyword": "kablosuz mıknatıslı gps takip cihazı", "category_slug": "kablosuz-miknatisli-gps-takip", "topic_type": "nasil_secilir", "secondary": ["uzun pilli araç takip", "sökülme alarmlı gps", "tak çalıştır konum cihazı"], "product_hint": "miknatisli|solar"},
+    {"keyword": "hayvan gps takip tasması", "category_slug": "hayvan-gps-takip-cihazlari", "topic_type": "urun_karsilastirma", "secondary": ["köpek kedi gps tasması", "büyükbaş sürü takip", "ip67 su geçirmez tasma"], "product_hint": "hayvan|kopek|kedi|tasma"},
+    {"keyword": "hoparlör gizli kamera", "category_slug": "hoparlor-gizli-kameralar", "topic_type": "tek_urun_inceleme", "secondary": ["bluetooth hoparlör kamera", "wifi canlı izleme", "çift yönlü sesli kamera"], "product_hint": "hoparlor"},
+    {"keyword": "wifi gizli kamera", "category_slug": "wifi-gizli-kameralar", "topic_type": "mevsimsel_guncel", "secondary": ["telefondan izlenen kamera", "gece görüşlü mini kamera", "hareket algılamalı kayıt"], "product_hint": "wifi"},
+]
