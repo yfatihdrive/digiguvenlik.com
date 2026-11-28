@@ -42,3 +42,8 @@ Thumbs.db
 /blog_automation/logs/
 /blog_automation/dry_run_previews/
 /blog_automation/__pycache__/
+
+# YouTube automation transient files (youtube.db is tracked for GitHub Actions state)
+/youtube_automation/output/
+/youtube_automation/__pycache__/
+/youtube_automation/client_secret.json

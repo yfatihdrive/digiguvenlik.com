@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+"""YouTube Data API v3 üzerinden OAuth 2.0 Refresh Token ile otomatik video yükleyici."""
+
+from pathlib import Path
+from typing import Any, Dict, List
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+import config
+
+YOUTUBE_UPLOAD_SCOPE = ["https://www.googleapis.com/auth/youtube.upload"]
+
+
+def _get_credentials() -> Credentials:
+    if not (config.YOUTUBE_CLIENT_ID and config.YOUTUBE_CLIENT_SECRET and config.YOUTUBE_REFRESH_TOKEN):
+        raise RuntimeError(
+            "YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET veya YOUTUBE_REFRESH_TOKEN tanımlı değil. "
+            "Detaylar için YOUTUBE-OTOMASYON-KURULUM.md dosyasını inceleyin."
+        )
+    creds = Credentials(
+        token=None,
+        refresh_token=config.YOUTUBE_REFRESH_TOKEN,
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=config.YOUTUBE_CLIENT_ID,
+        client_secret=config.YOUTUBE_CLIENT_SECRET,
+        scopes=YOUTUBE_UPLOAD_SCOPE,
+    )
+    creds.refresh(Request())
+    return creds
+
+
+def upload_video(
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    privacy_status: str = config.YOUTUBE_PRIVACY_STATUS,
+) -> Dict[str, Any]:
+    creds = _get_credentials()
+    youtube = build("youtube", "v3", credentials=creds)
+
+    body = {
+        "snippet": {
+            "title": title[:100],
+            "description": description[:5000],
+            "tags": tags[:20],
+            "categoryId": config.YOUTUBE_CATEGORY_ID,
+            "defaultLanguage": "tr",
+            "defaultAudioLanguage": "tr",
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    media = MediaFileUpload(
+        str(video_path),
+        mimetype="video/mp4",
+        chunksize=2 * 1024 * 1024,
+        resumable=True,
+    )
+    req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+
+    response = None
+    while response is None:
+        _, response = req.next_chunk()
+
+    vid = response["id"]
+    return {
+        "id": vid,
+        "url": f"https://youtube.com/shorts/{vid}",
+        "channel_id": config.YOUTUBE_CHANNEL_ID,
+    }
