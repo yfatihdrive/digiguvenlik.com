@@ -117,20 +117,41 @@ def sync_catalog_from_site_db() -> Dict[str, int]:
             )
             cat_count += 1
 
-        # Mevcut JSON makalelerinden usage_count koruyarak ürünleri güncelle
+        # Mevcut JSON makalelerinden usage_count ve last_used_at değerlerini koru
+        existing_rows = conn.execute(
+            "SELECT id, slug, usage_count, last_used_at FROM products"
+        ).fetchall()
+        usage_by_id = {
+            int(r["id"]): (int(r["usage_count"] or 0), r["last_used_at"])
+            for r in existing_rows
+        }
+        usage_by_slug = {
+            r["slug"]: (int(r["usage_count"] or 0), r["last_used_at"])
+            for r in existing_rows
+        }
+
+        seen_ids = set()
         for prod in data.get("products", []):
+            pid = int(prod["id"])
+            slug = prod["slug"]
+            seen_ids.add(pid)
             is_active = 1 if int(prod.get("stock", 0)) > 0 else 0
+            u_count, u_last = usage_by_id.get(pid) or usage_by_slug.get(slug) or (0, None)
+
+            # Aynı slug farklı id altında kaldıysa önce temizle
+            conn.execute("DELETE FROM products WHERE slug = ? AND id != ?", (slug, pid))
+
             conn.execute(
                 """
                 INSERT INTO products (
                     id, sku, slug, name, category, category_slug,
                     price, old_price, stock, rating, review_count, image,
                     short_description, highlights_json, specs_json,
-                    is_active, updated_at
+                    is_active, usage_count, last_used_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(slug) DO UPDATE SET
-                    id = excluded.id,
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    slug = excluded.slug,
                     sku = excluded.sku,
                     name = excluded.name,
                     category = excluded.category,
@@ -145,12 +166,14 @@ def sync_catalog_from_site_db() -> Dict[str, int]:
                     highlights_json = excluded.highlights_json,
                     specs_json = excluded.specs_json,
                     is_active = excluded.is_active,
+                    usage_count = excluded.usage_count,
+                    last_used_at = excluded.last_used_at,
                     updated_at = excluded.updated_at
                 """,
                 (
-                    int(prod["id"]),
+                    pid,
                     prod["sku"],
-                    prod["slug"],
+                    slug,
                     prod["name"],
                     prod["category"],
                     prod["categorySlug"],
@@ -164,10 +187,19 @@ def sync_catalog_from_site_db() -> Dict[str, int]:
                     json.dumps(prod.get("highlights", []), ensure_ascii=False),
                     json.dumps(prod.get("specs", []), ensure_ascii=False),
                     is_active,
+                    u_count,
+                    u_last,
                     now,
                 ),
             )
             prod_count += 1
+
+        if seen_ids:
+            placeholders = ",".join("?" for _ in seen_ids)
+            conn.execute(
+                f"UPDATE products SET is_active = 0, updated_at = ? WHERE id NOT IN ({placeholders})",
+                [now, *seen_ids],
+            )
 
     return {"categories": cat_count, "products": prod_count}
 
