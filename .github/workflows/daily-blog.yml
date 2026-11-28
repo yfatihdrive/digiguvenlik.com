@@ -1,0 +1,72 @@
+name: Günlük Otomatik SEO/GEO Blog Üretimi ve Yayını
+
+on:
+  schedule:
+    # Her gün 07:00 UTC = 10:00 Türkiye Saati (UTC+3)
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Yayınlamadan test (dry-run) çalıştır"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      count:
+        description: "Üretilecek makale sayısı"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: blog_automation/requirements.txt
+
+      - name: Bağımlılıkları yükle
+        run: pip install -r blog_automation/requirements.txt
+
+      - name: Günlük makale üret ve kalite kontrolünden geçir
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-2.1' }}
+          BLOG_AUTHOR_NAME: "Digi Güvenlik Teknik Ekibi"
+          BLOG_NOTIFY_EMAIL: "siparis@digiguvenlik.company"
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          COUNT="${{ github.event.inputs.count || '1' }}"
+          python blog_automation/run_daily.py $FLAGS --count "$COUNT"
+
+      - name: Yeni blog içeriğini ve görselleri main dalına push et (Vercel canlıya alır)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "Digi Guvenlik Blog Bot"
+          git config user.email "siparis@digiguvenlik.company"
+          git add data/blog-posts.json blog_automation/blog.db public/uploads/blog/
+          if git diff --cached --quiet; then
+            echo "Yeni yayınlanan değişiklik yok."
+          else
+            git commit -m "chore(blog): daily automated SEO/GEO blog article publish"
+            git push origin main
+          fi
