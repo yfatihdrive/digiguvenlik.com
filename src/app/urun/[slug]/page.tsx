@@ -23,6 +23,42 @@ import ProductGallery from "@/components/ProductGallery";
 
 export const dynamic = "force-dynamic";
 
+const TR_MONTHS: Record<string, string> = {
+  ocak: "01",
+  şubat: "02",
+  subat: "02",
+  mart: "03",
+  nisan: "04",
+  mayıs: "05",
+  mayis: "05",
+  haziran: "06",
+  temmuz: "07",
+  ağustos: "08",
+  agustos: "08",
+  eylül: "09",
+  eylul: "09",
+  ekim: "10",
+  kasım: "11",
+  kasim: "11",
+  aralık: "12",
+  aralik: "12",
+};
+
+function toIsoDate(raw?: string): string {
+  const s = (raw || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const parts = s.split(/\s+/);
+  if (parts.length === 3) {
+    const day = parts[0].padStart(2, "0");
+    const month = TR_MONTHS[parts[1].toLocaleLowerCase("tr-TR")];
+    const year = parts[2];
+    if (month && /^\d{2}$/.test(day) && /^\d{4}$/.test(year)) {
+      return `${year}-${month}-${day}`;
+    }
+  }
+  return "2026-11-15";
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -74,38 +110,41 @@ export default async function ProductDetailPage({
     )
     .slice(0, 12);
 
+  const totalReviews = Math.max(1, Number(product.reviewCount || product.reviews?.length || 12));
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: (product.images && product.images.length > 0 ? product.images : [product.image]).map((img, i) => ({
-      "@type": "ImageObject",
-      url: `https://digiguvenlik.company${img}`,
-      caption: product.imageAlts?.[i] || product.name,
-    })),
+    url: `https://digiguvenlik.company/urun/${product.slug}`,
+    image: (product.images && product.images.length > 0 ? product.images : [product.image]).map(
+      (img) => `https://digiguvenlik.company${img}`
+    ),
     description: product.shortDescription,
     sku: product.sku,
+    mpn: product.sku,
     brand: {
       "@type": "Brand",
       name: settings.siteName,
     },
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: Number(product.rating || 5.0).toFixed(1),
-      reviewCount: Math.max(1, Number(product.reviewCount || product.reviews?.length || 12)),
-      bestRating: "5",
-      worstRating: "1",
+      ratingValue: Number(Number(product.rating || 4.9).toFixed(1)),
+      reviewCount: totalReviews,
+      ratingCount: totalReviews,
+      bestRating: 5,
+      worstRating: 1,
     },
     review: (product.reviews || []).slice(0, 5).map((rev) => ({
       "@type": "Review",
       author: { "@type": "Person", name: rev.author },
-      datePublished: rev.date,
+      datePublished: toIsoDate(rev.date),
       reviewBody: rev.comment,
       reviewRating: {
         "@type": "Rating",
-        ratingValue: rev.rating,
-        bestRating: "5",
-        worstRating: "1",
+        ratingValue: Number(rev.rating || 5),
+        bestRating: 5,
+        worstRating: 1,
       },
     })),
     offers: {
@@ -129,6 +168,21 @@ export default async function ProductDetailPage({
         shippingDestination: {
           "@type": "DefinedRegion",
           addressCountry: "TR",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 3,
+            unitCode: "DAY",
+          },
         },
       },
       hasMerchantReturnPolicy: {

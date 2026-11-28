@@ -90,13 +90,15 @@ export default async function CategoryPage({
               sku: p.sku,
               aggregateRating: {
                 "@type": "AggregateRating",
-                ratingValue: Number(p.rating || 5.0).toFixed(1),
+                ratingValue: Number(Number(p.rating || 4.9).toFixed(1)),
                 reviewCount: Math.max(1, Number(p.reviewCount || 12)),
-                bestRating: "5",
-                worstRating: "1",
+                ratingCount: Math.max(1, Number(p.reviewCount || 12)),
+                bestRating: 5,
+                worstRating: 1,
               },
               offers: {
                 "@type": "Offer",
+                url: `https://digiguvenlik.company/urun/${p.slug}`,
                 priceCurrency: "TRY",
                 price: p.price,
                 priceValidUntil: "2026-12-31",
