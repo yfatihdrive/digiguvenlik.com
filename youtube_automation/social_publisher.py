@@ -53,6 +53,11 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
             ig_body = f"{ig_body}\n\nÜrün detayı: {url}"
         if url not in fb_body:
             fb_body = f"{fb_body}\n\nDetaylı inceleme ve sipariş: {url}"
+        wa_line = f"💬 WhatsApp Sipariş & Destek: {config.WHATSAPP_URL} ({config.WHATSAPP_NUMBER})"
+        if config.WHATSAPP_URL not in ig_body:
+            ig_body = f"{ig_body}\n\n{wa_line}"
+        if config.WHATSAPP_URL not in fb_body:
+            fb_body = f"{fb_body}\n\n{wa_line}"
         ig_final = f"🔥 {name_upper}\n\n{ig_body}\n\n{hashtags_ig}"
         fb_final = f"🔥 {name_upper}\n\n{fb_body}\n\n{hashtags_fb}"
         tt_final = f"{name_upper} — {tt_body} {hashtags_tt}"
@@ -115,7 +120,7 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
     fb_fb = (
         f"{name} modelinin günlük kullanımdaki avantajlarını ve öne çıkan teknik detaylarını 60 saniyede keşfedin. "
         f"Türkiye'nin her yerine ücretsiz gizli kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
-        f"WhatsApp Destek: {config.WHATSAPP_NUMBER}"
+        f"WhatsApp Destek: {config.WHATSAPP_URL} ({config.WHATSAPP_NUMBER})"
     )
     tt_fb = f"60 saniyede incelemesi! Gizli kargo & 24 ay garanti ile digiguvenlik.company'de."
     return _finalize(ig_fb, fb_fb, tt_fb)
