@@ -1012,7 +1012,7 @@ def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -
 
     sections.append(
         f"🚚 Ücretsiz & Gizli Kargo • Kapıda Ödeme İmkanı\n"
-        f"🛡️ 24 Ay Resmi Garanti • Türkçe Kurulum Desteği: {config.WHATSAPP_TEXT}\n"
+        f"🛡️ 24 Ay Resmi Garanti • Türkçe Kurulum Desteği: {config.WHATSAPP_TEXT} • WhatsApp: {config.WHATSAPP_NUMBER}\n"
         f"📂 Benzer Modeller: {cat_url}\n\n"
         f"📱 BİZİ TAKİP EDİN:\n"
         f"• Instagram: {config.INSTAGRAM_URL}\n"

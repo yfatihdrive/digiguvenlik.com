@@ -29,6 +29,7 @@ _load_env_file(REPO_ROOT / ".env")
 SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://digiguvenlik.company").rstrip("/")
 SITE_NAME = "Digi Güvenlik"
 WHATSAPP_TEXT = "0 216 825 10 57"
+WHATSAPP_NUMBER = "0 216 825 10 87"
 
 YOUTUBE_CHANNEL_ID = os.environ.get("YOUTUBE_CHANNEL_ID", "UC1gllxZhl-nhveP3txDMHJg").strip()
 YOUTUBE_CHANNEL_URL = f"https://www.youtube.com/channel/{YOUTUBE_CHANNEL_ID}"

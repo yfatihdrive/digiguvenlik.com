@@ -115,7 +115,7 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
     fb_fb = (
         f"{name} modelinin günlük kullanımdaki avantajlarını ve öne çıkan teknik detaylarını 60 saniyede keşfedin. "
         f"Türkiye'nin her yerine ücretsiz gizli kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
-        f"WhatsApp Destek: {config.WHATSAPP_TEXT}"
+        f"WhatsApp Destek: {config.WHATSAPP_NUMBER}"
     )
     tt_fb = f"60 saniyede incelemesi! Gizli kargo & 24 ay garanti ile digiguvenlik.company'de."
     return _finalize(ig_fb, fb_fb, tt_fb)
