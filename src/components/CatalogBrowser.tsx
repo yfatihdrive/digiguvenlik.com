@@ -122,6 +122,17 @@ export default function CatalogBrowser({
       list.sort((a, b) => b.price - a.price);
     } else if (sortBy === "discount") {
       list.sort((a, b) => b.discountPercent - a.discountPercent);
+    } else if (activeCategorySlug && activeCategorySlug !== "all") {
+      const activeCat = categories.find((c) => c.slug === activeCategorySlug);
+      const bottomSlugs = activeCat?.bottomProductSlugs;
+      if (bottomSlugs && bottomSlugs.length > 0) {
+        const bottomIndex = new Map(bottomSlugs.map((s, i) => [s, i]));
+        const normal = list.filter((p) => !bottomIndex.has(p.slug));
+        const bottom = list
+          .filter((p) => bottomIndex.has(p.slug))
+          .sort((a, b) => bottomIndex.get(a.slug)! - bottomIndex.get(b.slug)!);
+        list = [...normal, ...bottom];
+      }
     }
 
     return list;

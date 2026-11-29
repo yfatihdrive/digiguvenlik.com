@@ -52,15 +52,22 @@ export default async function CategoryPage({
   const childSlugs = new Set(
     categories.filter((c) => c.parentSlug === slug).map((c) => c.slug)
   );
-  const categoryProducts = products
-    .filter(
-      (p) =>
-        p.categorySlug === slug ||
-        childSlugs.has(p.categorySlug) ||
-        Boolean(p.additionalCategorySlugs?.includes(slug)) ||
-        (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
-    )
-    .slice(0, 20);
+  let filteredCategoryProducts = products.filter(
+    (p) =>
+      p.categorySlug === slug ||
+      childSlugs.has(p.categorySlug) ||
+      Boolean(p.additionalCategorySlugs?.includes(slug)) ||
+      (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
+  );
+  if (category.bottomProductSlugs && category.bottomProductSlugs.length > 0) {
+    const bottomIndex = new Map(category.bottomProductSlugs.map((s, i) => [s, i]));
+    const normal = filteredCategoryProducts.filter((p) => !bottomIndex.has(p.slug));
+    const bottom = filteredCategoryProducts
+      .filter((p) => bottomIndex.has(p.slug))
+      .sort((a, b) => bottomIndex.get(a.slug)! - bottomIndex.get(b.slug)!);
+    filteredCategoryProducts = [...normal, ...bottom];
+  }
+  const categoryProducts = filteredCategoryProducts.slice(0, 20);
 
   const categoryJsonLd = {
     "@context": "https://schema.org",

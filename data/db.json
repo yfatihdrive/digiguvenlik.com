@@ -55,7 +55,18 @@
       "icon": "Radio",
       "description": "SIM kart (GSM) altyapısıyla uzaktan canlı ortam sesi dinleme cihazlarının yanı sıra, 30 güne kadar uzun süreli ve yapay zeka destekli profesyonel ortam ses kayıt modelleri.",
       "seoTitle": "Dinleme Cihazları Fiyatları ve Modelleri",
-      "seoDescription": "GSM ortam dinleme, ses sensörlü geri arama, uzun süreli ve yapay zeka destekli ortam kayıt çözümleri; 24 ay garanti, ücretsiz kargo ve kapıda ödeme ile Digi Güvenlik'te."
+      "seoDescription": "GSM ortam dinleme, ses sensörlü geri arama, uzun süreli ve yapay zeka destekli ortam kayıt çözümleri; 24 ay garanti, ücretsiz kargo ve kapıda ödeme ile Digi Güvenlik'te.",
+      "bottomProductSlugs": [
+        "plaud-note-pro-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
+        "plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi",
+        "plaud-note-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
+        "bocek-tespit-cihazi",
+        "mouse-ses-dinleme-cihazi",
+        "klavye-gizli-ortam-dinleme-cihazi",
+        "kesintisiz-ses-dinleme-lambasi",
+        "foto-cerceve-ortam-dinleme-cihazi",
+        "cakmak-ortam-ses-kayit-cihazi"
+      ]
     },
     {
       "id": "ses-kayit-cihazlari",

@@ -65,6 +65,7 @@ export interface Category {
   description: string;
   seoTitle: string;
   seoDescription: string;
+  bottomProductSlugs?: string[];
 }
 
 export interface Coupon {
