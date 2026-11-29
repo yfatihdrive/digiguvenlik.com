@@ -81,7 +81,12 @@ export function getProducts(): Product[] {
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return readDb().products.find((p) => p.slug === slug);
+  const normalized =
+    slug === "15-gun-gizli-ses-kayit-yapan-power-bank" ||
+    slug === "15-gun-guvenlik-ses-kayit-yapan-power-bank"
+      ? "90-gun-gizli-ses-kayit-yapan-power-bank"
+      : slug;
+  return readDb().products.find((p) => p.slug === normalized);
 }
 
 export function getProductById(id: number): Product | undefined {
