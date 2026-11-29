@@ -369,7 +369,7 @@ export default function WhatsAppAiBot() {
         </div>
       )}
 
-      {/* 3D Luminous & Animated Floating WhatsApp AI Launcher Button */}
+      {/* Compact 3D Luminous & Animated Floating WhatsApp AI Icon */}
       <div className="relative inline-flex items-center justify-center">
         {/* Expanding Luminous Neon Emerald Pulse Waves */}
         <span
@@ -383,46 +383,38 @@ export default function WhatsAppAiBot() {
 
         <button
           type="button"
+          aria-label="WhatsApp Canlı Asistan"
+          title={`WhatsApp Canlı Asistan (${BOT_WA_DISPLAY})`}
           onClick={() => {
             setOpen((prev) => !prev);
             setUnread(0);
           }}
-          className="wa-3d-btn group relative flex cursor-pointer items-center gap-2 rounded-full border border-white/45 px-3 py-1.5 text-white transition-all duration-200 sm:px-3.5 sm:py-2"
+          className="wa-3d-btn group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/50 text-white transition-all duration-200 sm:h-[52px] sm:w-[52px]"
         >
           {/* Upper Glossy 3D Glass Highlight + Diagonal Sweeping Light Beam */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
           >
-            <span className="absolute inset-x-2.5 top-0.5 h-[44%] rounded-full bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
-            <span className="wa-shimmer-beam absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/75 to-transparent blur-[1px]" />
+            <span className="absolute inset-x-2 top-0.5 h-[44%] rounded-full bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
+            <span className="wa-shimmer-beam absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-white/75 to-transparent blur-[1px]" />
           </span>
 
           {/* Unread Notification Badge */}
           {unread > 0 && !open && (
-            <span className="absolute -top-1.5 -right-1 z-20 flex h-5 w-5 animate-bounce items-center justify-center rounded-full border-[1.5px] border-white bg-[#FF6000] text-[10px] font-extrabold text-white shadow-md">
+            <span className="absolute -top-1 -right-1 z-20 flex h-4.5 w-4.5 animate-bounce items-center justify-center rounded-full border-[1.5px] border-white bg-[#FF6000] text-[10px] font-extrabold text-white shadow-md">
               {unread}
             </span>
           )}
 
-          {/* 3D Glowing WhatsApp Icon Orb */}
-          <span className="wa-icon-wiggle relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/25 shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.75),0_3px_8px_rgba(0,0,0,0.2)] ring-1 ring-white/50 sm:h-8 sm:w-8">
-            <MessageCircle className="h-4 w-4 fill-white text-[#128C7E] drop-shadow-xs sm:h-4.5 sm:w-4.5" />
-            <span className="absolute right-0 bottom-0 flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-200 opacity-85" />
-              <span className="relative inline-flex h-2 w-2 rounded-full border border-white bg-[#a3ff33]" />
-            </span>
-          </span>
-
-          {/* Crisp 3D Embossed Typography */}
-          <div className="relative z-10 text-left leading-tight drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.35)]">
-            <p className="text-[9.5px] font-extrabold tracking-wide uppercase text-emerald-50 sm:text-[10.5px]">
-              WhatsApp Canlı Asistan
-            </p>
-            <p className="text-[12.5px] font-black tracking-tight text-white sm:text-[13.5px]">
-              {BOT_WA_DISPLAY}
-            </p>
-          </div>
+          {/* Animated Authentic WhatsApp SVG Icon */}
+          <svg
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            className="wa-icon-wiggle relative z-10 h-6 w-6 fill-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] sm:h-7 sm:w-7"
+          >
+            <path d="M16.002 3.2c-7.058 0-12.8 5.742-12.8 12.8 0 2.256.59 4.458 1.71 6.396L3.1 28.8l6.564-1.722a12.74 12.74 0 0 0 6.338 1.682h.006c7.056 0 12.796-5.742 12.796-12.8 0-3.418-1.33-6.632-3.748-9.048A12.716 12.716 0 0 0 16.002 3.2Zm0 23.384h-.004a10.56 10.56 0 0 1-5.388-1.474l-.386-.23-3.896 1.022 1.04-3.798-.252-.4a10.556 10.556 0 0 1-1.622-5.64c0-5.834 4.748-10.58 10.586-10.58 2.826 0 5.482 1.102 7.478 3.1a10.514 10.514 0 0 1 3.1 7.482c0 5.834-4.748 10.58-10.584 10.58l-.072-.062Zm5.804-7.926c-.318-.16-1.882-.928-2.174-1.034-.292-.106-.504-.16-.716.16-.212.318-.822 1.034-1.008 1.246-.186.212-.372.238-.69.08-.318-.16-1.344-.496-2.56-1.58-.946-.844-1.584-1.886-1.77-2.204-.186-.318-.02-.49.14-.648.144-.142.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.362-.258-.62-.52-.536-.716-.546-.186-.01-.398-.012-.61-.012-.212 0-.558.08-.85.398-.292.318-1.114 1.088-1.114 2.654s1.14 3.078 1.3 3.29c.16.212 2.244 3.428 5.438 4.806.76.328 1.354.524 1.816.672.762.242 1.456.208 2.004.126.612-.092 1.882-.77 2.148-1.514.264-.742.264-1.38.186-1.514-.08-.132-.292-.212-.61-.372Z" />
+          </svg>
         </button>
       </div>
     </div>
