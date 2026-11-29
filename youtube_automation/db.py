@@ -56,6 +56,9 @@ def get_next_pending_product(
 
     uploaded = get_uploaded_slugs()
     for p in products:
+        vid_url = (p.get("videoUrl") or "").lower()
+        if "youtube.com" in vid_url or "youtu.be" in vid_url:
+            continue
         if int(p.get("stock", 0)) > 0 and p.get("slug") not in uploaded and p.get("images"):
             return p
     raise RuntimeError("Yüklenecek yeni stoklu ürün kalmadı.")

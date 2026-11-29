@@ -21,7 +21,7 @@ import video_builder
 def main() -> int:
     parser = argparse.ArgumentParser(description="Digi Güvenlik Günlük YouTube Shorts Otomasyonu")
     parser.add_argument("--slug", default=None, help="Belirli bir ürün slug'ı için video üret")
-    parser.add_argument("--count", type=int, default=1, help="Üretilecek video sayısı (varsayılan: 1)")
+    parser.add_argument("--count", type=int, default=3, help="Üretilecek video sayısı (varsayılan: 3)")
     parser.add_argument("--no-upload", action="store_true", help="YouTube'a yükleme, sadece MP4 üret")
     parser.add_argument("--existing-video", action="store_true", help="Varsa ürünün mevcut yerel video.mp4 dosyasını YouTube'a yükle")
     parser.add_argument("--save-to-gallery", action="store_true", help="Yerel test için üretilen videoyu galeri klasörüne kopyala")

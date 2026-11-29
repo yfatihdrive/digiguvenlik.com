@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Yalnızca ürünün kendi görsellerini kullanarak ~15 saniyelik Türkçe sesli ve alt yazılı
-720x1280 YouTube Shorts / Galeri tanıtım videosu ve SEO metadata üretir.
+Yalnızca ürünün kendi görsellerini kullanarak ~60 saniyelik özgün Türkçe sesli, alt yazılı
+ve ürün bazlı stilize arka planlı 720x1280 YouTube Shorts / Galeri tanıtım videosu üretir.
 """
 
 import asyncio
+import hashlib
 import json
 import math
 import re
@@ -15,6 +16,27 @@ from PIL import Image, ImageDraw, ImageFont
 import edge_tts
 
 import config
+
+SHOWCASE_W = 640
+SHOWCASE_H = 760
+SHOWCASE_X = 40
+SHOWCASE_Y = 185
+
+STUDIO_PALETTES = [
+    # (top_bg, bottom_bg, accent_rgb)
+    ((10, 18, 36), (18, 34, 64), (255, 102, 0)),     # navy / orange
+    ((13, 24, 33), (20, 44, 58), (0, 200, 235)),     # slate / cyan
+    ((22, 20, 24), (42, 34, 28), (245, 170, 35)),    # charcoal / amber
+    ((16, 18, 42), (24, 42, 48), (16, 205, 130)),    # indigo / emerald
+]
+
+YT_VOICE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "sentences": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["sentences"],
+}
 
 
 def _find_bold_font() -> str:
@@ -34,40 +56,99 @@ def _find_bold_font() -> str:
 FONT_BOLD = _find_bold_font()
 
 
-def _shorten_sentence(text: str, max_words: int = 11) -> str:
-    clean = re.sub(r"\([^)]*\)", "", text or "")
-    clean = re.sub(r"\s+", " ", clean).strip(" .,:;-")
-    words = clean.split()
-    if len(words) > max_words:
-        words = words[:max_words]
-    res = " ".join(words).strip(" ,;:-")
-    if res and res[-1] not in ".!?":
-        res += "."
-    return res
+def _clean_spoken_sentence(text: str) -> str:
+    clean = re.sub(r"\s+", " ", (text or "")).strip()
+    if clean and clean[-1] not in ".!?":
+        clean += "."
+    return clean
+
+
+def _build_fallback_voice_script(product: Dict[str, Any]) -> List[str]:
+    """Gemini erişilemezse sitedeki cümleleri kopyalamadan ~55-58 sn'lik 11 özgün cümle üretir."""
+    name = product["name"].split("—")[0].strip()
+    cat = product.get("category", "Güvenlik Çözümleri").strip()
+    specs = [s for s in product.get("specs", []) if s.get("label") and s.get("value")]
+    price = int(round(float(product.get("price", 0))))
+    price_str = f"{price:,}".replace(",", ".")
+
+    sentences = [
+        f"Digi Güvenlik incelemesine hoş geldiniz; bugün {name} modelini tüm detaylarıyla ele alıyoruz.",
+        f"{cat} alanında pratik kullanım ve yüksek güvenilirlik arayanlar için özel olarak hazırlanmıştır.",
+    ]
+    for s in specs[:5]:
+        lbl = s["label"].strip()
+        val = s["value"].strip()
+        sentences.append(f"Teknik donanım tarafında {lbl} özelliği {val} seviyesinde kararlı performans sunar.")
+
+    while len(sentences) < 7:
+        sentences.append("Kompakt yapısı sayesinde günlük ortamlara zahmetsizce uyum sağlar ve dikkat çekmez.")
+
+    sentences.extend([
+        "Türkçe yönlendirme kılavuzuyla kurulum süreci birkaç dakika içinde kolayca tamamlanır.",
+        "Ev, ofis ve saha kullanımlarında kesintisiz takip avantajı elde etmenize yardımcı olur.",
+        f"Yirmi dört ay resmi garanti, gizli paketleme ve ücretsiz kargo güvencesiyle {price_str} TL fiyatla sunulur.",
+        "Kapıda ödeme kolaylığı ve kurulum desteği için hemen digiguvenlik nokta company üzerinden inceleyebilirsiniz.",
+    ])
+    return [_clean_spoken_sentence(s) for s in sentences[:12]]
 
 
 def build_voice_script(product: Dict[str, Any]) -> List[str]:
-    """~15 saniyelik 4 kısa, anlam bütünlüklü Türkçe tanıtım cümlesi üretir."""
+    """Gemini ile siteden kopya çekmeden ~55-59 saniyelik 10-12 cümlelik özgün Türkçe seslendirme metni üretir."""
     name = product["name"].split("—")[0].strip()
-    highlights = [h.strip() for h in product.get("highlights", []) if h.strip()]
-    category = product.get("category", "Güvenlik Çözümleri")
+    cat = product.get("category", "Güvenlik Çözümleri").strip()
+    specs_txt = "; ".join(f"{s.get('label')}: {s.get('value')}" for s in product.get("specs", [])[:8])
+    ref_notes = "; ".join(product.get("highlights", [])[:5])
+    faq_topics = "; ".join(f.get("question", "") for f in product.get("faqs", [])[:2])
+    price = int(round(float(product.get("price", 0))))
+    price_str = f"{price:,}".replace(",", ".")
 
-    s1 = f"{name}, fark edilmeyen tasarımıyla tam güvenlik sunar."
-    if highlights:
-        h1 = highlights[0].split(":")[0].split("(")[0].strip()
-        s2 = _shorten_sentence(h1, max_words=10)
-    else:
-        s2 = f"{category} kategorisinde yüksek netlikte performans sağlar."
+    if config.GEMINI_API_KEY:
+        try:
+            from google import genai
 
-    if len(highlights) > 1:
-        h2 = highlights[1].split(":")[0].split("(")[0].strip()
-        s3 = _shorten_sentence(h2, max_words=8)
-    else:
-        short = (product.get("shortDescription") or "").split(".")[0].strip()
-        s3 = _shorten_sentence(short, max_words=8) if short else "Kompakt tasarımı ve uzun pil ömrüyle her an hazırdır."
+            prompt = (
+                f"Sen Digi Güvenlik markasının YouTube Shorts video metni yazarısın.\n"
+                f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
+                f"ÇOK ÖNEMLİ KURALLAR:\n"
+                f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
+                f"2. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret; toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
+                f"3. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
+                f"4. Son cümlede 24 ay garanti, ücretsiz gizli kargo ve kapıda ödeme imkanıyla Digi Güvenlik sitemizden sipariş verilebileceğini vurgula.\n\n"
+                f"Ürün: {name}\n"
+                f"Kategori: {cat}\n"
+                f"Fiyat: {price_str} TL\n"
+                f"Teknik Veriler: {specs_txt}\n"
+                f"İlham Alınacak Noktalar (kopyalama, özgün anlat): {ref_notes}\n"
+                f"Müşteri Sorusu Başlıkları: {faq_topics}\n"
+            )
+            client = genai.Client(api_key=config.GEMINI_API_KEY)
+            for model_name in config.GEMINI_TEXT_MODELS:
+                try:
+                    inter = client.interactions.create(
+                        model=model_name,
+                        input=prompt,
+                        response_format={
+                            "type": "text",
+                            "mime_type": "application/json",
+                            "schema": YT_VOICE_SCHEMA,
+                        },
+                    )
+                    data = json.loads(inter.output_text or "{}")
+                    raw_sents = [
+                        _clean_spoken_sentence(str(s))
+                        for s in data.get("sentences", [])
+                        if str(s).strip()
+                    ]
+                    if 8 <= len(raw_sents) <= 14:
+                        joined = " ".join(raw_sents)
+                        if not _has_copied_sentences(joined, product):
+                            return raw_sents[:12]
+                except Exception as exc:
+                    print(f"  [Gemini Ses Metni uyarısı - {model_name}]: {type(exc).__name__}")
+        except Exception:
+            pass
 
-    s4 = "24 ay garanti, gizli kargo ve kapıda ödemeyle hemen sipariş verin."
-    return [s1, s2, s3, s4]
+    return _build_fallback_voice_script(product)
 
 
 def _probe_audio_duration(mp3_path: Path) -> float:
@@ -78,7 +159,7 @@ def _probe_audio_duration(mp3_path: Path) -> float:
     )
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr or "")
     if not m:
-        return 3.5
+        return 4.5
     h, mn, sec = int(m.group(1)), int(m.group(2)), float(m.group(3))
     return h * 3600 + mn * 60 + sec
 
@@ -96,19 +177,18 @@ async def _synth_parts_async(sentences: List[str], work_dir: Path, rate: str) ->
 def synthesize_voice_and_subtitles(
     sentences: List[str], work_dir: Path
 ) -> Tuple[Path, List[Tuple[float, float, str]], float]:
-    """Her cümleyi seslendirir, birleştirir ve ~15 sn hedef süreye oturtur."""
+    """Her cümleyi seslendirir, birleştirir ve 54.0 - 60.0 saniye YouTube Shorts süresine oturtur."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    parts = asyncio.run(_synth_parts_async(sentences, work_dir, config.TTS_RATE))
+    parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+6%"))
     durations = [_probe_audio_duration(p) for p in parts]
     raw_total = sum(durations)
 
-    # Çok kısa veya uzunsa hız ayarını bir kez daha optimize et
-    if raw_total < 12.0:
-        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+4%"))
+    if raw_total < 50.0:
+        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "-6%"))
         durations = [_probe_audio_duration(p) for p in parts]
         raw_total = sum(durations)
-    elif raw_total > 16.0:
-        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+28%"))
+    elif raw_total > 59.5:
+        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+18%"))
         durations = [_probe_audio_duration(p) for p in parts]
         raw_total = sum(durations)
 
@@ -135,14 +215,13 @@ def synthesize_voice_and_subtitles(
         timings.append((cursor, cursor + dur, txt))
         cursor += dur
 
-    # En az 14.5 - 15.5 saniyelik temiz akış için son kareyi kısa tut
-    total_dur = max(14.5, cursor + 0.35)
+    total_dur = min(60.0, max(54.0, cursor + 0.4))
     timings[-1] = (timings[-1][0], total_dur, timings[-1][2])
     return merged_audio, timings, total_dur
 
 
 def _load_product_images(product: Dict[str, Any]) -> List[Image.Image]:
-    """Yalnızca ürünün kendi görsellerini yükler (harici stok veya ekstra sahne eklemez)."""
+    """Ürünün kendi görsellerini yükleyip 640x760 vitrin tuvaline temiz şekilde yerleştirir."""
     rel_paths = product.get("images") or [product["image"]]
     imgs: List[Image.Image] = []
     for rel in rel_paths:
@@ -150,28 +229,115 @@ def _load_product_images(product: Dict[str, Any]) -> List[Image.Image]:
         if fp.exists():
             with Image.open(fp) as raw:
                 rgb = raw.convert("RGB")
-                # 720x1280 tuvale tam oturt
-                canvas = Image.new("RGB", (config.VIDEO_W, config.VIDEO_H), (255, 255, 255))
-                ratio = min(config.VIDEO_W / rgb.width, config.VIDEO_H / rgb.height)
+                canvas = Image.new("RGB", (SHOWCASE_W, SHOWCASE_H), (255, 255, 255))
+                pad = 24
+                ratio = min((SHOWCASE_W - 2 * pad) / rgb.width, (SHOWCASE_H - 2 * pad) / rgb.height)
                 nw = max(1, int(round(rgb.width * ratio)))
                 nh = max(1, int(round(rgb.height * ratio)))
                 resized = rgb.resize((nw, nh), Image.Resampling.LANCZOS)
-                canvas.paste(resized, ((config.VIDEO_W - nw) // 2, (config.VIDEO_H - nh) // 2))
+                canvas.paste(resized, ((SHOWCASE_W - nw) // 2, (SHOWCASE_H - nh) // 2))
                 imgs.append(canvas)
     if not imgs:
         raise FileNotFoundError(f"Ürün görseli bulunamadı: {product['slug']}")
     return imgs
 
 
-def _zoom_slide(slide: Image.Image, zoom: float) -> Image.Image:
-    if zoom <= 1.001:
+def _ken_burns_crop(slide: Image.Image, zoom: float, pan_norm: float) -> Image.Image:
+    """640x760 slayt üzerinde yumuşak zoom ve hafif yatay kaydırma uygular."""
+    if zoom <= 1.001 and abs(pan_norm) < 0.001:
         return slide
     w, h = slide.size
-    nw, nh = int(round(w * zoom)), int(round(h * zoom))
+    nw = max(w, int(round(w * zoom)))
+    nh = max(h, int(round(h * zoom)))
     up = slide.resize((nw, nh), Image.Resampling.BILINEAR)
-    x0 = (nw - w) // 2
+    extra_x = max(0, nw - w)
+    x0 = int(round((extra_x / 2) + pan_norm * (extra_x / 2)))
+    x0 = max(0, min(extra_x, x0))
     y0 = (nh - h) // 2
     return up.crop((x0, y0, x0 + w, y0 + h))
+
+
+def _rounded_card_mask(w: int, h: int, radius: int) -> Image.Image:
+    mask = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(mask)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+    return mask
+
+
+def _build_studio_backdrop(product: Dict[str, Any]) -> Tuple[Image.Image, Tuple[int, int, int]]:
+    """Ürün slug'ına göre stilize koyu stüdyo degrade arka planı, üst marka rozeti ve ürün başlığı üretir."""
+    slug = product.get("slug", "product")
+    digest = hashlib.md5(slug.encode("utf-8")).digest()
+    top_c, bot_c, accent = STUDIO_PALETTES[digest[0] % len(STUDIO_PALETTES)]
+
+    bg = Image.new("RGB", (config.VIDEO_W, config.VIDEO_H), top_c)
+    px = bg.load()
+    for y in range(config.VIDEO_H):
+        t = y / max(1, config.VIDEO_H - 1)
+        r = int(top_c[0] * (1 - t) + bot_c[0] * t)
+        g = int(top_c[1] * (1 - t) + bot_c[1] * t)
+        b = int(top_c[2] * (1 - t) + bot_c[2] * t)
+        for x in range(config.VIDEO_W):
+            px[x, y] = (r, g, b)
+
+    rgba = bg.convert("RGBA")
+    overlay = Image.new("RGBA", rgba.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+
+    # Üst marka rozeti
+    pill_font = ImageFont.truetype(FONT_BOLD, 20)
+    pill_txt = "DİGİ GÜVENLİK • ÜRÜN İNCELEME"
+    pb = d.textbbox((0, 0), pill_txt, font=pill_font)
+    pw = pb[2] - pb[0] + 38
+    px0 = (config.VIDEO_W - pw) // 2
+    d.rounded_rectangle(
+        [px0, 38, px0 + pw, 78],
+        radius=20,
+        fill=(accent[0], accent[1], accent[2], 38),
+        outline=(accent[0], accent[1], accent[2], 220),
+        width=2,
+    )
+    d.text(
+        ((config.VIDEO_W - (pb[2] - pb[0])) / 2 - pb[0], 48 - pb[1]),
+        pill_txt,
+        font=pill_font,
+        fill=(255, 255, 255, 245),
+    )
+
+    # Üst kısa ürün adı (max 2 satır)
+    name = product["name"].split("—")[0].strip()
+    title_font = ImageFont.truetype(FONT_BOLD, 26)
+    words = name.split()
+    lines: List[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if d.textbbox((0, 0), cand, font=title_font)[2] <= config.VIDEO_W - 88 or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    lines = lines[:2]
+    ty = 96
+    for ln in lines:
+        tb = d.textbbox((0, 0), ln, font=title_font)
+        lw = tb[2] - tb[0]
+        d.text(((config.VIDEO_W - lw) / 2 - tb[0], ty - tb[1]), ln, font=title_font, fill=(242, 246, 255, 250))
+        ty += (tb[3] - tb[1]) + 8
+
+    # Vitrin kartı çerçevesi
+    d.rounded_rectangle(
+        [SHOWCASE_X - 3, SHOWCASE_Y - 3, SHOWCASE_X + SHOWCASE_W + 2, SHOWCASE_Y + SHOWCASE_H + 2],
+        radius=26,
+        fill=(255, 255, 255, 18),
+        outline=(accent[0], accent[1], accent[2], 210),
+        width=3,
+    )
+
+    combined = Image.alpha_composite(rgba, overlay).convert("RGB")
+    return combined, accent
 
 
 def _wrap_subtitle_lines(d: ImageDraw.ImageDraw, text: str, font, max_w: int) -> List[str]:
@@ -191,39 +357,41 @@ def _wrap_subtitle_lines(d: ImageDraw.ImageDraw, text: str, font, max_w: int) ->
     return lines[:3]
 
 
-def _draw_subtitle_overlay(frame: Image.Image, text: str, font) -> Image.Image:
-    if not text:
-        return frame
-    rgba = frame.convert("RGBA")
-    overlay = Image.new("RGBA", rgba.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(overlay)
-
-    lines = _wrap_subtitle_lines(d, text, font, config.VIDEO_W - 104)
+def _render_subtitle_banner(text: str, font, accent: Tuple[int, int, int]) -> Tuple[Image.Image, int]:
+    """Altyazı kutusunu bir kez RGBA banner olarak çizer (kare bazlı önbellekleme için)."""
+    probe = ImageDraw.Draw(Image.new("RGBA", (config.VIDEO_W, 10)))
+    lines = _wrap_subtitle_lines(probe, text, font, config.VIDEO_W - 104)
     line_heights = []
     for ln in lines:
-        b = d.textbbox((0, 0), ln, font=font)
+        b = probe.textbbox((0, 0), ln, font=font)
         line_heights.append(b[3] - b[1])
     pad_y = 20
     gap = 10
     box_h = sum(line_heights) + gap * max(0, len(lines) - 1) + 2 * pad_y
-    y1 = config.VIDEO_H - 96
+    y1 = config.VIDEO_H - 72
     y0 = y1 - box_h
-    box = [32, y0, config.VIDEO_W - 32, y1]
 
-    d.rounded_rectangle(box, radius=20, fill=(11, 18, 32, 224), outline=(255, 96, 0, 245), width=3)
+    banner = Image.new("RGBA", (config.VIDEO_W, box_h + 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(banner)
+    d.rounded_rectangle(
+        [32, 0, config.VIDEO_W - 32, box_h],
+        radius=20,
+        fill=(10, 16, 30, 230),
+        outline=(accent[0], accent[1], accent[2], 245),
+        width=3,
+    )
 
-    cur_y = y0 + pad_y
+    cur_y = pad_y
     for ln, lh in zip(lines, line_heights):
         b = d.textbbox((0, 0), ln, font=font)
         lw = b[2] - b[0]
         tx = (config.VIDEO_W - lw) / 2 - b[0]
         ty = cur_y - b[1]
-        # Hafif gölge + keskin beyaz yazı
         d.text((tx + 1, ty + 2), ln, font=font, fill=(0, 0, 0, 200))
         d.text((tx, ty), ln, font=font, fill=(255, 255, 255, 255))
         cur_y += lh + gap
 
-    return Image.alpha_composite(rgba, overlay).convert("RGB")
+    return banner, y0
 
 
 def build_product_video(
@@ -231,16 +399,19 @@ def build_product_video(
     out_mp4: Path,
     work_dir: Path,
 ) -> float:
-    """Ürünün kendi görsellerinden sesli + Türkçe alt yazılı ~15 sn H.264 MP4 üretir."""
+    """Ürünün kendi görselleri + stilize stüdyo tuvalinden ~60 sn özgün sesli + Türkçe alt yazılı MP4 üretir."""
     sentences = build_voice_script(product)
     audio_path, timings, total_dur = synthesize_voice_and_subtitles(sentences, work_dir)
     slides = _load_product_images(product)
+    backdrop, accent = _build_studio_backdrop(product)
+    card_mask = _rounded_card_mask(SHOWCASE_W, SHOWCASE_H, 24)
 
     total_frames = max(1, int(round(total_dur * config.VIDEO_FPS)))
-    n_slides = len(slides)
-    frames_per_slide = total_frames / n_slides
-    fade_frames = 6
-    sub_font = ImageFont.truetype(FONT_BOLD, 28)
+    n_scenes = max(10, len(slides) * 2)
+    frames_per_scene = total_frames / n_scenes
+    fade_frames = 8
+    sub_font = ImageFont.truetype(FONT_BOLD, 27)
+    sub_cache: Dict[str, Tuple[Image.Image, int]] = {}
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
@@ -255,7 +426,7 @@ def build_product_video(
         "-c:v", "libx264",
         "-pix_fmt", "yuv420p",
         "-crf", "21",
-        "-preset", "medium",
+        "-preset", "faster",
         "-c:a", "aac",
         "-b:a", "128k",
         "-shortest",
@@ -267,19 +438,33 @@ def build_product_video(
 
     for fi in range(total_frames):
         t_sec = fi / config.VIDEO_FPS
-        s_idx = min(n_slides - 1, int(fi / frames_per_slide))
-        local_f = fi - s_idx * frames_per_slide
-        local_prog = min(1.0, max(0.0, local_f / max(1.0, frames_per_slide)))
+        sc_idx = min(n_scenes - 1, int(fi / frames_per_scene))
+        s_idx = sc_idx % len(slides)
+        local_f = fi - sc_idx * frames_per_scene
+        local_prog = min(1.0, max(0.0, local_f / max(1.0, frames_per_scene)))
 
-        zoom = 1.0 + 0.055 * (0.5 - 0.5 * math.cos(math.pi * local_prog))
-        frame = _zoom_slide(slides[s_idx], zoom)
+        # Tek sahnelerde zoom-in + sağa pan, çift sahnelerde zoom-out + sola pan
+        zoom_curve = 0.5 - 0.5 * math.cos(math.pi * local_prog)
+        if sc_idx % 2 == 0:
+            zoom = 1.0 + 0.065 * zoom_curve
+            pan = -0.35 + 0.7 * local_prog
+        else:
+            zoom = 1.065 - 0.065 * zoom_curve
+            pan = 0.35 - 0.7 * local_prog
 
-        # Sonraki slayta yumuşak geçiş
-        if s_idx + 1 < n_slides and local_f >= frames_per_slide - fade_frames:
-            alpha = (local_f - (frames_per_slide - fade_frames)) / fade_frames
-            alpha = min(1.0, max(0.0, alpha))
-            nxt_frame = _zoom_slide(slides[s_idx + 1], 1.0)
-            frame = Image.blend(frame, nxt_frame, alpha)
+        card_img = _ken_burns_crop(slides[s_idx], zoom, pan)
+
+        # Sonraki sahneye yumuşak geçiş
+        if sc_idx + 1 < n_scenes and local_f >= frames_per_scene - fade_frames:
+            alpha = min(1.0, max(0.0, (local_f - (frames_per_scene - fade_frames)) / fade_frames))
+            nxt_idx = (sc_idx + 1) % len(slides)
+            nxt_zoom = 1.0 if (sc_idx + 1) % 2 == 0 else 1.065
+            nxt_pan = -0.35 if (sc_idx + 1) % 2 == 0 else 0.35
+            nxt_card = _ken_burns_crop(slides[nxt_idx], nxt_zoom, nxt_pan)
+            card_img = Image.blend(card_img, nxt_card, alpha)
+
+        frame = backdrop.copy()
+        frame.paste(card_img, (SHOWCASE_X, SHOWCASE_Y), card_mask)
 
         active_sub = ""
         for t0, t1, txt in timings:
@@ -289,7 +474,20 @@ def build_product_video(
         if not active_sub:
             active_sub = timings[-1][2]
 
-        frame = _draw_subtitle_overlay(frame, active_sub, sub_font)
+        if active_sub:
+            if active_sub not in sub_cache:
+                sub_cache[active_sub] = _render_subtitle_banner(active_sub, sub_font, accent)
+            banner, y0 = sub_cache[active_sub]
+            frame.paste(banner, (0, y0), banner)
+
+        # İnce alt ilerleme çubuğu (%0 -> %100)
+        prog_draw = ImageDraw.Draw(frame)
+        bar_x0, bar_x1 = 40, config.VIDEO_W - 40
+        bar_y0, bar_y1 = config.VIDEO_H - 36, config.VIDEO_H - 30
+        prog_draw.rounded_rectangle([bar_x0, bar_y0, bar_x1, bar_y1], radius=3, fill=(255, 255, 255, 45))
+        fill_w = max(8, int(round((bar_x1 - bar_x0) * min(1.0, (fi + 1) / max(1, total_frames)))))
+        prog_draw.rounded_rectangle([bar_x0, bar_y0, bar_x0 + fill_w, bar_y1], radius=3, fill=accent)
+
         proc.stdin.write(frame.tobytes())
 
     proc.stdin.close()
