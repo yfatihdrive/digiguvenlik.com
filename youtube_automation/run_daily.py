@@ -25,12 +25,37 @@ def main() -> int:
     parser.add_argument("--no-upload", action="store_true", help="YouTube'a yükleme, sadece MP4 üret")
     parser.add_argument("--existing-video", action="store_true", help="Varsa ürünün mevcut yerel video.mp4 dosyasını YouTube'a yükle")
     parser.add_argument("--save-to-gallery", action="store_true", help="Yerel test için üretilen videoyu galeri klasörüne kopyala")
+    parser.add_argument("--update-video-id", default=None, help="Mevcut YouTube video ID'sinin SEO/GEO başlık, açıklama ve etiketlerini güncelle")
     args = parser.parse_args()
 
     site_data = json.loads(config.SITE_DB_JSON.read_text(encoding="utf-8"))
     products = site_data.get("products", [])
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     db.init_db()
+
+    if args.update_video_id:
+        if args.slug:
+            product = next((p for p in products if p.get("slug") == args.slug), None)
+            if not product:
+                raise SystemExit(f"Ürün bulunamadı: {args.slug}")
+        else:
+            product = db.get_next_pending_product(products)
+        meta = video_builder.build_youtube_metadata(product)
+        copied = video_builder._has_copied_sentences(meta["description"], product)
+        import youtube_uploader
+        res = youtube_uploader.update_video_metadata(
+            args.update_video_id,
+            meta["title"],
+            meta["description"],
+            meta["tags"],
+        )
+        hashtags = [line for line in meta["description"].splitlines() if "#" in line]
+        print(f"Güncellendi: {res['url']}")
+        print(f"Başlık: {res['title']}")
+        print(f"Hashtagler: {' '.join(hashtags)}")
+        print(f"Etiketler ({len(res['tags'])}): {res['tags']}")
+        print(f"Kopya kontrolü (copied={copied})")
+        return 0
 
     targets = 1 if args.slug else max(1, args.count)
     for _ in range(targets):

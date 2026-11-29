@@ -10,8 +10,6 @@ from googleapiclient.http import MediaFileUpload
 
 import config
 
-YOUTUBE_UPLOAD_SCOPE = ["https://www.googleapis.com/auth/youtube.upload"]
-
 
 def _get_credentials() -> Credentials:
     if not (config.YOUTUBE_CLIENT_ID and config.YOUTUBE_CLIENT_SECRET and config.YOUTUBE_REFRESH_TOKEN):
@@ -25,7 +23,6 @@ def _get_credentials() -> Credentials:
         token_uri="https://oauth2.googleapis.com/token",
         client_id=config.YOUTUBE_CLIENT_ID,
         client_secret=config.YOUTUBE_CLIENT_SECRET,
-        scopes=YOUTUBE_UPLOAD_SCOPE,
     )
     creds.refresh(Request())
     return creds
@@ -73,4 +70,35 @@ def upload_video(
         "id": vid,
         "url": f"https://youtube.com/shorts/{vid}",
         "channel_id": config.YOUTUBE_CHANNEL_ID,
+    }
+
+
+def update_video_metadata(
+    video_id: str,
+    title: str,
+    description: str,
+    tags: List[str],
+) -> Dict[str, Any]:
+    creds = _get_credentials()
+    youtube = build("youtube", "v3", credentials=creds)
+
+    body = {
+        "id": video_id,
+        "snippet": {
+            "title": title[:100],
+            "description": description[:5000],
+            "tags": tags[:20],
+            "categoryId": config.YOUTUBE_CATEGORY_ID,
+            "defaultLanguage": "tr",
+            "defaultAudioLanguage": "tr",
+        },
+    }
+    response = youtube.videos().update(part="snippet", body=body).execute()
+    vid = response.get("id", video_id)
+    snippet = response.get("snippet", {})
+    return {
+        "id": vid,
+        "url": f"https://www.youtube.com/watch?v={vid}",
+        "title": snippet.get("title", title[:100]),
+        "tags": snippet.get("tags", tags[:20]),
     }

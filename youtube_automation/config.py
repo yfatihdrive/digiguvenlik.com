@@ -40,6 +40,16 @@ YOUTUBE_CATEGORY_ID = "28"  # Science & Technology
 TTS_VOICE = os.environ.get("YOUTUBE_TTS_VOICE", "tr-TR-AhmetNeural").strip()
 TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+16%").strip()
 
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_TEXT_MODELS = [
+    m for m in dict.fromkeys([
+        os.environ.get("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite").strip(),
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-2.5-flash",
+    ]) if m
+]
+
 SITE_DB_JSON = REPO_ROOT / "data" / "db.json"
 PUBLIC_DIR = REPO_ROOT / "public"
 SQLITE_DB_PATH = BASE_DIR / "youtube.db"

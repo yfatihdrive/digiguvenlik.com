@@ -5,6 +5,7 @@ Yalnızca ürünün kendi görsellerini kullanarak ~15 saniyelik Türkçe sesli 
 """
 
 import asyncio
+import json
 import math
 import re
 import subprocess
@@ -300,8 +301,198 @@ def build_product_video(
     return round(total_dur, 2)
 
 
+YT_META_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "bullets": {"type": "array", "items": {"type": "string"}},
+        "specs_note": {"type": "string"},
+        "faqs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "question": {"type": "string"},
+                    "answer": {"type": "string"},
+                },
+                "required": ["question", "answer"],
+            },
+        },
+    },
+    "required": ["summary", "bullets", "specs_note", "faqs"],
+}
+
+
+def _to_hashtag(phrase: str) -> str:
+    words = re.findall(r"[0-9A-Za-zçğıöşüÇĞİÖŞÜ]+", phrase or "")
+    if not words:
+        return ""
+    joined = "".join(w[:1].upper() + w[1:] if len(w) > 1 else w.upper() for w in words)
+    return f"#{joined}" if len(joined) >= 3 else ""
+
+
+def _build_product_hashtags(product: Dict[str, Any], raw_kws: List[str]) -> str:
+    name = product["name"].split("—")[0].strip()
+    cat_name = product.get("category", "Güvenlik").strip()
+    candidates = [name] + raw_kws[:6] + [cat_name, "Digi Güvenlik", "Shorts"]
+    tags: List[str] = []
+    seen = set()
+    for c in candidates:
+        ht = _to_hashtag(c)
+        if ht and ht.lower() not in seen and len(ht) <= 42:
+            seen.add(ht.lower())
+            tags.append(ht)
+        if len(tags) >= 9:
+            break
+    return " ".join(tags)
+
+
+def _build_long_tail_tags(product: Dict[str, Any], raw_kws: List[str]) -> List[str]:
+    name = product["name"].split("—")[0].strip()
+    name_l = name.lower()
+    cat_l = product.get("category", "").strip().lower()
+    raw_candidates = [
+        name_l,
+        f"{name_l} fiyatı",
+        f"{name_l} özellikleri",
+        f"{name_l} nasıl kullanılır",
+        f"{name_l} inceleme",
+        f"{name_l} satın al",
+        *raw_kws,
+        f"{cat_l} fiyatları",
+        f"kapıda ödeme {cat_l}",
+        "digi güvenlik",
+        "shorts",
+    ]
+    tags: List[str] = []
+    seen = set()
+    total_chars = 0
+    for c in raw_candidates:
+        t = re.sub(r"\s+", " ", c).strip()
+        tl = t.lower()
+        if not t or tl in seen or len(t) > 65:
+            continue
+        # YouTube toplam etiket limiti (~500 karakter; tırnak/virgül payı için <= 450)
+        if total_chars + len(t) + 3 > 450:
+            continue
+        seen.add(tl)
+        tags.append(t)
+        total_chars += len(t) + 3
+        if len(tags) >= 20:
+            break
+    return tags
+
+
+def _has_copied_sentences(candidate_text: str, product: Dict[str, Any]) -> bool:
+    """Üretilen YouTube metninde site açıklamalarından kopyalanmış uzun cümle parçası var mı kontrol eder."""
+    src_pieces = [product.get("shortDescription", "")] + list(product.get("highlights", []))
+    for f in product.get("faqs", []):
+        src_pieces.append(f.get("answer", ""))
+    cand_norm = re.sub(r"\s+", " ", candidate_text).lower()
+    for piece in src_pieces:
+        words = re.findall(r"[0-9a-zçğıöşü]+", (piece or "").lower())
+        if len(words) < 7:
+            continue
+        for i in range(0, len(words) - 6):
+            phrase = " ".join(words[i : i + 7])
+            if phrase in cand_norm:
+                return True
+    return False
+
+
+def _generate_unique_yt_copy_with_gemini(product: Dict[str, Any]) -> Dict[str, Any] | None:
+    if not config.GEMINI_API_KEY:
+        return None
+    try:
+        from google import genai
+    except Exception:
+        return None
+
+    name = product["name"].split("—")[0].strip()
+    cat = product.get("category", "")
+    specs_txt = "; ".join(f"{s.get('label')}: {s.get('value')}" for s in product.get("specs", [])[:8])
+    ref_notes = "; ".join(product.get("highlights", [])[:5])
+    faq_topics = "; ".join(f.get("question", "") for f in product.get("faqs", [])[:2])
+
+    prompt = (
+        f"Sen Digi Güvenlik markasının YouTube SEO & GEO içerik yazarısın.\n"
+        f"Aşağıdaki ürünün özelliklerinden SADECE İLHAM ALARAK, YouTube video açıklaması için %100 ÖZGÜN Türkçe metin yaz.\n"
+        f"ÖNEMLİ KURAL: Sitedeki cümleleri ASLA kelimesi kelimesine kopyalama; tamamen yeni kelimelerle ve video izleyicisine hitap eden özgün cümlelerle yaz. Hiçbir yabancı marka adı kullanma.\n\n"
+        f"Ürün: {name}\n"
+        f"Kategori: {cat}\n"
+        f"Teknik Veriler: {specs_txt}\n"
+        f"İlham Alınacak Noktalar (kopyalama, yeniden ifade et): {ref_notes}\n"
+        f"İlham Alınacak Soru Başlıkları: {faq_topics}\n\n"
+        f"İstenen JSON çıktısı:\n"
+        f"- summary: YouTube izleyicisine yönelik 2 cümlelik net GEO ürün özeti (en fazla 45 kelime).\n"
+        f"- bullets: Ürünün gerçek avantajlarını özgün ifadelerle anlatan 4 kısa madde (her biri tek cümle).\n"
+        f"- specs_note: Teknik donanımı özetleyen 1 akıcı cümle.\n"
+        f"- faqs: Videoyu izleyen müşterinin aklına gelebilecek 2 kısa ve özgün Soru-Cevap çifti."
+    )
+
+    client = genai.Client(api_key=config.GEMINI_API_KEY)
+    for model_name in config.GEMINI_TEXT_MODELS:
+        try:
+            inter = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": YT_META_SCHEMA,
+                },
+            )
+            data = json.loads(inter.output_text or "{}")
+            joined_check = " ".join([
+                data.get("summary", ""),
+                " ".join(data.get("bullets", [])),
+                data.get("specs_note", ""),
+                " ".join(f"{f.get('question','')} {f.get('answer','')}" for f in data.get("faqs", [])),
+            ])
+            if data.get("summary") and not _has_copied_sentences(joined_check, product):
+                return data
+        except Exception as exc:
+            print(f"  [Gemini YT Copy uyarısı - {model_name}]: {type(exc).__name__}")
+    return None
+
+
+def _build_unique_fallback_copy(product: Dict[str, Any]) -> Dict[str, Any]:
+    """API yokken sitedeki cümleleri kopyalamadan teknik verilerden özgün YouTube metni kurar."""
+    name = product["name"].split("—")[0].strip()
+    cat = product.get("category", "Güvenlik Çözümleri")
+    specs = [s for s in product.get("specs", []) if s.get("label") and s.get("value")]
+
+    summary = (
+        f"Bu kısa tanıtım videosunda {name} modelinin günlük kullanımdaki öne çıkan performansını ve "
+        f"{cat.lower()} alanındaki pratik avantajlarını yakından görebilirsiniz."
+    )
+    bullets = []
+    for s in specs[:4]:
+        lbl = s["label"].strip()
+        val = s["value"].strip()
+        bullets.append(f"{lbl} konusunda {val} donanımıyla istikrarlı sonuç verir.")
+    if len(bullets) < 3:
+        bullets.append(f"{cat} ihtiyacı olan ev, ofis ve saha kullanıcıları için sade kurulum sunar.")
+        bullets.append("Türkçe yönlendirme rehberi ile kutudan çıkar çıkmaz kısa sürede hazırlanır.")
+
+    specs_note = " • ".join(f"{s['label']}: {s['value']}" for s in specs[:5]) if specs else f"Kategori: {cat}"
+    faqs = [
+        {
+            "question": f"{name} siparişi nasıl ve hangi güvencelerle gönderilir?",
+            "answer": "Türkiye geneline gizli dış paketle ücretsiz kargolanır; dilerseniz kapıda nakit veya kartla ödeme yapabilirsiniz.",
+        },
+        {
+            "question": "Kurulum aşamasında destek alabilir miyim?",
+            "answer": f"Her ürün resmi faturalı, 24 ay garantili ve Türkçe kılavuzludur; takıldığınız noktada {config.WHATSAPP_TEXT} hattından destek alabilirsiniz.",
+        },
+    ]
+    return {"summary": summary, "bullets": bullets, "specs_note": specs_note, "faqs": faqs}
+
+
 def build_youtube_metadata(product: Dict[str, Any]) -> Dict[str, Any]:
-    """YouTube Shorts için SEO başlıklı, GEO özetli, tıklanabilir site bağlantılı ve etiketli metadata üretir."""
+    """Kopya içerik üretmeden %100 özgün SEO/GEO açıklamalı, ürün isimli hashtag ve long-tail etiketli metadata üretir."""
+    import json as _json  # local guarantee
+
     name = product["name"].split("—")[0].strip()
     cat_name = product.get("category", "Güvenlik Çözümleri").strip()
     url = f"{config.SITE_URL}/urun/{product['slug']}"
@@ -318,57 +509,31 @@ def build_youtube_metadata(product: Dict[str, Any]) -> Dict[str, Any]:
         max_name = 95 - len(" | Digi Güvenlik #Shorts")
         raw_title = f"{name[:max_name].rstrip()} | Digi Güvenlik #Shorts"
 
-    highlights = "\n".join(f"• {h}" for h in product.get("highlights", [])[:5])
-    specs_lines = "\n".join(
-        f"• {s.get('label', '').strip()}: {s.get('value', '').strip()}"
-        for s in product.get("specs", [])[:5]
-        if s.get("label") and s.get("value")
-    )
+    copy_data = _generate_unique_yt_copy_with_gemini(product) or _build_unique_fallback_copy(product)
+    bullets_txt = "\n".join(f"• {b}" for b in copy_data.get("bullets", [])[:5])
     faq_blocks = []
-    for f in product.get("faqs", [])[:2]:
-        q = (f.get("question") or "").strip()
-        a = (f.get("answer") or "").strip()
-        if q and a:
-            faq_blocks.append(f"S: {q}\nC: {a}")
-    faqs_text = "\n\n".join(faq_blocks)
+    for f in copy_data.get("faqs", [])[:2]:
+        faq_blocks.append(f"S: {f['question']}\nC: {f['answer']}")
+    faqs_txt = "\n\n".join(faq_blocks)
 
-    base_tags = [
-        name.lower(),
-        cat_name.lower(),
-        f"{cat_name.lower()} fiyatları",
-        "digi güvenlik",
-        "kapıda ödeme",
-        "türkiye garantili güvenlik cihazları",
-        "shorts",
-    ]
-    tags: List[str] = []
-    seen = set()
-    for t in raw_kws + base_tags:
-        tl = t.strip()
-        if tl and tl.lower() not in seen and len(tl) <= 45:
-            seen.add(tl.lower())
-            tags.append(tl)
-        if len(tags) >= 20:
-            break
+    hashtags = _build_product_hashtags(product, raw_kws)
+    tags = _build_long_tail_tags(product, raw_kws)
 
     sections = [
-        f"🛒 Ürünü Hemen İncele ve Güvenle Sipariş Ver:\n👉 {url}\n🌐 Mağaza: {config.SITE_URL}",
-        f"📌 KISACA (ÜRÜN ÖZETİ):\n{product.get('shortDescription', '')}",
+        f"🛒 Ürünü Sitede İncele & Sipariş Ver:\n👉 {url}\n🌐 Ana Sayfa: {config.SITE_URL}",
+        f"📌 VİDEO ÖZETİ:\n{copy_data['summary']}",
+        f"✅ ÖNE ÇIKAN AVANTAJLAR:\n{bullets_txt}",
     ]
-    if highlights:
-        sections.append(f"✅ ÖNE ÇIKAN ÖZELLİKLER:\n{highlights}")
-    if specs_lines:
-        sections.append(f"⚙️ TEKNİK ÖZELLİKLER:\n{specs_lines}")
-    if faqs_text:
-        sections.append(f"❓ SIKÇA SORULAN SORULAR:\n{faqs_text}")
+    if copy_data.get("specs_note"):
+        sections.append(f"⚙️ DONANIM BİLGİSİ:\n{copy_data['specs_note']}")
+    if faqs_txt:
+        sections.append(f"❓ MERAK EDİLENLER:\n{faqs_txt}")
 
-    cat_tag = re.sub(r"[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ]", "", cat_name)
     sections.append(
-        f"💰 Güncel Fiyat: {price_str} TL (Ücretsiz Kargo & Kapıda Nakit/Kartla Ödeme)\n"
-        f"📦 %100 Gizli Paketleme • 24 Ay Resmi Garanti • Türkçe Kurulum Kılavuzu\n"
-        f"📲 WhatsApp Sipariş & Teknik Destek: {config.WHATSAPP_TEXT}\n"
-        f"📂 Tüm Kategori Modelleri: {cat_url}\n\n"
-        f"#DigiGüvenlik #{cat_tag or 'Güvenlik'} #Shorts #GüvenlikTeknolojileri"
+        f"💰 Fiyat: {price_str} TL (Ücretsiz & Gizli Kargo • Kapıda Ödeme)\n"
+        f"🛡️ 24 Ay Resmi Garanti • Türkçe Kurulum Desteği: {config.WHATSAPP_TEXT}\n"
+        f"📂 Benzer Modeller: {cat_url}\n\n"
+        f"{hashtags}"
     )
 
     description = "\n\n".join(sections)[:4950]
