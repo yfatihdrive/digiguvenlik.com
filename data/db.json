@@ -53,9 +53,9 @@
       "name": "Dinleme Cihazları",
       "count": 22,
       "icon": "Radio",
-      "description": "SIM kart (GSM) altyapısıyla mesafe sınırı olmaksızın uzaktan canlı ortam sesi ses dinleme ve ses sensörlü geri arama cihazları.",
+      "description": "SIM kart (GSM) altyapısıyla uzaktan canlı ortam sesi dinleme cihazlarının yanı sıra, 30 güne kadar uzun süreli ve yapay zeka destekli profesyonel ortam ses kayıt modelleri.",
       "seoTitle": "Dinleme Cihazları Fiyatları ve Modelleri",
-      "seoDescription": "En yeni dinleme cihazları modelleri, %100 orijinal garantili, ücretsiz kargo ve kapıda ödeme imkanıyla Digi Güvenlik'te. Hemen inceleyin!"
+      "seoDescription": "GSM ortam dinleme, ses sensörlü geri arama, uzun süreli ve yapay zeka destekli ortam kayıt çözümleri; 24 ay garanti, ücretsiz kargo ve kapıda ödeme ile Digi Güvenlik'te."
     },
     {
       "id": "ses-kayit-cihazlari",
@@ -1483,6 +1483,9 @@
       "name": "Plaud Note Pro Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 15999,
       "oldPrice": 16999,
       "discountPercent": 6,
@@ -1791,6 +1794,9 @@
       "name": "64 GB Oynatmalı Dijital Kalem Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 9224,
       "oldPrice": 11490,
       "discountPercent": 20,
@@ -1945,6 +1951,9 @@
       "name": "Plaud NotePin S Giyilebilir Yapay Zeka Destekli Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 10599,
       "oldPrice": 14999,
       "discountPercent": 29,
@@ -2099,6 +2108,9 @@
       "name": "Plaud Note Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 11999,
       "oldPrice": 12999,
       "discountPercent": 8,
@@ -2253,6 +2265,9 @@
       "name": "30 Gün Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 4250,
       "oldPrice": 6750,
       "discountPercent": 37,
@@ -17967,6 +17982,9 @@
       "name": "Çakmak Ortam Ses Kayıt Cihazı",
       "category": "Ses Kayıt Cihazları",
       "categorySlug": "ses-kayit-cihazlari",
+      "additionalCategorySlugs": [
+        "dinleme-cihazlari"
+      ],
       "price": 3950,
       "oldPrice": 6450,
       "discountPercent": 39,

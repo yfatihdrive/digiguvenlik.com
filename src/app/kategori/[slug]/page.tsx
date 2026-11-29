@@ -57,6 +57,7 @@ export default async function CategoryPage({
       (p) =>
         p.categorySlug === slug ||
         childSlugs.has(p.categorySlug) ||
+        Boolean(p.additionalCategorySlugs?.includes(slug)) ||
         (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
     )
     .slice(0, 20);

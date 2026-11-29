@@ -79,13 +79,15 @@ export default function CatalogBrowser({
           (p) =>
             p.categorySlug === "gizli-kameralar" ||
             childSlugs.has(p.categorySlug) ||
-            p.categorySlug.includes("kamera")
+            p.categorySlug.includes("kamera") ||
+            Boolean(p.additionalCategorySlugs?.includes("gizli-kameralar"))
         );
       } else {
         list = list.filter(
           (p) =>
             p.categorySlug === activeCategorySlug ||
-            childSlugs.has(p.categorySlug)
+            childSlugs.has(p.categorySlug) ||
+            Boolean(p.additionalCategorySlugs?.includes(activeCategorySlug))
         );
       }
     }
