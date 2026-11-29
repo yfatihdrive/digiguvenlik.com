@@ -9,7 +9,7 @@ on:
       count:
         description: "Üretilip yüklenecek günlük video sayısı"
         required: false
-        default: "1"
+        default: "3"
 
 permissions:
   contents: write
@@ -43,7 +43,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY_STATUS: "public"
         run: |
-          COUNT="${{ github.event.inputs.count || '1' }}"
+          COUNT="${{ github.event.inputs.count || '3' }}"
           python youtube_automation/run_daily.py --count "$COUNT"
 
       - name: Yüklenen video kaydını (youtube.db ve data/db.json) main dalına işle
