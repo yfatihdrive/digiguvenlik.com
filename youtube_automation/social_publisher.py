@@ -35,8 +35,9 @@ def _clean_caption(text: str) -> str:
 
 
 def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
-    """Her sosyal medya platformu için fiyatsız, siteden kopyalanmamış %100 özgün metin üretir."""
+    """Her sosyal medya platformu için en başında BÜYÜK HARF ürün ismi geçen %100 özgün, fiyatsız metin üretir."""
     name = product["name"].split("—")[0].strip()
+    name_upper = video_builder._tr_upper(name)
     cat = product.get("category", "Güvenlik Çözümleri").strip()
     url = f"{config.SITE_URL}/urun/{product['slug']}"
     raw_kws = [k.strip() for k in (product.get("seoKeywords") or "").split(",") if k.strip() and "fiyat" not in k.lower()]
@@ -46,6 +47,20 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
 
     specs_txt = "; ".join(f"{s.get('label')}: {s.get('value')}" for s in product.get("specs", [])[:6])
     ref_notes = "; ".join(product.get("highlights", [])[:4])
+
+    def _finalize(ig_body: str, fb_body: str, tt_body: str) -> Dict[str, str]:
+        if url not in ig_body:
+            ig_body = f"{ig_body}\n\nÜrün detayı: {url}"
+        if url not in fb_body:
+            fb_body = f"{fb_body}\n\nDetaylı inceleme ve sipariş: {url}"
+        ig_final = f"🔥 {name_upper}\n\n{ig_body}\n\n{hashtags_ig}"
+        fb_final = f"🔥 {name_upper}\n\n{fb_body}\n\n{hashtags_fb}"
+        tt_final = f"{name_upper} — {tt_body} {hashtags_tt}"
+        return {
+            "instagram": ig_final[:2150],
+            "facebook": fb_final[:4500],
+            "tiktok": tt_final[:2000],
+        }
 
     if config.GEMINI_API_KEY:
         try:
@@ -57,10 +72,8 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
                 f"KURALLAR:\n"
                 f"1. Sitedeki cümleleri ASLA birebir kopyalama; tamamen yeni ifadeler kullan.\n"
                 f"2. ASLA fiyat, TL tutarı veya rakamla ücret bilgisi yazma.\n"
-                f"3. Instagram: 2-3 kısa dikkat çekici cümle + link yönlendirmesi.\n"
-                f"4. Facebook: 3-4 akıcı bilgilendirici cümle + 24 ay garanti ve gizli kargo vurgusu.\n"
-                f"5. TikTok: 1-2 kısa, enerjik kanca cümlesi (150 karakter civarı).\n"
-                f"6. Her platform metninin sonunda sadece ürün adı ve kategori odaklı birkaç hashtag bırak; yabancı marka adı yazma.\n\n"
+                f"3. Her platform metninde mutlaka '{name}' ürün adından bahset (Instagram 2-3 cümle, Facebook 3-4 cümle + 24 ay garanti/gizli kargo vurgusu, TikTok 1-2 kısa cümle).\n"
+                f"4. Hashtag veya yabancı marka adı yazma (hashtagler sonradan eklenecek).\n\n"
                 f"Ürün: {name}\n"
                 f"Kategori: {cat}\n"
                 f"Teknik Bilgiler: {specs_txt}\n"
@@ -89,15 +102,7 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
                         and not video_builder._has_copied_sentences(all_txt, product)
                         and not re.search(r"\b(?:tl|lira)\b", all_txt, re.I)
                     ):
-                        if url not in fb:
-                            fb = f"{fb}\n\nDetaylı inceleme ve sipariş: {url}"
-                        if url not in ig:
-                            ig = f"{ig}\n\nÜrün detayı: {url}"
-                        return {
-                            "instagram": f"{ig}\n\n{hashtags_ig}"[:2150],
-                            "facebook": f"{fb}\n\n{hashtags_fb}"[:4500],
-                            "tiktok": f"{tt} {hashtags_tt}"[:2000],
-                        }
+                        return _finalize(ig, fb, tt)
                 except Exception as exc:
                     print(f"  [Gemini Sosyal Metin uyarısı - {model_name}]: {type(exc).__name__}")
         except Exception:
@@ -105,23 +110,15 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
 
     ig_fb = (
         f"{name} ile {cat.lower()} alanında gizli, pratik ve net çözüm! "
-        f"24 ay resmi garanti, gizli kargo ve kapıda ödeme kolaylığıyla Digi Güvenlik'te.\n\n"
-        f"İncelemek için: {url}\n\n{hashtags_ig}"
+        f"24 ay resmi garanti, gizli kargo ve kapıda ödeme kolaylığıyla Digi Güvenlik'te."
     )
     fb_fb = (
         f"{name} modelinin günlük kullanımdaki avantajlarını ve öne çıkan teknik detaylarını 60 saniyede keşfedin. "
-        f"Türkiye'nin her yerine ücretsiz gizli kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n\n"
-        f"Ürün sayfası: {url}\n"
-        f"WhatsApp Destek: {config.WHATSAPP_TEXT}\n\n{hashtags_fb}"
+        f"Türkiye'nin her yerine ücretsiz gizli kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
+        f"WhatsApp Destek: {config.WHATSAPP_TEXT}"
     )
-    tt_fb = (
-        f"{name} 60 saniyede incelemesi! Gizli kargo & 24 ay garanti ile digiguvenlik.company'de. {hashtags_tt}"
-    )
-    return {
-        "instagram": ig_fb[:2150],
-        "facebook": fb_fb[:4500],
-        "tiktok": tt_fb[:2000],
-    }
+    tt_fb = f"60 saniyede incelemesi! Gizli kargo & 24 ay garanti ile digiguvenlik.company'de."
+    return _finalize(ig_fb, fb_fb, tt_fb)
 
 
 def publish_instagram_reel(video_9x16: Path, caption: str) -> Optional[str]:
@@ -147,18 +144,25 @@ def publish_instagram_reel(video_9x16: Path, caption: str) -> Optional[str]:
     creation_id = init_res.json()["id"]
 
     file_bytes = video_9x16.read_bytes()
-    up_res = requests.post(
-        f"{RUPLOAD_BASE}/{creation_id}",
-        headers={
-            "Authorization": f"OAuth {token}",
-            "offset": "0",
-            "file_size": str(len(file_bytes)),
-            "Content-Type": "application/octet-stream",
-        },
-        data=file_bytes,
-        timeout=180,
-    )
-    up_res.raise_for_status()
+    rupload_url = init_res.json().get("uri") or f"{RUPLOAD_BASE}/{creation_id}"
+    for attempt in range(2):
+        up_res = requests.post(
+            rupload_url,
+            headers={
+                "Authorization": f"OAuth {token}",
+                "offset": "0",
+                "file_size": str(len(file_bytes)),
+                "Content-Type": "application/octet-stream",
+            },
+            data=file_bytes,
+            timeout=180,
+        )
+        if up_res.ok:
+            break
+        if attempt == 0:
+            time.sleep(3)
+        else:
+            raise RuntimeError(f"Instagram rupload {up_res.status_code}: {up_res.text[:300]}")
 
     for _ in range(24):
         st_res = requests.get(
@@ -191,8 +195,9 @@ def publish_facebook_videos(
     video_16x9: Path,
     title: str,
     caption: str,
+    cover_16x9: Optional[Path] = None,
 ) -> Dict[str, Optional[str]]:
-    """Facebook Sayfasına hem 9:16 Reels hem 16:9 yatay video yükler."""
+    """Facebook Sayfasına hem 9:16 Reels hem 16:9 yatay video + özel kapak yükler."""
     page_id = config.FACEBOOK_PAGE_ID
     token = config.FACEBOOK_PAGE_ACCESS_TOKEN
     out: Dict[str, Optional[str]] = {"facebook_reel_id": None, "facebook_16x9_id": None}
@@ -200,22 +205,41 @@ def publish_facebook_videos(
         print("  [FACEBOOK ATLANDI] FACEBOOK_PAGE_ID veya FACEBOOK_PAGE_ACCESS_TOKEN tanımlı değil.")
         return out
 
-    # 1) 16:9 yatay sayfa videosu
+    upper_title = f"{video_builder._tr_upper(title)} | Digi Güvenlik"
+
+    # 1) 16:9 yatay sayfa videosu + özel kapak görseli
     try:
         with video_16x9.open("rb") as fh:
             vid_res = requests.post(
                 f"https://graph-video.facebook.com/v21.0/{page_id}/videos",
                 data={
                     "access_token": token,
-                    "title": title[:250],
+                    "title": upper_title[:250],
                     "description": caption[:5000],
                 },
                 files={"source": (video_16x9.name, fh, "video/mp4")},
                 timeout=180,
             )
         vid_res.raise_for_status()
-        out["facebook_16x9_id"] = vid_res.json().get("id")
-        print(f"  [FACEBOOK 16:9 OK] video_id={out['facebook_16x9_id']}")
+        fb_vid_id = vid_res.json().get("id")
+        out["facebook_16x9_id"] = fb_vid_id
+        print(f"  [FACEBOOK 16:9 OK] video_id={fb_vid_id}")
+
+        if fb_vid_id and cover_16x9 and cover_16x9.exists():
+            try:
+                with cover_16x9.open("rb") as ch:
+                    th_res = requests.post(
+                        f"{GRAPH_BASE}/{fb_vid_id}/thumbnails",
+                        data={"access_token": token, "is_preferred": "true"},
+                        files={"source": (cover_16x9.name, ch, "image/jpeg")},
+                        timeout=60,
+                    )
+                if th_res.ok:
+                    print(f"  [FACEBOOK 16:9 KAPAK OK] video_id={fb_vid_id}")
+                else:
+                    print(f"  [FACEBOOK 16:9 KAPAK UYARI] {th_res.status_code}: {th_res.text[:200]}")
+            except Exception as tex:
+                print(f"  [FACEBOOK 16:9 KAPAK UYARI] {type(tex).__name__}: {tex}")
     except Exception as exc:
         print(f"  [FACEBOOK 16:9 UYARI] {type(exc).__name__}: {exc}")
 
@@ -306,6 +330,7 @@ def publish_tiktok_video(video_9x16: Path, caption: str) -> Optional[str]:
                 "disable_duet": False,
                 "disable_comment": False,
                 "disable_stitch": False,
+                "video_cover_timestamp_ms": 0,
             },
             "source_info": {
                 "source": "FILE_UPLOAD",
@@ -342,8 +367,10 @@ def publish_all(
     product: Dict[str, Any],
     video_9x16: Path,
     video_16x9: Path,
+    cover_9x16: Optional[Path] = None,
+    cover_16x9: Optional[Path] = None,
 ) -> Dict[str, Optional[str]]:
-    """Yapılandırılmış tüm sosyal platformlara özgün metinlerle otomatik yükleme yapar."""
+    """Yapılandırılmış tüm sosyal platformlara özgün metinler + kapaklarla otomatik yükleme yapar."""
     captions = build_social_captions(product)
     name = product["name"].split("—")[0].strip()
     results: Dict[str, Optional[str]] = {
@@ -359,7 +386,13 @@ def publish_all(
         print(f"  [INSTAGRAM UYARI] {type(exc).__name__}: {exc}")
 
     try:
-        fb_res = publish_facebook_videos(video_9x16, video_16x9, name, captions["facebook"])
+        fb_res = publish_facebook_videos(
+            video_9x16,
+            video_16x9,
+            name,
+            captions["facebook"],
+            cover_16x9=cover_16x9,
+        )
         results.update(fb_res)
     except Exception as exc:
         print(f"  [FACEBOOK UYARI] {type(exc).__name__}: {exc}")

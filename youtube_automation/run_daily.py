@@ -63,6 +63,10 @@ def main() -> int:
         slug = product["slug"]
         out_9x16 = config.OUTPUT_DIR / f"{slug}.mp4"
         out_16x9 = config.OUTPUT_DIR / f"{slug}_16x9.mp4"
+        cover_9x16 = config.OUTPUT_DIR / f"{slug}_cover_9x16.jpg"
+        cover_16x9 = config.OUTPUT_DIR / f"{slug}_cover_16x9.jpg"
+        video_builder.build_cover_image(product, format_type="9:16", out_jpg=cover_9x16)
+        video_builder.build_cover_image(product, format_type="16:9", out_jpg=cover_16x9)
         meta_9x16 = video_builder.build_youtube_metadata(product, format_type="9:16")
         meta_16x9 = video_builder.build_youtube_metadata(product, format_type="16:9")
 
@@ -137,6 +141,7 @@ def main() -> int:
             )
             watch_16x9_url = f"https://www.youtube.com/watch?v={up_16x9['id']}"
             print(f"  [YOUTUBE 16:9 YATAY OK] {watch_16x9_url}")
+            youtube_uploader.set_thumbnail(up_16x9["id"], cover_16x9)
 
             # Site veritabanında 9:16 YouTube linkini kullan & yerel video.mp4'ü sil
             product["videoUrl"] = watch_url
@@ -153,7 +158,13 @@ def main() -> int:
                     candidate.unlink()
                     print(f"  [YEREL VİDEO SİLİNDİ] {candidate}")
 
-            social_res = social_publisher.publish_all(product, out_9x16, out_16x9)
+            social_res = social_publisher.publish_all(
+                product,
+                out_9x16,
+                out_16x9,
+                cover_9x16=cover_9x16,
+                cover_16x9=cover_16x9,
+            )
 
             db.record_video(
                 product_id=product["id"],

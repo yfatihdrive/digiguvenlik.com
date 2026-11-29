@@ -102,3 +102,19 @@ def update_video_metadata(
         "title": snippet.get("title", title[:100]),
         "tags": snippet.get("tags", tags[:20]),
     }
+
+
+def set_thumbnail(video_id: str, thumb_path: Path) -> bool:
+    """YouTube videosuna özel kapak görseli yükler (hesap yetkili değilse uyarı verip devam eder)."""
+    if not thumb_path.exists():
+        return False
+    try:
+        creds = _get_credentials()
+        youtube = build("youtube", "v3", credentials=creds)
+        media = MediaFileUpload(str(thumb_path), mimetype="image/jpeg")
+        youtube.thumbnails().set(videoId=video_id, media_body=media).execute()
+        print(f"  [YOUTUBE THUMBNAIL OK] video_id={video_id}")
+        return True
+    except Exception as exc:
+        print(f"  [YOUTUBE THUMBNAIL UYARI - atlandı] {type(exc).__name__}: {exc}")
+        return False

@@ -295,6 +295,139 @@ def _make_gradient_bg(w: int, h: int, slug: str) -> Tuple[Image.Image, Tuple[int
     return bg, accent
 
 
+def _tr_upper(text: str) -> str:
+    """Türkçe karakter kurallarına uygun büyük harfe çevirir (i->İ, ı->I)."""
+    trans = str.maketrans({"i": "İ", "ı": "I", "ğ": "Ğ", "ü": "Ü", "ş": "Ş", "ö": "Ö", "ç": "Ç"})
+    return (text or "").translate(trans).upper()
+
+
+def build_cover_image(
+    product: Dict[str, Any],
+    format_type: str = "9:16",
+    out_jpg: Path | None = None,
+) -> Image.Image:
+    """Tüm platformlar (YouTube, Instagram, Facebook, TikTok) için ürün fotoğraflı ve büyük harfli kapak üretir."""
+    name_upper = _tr_upper(product["name"].split("—")[0].strip())
+    cat_upper = _tr_upper(product.get("category", "GÜVENLİK ÇÖZÜMLERİ").strip())
+    strip_colors = [
+        (255, 96, 0),    # #FF6000
+        (41, 182, 246),  # #29B6F6
+        (126, 87, 194),  # #7E57C2
+        (67, 160, 71),   # #43A047
+        (255, 152, 0),   # #FF9800
+    ]
+
+    if format_type == "16:9":
+        w, h = config.VIDEO_16X9_W, config.VIDEO_16X9_H
+        img = Image.new("RGB", (w, h), (255, 255, 255))
+        d = ImageDraw.Draw(img)
+
+        # Üst 5 renkli ince şerit
+        seg_w = w / len(strip_colors)
+        for i, col in enumerate(strip_colors):
+            d.rectangle([int(round(i * seg_w)), 0, int(round((i + 1) * seg_w)), 12], fill=col)
+
+        # Sol net ürün görseli (580x620)
+        prod_slide = _load_product_images(product, 580, 620)[0]
+        img.paste(prod_slide, (36, 56))
+
+        # Sağ üst güven rozeti
+        rx, rw = 640, 596
+        trust_font = ImageFont.truetype(FONT_BOLD, 18)
+        trust_txt = "DİGİ GÜVENLİK  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
+        tb = d.textbbox((0, 0), trust_txt, font=trust_font)
+        d.rounded_rectangle([rx, 56, rx + rw, 102], radius=23, fill=(255, 248, 238), outline=(232, 198, 150), width=2)
+        d.text((rx + (rw - (tb[2] - tb[0])) / 2 - tb[0], 79 - (tb[3] - tb[1]) / 2 - tb[1]), trust_txt, font=trust_font, fill=(175, 82, 0))
+
+        # Sağ koyu lacivert ürün adı kartı
+        card_top, card_bot = 128, 668
+        d.rounded_rectangle([rx, card_top, rx + rw, card_bot], radius=28, fill=(14, 23, 41), outline=(255, 96, 0), width=4)
+
+        # Turuncu kategori etiketi
+        cat_font = ImageFont.truetype(FONT_BOLD, 20)
+        cb = d.textbbox((0, 0), cat_upper, font=cat_font)
+        cw = min(rw - 60, (cb[2] - cb[0]) + 54)
+        cx0 = rx + (rw - cw) // 2
+        d.rounded_rectangle([cx0, card_top + 38, cx0 + cw, card_top + 82], radius=22, fill=(255, 96, 0))
+        d.text((rx + (rw - (cb[2] - cb[0])) / 2 - cb[0], card_top + 60 - (cb[3] - cb[1]) / 2 - cb[1]), cat_upper, font=cat_font, fill=(255, 255, 255))
+
+        # Büyük harfli beyaz ürün adı (otomatik boyutlama)
+        chosen_font = ImageFont.truetype(FONT_BOLD, 34)
+        chosen_lines = _wrap_text(d, name_upper, chosen_font, rw - 56, 4)
+        for fs in (46, 42, 38, 34, 30):
+            f_cand = ImageFont.truetype(FONT_BOLD, fs)
+            lines = _wrap_text(d, name_upper, f_cand, rw - 56, 4)
+            if len(" ".join(lines)) >= len(name_upper) * 0.9:
+                chosen_font, chosen_lines = f_cand, lines
+                break
+        lhs = [d.textbbox((0, 0), ln, font=chosen_font)[3] - d.textbbox((0, 0), ln, font=chosen_font)[1] for ln in chosen_lines]
+        block_h = sum(lhs) + 14 * max(0, len(chosen_lines) - 1)
+        ty = (card_top + 100 + card_bot - 68 - block_h) / 2
+        for ln, lh in zip(chosen_lines, lhs):
+            lb = d.textbbox((0, 0), ln, font=chosen_font)
+            d.text((rx + (rw - (lb[2] - lb[0])) / 2 - lb[0], ty - lb[1]), ln, font=chosen_font, fill=(255, 255, 255))
+            ty += lh + 14
+
+        sub_font = ImageFont.truetype(FONT_BOLD, 18)
+        sub_txt = "ÜCRETSİZ & GİZLİ KARGO  •  KAPIDA ÖDEME"
+        sb = d.textbbox((0, 0), sub_txt, font=sub_font)
+        d.text((rx + (rw - (sb[2] - sb[0])) / 2 - sb[0], card_bot - 48 - sb[1]), sub_txt, font=sub_font, fill=(255, 178, 102))
+    else:
+        w, h = config.VIDEO_W, config.VIDEO_H
+        img = Image.new("RGB", (w, h), (255, 255, 255))
+        d = ImageDraw.Draw(img)
+
+        # Üst 5 renkli ince şerit
+        seg_w = w / len(strip_colors)
+        for i, col in enumerate(strip_colors):
+            d.rectangle([int(round(i * seg_w)), 0, int(round((i + 1) * seg_w)), 14], fill=col)
+
+        # Üst güven rozeti
+        trust_font = ImageFont.truetype(FONT_BOLD, 20)
+        trust_txt = "DİGİ GÜVENLİK  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
+        tb = d.textbbox((0, 0), trust_txt, font=trust_font)
+        pw = w - 64
+        d.rounded_rectangle([32, 34, 32 + pw, 86], radius=26, fill=(255, 248, 238), outline=(232, 198, 150), width=2)
+        d.text(((w - (tb[2] - tb[0])) / 2 - tb[0], 60 - (tb[3] - tb[1]) / 2 - tb[1]), trust_txt, font=trust_font, fill=(175, 82, 0))
+
+        # Orta büyük ürün görseli (648x750)
+        prod_slide = _load_product_images(product, 648, 750)[0]
+        img.paste(prod_slide, ((w - 648) // 2, 118))
+
+        # Alt koyu lacivert ürün adı kartı
+        cx0, cy0, cx1, cy1 = 34, 906, w - 34, 1236
+        cw_card = cx1 - cx0
+        d.rounded_rectangle([cx0, cy0, cx1, cy1], radius=28, fill=(14, 23, 41), outline=(255, 96, 0), width=4)
+
+        cat_font = ImageFont.truetype(FONT_BOLD, 21)
+        cb = d.textbbox((0, 0), cat_upper, font=cat_font)
+        cat_w = min(cw_card - 60, (cb[2] - cb[0]) + 56)
+        cat_x0 = (w - cat_w) // 2
+        d.rounded_rectangle([cat_x0, cy0 + 28, cat_x0 + cat_w, cy0 + 72], radius=22, fill=(255, 96, 0))
+        d.text(((w - (cb[2] - cb[0])) / 2 - cb[0], cy0 + 50 - (cb[3] - cb[1]) / 2 - cb[1]), cat_upper, font=cat_font, fill=(255, 255, 255))
+
+        chosen_font = ImageFont.truetype(FONT_BOLD, 34)
+        chosen_lines = _wrap_text(d, name_upper, chosen_font, cw_card - 52, 4)
+        for fs in (46, 42, 38, 34, 30):
+            f_cand = ImageFont.truetype(FONT_BOLD, fs)
+            lines = _wrap_text(d, name_upper, f_cand, cw_card - 52, 4)
+            if len(" ".join(lines)) >= len(name_upper) * 0.9:
+                chosen_font, chosen_lines = f_cand, lines
+                break
+        lhs = [d.textbbox((0, 0), ln, font=chosen_font)[3] - d.textbbox((0, 0), ln, font=chosen_font)[1] for ln in chosen_lines]
+        block_h = sum(lhs) + 14 * max(0, len(chosen_lines) - 1)
+        ty = (cy0 + 88 + cy1 - 24 - block_h) / 2
+        for ln, lh in zip(chosen_lines, lhs):
+            lb = d.textbbox((0, 0), ln, font=chosen_font)
+            d.text(((w - (lb[2] - lb[0])) / 2 - lb[0], ty - lb[1]), ln, font=chosen_font, fill=(255, 255, 255))
+            ty += lh + 14
+
+    if out_jpg is not None:
+        out_jpg.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out_jpg, format="JPEG", quality=93, optimize=True)
+    return img
+
+
 def _build_studio_backdrop(product: Dict[str, Any]) -> Tuple[Image.Image, Tuple[int, int, int]]:
     """9:16 (720x1280) stilize koyu stüdyo degrade arka planı ve vitrin çerçevesi üretir."""
     slug = product.get("slug", "product")
@@ -323,14 +456,14 @@ def _build_studio_backdrop(product: Dict[str, Any]) -> Tuple[Image.Image, Tuple[
         fill=(255, 255, 255, 245),
     )
 
-    name = product["name"].split("—")[0].strip()
-    title_font = ImageFont.truetype(FONT_BOLD, 26)
-    lines = _wrap_text(d, name, title_font, config.VIDEO_W - 88, 2)
-    ty = 96
+    name_upper = _tr_upper(product["name"].split("—")[0].strip())
+    title_font = ImageFont.truetype(FONT_BOLD, 25)
+    lines = _wrap_text(d, name_upper, title_font, config.VIDEO_W - 76, 2)
+    ty = 94
     for ln in lines:
         tb = d.textbbox((0, 0), ln, font=title_font)
         lw = tb[2] - tb[0]
-        d.text(((config.VIDEO_W - lw) / 2 - tb[0], ty - tb[1]), ln, font=title_font, fill=(242, 246, 255, 250))
+        d.text(((config.VIDEO_W - lw) / 2 - tb[0], ty - tb[1]), ln, font=title_font, fill=(255, 255, 255, 255))
         ty += (tb[3] - tb[1]) + 8
 
     d.rounded_rectangle(
@@ -380,13 +513,13 @@ def _build_studio_backdrop_16x9(product: Dict[str, Any]) -> Tuple[Image.Image, T
     )
     d.text((rx + 17 - pb[0], 88 - pb[1]), pill_txt, font=pill_font, fill=(255, 255, 255, 245))
 
-    name = product["name"].split("—")[0].strip()
-    title_font = ImageFont.truetype(FONT_BOLD, 32)
-    t_lines = _wrap_text(d, name, title_font, rw, 3)
-    ty = 138
+    name_upper = _tr_upper(product["name"].split("—")[0].strip())
+    title_font = ImageFont.truetype(FONT_BOLD, 30)
+    t_lines = _wrap_text(d, name_upper, title_font, rw, 3)
+    ty = 136
     for ln in t_lines:
         tb = d.textbbox((0, 0), ln, font=title_font)
-        d.text((rx - tb[0], ty - tb[1]), ln, font=title_font, fill=(246, 249, 255, 255))
+        d.text((rx - tb[0], ty - tb[1]), ln, font=title_font, fill=(255, 255, 255, 255))
         ty += (tb[3] - tb[1]) + 10
 
     # Kategori rozeti + güven maddeleri
@@ -504,11 +637,15 @@ def _render_video_from_audio(
         backdrop, accent = _build_studio_backdrop(product)
 
     slides = _load_product_images(product, box_w, box_h)
+    cover_img = build_cover_image(product, format_type=format_type)
     card_mask = _rounded_card_mask(box_w, box_h, 24)
     total_frames = max(1, int(round(total_dur * config.VIDEO_FPS)))
+    cover_frames = min(total_frames // 4, int(round(1.5 * config.VIDEO_FPS)))
+    scene_total_frames = max(1, total_frames - cover_frames)
     n_scenes = max(10, len(slides) * 2)
-    frames_per_scene = total_frames / n_scenes
+    frames_per_scene = scene_total_frames / n_scenes
     fade_frames = 8
+    cover_fade = min(8, max(1, cover_frames // 3))
     sub_font = ImageFont.truetype(FONT_BOLD, sub_font_size)
     sub_cache: Dict[str, Tuple[Image.Image, int]] = {}
 
@@ -536,10 +673,15 @@ def _render_video_from_audio(
     assert proc.stdin is not None
 
     for fi in range(total_frames):
+        if fi < cover_frames - cover_fade:
+            proc.stdin.write(cover_img.tobytes())
+            continue
+
         t_sec = fi / config.VIDEO_FPS
-        sc_idx = min(n_scenes - 1, int(fi / frames_per_scene))
+        scene_fi = max(0, fi - cover_frames)
+        sc_idx = min(n_scenes - 1, int(scene_fi / frames_per_scene))
         s_idx = sc_idx % len(slides)
-        local_f = fi - sc_idx * frames_per_scene
+        local_f = scene_fi - sc_idx * frames_per_scene
         local_prog = min(1.0, max(0.0, local_f / max(1.0, frames_per_scene)))
 
         zoom_curve = 0.5 - 0.5 * math.cos(math.pi * local_prog)
@@ -582,6 +724,10 @@ def _render_video_from_audio(
         prog_draw.rounded_rectangle([bar_x0, bar_y0, bar_x1, bar_y1], radius=3, fill=(255, 255, 255, 45))
         fill_w = max(8, int(round((bar_x1 - bar_x0) * min(1.0, (fi + 1) / max(1, total_frames)))))
         prog_draw.rounded_rectangle([bar_x0, bar_y0, bar_x0 + fill_w, bar_y1], radius=3, fill=accent)
+
+        if fi < cover_frames:
+            c_alpha = (fi - (cover_frames - cover_fade) + 1) / max(1, cover_fade)
+            frame = Image.blend(cover_img, frame, min(1.0, max(0.0, c_alpha)))
 
         proc.stdin.write(frame.tobytes())
 
@@ -831,20 +977,18 @@ def _build_unique_fallback_copy(product: Dict[str, Any]) -> Dict[str, Any]:
 def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -> Dict[str, Any]:
     """Kopya içerik ve fiyat bilgisi olmadan %100 özgün SEO/GEO, sosyal medya linkli, hashtag ve long-tail etiketli metadata üretir."""
     name = product["name"].split("—")[0].strip()
+    name_upper = _tr_upper(name)
     cat_name = product.get("category", "Güvenlik Çözümleri").strip()
     url = f"{config.SITE_URL}/urun/{product['slug']}"
     cat_url = f"{config.SITE_URL}/kategori/{product['categorySlug']}"
 
     raw_kws = [k.strip() for k in (product.get("seoKeywords") or "").split(",") if k.strip()]
-    first_kw = raw_kws[0] if raw_kws and raw_kws[0].lower() != name.lower() else cat_name
     suffix = "#Shorts" if format_type == "9:16" else "Detaylı İnceleme"
-    raw_title = f"{name} | {first_kw} {suffix}" if format_type == "9:16" else f"{name} | {suffix}"
-    if len(raw_title) > 95:
-        raw_title = f"{name} | {cat_name} {suffix}" if format_type == "9:16" else f"{name} | Detaylı İnceleme"
+    raw_title = f"{name_upper} | {cat_name} {suffix}" if format_type == "9:16" else f"{name_upper} | {suffix}"
     if len(raw_title) > 95:
         end_part = " | Digi Güvenlik #Shorts" if format_type == "9:16" else " | Digi Güvenlik"
         max_name = 95 - len(end_part)
-        raw_title = f"{name[:max_name].rstrip()}{end_part}"
+        raw_title = f"{name_upper[:max_name].rstrip()}{end_part}"
 
     copy_data = _generate_unique_yt_copy_with_gemini(product, format_type=format_type) or _build_unique_fallback_copy(product)
     bullets_txt = "\n".join(f"• {b}" for b in copy_data.get("bullets", [])[:5])
@@ -857,7 +1001,7 @@ def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -
     tags = _build_long_tail_tags(product, raw_kws, format_type=format_type)
 
     sections = [
-        f"🛒 Ürünü Sitede İncele & Sipariş Ver:\n👉 {url}\n🌐 Ana Sayfa: {config.SITE_URL}",
+        f"🔥 {name_upper}\n\n🛒 Ürünü Sitede İncele & Sipariş Ver:\n👉 {url}\n🌐 Ana Sayfa: {config.SITE_URL}",
         f"📌 VİDEO ÖZETİ:\n{copy_data['summary']}",
         f"✅ ÖNE ÇIKAN AVANTAJLAR:\n{bullets_txt}",
     ]
