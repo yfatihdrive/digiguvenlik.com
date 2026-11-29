@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getCategories, getProducts } from "@/lib/db";
 import { getBlogPosts } from "@/lib/blog";
+import { getCategoryArticle } from "@/lib/category-articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://digiguvenlik.company";
@@ -25,12 +26,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/kurumsal/kullanim-sartlari`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
   ];
 
-  const categoryUrls: MetadataRoute.Sitemap = categories.map((c) => ({
-    url: `${baseUrl}/kategori/${c.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const categoryUrls: MetadataRoute.Sitemap = categories.map((c) => {
+    const article = getCategoryArticle(c.slug);
+    return {
+      url: `${baseUrl}/kategori/${c.slug}`,
+      lastModified: article?.updatedAt ? new Date(article.updatedAt) : new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+      ...(article?.images && article.images.length > 0
+        ? { images: article.images.map((im) => `${baseUrl}${im.url}`) }
+        : {}),
+    };
+  });
 
   const productUrls: MetadataRoute.Sitemap = products
     .filter((p) => p.stock > 0)

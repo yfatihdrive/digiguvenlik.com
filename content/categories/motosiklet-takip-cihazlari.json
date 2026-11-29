@@ -1,0 +1,438 @@
+{
+  "slug": "motosiklet-takip-cihazlari",
+  "primaryKeyword": "motosiklet takip cihazı",
+  "secondaryKeywords": [
+    "motosiklet gps takip cihazı fiyatları",
+    "motosiklet için mıknatıslı takip cihazı",
+    "su geçirmez motosiklet takip cihazı",
+    "motor kesme özellikli takip cihazı",
+    "kablolu motosiklet gps",
+    "sim kartsız motosiklet takip",
+    "motosiklet alarm gps sistemi",
+    "4g motosiklet takip cihazı"
+  ],
+  "seoTitle": "Motosiklet Takip Cihazı ve GPS Modelleri",
+  "metaDescription": "Motosiklet takip cihazı modelleri; 4G su geçirmez kablolu, mıknatıslı ve motor kesme özellikli GPS çözümleri. Kapıda ödeme ve 2 yıl garantiyle inceleyin!",
+  "h1": "Motosiklet Takip Cihazı Modelleri ve Fiyatları",
+  "ogImage": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-genel-gorunum.webp",
+  "ogImageAlt": "Şehir içinde park edilmiş modern motosiklet ve motosiklet takip cihazı koruması",
+  "updatedAt": "2026-11-29",
+  "heroImage": {
+    "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-genel-gorunum.webp",
+    "alt": "Açık alanda park edilmiş motosiklet için motosiklet takip cihazı güvenlik rehberi",
+    "caption": "Doğru seçilmiş bir motosiklet takip cihazı, açık alan ve gece parklarında aracınızı 7/24 izlemenizi sağlar.",
+    "width": 1200,
+    "height": 675
+  },
+  "introParagraphs": [
+    {
+      "segments": [
+        { "text": "Motosiklet, scooter ve ATV gibi iki veya dört tekerlekli açık araçlar, otomobillere kıyasla fiziksel olarak daha kolay taşınabildiği için park halinde ek güvenlik önlemleri gerektirir. Disk kilidi ya da zincir kilit ilk savunma hattını oluştursa da müdahale anında telefonunuza bildirim gönderebilen ve aracın güncel konumunu haritada gösteren bir " },
+        { "text": "motosiklet takip cihazı", "href": "/kategori/takip-cihazlari" },
+        { "text": " kullanmak, mülkiyet güvenliğinde belirleyici bir fark yaratır." }
+      ]
+    },
+    {
+      "segments": [
+        { "text": "Günümüzde " },
+        { "text": "4G motosiklet takip cihazı", "href": "/kategori/kablolu-arac-gps-takip" },
+        { "text": " seçeneklerinden kablo kesmeden sabitlenen " },
+        { "text": "motosiklet için mıknatıslı takip cihazı", "href": "/kategori/kablosuz-miknatisli-gps-takip" },
+        { "text": " modellerine, hatta aylık SIM kart maliyeti bulunmayan akıllı konum etiketlerine kadar farklı ihtiyaçlara yönelik çözümler mevcuttur. Bu rehberde cihazların çalışma mantığını, seçim kriterlerini, öne çıkan gerçek modelleri ve yasal kullanım sınırlarını adım adım inceleyebilirsiniz; güncel fiyatlar için her zaman ilgili ürün sayfasına göz atabilirsiniz." }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "nedir-nasil-calisir",
+      "heading": "Motosiklet Takip Cihazı Nedir, Nasıl Çalışır?",
+      "paragraphs": [
+        {
+          "text": "Bir motosiklet takip cihazı; aracınızın konumunu uydu ağları (GPS, BeiDou, GLONASS) veya yakındaki kablosuz ağlar (WiFi, LBS) üzerinden hesaplayarak mobil uygulamanıza ve web paneline aktaran kompakt bir konumlandırma modülüdür. Cihazın içinde yer alan çoklu anten sistemi açık alanda 5 metreye kadar hassasiyetle koordinat belirleyebilirken, kapalı otopark veya tünel gibi uydu sinyalinin zayıfladığı noktalarda baz istasyonu (LBS) ve kör bölge hafızası devreye girer."
+        },
+        {
+          "segments": [
+            { "text": "Konum verisinin telefonunuza ulaşması model tipine göre iki farklı yolla gerçekleşir. İlk grup olan " },
+            { "text": "kablolu motosiklet GPS", "href": "/kategori/kablolu-arac-gps-takip" },
+            { "text": " ve şarjlı mıknatıslı cihazlar, içerisine takılan veri hattı (4G LTE veya 2G GSM SIM kart) aracılığıyla verileri anlık olarak sunucuya gönderir. İkinci grup olan " },
+            { "text": "SIM kartsız motosiklet takip", "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi" },
+            { "text": " etiketleri ise Bluetooth 4.0 üzerinden Apple Find My veya Google Find Hub cihaz bulma ağlarını kullanarak çevredeki akıllı telefonlar üzerinden konum bildirir ve aylık abonelik ücreti gerektirmez." }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-nasil-calisir.webp",
+        "alt": "Motosiklet takip cihazı uydu konumlama, 4G aktarım ve mobil uygulama akış şeması",
+        "caption": "Uydu konumlama, titreşim sensörleri ve 4G LTE/GSM aktarımıyla uçtan uca canlı izleme mimarisi.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "secerken-dikkat-edilmesi-gerekenler",
+      "heading": "Motosiklet Takip Cihazı Seçerken Dikkat Edilmesi Gerekenler",
+      "paragraphs": [
+        {
+          "text": "Motosikletler yağmura, çamura, yüksek basınçlı yıkamaya ve sürekli yol titreşimine otomobillerden çok daha fazla maruz kalır. Bu nedenle otomobil için tasarlanmış sıradan bir modül yerine dış ortam koşullarına uyumlu bir su geçirmez motosiklet takip cihazı tercih etmek uzun ömürlü kullanım açısından kritiktir. Satın alma kararı verirken teknik veri sayfasındaki şu yedi başlığı mutlaka karşılaştırmalısınız:"
+        }
+      ],
+      "bullets": [
+        "Su ve Toz Koruması (IP65 / IP66): Kapalı gövde ve IP65 veya IP66 koruma sınıfı, yağışlı sürüşlerde ve araç yıkama sırasında devreyi nemden korur.",
+        "Bağlantı Teknolojisi (4G LTE / 2G GSM / Bluetooth): Türkiye ve Avrupa frekans bantlarıyla uyumlu 4G LTE modemler hızlı veri akışı sunarken, 2G GSM ve Bluetooth tabanlı etiketler düşük enerji tüketimiyle öne çıkar.",
+        "Çalışma Voltajı ve Akü Koruması: Kablolu cihazlarda 9–90 VDC veya 9–100 VDC gibi geniş voltaj aralığı hem 12V motosikletlerle hem de yüksek voltajlı elektrikli scooterlarla uyum sağlar.",
+        "Dahili Yedek Batarya: Hırsızlık girişiminde akü kablosu kesilse bile cihazın sinyal vermeye devam etmesi için 60 mAh, 150 mAh veya 500 mAh dahili yedek pil önemli bir avantajdır.",
+        "Röleli Motor/Yakıt Kesme ve ACC Algılama: Motor kesme özellikli takip cihazı modelleri, kontak (ACC) durumunu izlemenize ve gerektiğinde güvenli biçimde yakıt veya güç devresini kesmenize olanak tanır.",
+        "Sarsıntı, Sökülme ve Sanal Çit Alarmları: Park halindeki motosiklete temas edildiğinde titreşim uyarısı, mıknatıslı cihaz yerinden söküldüğünde kurcalama alarmı ve belirlenen alan dışına çıkıldığında sanal çit bildirimi alınmalıdır.",
+        "GPS Hassasiyeti ve Kör Nokta Hafızası: -159 dBm veya -165 dBm alıcı hassasiyeti, geçmiş rota oynatma ve MicroSD/dahili hafıza ile sinyal kesildiğinde konumların saklanması takip kalitesini artırır."
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-secim-kontrol-listesi.webp",
+        "alt": "Motosiklet takip cihazı satın alırken kontrol edilmesi gereken 7 kritik teknik kriter",
+        "caption": "Motosiklet tipinize ve park koşullarınıza göre cihaz seçerken kontrol edilmesi gereken temel kriterler.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "su-gecirmezlik-ve-karsilastirma",
+      "heading": "Kablolu, Mıknatıslı ve SIM Kartsız Modeller Arasındaki Farklar",
+      "paragraphs": [
+        {
+          "segments": [
+            { "text": "Kullanıcıların büyük bölümü " },
+            { "text": "motosiklet gps takip cihazı fiyatları", "href": "/kategori/indirimli-urunler" },
+            { "text": " arasında kıyaslama yaparken aslında üç temel mimariden birini seçer: aküden beslenen kablolu cihazlar, kendi bataryasına sahip kablosuz mıknatıslı cihazlar ve Bluetooth tabanlı akıllı konum etiketleri. Her üç yapının montaj kolaylığı, bakım ihtiyacı ve sunduğu güvenlik özellikleri birbirinden farklıdır." }
+          ]
+        },
+        {
+          "text": "Kablolu modeller doğrudan motosiklet aküsüne bağlandığı için şarj etme zahmeti ortadan kalkar; ayrıca kontak algılama (ACC) ve röle üzerinden uzaktan motor bloke etme gibi ileri güvenlik fonksiyonlarını destekler. Buna karşın yeni aldığı motosikletin elektrik tesisatına dokunmak istemeyen veya garanti kapsamını korumak isteyen sürücüler, tesisatsız kurulum sunan kablosuz mıknatıslı ünitelere ya da su geçirmez kılıflı Bluetooth etiketlere yönelir."
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-karsilastirma-infografik.webp",
+        "alt": "Kablolu, kablosuz mıknatıslı ve SIM kartsız motosiklet takip cihazı karşılaştırma tablosu",
+        "caption": "Üç farklı motosiklet takip teknolojisinin güç kaynağı, montaj ve kullanım senaryosu karşılaştırması.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "ip66-dayaniklilik",
+      "heading": "Dış Ortam Dayanıklılığı: IP65 ve IP66 Neden Önemli?",
+      "paragraphs": [
+        {
+          "text": "Motosiklet şasisi ve sele altı bölmeleri özellikle sağanak yağışta su sıçramasına ve tekerleklerden sıçrayan toza doğrudan maruz kalır. IP65 korumalı muhafazalar toza ve düşük basınçlı su sıçramalarına karşı koruma sağlarken, IP66 sınıfı gövdeler daha yoğun dış ortam su temasına dayanıklıdır. Kablolu ya da mıknatıslı bir üniteyi grenaj içerisine sabitlerken kablo giriş noktalarının contalı olmasına ve yüksek basınçlı yıkama tabancasının doğrudan modül üzerine tutulmamasına özen göstermek cihazın ömrünü belirgin biçimde uzatır."
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-su-gecirmezlik-ip66.webp",
+        "alt": "Su damlacıklarına dayanıklı IP66 kapalı motosiklet takip cihazı gövdesi",
+        "caption": "Yağmur, çamur ve dış ortam koşullarına karşı kapalı contalı gövde tasarımı.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "one-cikan-modeller",
+      "heading": "Öne Çıkan Modeller",
+      "paragraphs": [
+        {
+          "text": "Digi Güvenlik kataloğunda hem günlük şehir içi sürücüler hem kurye filoları hem de garajda uzun süre bekleyen koleksiyon motosikletleri için farklı teknik özelliklere sahip modeller bulunur. Aşağıdaki altı model gerçek ürün özelliklerine göre özetlenmiştir; kampanya koşulları ve güncel fiyatlar için ürün sayfasına bakın."
+        }
+      ],
+      "productPicks": [
+        {
+          "slug": "4g-su-gecirmez-hirsizlik-onleyici-kablolu-motosiklet-gps-takip-cihazi",
+          "title": "4G Su Geçirmez Hırsızlık Önleyici Kablolu Motosiklet GPS Takip Cihazı",
+          "summary": "77 × 26 × 14 mm ultra ince su geçirmez kasası ve 4-pin kablo tesisatı ile motosiklet aküsünden 7/24 kesintisiz beslenir. 4G LTE bağlantı, GPS + BeiDou + AGPS + LBS çoklu konumlama ve 60 mAh dahili yedek pil sunar.",
+          "highlights": [
+            "4G LTE + GPS / BeiDou / AGPS / LBS / GPRS konumlama",
+            "60 mAh dahili yedek pil (<12 saat) ile güç kesintisi uyarısı",
+            "Hırsızlık, anti-şok, aşırı hız ve sanal çit alarmları"
+          ]
+        },
+        {
+          "slug": "9-90v-ip66-4g-lte-uzaktan-yakit-kesmeli-ve-sos-alarmli-motosiklet-gps-takip-cihazi",
+          "title": "9-90V IP66 4G LTE Uzaktan Yakıt Kesmeli ve SOS Alarmlı Motosiklet GPS Cihazı",
+          "summary": "DC 9V–100V geniş voltaj aralığı ve IP66 su sıçrama korumalı kasasıyla hem benzinli motosikletlere hem yüksek voltajlı elektrikli modellere uygundur. 500 mAh büyük yedek bataryası harici akü kesilse dahi 12–24 saat kesintisiz çalışmayı sürdürür.",
+          "highlights": [
+            "Röleli tesisat ile uzaktan yakıt/motor kesme ve ACC algılama",
+            "16.000 nokta / MicroSD kör bölge hafızası ve dahili ses kaydedici",
+            "SOS, şok/ivme, güç kesme, aşırı hız ve sanal çit alarmları"
+          ]
+        },
+        {
+          "slug": "4g-mini-miknatisli-35x35mm-motosiklet-bisiklet-ve-arac-gps-takip-cihazi",
+          "title": "4G Mini Mıknatıslı 35×35 mm Motosiklet Bisiklet ve Araç GPS Takip Cihazı",
+          "summary": "Yaklaşık 35 × 35 mm ultra mini gövdesiyle kablo bağlantısı yapmadan gizli yerleştirme imkânı sunar. Güçlü dahili mıknatıs, 500 mAh USB şarjlı batarya ve GPS + BeiDou + GLONASS + WiFi + LBS hibrit konumlama bir arada sunulur.",
+          "highlights": [
+            "Tesisatsız kurulum için güçlü dahili mıknatıslı ultra mini kasa",
+            "Titreşim alarmı, sanal çit ve geçmiş rota / sokak görünümü oynatma",
+            "Android, iOS mobil uygulama ve PC Web bulut takip paneli"
+          ]
+        },
+        {
+          "slug": "5000-mah-miknatisli-4g-kablosuz-motosiklet-ve-arac-uydu-gps-takip-cihazi",
+          "title": "5000 mAh Mıknatıslı 4G Kablosuz Motosiklet ve Araç Uydu GPS Takip Cihazı",
+          "summary": "5000 mAh Li-Polimer bataryası sayesinde tek şarjda 1 haftaya varan bekleme süresi sağlayan kablosuz takip ünitesidir. Türkiye ve Avrupa 4G LTE bantlarıyla uyumlu modemi ve güçlü mıknatıslı tabanıyla sele ya da şasi altına hızla sabitlenir.",
+          "highlights": [
+            "5000 mAh yüksek kapasiteli batarya (75 × 62.8 × 24 mm, 141 g)",
+            "Uygulamadan uzaktan açma/kapatma ve SMS ile koordinat alma",
+            "Anti-şok, düşük pil, aşırı hız ve sanal çit bildirimleri"
+          ]
+        },
+        {
+          "slug": "3-yil-bekleme-sureli-ip65-2700-mah-sokulme-alarmli-mini-motosiklet-gps-cihazi",
+          "title": "3 Yıl Bekleme Süreli IP65 2700 mAh Sökülme Alarmlı Mini Motosiklet GPS Cihazı",
+          "summary": "15 µA'nın altındaki ultra düşük uyku tüketimi ve 2700 mAh endüstriyel lityum piliyle günde 1 konum modunda 3 yıla kadar şarj gerektirmeden çalışır. Sökülme (kurcalama) sensörü sayesinde cihaz yerinden oynatıldığında anında uyarı üretir.",
+          "highlights": [
+            "IP65 toz ve su sıçrama korumalı kompakt gövde (64.5 × 41.5 × 25.5 mm)",
+            "Sökülme (kurcalama), G-sensör şok ve sanal çit alarmları",
+            "OTA uzaktan güncelleme ve 2 yetkili koruma numarası desteği"
+          ]
+        },
+        {
+          "slug": "uzaktan-kumandali-sirenli-sos-ve-motor-kesmeli-motosiklet-alarm-gps-sistemi",
+          "title": "Uzaktan Kumandalı Sirenli SOS ve Motor Kesmeli Motosiklet Alarm GPS Sistemi",
+          "summary": "Yüksek desibelli fiziksel alarm sireni ile tam kapsamlı GPS takip modülünü tek sette birleştirir. Kutu içeriğindeki 2 kumanda, SOS acil yardım butonu, kesme rölesi ve harici mikrofonla hem sesli caydırıcılık hem de uzaktan kontrol sağlar.",
+          "highlights": [
+            "48–96 saat dahili yedek batarya ile uzun süreli güç kesintisi koruması",
+            "Kumanda kontrollü yüksek desibel siren ve röleli yakıt/güç kesme",
+            "Voltaj düşüş, ACC, titreşim, yer değişim ve hız alarmları"
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-miknatisli-montaj.webp",
+        "alt": "Mıknatıslı motosiklet takip cihazı batarya kapasiteleri ve montaj özellikleri",
+        "caption": "500 mAh, 2700 mAh ve 5000 mAh kablosuz mıknatıslı modellerin çalışma karakteristiği.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "kimler-icin-uygun",
+      "heading": "Kimler İçin Uygun? Kullanım Senaryoları",
+      "paragraphs": [
+        {
+          "text": "Her motosiklet kullanıcısının beklentisi aynı değildir. Günlük işe gidip gelen bireysel bir sürücü ile günde yüzlerce kilometre yol yapan bir moto kurye işletmesinin ya da yalnızca hafta sonları tur yapan bir enduro kullanıcısının ihtiyaç duyacağı donanım birbirinden ayrılır. Doğru senaryoyu belirlemek gereksiz özelliklere ödeme yapmanızı önler ve gerçek kullanımda maksimum verim almanızı sağlar."
+        }
+      ],
+      "bullets": [
+        "Kurye ve Teslimat Filoları: 7/24 kesintisiz akü beslemesi, geçmiş rota oynatma, hız/ACC raporlaması ve röleli güvenlik kontrolü sunan 4G kablolu modeller en verimli çözümdür.",
+        "Apartman Önü veya Açık Sokak Park Eden Bireysel Sürücüler: Sesli caydırıcılık isteyenler için sirenli motosiklet alarm GPS sistemi, sessiz ve gizli koruma isteyenler için 500 mAh yedek pilli IP66 kablolu cihazlar öne çıkar.",
+        "Sıfır Kilometre ve Garantili Motosiklet Sahipleri: Kablo tesisatına müdahale etmeden metal şasi veya sele altı bölmeye tutunan 5000 mAh mıknatıslı 4G cihazlar elektrik garantisini korur.",
+        "Uzun Süre Garajda Bekleyen veya İkinci Katman Koruma Arayanlar: Günde 1 konum modunda 3 yıla kadar uyku süresi ve sökülme alarmı sunan 2700 mAh IP65 ünite ya da SIM kartsız Bluetooth konum etiketleri yedek katman olarak idealdir."
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-kurye-filo-kullanim.webp",
+        "alt": "Kurye filosu ve şehir içi kullanım için motosiklet takip cihazı senaryosu",
+        "caption": "Hem bireysel park güvenliğinde hem de düzenli kurye filosu yönetiminde anlık konum ve rota takibi.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "kurulum-ve-ipucu",
+      "heading": "Kurulum ve Kullanım İpuçları",
+      "paragraphs": [
+        {
+          "text": "Kablolu bir ünite kurarken cihazı mümkün olduğunca suya ve doğrudan yüksek motor sıcaklığına uzak, plastik grenaj altında kalan kuru bir noktaya sabitlemek gerekir. Modülün GPS anten yüzeyi (genellikle üst kapak tarafı) gökyüzüne bakmalı ve üstü kalın metal bir plaka ile kapatılmamalıdır; aksi halde uydu sinyali zayıflayabilir. Yakıt veya ateşleme kesme rölesi bağlanacaksa kurulumun mutlaka motosiklet elektrik tesisatından anlayan yetkili bir usta tarafından yapılması, sigorta eklenmesi ve çalıştırma testlerinin araç park halindeyken tamamlanması önerilir."
+        },
+        {
+          "segments": [
+            { "text": "SIM kartlı modellerde aktivasyon öncesi SIM kartı bir telefona takarak PIN kodu korumasını tamamen kaldırmanız ve internet/SMS paketinin açık olduğunu doğrulamanız gerekir. Kablosuz " },
+            { "text": "mıknatıslı GPS takip cihazı", "href": "/kategori/kablosuz-miknatisli-gps-takip" },
+            { "text": " kullanıyorsanız ilk kullanımdan önce bataryayı tam şarj edin, sanal çit yarıçapını park alanınıza göre 100–200 metre aralığında ayarlayın ve bildirim izinlerini telefonunuzda açık bırakın. Teknik kullanım detayları için " },
+            { "text": "Digi Güvenlik blog rehberlerimize", "href": "/blog" },
+            { "text": " de göz atabilirsiniz." }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-kurulum.webp",
+        "alt": "Motosiklet sele altı 9-90V kablolu ve röleli GPS takip cihazı kurulum şeması",
+        "caption": "4-pin akü bağlantısı, kontak (ACC) algılama ve röle montajında temel kurulum adımları.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "harita-ve-uyari-yonetimi",
+      "heading": "Mobil Uygulama, Sanal Çit ve Anlık Uyarı Yönetimi",
+      "paragraphs": [
+        {
+          "text": "Modern bir motosiklet takip cihazı yalnızca haritada nokta göstermekle kalmaz; proaktif alarm kurallarıyla hırsızlık girişimini henüz ilk saniyelerde fark etmenize yardımcı olur. iOS, Android ve PC web paneli üzerinden aracınızın etrafında sanal çit (geofence) çizebilir, motosikleti akşam park ettiğinizde titreşim/sarsıntı hassasiyetini aktif hale getirebilirsiniz. Harici güç kesildiğinde dahili yedek bataryadan gelen güç kesintisi uyarısı ve kör bölge hafızasının yeniden yüklenmesi, kritik anlarda rota bilgisinin kaybolmamasını sağlar."
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-harita-canli-izleme.webp",
+        "alt": "Canlı rota takibi, sanal çit alanı ve anlık bildirim akışı illüstrasyonu",
+        "caption": "Sanal çit ihlali, sarsıntı algılama ve geçmiş rota oynatma özellikleriyle tam kontrol.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "yasal-kullanim-kvkk",
+      "heading": "Yasal Kullanım ve Gizlilik (KVKK)",
+      "paragraphs": [
+        {
+          "segments": [
+            { "text": "GPS konum verileri, Türkiye Cumhuriyeti 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Türk Ceza Kanunu kapsamında kişisel veri niteliği taşır. Digi Güvenlik üzerinden temin edilen tüm takip sistemleri yalnızca " },
+            { "text": "kendi mülkiyetinizdeki motosiklet, scooter, otomobil ve ticari varlıkların güvenliğini sağlamak", "href": "/kurumsal/kvkk-veri-koruma" },
+            { "text": " amacıyla geliştirilmiştir." }
+          ]
+        },
+        {
+          "segments": [
+            { "text": "Başka kişilerin bilgisi ve açık rızası olmaksızın araçlarını veya kişileri gizlice takip etmek hukuka aykırıdır ve cezai yaptırımlara tabidir. Ticari kurye veya şirket filolarında araç takip sistemi kullanılacaksa, çalışanlara ve sürücülere KVKK aydınlatma yükümlülüğü kapsamında konum takibinin amacı, kapsamı ve veri saklama süresi hakkında önceden yazılı bilgilendirme yapılmalıdır. Detaylı bilgi için " },
+            { "text": "KVKK ve veri koruma sayfamızı", "href": "/kurumsal/kvkk-veri-koruma" },
+            { "text": " ve " },
+            { "text": "mesafeli satış sözleşmesini", "href": "/kurumsal/mesafeli-satis" },
+            { "text": " inceleyebilirsiniz." }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-gece-park-guvenligi.webp",
+        "alt": "Gece park güvenliği ve KVKK yasal kullanım sınırları bilgilendirme görseli",
+        "caption": "Kendi mülkiyetinizdeki araçlarda yasal koruma ve KVKK aydınlatma ilkeleri.",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Motosiklet takip cihazı aküyü bitirir mi?",
+      "answer": "Kaliteli kablolu modeller uyku modunda çok düşük akım çeker ve motosiklet her gün veya birkaç günde bir kullanıldığında sağlıklı bir aküyü bitirmez. Aracınız haftalarca garajda hareketsiz kalacaksa dahili pilli kablosuz mıknatıslı modelleri veya 3 yıl bekleme süreli ultra düşük tüketimli üniteleri tercih etmeniz daha uygundur."
+    },
+    {
+      "question": "Aylık ücret veya SIM kart zorunlu mu?",
+      "answer": "4G LTE ve 2G GSM modellerinde canlı konum verisi göndermek için içinde aktif veri hattı bulunan bir SIM kart gerekir. Aylık hat veya abonelik masrafı istemeyen kullanıcılar ise Apple Find My ve Google Find Hub ağlarıyla çalışan SIM kartsız manyetik kılıflı akıllı konum etiketlerini seçebilir."
+    },
+    {
+      "question": "Yağmurda ve motosiklet yıkarken bozulur mu?",
+      "answer": "IP65 ve IP66 sertifikalı su geçirmez kasaya sahip modeller yağmurda sürüşe ve su sıçramalarına karşı dayanıklıdır. Yine de cihazı sele altı veya grenaj içine yerleştirmeniz ve yüksek basınçlı yıkama suyunu doğrudan bağlantı soketlerine tutmamanız tavsiye edilir."
+    },
+    {
+      "question": "Motor kesme özelliği sürüş güvenliğini tehlikeye atar mı?",
+      "answer": "Röleli modellerde yakıt veya ateşleme devresi kesme komutu yalnızca acil güvenlik durumlarında kullanılmalıdır. Birçok modelde güvenlik gereği kesme işlemi düşük hız eşiğinde devreye alınır; montajın mutlaka yetkili bir elektrik ustası tarafından yapılması gerekir."
+    },
+    {
+      "question": "Mıknatıslı mı yoksa kablolu motosiklet takip cihazı mı daha iyidir?",
+      "answer": "Günlük sürüş ve kurye filoları için şarj gerektirmeyen ve motor kesme sunan kablolu cihazlar avantajlıdır. Aracın elektrik tesisatına dokunmak istemeyenler, garantiyi korumak isteyenler veya cihazı birden fazla araç arasında taşımak isteyenler için mıknatıslı modeller daha pratiktir."
+    },
+    {
+      "question": "Akü kablosu kesilirse cihaz çalışmaya devam eder mi?",
+      "answer": "Evet. Kategorideki kablolu motosiklet GPS cihazlarının içinde 60 mAh ile 500 mAh arasında değişen dahili yedek bataryalar bulunur. Harici enerji kesildiğinde cihaz güç kesintisi alarmı gönderir ve modeline göre 12 saate veya 24 saate kadar (alarm kitli modelde 48–96 saate kadar) çalışmayı sürdürür."
+    }
+  ],
+  "closing": {
+    "heading": "Motosikletiniz İçin Doğru Korumayı Güvenle Seçin",
+    "paragraphs": [
+      {
+        "segments": [
+          { "text": "İster 7/24 akü bağlantılı su geçirmez 4G modül, ister tesisatsız mıknatıslı ünite, ister aboneliksiz akıllı konum etiketi arayın; tüm " },
+          { "text": "motosiklet takip cihazı", "href": "/kategori/motosiklet-takip-cihazlari" },
+          { "text": " ve " },
+          { "text": "araç takip sistemlerini", "href": "/kategori/takip-cihazlari" },
+          { "text": " Digi Güvenlik güvencesiyle hemen karşılaştırabilirsiniz. Güncel fiyatlar ve kampanyalar için ürün sayfalarına göz atın." }
+        ]
+      }
+    ],
+    "ctaPrimaryLabel": "İndirimli Takip Cihazlarını İncele",
+    "ctaPrimaryHref": "/kategori/indirimli-urunler",
+    "ctaSecondaryLabel": "Tüm Takip Kategorisine Git",
+    "ctaSecondaryHref": "/kategori/takip-cihazlari"
+  },
+  "internalLinks": [
+    { "label": "4G Su Geçirmez Kablolu Motosiklet GPS", "href": "/urun/4g-su-gecirmez-hirsizlik-onleyici-kablolu-motosiklet-gps-takip-cihazi", "type": "product" },
+    { "label": "9-90V IP66 Yakıt Kesmeli Motosiklet GPS", "href": "/urun/9-90v-ip66-4g-lte-uzaktan-yakit-kesmeli-ve-sos-alarmli-motosiklet-gps-takip-cihazi", "type": "product" },
+    { "label": "4G Mini Mıknatıslı 35×35 mm GPS", "href": "/urun/4g-mini-miknatisli-35x35mm-motosiklet-bisiklet-ve-arac-gps-takip-cihazi", "type": "product" },
+    { "label": "5000 mAh Mıknatıslı 4G Kablosuz GPS", "href": "/urun/5000-mah-miknatisli-4g-kablosuz-motosiklet-ve-arac-uydu-gps-takip-cihazi", "type": "product" },
+    { "label": "3 Yıl Beklemeli IP65 2700 mAh GPS", "href": "/urun/3-yil-bekleme-sureli-ip65-2700-mah-sokulme-alarmli-mini-motosiklet-gps-cihazi", "type": "product" },
+    { "label": "Kumandalı Sirenli Motor Kesmeli Alarm GPS", "href": "/urun/uzaktan-kumandali-sirenli-sos-ve-motor-kesmeli-motosiklet-alarm-gps-sistemi", "type": "product" },
+    { "label": "IP65 SIM Kartsız Akıllı Konum Etiketi", "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi", "type": "product" },
+    { "label": "Tüm Takip Cihazları Kategorisi", "href": "/kategori/takip-cihazlari", "type": "category" },
+    { "label": "Kablosuz Mıknatıslı GPS Takip", "href": "/kategori/kablosuz-miknatisli-gps-takip", "type": "category" },
+    { "label": "Kablolu Araç GPS Takip", "href": "/kategori/kablolu-arac-gps-takip", "type": "category" },
+    { "label": "İndirimli Ürünler", "href": "/kategori/indirimli-urunler", "type": "category" },
+    { "label": "Digi Güvenlik Blog", "href": "/blog", "type": "blog" },
+    { "label": "KVKK ve Veri Koruma", "href": "/kurumsal/kvkk-veri-koruma", "type": "legal" },
+    { "label": "Mesafeli Satış Sözleşmesi", "href": "/kurumsal/mesafeli-satis", "type": "legal" }
+  ],
+  "images": [
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-genel-gorunum.webp",
+      "alt": "Açık alanda park edilmiş motosiklet için motosiklet takip cihazı güvenlik rehberi",
+      "caption": "Doğru seçilmiş bir motosiklet takip cihazı, açık alan ve gece parklarında aracınızı 7/24 izlemenizi sağlar.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-nasil-calisir.webp",
+      "alt": "Motosiklet takip cihazı uydu konumlama, 4G aktarım ve mobil uygulama akış şeması",
+      "caption": "Uydu konumlama, titreşim sensörleri ve 4G LTE/GSM aktarımıyla uçtan uca canlı izleme mimarisi.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-secim-kontrol-listesi.webp",
+      "alt": "Motosiklet takip cihazı satın alırken kontrol edilmesi gereken 7 kritik teknik kriter",
+      "caption": "Motosiklet tipinize ve park koşullarınıza göre cihaz seçerken kontrol edilmesi gereken temel kriterler.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-karsilastirma-infografik.webp",
+      "alt": "Kablolu, kablosuz mıknatıslı ve SIM kartsız motosiklet takip cihazı karşılaştırma tablosu",
+      "caption": "Üç farklı motosiklet takip teknolojisinin güç kaynağı, montaj ve kullanım senaryosu karşılaştırması.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-su-gecirmezlik-ip66.webp",
+      "alt": "Su damlacıklarına dayanıklı IP66 kapalı motosiklet takip cihazı gövdesi",
+      "caption": "Yağmur, çamur ve dış ortam koşullarına karşı kapalı contalı gövde tasarımı.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-miknatisli-montaj.webp",
+      "alt": "Mıknatıslı motosiklet takip cihazı batarya kapasiteleri ve montaj özellikleri",
+      "caption": "500 mAh, 2700 mAh ve 5000 mAh kablosuz mıknatıslı modellerin çalışma karakteristiği.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-kurye-filo-kullanim.webp",
+      "alt": "Kurye filosu ve şehir içi kullanım için motosiklet takip cihazı senaryosu",
+      "caption": "Hem bireysel park güvenliğinde hem de düzenli kurye filosu yönetiminde anlık konum ve rota takibi.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-kurulum.webp",
+      "alt": "Motosiklet sele altı 9-90V kablolu ve röleli GPS takip cihazı kurulum şeması",
+      "caption": "4-pin akü bağlantısı, kontak (ACC) algılama ve röle montajında temel kurulum adımları.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-harita-canli-izleme.webp",
+      "alt": "Canlı rota takibi, sanal çit alanı ve anlık bildirim akışı illüstrasyonu",
+      "caption": "Sanal çit ihlali, sarsıntı algılama ve geçmiş rota oynatma özellikleriyle tam kontrol.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/motosiklet-takip-cihazlari/motosiklet-takip-cihazi-gece-park-guvenligi.webp",
+      "alt": "Gece park güvenliği ve KVKK yasal kullanım sınırları bilgilendirme görseli",
+      "caption": "Kendi mülkiyetinizdeki araçlarda yasal koruma ve KVKK aydınlatma ilkeleri.",
+      "width": 1200,
+      "height": 675
+    }
+  ]
+}
