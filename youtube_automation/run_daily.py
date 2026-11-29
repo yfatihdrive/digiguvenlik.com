@@ -23,7 +23,8 @@ def main() -> int:
     parser.add_argument("--slug", default=None, help="Belirli bir ürün slug'ı için video üret")
     parser.add_argument("--count", type=int, default=1, help="Üretilecek video sayısı (varsayılan: 1)")
     parser.add_argument("--no-upload", action="store_true", help="YouTube'a yükleme, sadece MP4 üret")
-    parser.add_argument("--save-to-gallery", action="store_true", help="Üretilen videoyu ürün galeri klasörüne (video.mp4) de kopyala")
+    parser.add_argument("--existing-video", action="store_true", help="Varsa ürünün mevcut yerel video.mp4 dosyasını YouTube'a yükle")
+    parser.add_argument("--save-to-gallery", action="store_true", help="Yerel test için üretilen videoyu galeri klasörüne kopyala")
     args = parser.parse_args()
 
     site_data = json.loads(config.SITE_DB_JSON.read_text(encoding="utf-8"))
@@ -38,19 +39,31 @@ def main() -> int:
         out_mp4 = config.OUTPUT_DIR / f"{slug}.mp4"
         meta = video_builder.build_youtube_metadata(product)
 
-        with tempfile.TemporaryDirectory() as tmp:
-            dur = video_builder.build_product_video(product, out_mp4, Path(tmp))
+        local_rel_vid = (product.get("videoUrl") or "").strip()
+        local_vid_path = (
+            config.PUBLIC_DIR / local_rel_vid.lstrip("/")
+            if local_rel_vid.startswith("/uploads/")
+            else None
+        )
 
-        print(f"[VIDEO OK] {slug} -> {out_mp4} ({dur}s, {out_mp4.stat().st_size // 1024} KB)")
+        if args.existing_video and local_vid_path and local_vid_path.exists():
+            out_mp4 = local_vid_path
+            dur = round(video_builder._probe_audio_duration(out_mp4), 2)
+            print(f"[MEVCUT VİDEO] {slug} -> {out_mp4} ({dur}s, {out_mp4.stat().st_size // 1024} KB)")
+        else:
+            with tempfile.TemporaryDirectory() as tmp:
+                dur = video_builder.build_product_video(product, out_mp4, Path(tmp))
+            print(f"[VIDEO OK] {slug} -> {out_mp4} ({dur}s, {out_mp4.stat().st_size // 1024} KB)")
+
         print(f"  Başlık: {meta['title']}")
         print(f"  Etiket sayısı: {len(meta['tags'])} | Site URL: {meta['url']}")
 
-        if args.save_to_gallery:
-            # Ürünün kendi galeri görsel klasörünü bul (ör. mouse-ses-duyma-cihazi)
+        if args.save_to_gallery and args.no_upload:
             first_rel = (product.get("images") or [product["image"]])[0].lstrip("/")
             gallery_dir = config.PUBLIC_DIR / Path(first_rel).parent
             gallery_video = gallery_dir / "video.mp4"
-            shutil.copy2(out_mp4, gallery_video)
+            if out_mp4.resolve() != gallery_video.resolve():
+                shutil.copy2(out_mp4, gallery_video)
             print(f"  Galeri kopyalandı: {gallery_video}")
 
         if args.no_upload:
@@ -70,16 +83,34 @@ def main() -> int:
                 description=meta["description"],
                 tags=meta["tags"],
             )
-            print(f"  [YOUTUBE YÜKLENDİ] {up['url']}")
+            watch_url = f"https://www.youtube.com/watch?v={up['id']}"
+            print(f"  [YOUTUBE YÜKLENDİ] {watch_url} (Shorts: {up['url']})")
+
+            # Site veritabanında yerel video yerine YouTube linkini kullan & yerel video.mp4'ü sil
+            product["videoUrl"] = watch_url
+            config.SITE_DB_JSON.write_text(
+                json.dumps(site_data, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            print(f"  [DB GÜNCELLENDİ] {slug} videoUrl -> {watch_url}")
+
+            # Varsa ürün klasöründeki yerel video.mp4 dosyasını kaldır (YouTube'dan izlensin)
+            first_rel = (product.get("images") or [product["image"]])[0].lstrip("/")
+            gallery_dir = config.PUBLIC_DIR / Path(first_rel).parent
+            for candidate in {local_vid_path, gallery_dir / "video.mp4"}:
+                if candidate and candidate.exists() and candidate.name == "video.mp4":
+                    candidate.unlink()
+                    print(f"  [YEREL VİDEO SİLİNDİ] {candidate}")
+
             db.record_video(
                 product_id=product["id"],
                 slug=slug,
                 title=meta["title"],
-                video_path=str(out_mp4),
+                video_path=watch_url,
                 status="uploaded",
                 duration_sec=dur,
                 youtube_video_id=up["id"],
-                youtube_url=up["url"],
+                youtube_url=watch_url,
             )
 
     return 0

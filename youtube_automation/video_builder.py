@@ -301,25 +301,44 @@ def build_product_video(
 
 
 def build_youtube_metadata(product: Dict[str, Any]) -> Dict[str, Any]:
-    """YouTube Shorts için SEO başlıklı, tıklanabilir site bağlantılı ve etiketli metadata üretir."""
+    """YouTube Shorts için SEO başlıklı, GEO özetli, tıklanabilir site bağlantılı ve etiketli metadata üretir."""
     name = product["name"].split("—")[0].strip()
+    cat_name = product.get("category", "Güvenlik Çözümleri").strip()
     url = f"{config.SITE_URL}/urun/{product['slug']}"
     cat_url = f"{config.SITE_URL}/kategori/{product['categorySlug']}"
     price = int(round(float(product.get("price", 0))))
     price_str = f"{price:,}".replace(",", ".")
 
-    raw_title = f"{name} | {product.get('category', 'Güvenlik')} #Shorts"
+    raw_kws = [k.strip() for k in (product.get("seoKeywords") or "").split(",") if k.strip()]
+    first_kw = raw_kws[0] if raw_kws and raw_kws[0].lower() != name.lower() else cat_name
+    raw_title = f"{name} | {first_kw} #Shorts"
+    if len(raw_title) > 95:
+        raw_title = f"{name} | {cat_name} #Shorts"
     if len(raw_title) > 95:
         max_name = 95 - len(" | Digi Güvenlik #Shorts")
         raw_title = f"{name[:max_name].rstrip()} | Digi Güvenlik #Shorts"
 
-    highlights = "\n".join(f"• {h}" for h in product.get("highlights", [])[:4])
-    raw_kws = [k.strip() for k in (product.get("seoKeywords") or "").split(",") if k.strip()]
+    highlights = "\n".join(f"• {h}" for h in product.get("highlights", [])[:5])
+    specs_lines = "\n".join(
+        f"• {s.get('label', '').strip()}: {s.get('value', '').strip()}"
+        for s in product.get("specs", [])[:5]
+        if s.get("label") and s.get("value")
+    )
+    faq_blocks = []
+    for f in product.get("faqs", [])[:2]:
+        q = (f.get("question") or "").strip()
+        a = (f.get("answer") or "").strip()
+        if q and a:
+            faq_blocks.append(f"S: {q}\nC: {a}")
+    faqs_text = "\n\n".join(faq_blocks)
+
     base_tags = [
         name.lower(),
-        product.get("category", "").lower(),
+        cat_name.lower(),
+        f"{cat_name.lower()} fiyatları",
         "digi güvenlik",
         "kapıda ödeme",
+        "türkiye garantili güvenlik cihazları",
         "shorts",
     ]
     tags: List[str] = []
@@ -329,20 +348,30 @@ def build_youtube_metadata(product: Dict[str, Any]) -> Dict[str, Any]:
         if tl and tl.lower() not in seen and len(tl) <= 45:
             seen.add(tl.lower())
             tags.append(tl)
-        if len(tags) >= 18:
+        if len(tags) >= 20:
             break
 
-    description = (
-        f"🛒 Ürünü Hemen İncele ve Sipariş Ver:\n"
-        f"👉 {url}\n\n"
-        f"{product.get('shortDescription', '')}\n\n"
-        f"✅ Öne Çıkan Özellikler:\n{highlights}\n\n"
-        f"💰 Güncel Fiyat: {price_str} TL (Ücretsiz Kargo & Kapıda Ödeme)\n"
+    sections = [
+        f"🛒 Ürünü Hemen İncele ve Güvenle Sipariş Ver:\n👉 {url}\n🌐 Mağaza: {config.SITE_URL}",
+        f"📌 KISACA (ÜRÜN ÖZETİ):\n{product.get('shortDescription', '')}",
+    ]
+    if highlights:
+        sections.append(f"✅ ÖNE ÇIKAN ÖZELLİKLER:\n{highlights}")
+    if specs_lines:
+        sections.append(f"⚙️ TEKNİK ÖZELLİKLER:\n{specs_lines}")
+    if faqs_text:
+        sections.append(f"❓ SIKÇA SORULAN SORULAR:\n{faqs_text}")
+
+    cat_tag = re.sub(r"[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ]", "", cat_name)
+    sections.append(
+        f"💰 Güncel Fiyat: {price_str} TL (Ücretsiz Kargo & Kapıda Nakit/Kartla Ödeme)\n"
         f"📦 %100 Gizli Paketleme • 24 Ay Resmi Garanti • Türkçe Kurulum Kılavuzu\n"
-        f"📲 WhatsApp Sipariş & Destek: {config.WHATSAPP_TEXT}\n"
-        f"📂 Kategori: {cat_url}\n\n"
-        f"#DigiGüvenlik #Shorts #GüvenlikTeknolojileri"
+        f"📲 WhatsApp Sipariş & Teknik Destek: {config.WHATSAPP_TEXT}\n"
+        f"📂 Tüm Kategori Modelleri: {cat_url}\n\n"
+        f"#DigiGüvenlik #{cat_tag or 'Güvenlik'} #Shorts #GüvenlikTeknolojileri"
     )
+
+    description = "\n\n".join(sections)[:4950]
 
     return {
         "title": raw_title,

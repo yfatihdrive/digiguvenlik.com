@@ -2,13 +2,7 @@
 """
 digiguvenlik@gmail.com YouTube kanalı (UC1gllxZhl-nhveP3txDMHJg) için
 tek seferlik OAuth 2.0 Refresh Token alma aracı.
-
-Kullanım:
-  1) Google Cloud Console'dan 'Desktop app' OAuth client_id & client_secret alın.
-  2) client_secret.json dosyasını youtube_automation/client_secret.json olarak kaydedin
-     VEYA ortam değişkeni olarak YOUTUBE_CLIENT_ID ve YOUTUBE_CLIENT_SECRET verin.
-  3) python youtube_automation/auth_setup.py çalıştırıp tarayıcıda digiguvenlik@gmail.com
-     ile onay verin. Çıkan YOUTUBE_REFRESH_TOKEN değerini GitHub Secrets'a ekleyin.
+Alınan anahtarları doğrudan yerel .env.local dosyasına (ekrana basmadan) yazar.
 """
 
 import os
@@ -16,7 +10,28 @@ from pathlib import Path
 from google_auth_oauthlib.flow import InstalledAppFlow
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
-SECRET_FILE = Path(__file__).resolve().parent / "client_secret.json"
+BASE_DIR = Path(__file__).resolve().parent
+SECRET_FILE = BASE_DIR / "client_secret.json"
+ENV_LOCAL = BASE_DIR.parent / ".env.local"
+
+
+def _upsert_env_local(updates: dict) -> None:
+    lines = ENV_LOCAL.read_text(encoding="utf-8").splitlines() if ENV_LOCAL.exists() else []
+    seen = set()
+    out_lines = []
+    for raw in lines:
+        stripped = raw.strip()
+        if stripped and not stripped.startswith("#") and "=" in stripped:
+            k = stripped.split("=", 1)[0].strip()
+            if k in updates:
+                out_lines.append(f"{k}={updates[k]}")
+                seen.add(k)
+                continue
+        out_lines.append(raw)
+    for k, v in updates.items():
+        if k not in seen:
+            out_lines.append(f"{k}={v}")
+    ENV_LOCAL.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -39,11 +54,23 @@ def main():
         }
         flow = InstalledAppFlow.from_client_config(client_config, SCOPES)
 
-    creds = flow.run_local_server(port=8765, prompt="consent", access_type="offline")
-    print("\n=== BAŞARILI — Aşağıdaki bilgileri GitHub Secrets ve .env.local içine kaydedin ===")
-    print(f"YOUTUBE_CLIENT_ID={creds.client_id}")
-    print(f"YOUTUBE_CLIENT_SECRET={creds.client_secret}")
-    print(f"YOUTUBE_REFRESH_TOKEN={creds.refresh_token}")
+    creds = flow.run_local_server(
+        port=0,
+        prompt="consent",
+        access_type="offline",
+        open_browser=True,
+    )
+    if not creds.refresh_token:
+        raise SystemExit("Refresh token alınamadı. Lütfen Google hesabından uygulama erişimini kaldırıp tekrar deneyin.")
+
+    _upsert_env_local(
+        {
+            "YOUTUBE_CLIENT_ID": creds.client_id,
+            "YOUTUBE_CLIENT_SECRET": creds.client_secret,
+            "YOUTUBE_REFRESH_TOKEN": creds.refresh_token,
+        }
+    )
+    print("BASARILI: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET ve YOUTUBE_REFRESH_TOKEN .env.local dosyasina kaydedildi.")
 
 
 if __name__ == "__main__":
