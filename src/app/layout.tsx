@@ -120,6 +120,12 @@ export default function RootLayout({
         telephone: settings.phone,
         email: settings.email,
         priceRange: "₺₺",
+        sameAs: [
+          "https://www.instagram.com/digiguvenlik",
+          "https://www.facebook.com/digiguvenlik/",
+          "https://www.tiktok.com/@digiguvenlik",
+          "https://www.youtube.com/channel/UC1gllxZhl-nhveP3txDMHJg",
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: "Sultan Orhan, İlyasbey Cd. No:21/C",

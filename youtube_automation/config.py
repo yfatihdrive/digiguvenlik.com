@@ -31,11 +31,25 @@ SITE_NAME = "Digi Güvenlik"
 WHATSAPP_TEXT = "0 216 825 10 57"
 
 YOUTUBE_CHANNEL_ID = os.environ.get("YOUTUBE_CHANNEL_ID", "UC1gllxZhl-nhveP3txDMHJg").strip()
+YOUTUBE_CHANNEL_URL = f"https://www.youtube.com/channel/{YOUTUBE_CHANNEL_ID}"
+INSTAGRAM_URL = os.environ.get("INSTAGRAM_URL", "https://www.instagram.com/digiguvenlik").strip()
+FACEBOOK_URL = os.environ.get("FACEBOOK_URL", "https://www.facebook.com/digiguvenlik/").strip()
+TIKTOK_URL = os.environ.get("TIKTOK_URL", "https://www.tiktok.com/@digiguvenlik").strip()
+
 YOUTUBE_CLIENT_ID = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
 YOUTUBE_CLIENT_SECRET = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
 YOUTUBE_REFRESH_TOKEN = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
 YOUTUBE_PRIVACY_STATUS = os.environ.get("YOUTUBE_PRIVACY_STATUS", "public").strip() or "public"
 YOUTUBE_CATEGORY_ID = "28"  # Science & Technology
+
+FACEBOOK_PAGE_ID = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
+FACEBOOK_PAGE_ACCESS_TOKEN = os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", "").strip()
+INSTAGRAM_USER_ID = os.environ.get("INSTAGRAM_USER_ID", "").strip()
+INSTAGRAM_ACCESS_TOKEN = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip()
+TIKTOK_CLIENT_KEY = os.environ.get("TIKTOK_CLIENT_KEY", "").strip()
+TIKTOK_CLIENT_SECRET = os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
+TIKTOK_ACCESS_TOKEN = os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
+TIKTOK_REFRESH_TOKEN = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
 
 TTS_VOICE = os.environ.get("YOUTUBE_TTS_VOICE", "tr-TR-AhmetNeural").strip()
 TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+16%").strip()
@@ -64,5 +78,7 @@ FFMPEG_BIN = (
 
 VIDEO_W = 720
 VIDEO_H = 1280
+VIDEO_16X9_W = 1280
+VIDEO_16X9_H = 720
 VIDEO_FPS = 30
-TARGET_DURATION_SEC = 15.0
+TARGET_DURATION_SEC = 60.0

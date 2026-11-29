@@ -61,8 +61,10 @@ def main() -> int:
     for _ in range(targets):
         product = db.get_next_pending_product(products, target_slug=args.slug)
         slug = product["slug"]
-        out_mp4 = config.OUTPUT_DIR / f"{slug}.mp4"
-        meta = video_builder.build_youtube_metadata(product)
+        out_9x16 = config.OUTPUT_DIR / f"{slug}.mp4"
+        out_16x9 = config.OUTPUT_DIR / f"{slug}_16x9.mp4"
+        meta_9x16 = video_builder.build_youtube_metadata(product, format_type="9:16")
+        meta_16x9 = video_builder.build_youtube_metadata(product, format_type="16:9")
 
         local_rel_vid = (product.get("videoUrl") or "").strip()
         local_vid_path = (
@@ -72,46 +74,71 @@ def main() -> int:
         )
 
         if args.existing_video and local_vid_path and local_vid_path.exists():
-            out_mp4 = local_vid_path
-            dur = round(video_builder._probe_audio_duration(out_mp4), 2)
-            print(f"[MEVCUT VİDEO] {slug} -> {out_mp4} ({dur}s, {out_mp4.stat().st_size // 1024} KB)")
+            out_9x16 = local_vid_path
+            dur = round(video_builder._probe_audio_duration(out_9x16), 2)
+            with tempfile.TemporaryDirectory() as tmp:
+                # 16:9 versiyonu yine ~60 sn özgün olarak üret
+                video_builder._render_video_from_audio(
+                    product,
+                    *video_builder.synthesize_voice_and_subtitles(
+                        video_builder.build_voice_script(product), Path(tmp)
+                    ),
+                    out_16x9,
+                    format_type="16:9",
+                )
+            print(f"[MEVCUT 9:16 + YENİ 16:9 OK] {slug} ({dur}s)")
         else:
             with tempfile.TemporaryDirectory() as tmp:
-                dur = video_builder.build_product_video(product, out_mp4, Path(tmp))
-            print(f"[VIDEO OK] {slug} -> {out_mp4} ({dur}s, {out_mp4.stat().st_size // 1024} KB)")
+                dur = video_builder.build_product_videos(product, out_9x16, out_16x9, Path(tmp))
+            print(
+                f"[VİDEOLAR OK] {slug} -> 9:16 ({out_9x16.stat().st_size // 1024} KB) & "
+                f"16:9 ({out_16x9.stat().st_size // 1024} KB) ({dur}s)"
+            )
 
-        print(f"  Başlık: {meta['title']}")
-        print(f"  Etiket sayısı: {len(meta['tags'])} | Site URL: {meta['url']}")
+        print(f"  Başlık (9:16): {meta_9x16['title']}")
+        print(f"  Başlık (16:9): {meta_16x9['title']}")
+        print(f"  Etiket sayısı: {len(meta_9x16['tags'])} | Site URL: {meta_9x16['url']}")
 
         if args.save_to_gallery and args.no_upload:
             first_rel = (product.get("images") or [product["image"]])[0].lstrip("/")
             gallery_dir = config.PUBLIC_DIR / Path(first_rel).parent
             gallery_video = gallery_dir / "video.mp4"
-            if out_mp4.resolve() != gallery_video.resolve():
-                shutil.copy2(out_mp4, gallery_video)
+            if out_9x16.resolve() != gallery_video.resolve():
+                shutil.copy2(out_9x16, gallery_video)
             print(f"  Galeri kopyalandı: {gallery_video}")
 
         if args.no_upload:
             db.record_video(
                 product_id=product["id"],
                 slug=slug,
-                title=meta["title"],
-                video_path=str(out_mp4),
+                title=meta_9x16["title"],
+                video_path=str(out_9x16),
                 status="generated_local",
                 duration_sec=dur,
             )
         else:
             import youtube_uploader
-            up = youtube_uploader.upload_video(
-                video_path=out_mp4,
-                title=meta["title"],
-                description=meta["description"],
-                tags=meta["tags"],
-            )
-            watch_url = f"https://www.youtube.com/watch?v={up['id']}"
-            print(f"  [YOUTUBE YÜKLENDİ] {watch_url} (Shorts: {up['url']})")
+            import social_publisher
 
-            # Site veritabanında yerel video yerine YouTube linkini kullan & yerel video.mp4'ü sil
+            up_9x16 = youtube_uploader.upload_video(
+                video_path=out_9x16,
+                title=meta_9x16["title"],
+                description=meta_9x16["description"],
+                tags=meta_9x16["tags"],
+            )
+            watch_url = f"https://www.youtube.com/watch?v={up_9x16['id']}"
+            print(f"  [YOUTUBE 9:16 SHORTS OK] {watch_url} (Shorts: {up_9x16['url']})")
+
+            up_16x9 = youtube_uploader.upload_video(
+                video_path=out_16x9,
+                title=meta_16x9["title"],
+                description=meta_16x9["description"],
+                tags=meta_16x9["tags"],
+            )
+            watch_16x9_url = f"https://www.youtube.com/watch?v={up_16x9['id']}"
+            print(f"  [YOUTUBE 16:9 YATAY OK] {watch_16x9_url}")
+
+            # Site veritabanında 9:16 YouTube linkini kullan & yerel video.mp4'ü sil
             product["videoUrl"] = watch_url
             config.SITE_DB_JSON.write_text(
                 json.dumps(site_data, ensure_ascii=False, indent=2) + "\n",
@@ -119,7 +146,6 @@ def main() -> int:
             )
             print(f"  [DB GÜNCELLENDİ] {slug} videoUrl -> {watch_url}")
 
-            # Varsa ürün klasöründeki yerel video.mp4 dosyasını kaldır (YouTube'dan izlensin)
             first_rel = (product.get("images") or [product["image"]])[0].lstrip("/")
             gallery_dir = config.PUBLIC_DIR / Path(first_rel).parent
             for candidate in {local_vid_path, gallery_dir / "video.mp4"}:
@@ -127,15 +153,23 @@ def main() -> int:
                     candidate.unlink()
                     print(f"  [YEREL VİDEO SİLİNDİ] {candidate}")
 
+            social_res = social_publisher.publish_all(product, out_9x16, out_16x9)
+
             db.record_video(
                 product_id=product["id"],
                 slug=slug,
-                title=meta["title"],
+                title=meta_9x16["title"],
                 video_path=watch_url,
                 status="uploaded",
                 duration_sec=dur,
-                youtube_video_id=up["id"],
+                youtube_video_id=up_9x16["id"],
                 youtube_url=watch_url,
+                youtube_16x9_id=up_16x9["id"],
+                youtube_16x9_url=watch_16x9_url,
+                instagram_id=social_res.get("instagram_id"),
+                facebook_reel_id=social_res.get("facebook_reel_id"),
+                facebook_16x9_id=social_res.get("facebook_16x9_id"),
+                tiktok_publish_id=social_res.get("tiktok_publish_id"),
             )
 
     return 0

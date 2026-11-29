@@ -25,6 +25,12 @@ def init_db() -> None:
                 video_path TEXT,
                 youtube_video_id TEXT,
                 youtube_url TEXT,
+                youtube_16x9_id TEXT,
+                youtube_16x9_url TEXT,
+                instagram_id TEXT,
+                facebook_reel_id TEXT,
+                facebook_16x9_id TEXT,
+                tiktok_publish_id TEXT,
                 status TEXT NOT NULL,
                 duration_sec REAL,
                 created_at TEXT NOT NULL,
@@ -32,6 +38,19 @@ def init_db() -> None:
             );
             """
         )
+        existing_cols = {
+            r["name"] for r in conn.execute("PRAGMA table_info(videos)").fetchall()
+        }
+        for col in (
+            "youtube_16x9_id",
+            "youtube_16x9_url",
+            "instagram_id",
+            "facebook_reel_id",
+            "facebook_16x9_id",
+            "tiktok_publish_id",
+        ):
+            if col not in existing_cols:
+                conn.execute(f"ALTER TABLE videos ADD COLUMN {col} TEXT")
 
 
 def get_uploaded_slugs() -> set:
@@ -73,6 +92,12 @@ def record_video(
     duration_sec: float,
     youtube_video_id: Optional[str] = None,
     youtube_url: Optional[str] = None,
+    youtube_16x9_id: Optional[str] = None,
+    youtube_16x9_url: Optional[str] = None,
+    instagram_id: Optional[str] = None,
+    facebook_reel_id: Optional[str] = None,
+    facebook_16x9_id: Optional[str] = None,
+    tiktok_publish_id: Optional[str] = None,
 ) -> None:
     init_db()
     now = datetime.now(timezone.utc).isoformat()
@@ -82,15 +107,23 @@ def record_video(
             """
             INSERT INTO videos (
                 product_id, slug, title, video_path,
-                youtube_video_id, youtube_url, status,
-                duration_sec, created_at, uploaded_at
+                youtube_video_id, youtube_url,
+                youtube_16x9_id, youtube_16x9_url,
+                instagram_id, facebook_reel_id, facebook_16x9_id, tiktok_publish_id,
+                status, duration_sec, created_at, uploaded_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(slug) DO UPDATE SET
                 title = excluded.title,
                 video_path = excluded.video_path,
                 youtube_video_id = COALESCE(excluded.youtube_video_id, videos.youtube_video_id),
                 youtube_url = COALESCE(excluded.youtube_url, videos.youtube_url),
+                youtube_16x9_id = COALESCE(excluded.youtube_16x9_id, videos.youtube_16x9_id),
+                youtube_16x9_url = COALESCE(excluded.youtube_16x9_url, videos.youtube_16x9_url),
+                instagram_id = COALESCE(excluded.instagram_id, videos.instagram_id),
+                facebook_reel_id = COALESCE(excluded.facebook_reel_id, videos.facebook_reel_id),
+                facebook_16x9_id = COALESCE(excluded.facebook_16x9_id, videos.facebook_16x9_id),
+                tiktok_publish_id = COALESCE(excluded.tiktok_publish_id, videos.tiktok_publish_id),
                 status = CASE
                     WHEN videos.status = 'uploaded' THEN 'uploaded'
                     ELSE excluded.status
@@ -105,6 +138,12 @@ def record_video(
                 video_path,
                 youtube_video_id,
                 youtube_url,
+                youtube_16x9_id,
+                youtube_16x9_url,
+                instagram_id,
+                facebook_reel_id,
+                facebook_16x9_id,
+                tiktok_publish_id,
                 status,
                 float(duration_sec),
                 now,

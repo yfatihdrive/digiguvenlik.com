@@ -133,6 +133,61 @@ export default function Footer({ settings, categories }: FooterProps) {
                 <span>{settings.address}</span>
               </p>
             </div>
+            <div className="pt-2">
+              <p className="mb-2 text-[13px] font-bold tracking-wide text-[#212121] uppercase">
+                Bizi Takip Edin
+              </p>
+              <div className="flex items-center gap-2.5">
+                <a
+                  href="https://www.instagram.com/digiguvenlik"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Digi Güvenlik Instagram"
+                  title="Instagram (@digiguvenlik)"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#E1306C] hover:bg-[#E1306C]/10 hover:text-[#E1306C]"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
+                    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.1 1.45a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.facebook.com/digiguvenlik/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Digi Güvenlik Facebook"
+                  title="Facebook (digiguvenlik)"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#1877F2] hover:bg-[#1877F2]/10 hover:text-[#1877F2]"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
+                    <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13A22.7 22.7 0 0 0 14.31 4c-2.45 0-4.13 1.5-4.13 4.25v2.35H7.4v3.2h2.78V22h3.32Z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@digiguvenlik"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Digi Güvenlik TikTok"
+                  title="TikTok (@digiguvenlik)"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#000000] hover:bg-black/5 hover:text-black"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.6a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.86-4.48V8.69a8.18 8.18 0 0 0 4.77 1.53V6.78c-.34 0-.67-.03-1-.09Z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.youtube.com/channel/UC1gllxZhl-nhveP3txDMHJg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Digi Güvenlik YouTube"
+                  title="YouTube (Digi Güvenlik)"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#FF0000] hover:bg-[#FF0000]/10 hover:text-[#FF0000]"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
+                    <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.75 12 4.75 12 4.75s-5.93 0-7.64.49A2.75 2.75 0 0 0 2.42 7.2 28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.49 7.64.49 7.64.49s5.93 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.25V8.75L15.5 12 10 15.25Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Popular Categories */}
