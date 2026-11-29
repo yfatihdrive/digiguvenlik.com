@@ -30,11 +30,16 @@ def _fr(sz: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(FONT_REG, sz)
 
 
+def tr_upper(text: str) -> str:
+    """Türkçe karakter uyumlu büyük harf dönüşümü."""
+    return text.replace("i", "İ").replace("ı", "I").upper()
+
+
 def _center_text(draw: ImageDraw.ImageDraw, cx: float, y: float, text: str, font, fill) -> float:
     bbox = draw.textbbox((0, 0), text, font=font)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
-    draw.text((cx - tw / 2, y), text, font=font, fill=fill)
+    draw.text((cx - tw / 2 - bbox[0], y), text, font=font, fill=fill)
     return th
 
 
@@ -83,13 +88,85 @@ def _save_webp(im: Image.Image, out_path: Path) -> None:
     print(f"Saved {out_path.name}: {im.size} ({out_path.stat().st_size / 1024:.1f} KB)")
 
 
+def draw_bottom_showcase_card(
+    canvas: Image.Image,
+    category_badge: str,
+    title: str,
+) -> None:
+    """
+    Alt vitrin kutusunu çizer:
+    - Alttaki 3 rozet (ÜCRETSİZ KARGO / KAPIDA ÖDEME / %100 GÜVENLİ PAKET) kaldırılmıştır.
+    - Ürün adı Türkçe BÜYÜK HARF ile kutunun içine sığacak şekilde tam ortalanır.
+    """
+    d = ImageDraw.Draw(canvas)
+    # Alt alanı temiz beyaz zeminle sıfırla
+    d.rectangle([0, 908, W, H], fill=(255, 255, 255))
+
+    # Koyu lacivert + turuncu çerçeveli vitrin kutusu
+    card_box = [32, 916, W - 32, 1242]
+    d.rounded_rectangle(card_box, radius=24, fill=(17, 24, 39), outline=(255, 96, 0), width=4)
+
+    # Üst kategori hapı
+    cat_txt = tr_upper(category_badge)
+    cat_font = _fb(20)
+    cat_bbox = d.textbbox((0, 0), cat_txt, font=cat_font)
+    cat_w = max(230, (cat_bbox[2] - cat_bbox[0]) + 56)
+    cx0 = (W - cat_w) // 2
+    d.rounded_rectangle([cx0, 938, cx0 + cat_w, 982], radius=22, fill=(255, 96, 0))
+    cat_h = cat_bbox[3] - cat_bbox[1]
+    d.text(
+        (W / 2 - (cat_bbox[2] - cat_bbox[0]) / 2 - cat_bbox[0], 960 - cat_h / 2 - cat_bbox[1]),
+        cat_txt,
+        font=cat_font,
+        fill=(255, 255, 255),
+    )
+
+    # Ürün başlığı: rozetler olmadığı için tüm alt alanı (y: 996..1224) doldur
+    upper_title = tr_upper(title.strip())
+    max_w = 604
+    area_top = 996
+    area_bot = 1224
+    max_h = area_bot - area_top
+
+    chosen_font = _fb(26)
+    chosen_lines: List[str] = [upper_title]
+    chosen_gap = 8
+
+    for sz in range(64, 23, -2):
+        f = _fb(sz)
+        lines = _wrap_lines(d, upper_title, f, max_w)
+        if len(lines) > 3 and sz > 24:
+            continue
+        # Tek satırda tek kelime bile max_w'yi aşmasın
+        if any((d.textbbox((0, 0), ln, font=f)[2] - d.textbbox((0, 0), ln, font=f)[0]) > max_w for ln in lines):
+            continue
+        gap = max(8, int(sz * 0.22))
+        line_heights = [d.textbbox((0, 0), ln, font=f)[3] - d.textbbox((0, 0), ln, font=f)[1] for ln in lines]
+        total_h = sum(line_heights) + gap * (len(lines) - 1)
+        if total_h <= max_h:
+            chosen_font = f
+            chosen_lines = lines
+            chosen_gap = gap
+            break
+
+    line_bboxes = [d.textbbox((0, 0), ln, font=chosen_font) for ln in chosen_lines]
+    line_heights = [b[3] - b[1] for b in line_bboxes]
+    total_h = sum(line_heights) + chosen_gap * (len(chosen_lines) - 1)
+    cy = area_top + (max_h - total_h) / 2
+
+    for ln, bbox, lh in zip(chosen_lines, line_bboxes, line_heights):
+        lw = bbox[2] - bbox[0]
+        d.text((W / 2 - lw / 2 - bbox[0], cy - bbox[1]), ln, font=chosen_font, fill=(255, 255, 255))
+        cy += lh + chosen_gap
+
+
 def build_slide_1_ana(
     product_img: Image.Image,
     category_badge: str,
     title: str,
     out_path: Path,
 ) -> None:
-    """Slayt 1: Ok işareti ile gösterilen Digi Güvenlik vitrin kart formatı (720x1280)."""
+    """Slayt 1: Digi Güvenlik vitrin kart formatı (720x1280)."""
     canvas = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(canvas)
     _draw_rainbow_bar(d, 0, 12)
@@ -101,36 +178,8 @@ def build_slide_1_ana(
     # Ürün fotoğrafı alanı (beyaz)
     _paste_contain(canvas, product_img, (28, 124, W - 28, 886), pad=10)
 
-    # Alt koyu lacivert + turuncu çerçeveli vitrin kutusu
-    card_box = [32, 916, W - 32, 1242]
-    d.rounded_rectangle(card_box, radius=24, fill=(17, 24, 39), outline=(255, 96, 0), width=4)
-
-    # Kategori hapı
-    cat_txt = category_badge.upper()
-    cat_font = _fb(20)
-    cat_w = max(230, d.textbbox((0, 0), cat_txt, font=cat_font)[2] + 56)
-    cx0 = (W - cat_w) // 2
-    d.rounded_rectangle([cx0, 944, cx0 + cat_w, 990], radius=23, fill=(255, 96, 0))
-    _center_text(d, W / 2, 954, cat_txt, cat_font, (255, 255, 255))
-
-    # Ürün başlığı (1 veya 2 satır ortalı)
-    title_font = _fb(36)
-    lines = _wrap_lines(d, title, title_font, W - 120)[:2]
-    y_start = 1024 if len(lines) == 1 else 1012
-    for i, ln in enumerate(lines):
-        _center_text(d, W / 2, y_start + i * 44, ln, title_font, (255, 255, 255))
-
-    # Alt 3 güven rozeti
-    badges = [
-        ("ÜCRETSİZ KARGO", (229, 231, 235)),
-        ("KAPIDA ÖDEME", (250, 204, 21)),
-        ("%100 GÜVENLİ PAKET", (229, 231, 235)),
-    ]
-    bx_positions = [(52, 248), (262, 458), (472, 668)]
-    bf = _fb(15)
-    for (label, col), (bx0, bx1) in zip(badges, bx_positions):
-        d.rounded_rectangle([bx0, 1140, bx1, 1210], radius=12, fill=(30, 41, 59), outline=(71, 85, 105), width=2)
-        _center_text(d, (bx0 + bx1) / 2, 1165, label, bf, col)
+    # Alt vitrin kartı (rozetsiz, büyük harf, ortalı)
+    draw_bottom_showcase_card(canvas, category_badge, title)
 
     _save_webp(canvas, out_path)
 
