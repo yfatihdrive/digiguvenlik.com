@@ -120,12 +120,12 @@ export default async function ProductDetailPage({
     image: (product.images && product.images.length > 0 ? product.images : [product.image]).map(
       (img) => `https://digiguvenlik.company${img}`
     ),
-    description: product.shortDescription,
-    sku: product.sku,
-    mpn: product.sku,
+    description: product.shortDescription?.trim() || product.name,
+    sku: product.sku || product.slug,
+    mpn: product.sku || product.slug,
     brand: {
       "@type": "Brand",
-      name: settings.siteName,
+      name: settings.siteName || "Digi Güvenlik",
     },
     aggregateRating: {
       "@type": "AggregateRating",
@@ -152,7 +152,8 @@ export default async function ProductDetailPage({
       url: `https://digiguvenlik.company/urun/${product.slug}`,
       priceCurrency: "TRY",
       price: product.price,
-      priceValidUntil: "2026-12-31",
+      validFrom: "2026-01-01",
+      priceValidUntil: "2027-12-31",
       availability:
         product.stock > 0
           ? "https://schema.org/InStock"
