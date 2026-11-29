@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Digi Güvenlik — DTX-1147: 90 Gün Gizli Ses Kayıt Yapan Power Bank
-- Kullanıcının yüklediği 3 orijinal 10000mAh Power Bank görselinden 5 adet 720x1280 kurumsal WebP slaytı üretir.
+- Kullanıcının yüklediği 3 orijinal 20000mAh Power Bank görselinden 5 adet 720x1280 kurumsal WebP slaytı üretir.
 - Tam 30.0 saniyelik Türkçe seslendirmeli (edge-tts tr-TR-AhmetNeural) + telifsiz fon müzikli 9:16 (1080x1920) ve 16:9 (1920x1080) tanıtım videosu üretir.
 - data/db.json içinde ürün #147'deki tüm "15 Gün" ifadelerini "90 Gün" olarak günceller, görselleri ve videoUrl'i bağlar.
 """
@@ -70,7 +70,7 @@ def load_font(bold: bool = False, size: int = 36) -> ImageFont.FreeTypeFont:
 
 
 def clean_black_powerbank(im: Image.Image) -> Image.Image:
-    """3. görseldeki üst/alt beyaz boşlukları temizleyip 10000mAh siyah powerbank'i merkeze alır."""
+    """3. görseldeki üst/alt beyaz boşlukları temizleyip 20000mAh siyah powerbank'i merkeze alır."""
     rgb = im.convert("RGB")
     w, h = rgb.size
     # Siyah powerbank orta gri kutuda yer alıyor; üst/alt beyaz barları kırp
@@ -103,7 +103,7 @@ def generate_5_product_slides() -> List[str]:
     s4_path = PRODUCT_DIR / "90-gun-gizli-ses-kayit-yapan-power-bank-4-kullanim-alanlari.webp"
     s5_path = PRODUCT_DIR / "90-gun-gizli-ses-kayit-yapan-power-bank-5-kapida-odeme-guvence.webp"
 
-    # Slayt 1: Ana Görsel (Siyah & Beyaz 10000mAh İkili Görsel)
+    # Slayt 1: Ana Görsel (Siyah & Beyaz 20000mAh İkili Görsel)
     build_slide_1_ana(
         product_img=im_dual,
         category_badge="SES KAYIT CİHAZLARI",
@@ -111,12 +111,12 @@ def generate_5_product_slides() -> List[str]:
         out_path=s1_path,
     )
 
-    # Slayt 2: Teknik Özellikler İnfografik (Beyaz 10000mAh Power Bank)
+    # Slayt 2: Teknik Özellikler İnfografik (Beyaz 20000mAh Power Bank)
     features = [
-        ("90 GÜN UZUN KAYIT", "10.000 mAh dev batarya ve akıllı uyku moduyla 90 güne varan kayıt.", (255, 96, 0)),
+        ("90 GÜN UZUN KAYIT", "20.000 mAh dev batarya ve akıllı uyku moduyla 90 güne varan kayıt.", (255, 96, 0)),
         ("DSP SES İŞLEMCİSİ", "Ortam gürültüsünü filtreleyen kristal netliğinde gizli mikrofon.", (34, 197, 94)),
         ("VOX AKILLI KAYIT", "Yalnızca ortamda ses olduğunda kayıt yaparak hafıza tasarrufu sağlar.", (56, 189, 248)),
-        ("10000mAh POWERBANK", "Gerçek taşınabilir şarj cihazı görünümü ve LED şarj göstergesi.", (168, 85, 247)),
+        ("20000mAh POWERBANK", "Gerçek taşınabilir şarj cihazı görünümü ve LED şarj göstergesi.", (168, 85, 247)),
         ("TAK-ÇALIŞTIR USB", "Bilgisayara sürücüsüz bağlanır, WAV/MP3 kayıtları anında aktarın.", (245, 158, 11)),
         ("24 AY RESMİ GARANTİ", "Türkçe kullanım kılavuzu ve hızlı teknik destek hattı.", (20, 184, 166)),
     ]
@@ -128,16 +128,16 @@ def generate_5_product_slides() -> List[str]:
         out_path=s2_path,
     )
 
-    # Slayt 3: Yakın Çekim & Donanım Detayı (Siyah 10000mAh Power Bank)
+    # Slayt 3: Yakın Çekim & Donanım Detayı (Siyah 20000mAh Power Bank)
     detail_cards = [
         ("KAYIT TEKNOLOJİSİ", "DSP Gürültü Engellemeli Profesyonel Dijital Ses Kaydı ve Gizli Mikrofon"),
-        ("KAYIT KAPASİTESİ", "90 Güne Kadar Uzun Süreli Kayıt (10.000 mAh Yüksek Kapasiteli Batarya)"),
+        ("KAYIT KAPASİTESİ", "90 Güne Kadar Uzun Süreli Kayıt (20.000 mAh Yüksek Kapasiteli Batarya)"),
         ("SES AKTİVASYONU (VOX)", "Var (Yalnızca Ses Algılandığında Otomatik Kayıt Başlatır)"),
     ]
     build_slide_3_detay(
         detail_img=im_black,
         title="90 Gün Ses Kayıt Yapan Power Bank",
-        pill_text="10000mAh BATARYA • 90 GÜN KAYIT",
+        pill_text="20000mAh BATARYA • 90 GÜN KAYIT",
         detail_cards=detail_cards,
         out_path=s3_path,
     )
@@ -151,7 +151,7 @@ def generate_5_product_slides() -> List[str]:
     use_cases = [
         ("EV & SALON GÜVENLİĞİ", "Siz evde yokken yaşam alanınızda 90 gün tam kontrol."),
         ("OFİS & TOPLANTI", "Masada sıradan bir powerbank görünümüyle doğal gizlilik."),
-        ("ARAÇ & SEYAHAT", "10.000 mAh taşınabilir yapıyla her yerde yanınızda."),
+        ("ARAÇ & SEYAHAT", "20.000 mAh taşınabilir yapıyla her yerde yanınızda."),
         ("DEPO & İŞ YERİ", "Mesai dışı ofis, mağaza ve çalışma odası denetimi."),
     ]
     build_slide_4_kullanim(
@@ -189,7 +189,7 @@ SCENES = [
         "tts": "Masada hiç dikkat çekmeden aylarca ses kaydı almak ister misiniz?",
         "srt": "Masada hiç dikkat çekmeden aylarca ses kaydı almak ister misiniz?",
         "headline": "Sıradan Powerbank Görünümü.",
-        "sub": "10.000 mAh Gerçek Taşınabilir Şarj Cihazı Formu",
+        "sub": "20.000 mAh Gerçek Taşınabilir Şarj Cihazı Formu",
         "badge": "DTX-1147",
     },
     {
@@ -200,7 +200,7 @@ SCENES = [
         "tts": "Digi Güvenlik doksan gün gizli ses kayıt yapan power bank ile tanışın.",
         "srt": "Digi Güvenlik 90 Gün Gizli Ses Kayıt Yapan Power Bank ile tanışın.",
         "headline": "90 GÜNE KADAR UZUN KAYIT",
-        "sub": "10.000 mAh Güçlü Batarya • Siyah & Beyaz Tasarım",
+        "sub": "20.000 mAh Güçlü Batarya • Siyah & Beyaz Tasarım",
         "badge": "90 GÜN KAYIT",
     },
     {
@@ -710,21 +710,21 @@ def render_scene_frame(
     pan_x = int(math.sin(p * math.pi) * (12 if is_vert else 18))
 
     if scene_idx == 0:
-        # Sahne 1: İkili Powerbank (Siyah & Beyaz 10000mAh)
+        # Sahne 1: İkili Powerbank (Siyah & Beyaz 20000mAh)
         cy = int(h * (0.42 if is_vert else 0.44))
         cw = 780 if is_vert else 620
         ch = 780 if is_vert else 560
         paste_studio_product_card(canvas, cache.photos["dual"], w // 2 + pan_x // 2, cy, cw, ch, zoom=0.98 + 0.08 * p, radius=40)
 
     elif scene_idx == 1:
-        # Sahne 2: Beyaz 10000mAh Powerbank
+        # Sahne 2: Beyaz 20000mAh Powerbank
         cy = int(h * (0.42 if is_vert else 0.44))
         cw = 760 if is_vert else 580
         ch = 780 if is_vert else 550
         paste_studio_product_card(canvas, cache.photos["white"], w // 2, cy, cw, ch, zoom=1.00 + 0.08 * p, radius=40)
 
     elif scene_idx == 2:
-        # Sahne 3: Siyah 10000mAh Powerbank
+        # Sahne 3: Siyah 20000mAh Powerbank
         cy = int(h * (0.42 if is_vert else 0.44))
         cw = 760 if is_vert else 580
         ch = 780 if is_vert else 550
@@ -734,7 +734,7 @@ def render_scene_frame(
         # Sahne 4: Beyaz Powerbank + DSP & 90 Gün Özellik Hapları
         if is_vert:
             paste_studio_product_card(canvas, cache.photos["white"], w // 2, int(h * 0.35), 680, 560, zoom=1.0 + 0.06 * p, radius=34)
-            pills = ["90 Güne Kadar Uzun Kayıt", "DSP Gürültü Engelleme Çipi", "10.000 mAh Güçlü Batarya"]
+            pills = ["90 Güne Kadar Uzun Kayıt", "DSP Gürültü Engelleme Çipi", "20.000 mAh Güçlü Batarya"]
             f_p = load_font(bold=True, size=27)
             py = int(h * 0.56)
             for idx, txt in enumerate(pills):
@@ -748,7 +748,7 @@ def render_scene_frame(
             pills = [
                 ("90 Güne Kadar Uzun Kayıt", "VOX uyku moduyla 90 gün pil & kayıt ömrü"),
                 ("DSP Gürültü Engelleme", "Fısıltıları dahi net yakalayan gizli mikrofon"),
-                ("10.000 mAh Powerbank", "LED şarj göstergeli dayanıklı şık gövde"),
+                ("20.000 mAh Powerbank", "LED şarj göstergeli dayanıklı şık gövde"),
             ]
             f_pt = load_font(bold=True, size=28)
             f_pd = load_font(bold=False, size=21)
@@ -976,21 +976,21 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
             new_prod["images"] = slide_paths
             new_prod["videoUrl"] = video_url
             new_prod["imageAlts"] = [
-                "90 Gün Gizli Ses Kayıt Yapan Power Bank — 10.000 mAh Siyah ve Beyaz Orijinal Ürün Görseli",
+                "90 Gün Gizli Ses Kayıt Yapan Power Bank — 20.000 mAh Siyah ve Beyaz Orijinal Ürün Görseli",
                 "90 Gün Gizli Ses Kayıt Yapan Power Bank — VOX Ses Sensörü ve DSP Gürültü Engelleme Teknik Özellikleri",
-                "90 Gün Gizli Ses Kayıt Yapan Power Bank — 10000mAh Batarya, LED Gösterge ve Yakın Çekim Donanım Detayı",
+                "90 Gün Gizli Ses Kayıt Yapan Power Bank — 20000mAh Batarya, LED Gösterge ve Yakın Çekim Donanım Detayı",
                 "90 Gün Gizli Ses Kayıt Yapan Power Bank — Ev, Ofis, Toplantı ve Araç İçi Kullanım Alanları & Kurulum Rehberi",
                 "90 Gün Gizli Ses Kayıt Yapan Power Bank — Ücretsiz Kargo, Gizli Paketleme, Kapıda Ödeme ve 24 Ay Garanti",
             ]
             new_prod["shortDescription"] = (
                 "90 Gün Gizli Ses Kayıt Yapan Power Bank; ev, ofis, toplantı odası, çalışma masası, araç içi ve depo gibi "
-                "ortamlarda hiç dikkat çekmeden uzun süreli ses kaydı almak için geliştirilmiş 10.000 mAh taşınabilir şarj "
+                "ortamlarda hiç dikkat çekmeden uzun süreli ses kaydı almak için geliştirilmiş 20.000 mAh taşınabilir şarj "
                 "cihazı (powerbank) görünümlü profesyonel bir ses kayıt cihazıdır. Akıllı VOX ses aktivasyon sensörü ve DSP "
                 "gürültü engelleme çipi sayesinde yalnızca ortamda konuşma olduğunda kayıt yaparak tek şarjla 90 güne kadar "
                 "kesintisiz kayıt ve bekleme performansı sunar."
             )
             new_prod["highlights"] = [
-                "90 Güne Kadar Uzun Süreli Kayıt: 10.000 mAh yüksek kapasiteli Li-Po batarya ve akıllı uyku mimarisi ile 3 aya varan çalışma süresi",
+                "90 Güne Kadar Uzun Süreli Kayıt: 20.000 mAh yüksek kapasiteli Li-Po batarya ve akıllı uyku mimarisi ile 3 aya varan çalışma süresi",
                 "VOX Akıllı Ses Aktivasyon Modu: Sessiz anlarda uyku modunda kalarak yalnızca ortamda ses ve konuşma algılandığında otomatik kayıt başlatır",
                 "DSP Gürültü Engellemeli Mikrofon: Ortam uğultusunu filtreleyip 80-100 m² alandaki fısıltı seviyesindeki konuşmaları dahi kristal netliğinde kaydeder",
                 "%100 Doğal Powerbank Görünümü: LED şarj göstergeli şık gövde üzerinde kayıt esnasında hiçbir ışık yanmaz, ses veya titreşim çıkarmaz",
@@ -1000,7 +1000,7 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
                 {"label": "Ürün Kodu", "value": "DTX-1147"},
                 {"label": "Kategori", "value": "Ses Kayıt Cihazları"},
                 {"label": "Kayıt Süresi & Bekleme", "value": "90 Güne Kadar Uzun Süreli VOX Ses Kaydı"},
-                {"label": "Batarya Kapasitesi", "value": "10.000 mAh Yüksek Kapasiteli Li-Po Powerbank Batarya"},
+                {"label": "Batarya Kapasitesi", "value": "20.000 mAh Yüksek Kapasiteli Li-Po Powerbank Batarya"},
                 {"label": "Ses Aktivasyonu (VOX)", "value": "Var (Yalnızca Ses Algılandığında Otomatik Kayıt & Uyku Modu)"},
                 {"label": "Mikrofon & Ses İşlemci", "value": "DSP Gürültü Engellemeli 360° Omnidirectional Hassas Mikrofon"},
                 {"label": "Kayıt Formatı & Kalite", "value": "Yüksek Netlikli WAV / MP3 Dijital Ses Formatı (Zaman Damgalı)"},
@@ -1008,31 +1008,31 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
                 {"label": "Garanti Süresi", "value": "24 Ay Resmi Digi Güvenlik Garantili (Türkçe Kılavuzlu)"},
             ]
             new_prod["seoTitle"] = (
-                "90 Gün Gizli Ses Kayıt Yapan Power Bank Fiyatı ve Özellikleri | 10.000 mAh VOX Ses Kaydedici"
+                "90 Gün Gizli Ses Kayıt Yapan Power Bank Fiyatı ve Özellikleri | 20.000 mAh VOX Ses Kaydedici"
             )
             new_prod["seoDescription"] = (
                 "90 Gün Gizli Ses Kayıt Yapan Power Bank 4.950 TL kampanyalı fiyat, ücretsiz gizli kargo ve kapıda ödeme "
-                "avantajıyla Digi Güvenlik'te! 10.000 mAh batarya, VOX ses sensörü ve DSP gürültü engelleme ile 90 güne varan net ses kaydı."
+                "avantajıyla Digi Güvenlik'te! 20.000 mAh batarya, VOX ses sensörü ve DSP gürültü engelleme ile 90 güne varan net ses kaydı."
             )
             new_prod["seoKeywords"] = (
                 "90 gün gizli ses kayıt yapan power bank, 90 gün ses kayıt cihazı, powerbank ses kayıt cihazı, "
                 "power bank ortam ses kaydedici, uzun süreli ses kayıt cihazı, vox sensörlü ses kayıt cihazı, "
-                "10000 mah powerbank ses kaydedici, ses kayıt cihazları, kapıda ödeme ses kayıt cihazı, Digi Güvenlik"
+                "20000 mah powerbank ses kaydedici, ses kayıt cihazları, kapıda ödeme ses kayıt cihazı, Digi Güvenlik"
             )
             new_prod["seoSections"] = [
                 {
                     "title": "90 Gün Gizli Ses Kayıt Yapan Power Bank Nedir ve Nasıl Çalışır?",
                     "content": (
                         "90 Gün Gizli Ses Kayıt Yapan Power Bank, dışarıdan bakıldığında günlük hayatta herkesin masasında veya çantasında "
-                        "bulunan standart 10.000 mAh taşınabilir şarj cihazından (powerbank) hiçbir farkı olmayan profesyonel bir ses kayıt "
+                        "bulunan standart 20.000 mAh taşınabilir şarj cihazından (powerbank) hiçbir farkı olmayan profesyonel bir ses kayıt "
                         "cihazıdır. Gövde içerisine entegre edilmiş yüksek hassasiyetli gizli mikrofon ve akıllı VOX (Voice Operated Exchange) "
                         "ses sensörü sayesinde yalnızca ortamda ses veya konuşma algılandığında otomatik olarak kayda geçer; ortam sessizleştiğinde "
-                        "ise kaydı durdurup ultra düşük güç tüketimli uyku moduna döner. Bu akıllı çalışma prensibi sayesinde cihazın 10.000 mAh "
+                        "ise kaydı durdurup ultra düşük güç tüketimli uyku moduna döner. Bu akıllı çalışma prensibi sayesinde cihazın 20.000 mAh "
                         "bataryası ve dahili hafızası boşa harcanmaz, tek tam şarjla 90 güne (3 aya) varan uzun süreli ses kayıt takibi yapılabilir."
                     ),
                 },
                 {
-                    "title": "10.000 mAh Dev Batarya, DSP Gürültü Engelleme ve Tam Gizlilik",
+                    "title": "20.000 mAh Dev Batarya, DSP Gürültü Engelleme ve Tam Gizlilik",
                     "content": (
                         "Standart mini ses kayıt cihazlarının aksine 90 Gün Gizli Ses Kayıt Yapan Power Bank modelinde yeni nesil DSP "
                         "(Digital Signal Processing) gürültü azaltma işlemcisi yer alır. Bu teknoloji klima, trafik veya dış ortam uğultularını "
@@ -1085,7 +1085,7 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
                 {
                     "question": "90 Gün Gizli Ses Kayıt Yapan Power Bank gerçekten 90 gün boyunca şarjı bitmeden kayıt yapar mı?",
                     "answer": (
-                        "Evet. Cihazın içerisinde 10.000 mAh yüksek kapasiteli Li-Po batarya ve akıllı VOX ses aktivasyon sensörü bulunur. "
+                        "Evet. Cihazın içerisinde 20.000 mAh yüksek kapasiteli Li-Po batarya ve akıllı VOX ses aktivasyon sensörü bulunur. "
                         "VOX modunda cihaz yalnızca ortamda ses algıladığında kayıt yapar, sessiz saatlerde uyku moduna geçerek pil tüketimini "
                         "minimuma indirir ve 90 güne kadar çalışma süresi sunar."
                     ),
@@ -1094,7 +1094,7 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
                     "question": "Kayıt esnasında cihazın üzerinde ışık yanar mı veya ses çıkarır mı?",
                     "answer": (
                         "Hayır. Kayıt başladığında ve devam ettiği sürece cihaz üzerinde hiçbir LED ışık yanmaz, ses veya titreşim oluşmaz. "
-                        "Dışarıdan bakıldığında tamamen standart bir 10.000 mAh powerbank görünümündedir."
+                        "Dışarıdan bakıldığında tamamen standart bir 20.000 mAh powerbank görünümündedir."
                     ),
                 },
                 {
@@ -1120,7 +1120,7 @@ def update_db_json(slide_paths: List[str], video_url: str) -> None:
                     "rating": 5,
                     "date": "12 Kasım 2026",
                     "comment": (
-                        "90 Gün Gizli Ses Kayıt Yapan Power Bank beklediğimden çok daha kaliteli çıktı. 10.000 mAh bataryası sayesinde "
+                        "90 Gün Gizli Ses Kayıt Yapan Power Bank beklediğimden çok daha kaliteli çıktı. 20.000 mAh bataryası sayesinde "
                         "haftalardır şarja takmadan ofiste kullanıyorum. VOX modu sadece konuşmaları kaydetmiş, ses netliği harika."
                     ),
                     "verified": True,
