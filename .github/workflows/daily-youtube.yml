@@ -1,0 +1,59 @@
+name: Günlük Otomatik YouTube Shorts Video Üretimi ve Yükleme
+
+on:
+  schedule:
+    # Her gün 11:00 UTC = 14:00 Türkiye Saati (UTC+3)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Üretilip yüklenecek günlük video sayısı"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-upload-youtube:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: FFmpeg ve Türkçe yazı tiplerini kur
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: youtube_automation/requirements.txt
+
+      - name: Bağımlılıkları yükle
+        run: pip install -r youtube_automation/requirements.txt
+
+      - name: Günlük YouTube Shorts videosu üret ve kanala yükle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CHANNEL_ID: "UC1gllxZhl-nhveP3txDMHJg"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: "public"
+        run: |
+          COUNT="${{ github.event.inputs.count || '1' }}"
+          python youtube_automation/run_daily.py --count "$COUNT"
+
+      - name: Yüklenen video kaydını (youtube.db ve data/db.json) main dalına işle
+        run: |
+          git config user.name "Digi Guvenlik YouTube Bot"
+          git config user.email "digiguvenlik@gmail.com"
+          git add -A youtube_automation/youtube.db data/db.json public/uploads/products/
+          if git diff --cached --quiet; then
+            echo "Yeni YouTube video kaydı yok."
+          else
+            git commit -m "chore(youtube): daily automated Shorts upload + site YouTube embed"
+            git push origin main
+          fi
