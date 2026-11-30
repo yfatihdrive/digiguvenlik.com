@@ -1,0 +1,541 @@
+{
+  "slug": "dinleme-cihazlari",
+  "primaryKeyword": "ortam ses dinleme cihazı",
+  "secondaryKeywords": [
+    "gsm ses dinleme cihazı",
+    "uzaktan ortam dinleme",
+    "canlı ses dinleme cihazları",
+    "akustik dinleme modülleri",
+    "gsm sim kartlı dinleme",
+    "kablosuz ortam dinleme"
+  ],
+  "seoTitle": "Ortam Ses Dinleme Cihazı Modelleri",
+  "metaDescription": "Ortam ses dinleme cihazı modelleri ile ev, ofis ve araç güvenliğinizi sağlayın. GSM tabanlı, yüksek hassasiyetli mikrofonlu cihazları inceleyin.",
+  "h1": "Ortam Ses Dinleme Cihazı Modelleri ve Teknik Çözümler",
+  "ogImage": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-genel-gorunum.webp",
+  "ogImageAlt": "Profesyonel ortam ses dinleme cihazı ve akustik güvenlik sistemleri",
+  "updatedAt": "2026-11-29",
+  "introParagraphs": [
+    {
+      "segments": [
+        {
+          "text": "bireysel güvenlik, iş yeri denetimi ve mülk koruması",
+          "href": "/kategori/ses-kayit-cihazlari"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "akustik güvenlik ürünleri",
+          "href": "/blog/uzaktan-ses-dinleme-cihazi-bocek-fiyatlari"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "yasal mevzuatlara tam uyumlu",
+          "href": "/kurumsal/kvkk-veri-koruma"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "diğer güvenlik kategorilerimizi",
+          "href": "/kategori/takip-cihazlari"
+        }
+      ]
+    }
+  ],
+  "heroImage": {
+    "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-genel-gorunum.webp",
+    "alt": "Profesyonel ortam ses dinleme cihazı ve akustik güvenlik sistemleri",
+    "caption": "Modern mülk güvenliği ve uzaktan akustik denetim teknolojileri",
+    "width": 1200,
+    "height": 675
+  },
+  "sections": [
+    {
+      "id": "nedir-nasil-calisir",
+      "heading": "Dinleme Cihazları Nedir, Nasıl Çalışır?",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "akustik güvenlik ürünleri",
+              "href": "/kategori/ses-kayit-cihazlari"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "yasal mevzuatlara tam uyumlu",
+              "href": "/kurumsal/kvkk-veri-koruma"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "mesafeli satış koşulları",
+              "href": "/kurumsal/mesafeli-satis"
+            }
+          ]
+        },
+        {
+          "text": "Dinleme cihazlarının teknik altyapısı incelendiğinde, ses yakalama kalitesinin doğrudan kullanılan mikrofon bileşenlerinin hassasiyetine ve frekans tepki aralığına bağlı olduğu görülmektedir. Modern ortam dinleme cihazları, insan sesinin yoğunlaştığı frekans bandını optimize eden dijital sinyal işleme (DSP) algoritmaları barındırabilmektedir. Bu donanımsal ve yazılımsal kombinasyon, arka plandaki gürültülerin filtrelenmesini ve ses netliğinin artırılmasını hedefler."
+        },
+        {
+          "text": "Enerji yönetimi ve batarya ömrü, bu cihazların tasarımında mühendislik açısından en kritik zorluklardan birini oluşturur. Sürekli aktif veri aktarımı yüksek güç tüketimine yol açtığı için, üreticiler genellikle ses aktivasyon sistemleri (VOX) veya derin uyku modları gibi enerji tasarrufu sağlayan teknolojiler entegre ederler. Bu sayede cihaz, yalnızca ses algıladığında devreye girerek bekleme süresini maksimize etmeyi amaçlar."
+        },
+        {
+          "text": "Ortam ses dinleme cihazı sistemlerinin teknik altyapısı incelendiğinde, akustik sinyallerin yakalanması ve iletilmesi sürecinde kullanılan donanım bileşenlerinin önemi açıkça görülmektedir. Modern cihazlarda yer alan yüksek hassasiyetli mikrofon kapsülleri, en düşük desibeldeki ses dalgalarını bile algılayabilecek kapasiteye sahip olmakla birlikte, çevresel gürültü filtreleme algoritmaları ile desteklenmektedir. Sinyal kararlılığını artırmak amacıyla kullanılan modülasyon teknikleri, RF parazitlerinin yoğun olduğu kentsel alanlarda bile veri kaybını minimumda tutmayı hedefler. Ses verisinin analogdan dijitale dönüştürülmesi esnasında uygulanan sıkıştırma algoritmaları, bant genişliği verimliliğini artırırken ses netliğinden ödün verilmemesini sağlar. Bu tür teknik çözümler, özellikle endüstriyel akustik analizler, yaban hayatı gözlemi ve resmi güvenlik denetimleri gibi kontrollü ortamlarda cihazların güvenilirliğini artıran temel unsurlar arasında yer almaktadır."
+        },
+        {
+          "text": "Batarya yönetimi ve enerji verimliliği, ortam ses dinleme cihazı teknolojilerinin operasyonel ömrünü doğrudan belirleyen kritik bir mühendislik alanıdır. Uzun süreli veri toplama süreçlerinde, lityum-iyon veya polimer bataryaların deşarj eğrilerinin optimize edilmesi ve cihazların uyku modunda harcadığı enerjinin minimuma indirilmesi gerekmektedir. Akıllı güç yönetim entegreleri, yalnızca ses aktivitesi algılandığında (VOX) sistemi aktif hale getirerek gereksiz enerji tüketiminin önüne geçer. Bunun yanı sıra, ultra düşük güçlü mikrodenetleyiciler ve enerji tasarruflu kablosuz iletim protokolleri, şarjlar arası çalışma süresini önemli ölçüde uzatmaktadır. Güneş enerjisi panelleri veya harici enerji kaynaklarıyla entegre edilebilen modüler sistemler ise, özellikle uzak veya erişilmesi zor alanlarda kesintisiz teknik operasyon yürütülmesine olanak tanıyan alternatif çözümler sunmaktadır."
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-nedir-nasil-calisir.webp",
+        "alt": "ortam ses dinleme cihazı dinleme cihazları nedir, nasıl çalışır? görseli",
+        "caption": "Dinleme Cihazları Nedir, Nasıl Çalışır?",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "secerken-dikkat-edilmesi-gerekenler",
+      "heading": "Ortam Ses Dinleme Cihazı Seçerken Dikkat Edilmesi Gerekenler",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "indirimli ürünler",
+              "href": "/kategori/indirimli-urunler"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "blog yazılarımızı",
+              "href": "/blog"
+            }
+          ]
+        }
+      ],
+      "bullets": [
+        "Kullanılacak alanın metrekaresine uygun akustik menzil seçimi yapılmalıdır.",
+        "GSM operatörlerinin (Turkcell, Vodafone, Türk Telekom) çekim gücü kontrol edilmelidir.",
+        "Batarya kapasitesi ve bekleme süresi beklentileri karşılamalıdır.",
+        "Mikrofonun gürültü filtreleme (DSP / MEMS) özelliklerine dikkat edilmelidir.",
+        "Cihazın fiziksel boyutu ve gizlenebilirliği kullanım yerine göre seçilmelidir.",
+        "Ses algılama (VOX) ve otomatik arama fonksiyonlarının varlığı incelenmelidir.",
+        "Ürünün yasal kullanım koşullarına ve KVKK standartlarına uygunluğu bilinmelidir."
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-secim-kontrol-listesi.webp",
+        "alt": "Ortam ses dinleme cihazı seçim kontrol listesi ve teknik analiz",
+        "caption": "Doğru ürün seçimi için dikkat edilmesi gereken temel teknik kriterler",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "tur-ve-teknoloji-karsilastirmasi",
+      "heading": "Modeller ve Teknolojiler Arasındaki Farklar",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "ses kayıt cihazları kategorisi",
+              "href": "/kategori/ses-kayit-cihazlari"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "takip cihazları",
+              "href": "/kategori/takip-cihazlari"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-karsilastirma-infografik.webp",
+        "alt": "ortam ses dinleme cihazı türleri karşılaştırma tablosu",
+        "caption": "Kategorideki farklı modellerin teknik karşılaştırması.",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "one-cikan-modeller",
+      "heading": "Öne Çıkan Modeller",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "güncel fiyatlar için ürün sayfasına bakın",
+              "href": "/urun/uzaktan-ses-dinleme-cihazi"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "indirimli ürün seçenekleri",
+              "href": "/kategori/indirimli-urunler"
+            }
+          ]
+        }
+      ],
+      "productPicks": [
+        {
+          "slug": "uzaktan-ses-dinleme-cihazi",
+          "title": "Uzaktan Ses Dinleme Cihazı",
+          "summary": "GSM SIM kart altyapısı ve yüksek hassasiyetli MEMS mikrofon dizilimi sayesinde mesafe sınırı olmaksızın telefonunuzdan canlı ortam ses dinleme yapmanızı sağlar.",
+          "highlights": [
+            "DTX-1001 Ürün Kodu",
+            "GSM SIM Kart Tabanlı Uzaktan Canlı Ses İletimi",
+            "Yüksek Hassasiyetli Gürültü Filtreli 3D MEMS Mikrofon",
+            "Ses Algılama (VOX) ve Otomatik Arama Desteği"
+          ]
+        },
+        {
+          "slug": "arac-ici-online-dinleme-cihazi",
+          "title": "Araç İçi Online Dinleme Cihazı",
+          "summary": "Binek ve ticari araçlarda güvenli kullanım için geliştirilmiş, mesafe sınırı olmayan GSM tabanlı canlı ortam ses dinleme çözümü.",
+          "highlights": [
+            "DTX-1003 Ürün Kodu",
+            "Tüm GSM Operatörleriyle Tam Uyumluluk",
+            "80 m² - 110 m² Kapalı Alan Akustik Menzil",
+            "Yüksek Kapasiteli Li-Po Şarjlı Batarya"
+          ]
+        },
+        {
+          "slug": "powerbank-ortam-dinleme-cihazi",
+          "title": "Powerbank Ortam Dinleme Cihazı",
+          "summary": "Seyahatlerde, toplantı masalarında ve ofis ortamında uzun ömürlü batarya kapasitesiyle kesintisiz canlı dinleme imkânı sunar.",
+          "highlights": [
+            "DTX-1006 Ürün Kodu",
+            "10.000 mAh Ultra Uzun Ömürlü Powerbank Batarya",
+            "Yüksek Hassasiyetli 3D MEMS Mikrofon",
+            "Ses Algılama (VOX) ve SMS Komut Desteği"
+          ]
+        },
+        {
+          "slug": "gizli-takip-cihazi",
+          "title": "Gizli Takip Cihazı",
+          "summary": "Ultra mini boyutlarda geliştirilmiş GSM ortam dinleme ve SMS GPS konum takip modülü.",
+          "highlights": [
+            "DTX-1301 Ürün Kodu",
+            "2 x 1 x 1 cm Ultra Mini Tasarım",
+            "Çift Yüksek Hassasiyetli Mikrofon (50–70 m²)",
+            "SMS Koordinat İletimi ve Kırmızı SOS Acil Tuşu"
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-one-cikan-modeller.webp",
+        "alt": "ortam ses dinleme cihazı öne çıkan modeller görseli",
+        "caption": "Öne Çıkan Modeller",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "kimler-icin-uygun",
+      "heading": "Kimler İçin Uygun? Kullanım Senaryoları",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "kurumsal güvenlik çözümleri",
+              "href": "/kurumsal/kvkk-veri-koruma"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "mesafeli satış koşulları",
+              "href": "/kurumsal/mesafeli-satis"
+            }
+          ]
+        }
+      ],
+      "bullets": [
+        "Ev sahibi veya kiracılar tarafından kendi konutlarının uzaktan akustik güvenliği için.",
+        "İş yeri sahipleri tarafından depo, arşiv veya ofis ortamlarının mesai dışı denetimi için.",
+        "Filo yöneticileri tarafından ticari araç içi ses güvenliği ve takibi için.",
+        "Ebeveynler tarafından çocuklarının bulunduğu odaların sesli takibi için.",
+        "Hassas bölgelerde yetkisiz dinleme veya sinyal tehditlerine karşı tarama yapmak isteyenler için."
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-kimler-icin-uygun.webp",
+        "alt": "ortam ses dinleme cihazı kimler i̇çin uygun? kullanım senaryoları görseli",
+        "caption": "Kimler İçin Uygun? Kullanım Senaryoları",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "kurulum-ve-ipucu",
+      "heading": "Kurulum ve Kullanım İpuçları",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "ses kayıt cihazları",
+              "href": "/kategori/ses-kayit-cihazlari"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "teknik blog yazıları",
+              "href": "/blog"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "indirimli ürün fırsatları",
+              "href": "/kategori/indirimli-urunler"
+            }
+          ]
+        },
+        {
+          "text": "Veri iletim protokolleri açısından dinleme cihazları, analog sinyallerden tamamen dijital altyapılara evrilmiştir. GSM tabanlı modüller, Wi-Fi ağları veya radyo frekansı (RF) üzerinden çalışan sistemler, iletilen ses verisinin menzilini ve güvenliğini doğrudan etkiler. Özellikle şifreleme katmanlarının bulunup bulunmaması, veri iletiminin gizliliği açısından teknik incelemelerde dikkate alınan temel parametreler arasındadır."
+        },
+        {
+          "text": "Fiziksel entegrasyon ve maskeleme teknikleri, cihazların yerleştirildiği ortamlarda fark edilmemesini sağlamak üzere geliştirilmiştir. Günlük kullanımda yer alan sıradan objelerin içine entegre edilebilen bu sistemler, ısı yönetimi ve anten konumlandırması gibi fiziksel kısıtlamalar göz önüne alınarak tasarlanır. Donanımın minyatürleştirilmesi, devre kartı yerleşimi ve güç kaynaklarının boyutlandırılması süreçlerinde yüksek hassasiyet gerektiren mühendislik çalışmaları yürütülür."
+        },
+        {
+          "text": "RF ve akustik sinyal kararlılığı, ortam ses dinleme cihazı tasarımlarında performansın sürekliliğini sağlayan en hayati parametrelerden biridir. Geniş bant spektrumunda çalışan bu cihazlar, çevredeki Wi-Fi ağları, baz istasyonları ve diğer elektromanyetik kaynaklardan kaynaklanan sinyal çakışmalarına karşı dirençli olmak zorundadır. Otomatik frekans atlama (frequency hopping) ve hata düzeltme kodları (FEC), iletilen ses paketlerinin kaybolmasını veya bozulmasını engellemek için kullanılan standart protokoller arasındadır. Ayrıca, cihazın iç yerleşimi ve anten tasarımı, elektromanyetik uyumluluk (EMC) standartlarına uygun olarak optimize edilmelidir. Bu mühendislik yaklaşımları sayesinde, sinyal sönümlenmesinin yüksek olduğu betonarme binalar veya yeraltı tesisleri gibi zorlu akustik ve RF koşullarında dahi kararlı veri akışı sürdürülebilir kılınmaktadır."
+        },
+        {
+          "text": "Yasal mülkiyet sınırları ve hukuki uyumluluk, her türlü ortam ses dinleme cihazı kullanımında kesinlikle göz önünde bulundurulması gereken evrensel bir zorunluluktur. Ulusal ve uluslararası mevzuatlar, kişilerin haberleşme gizliliğini ve özel hayatın dokunulmazlığını anayasal güvence altına almıştır; dolayısıyla bu tür donanımların mülkiyeti ve işletimi sıkı yasal çerçevelere tabidir. İzinsiz veya yetkisiz kullanım, ciddi hukuki yaptırımları, tazminat davalarını ve hapis cezalarını beraberinde getirebilir. Teknik çözümler ve profesyonel sistemler yalnızca mülk sahipliği kanıtlanabilen alanlarda, ilgili kurumların izinleri doğrultusunda ve yasal denetim mekanizmaları çerçevesinde devreye alınmalıdır. Bilinçli kullanıcılar ve teknik uzmanlar, teknolojik imkanları değerlendirirken yürürlükteki yasal yönetmeliklere tam uyum sağlamakla yükümlüdür ve etik kullanım ilkelerinden asla taviz vermemelidir."
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-kurulum-ve-ipucu.webp",
+        "alt": "ortam ses dinleme cihazı kurulum ve kullanım i̇puçları görseli",
+        "caption": "Kurulum ve Kullanım İpuçları",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    {
+      "id": "yasal-kullanim-kvkk",
+      "heading": "Yasal Kullanım ve Gizlilik (KVKK)",
+      "paragraphs": [
+        {
+          "segments": [
+            {
+              "text": "KVKK ve veri koruma ilkelerimiz",
+              "href": "/kurumsal/kvkk-veri-koruma"
+            }
+          ]
+        },
+        {
+          "segments": [
+            {
+              "text": "mesafeli satış sözleşmesi",
+              "href": "/kurumsal/mesafeli-satis"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-yasal-kullanim-kvkk.webp",
+        "alt": "ortam ses dinleme cihazı yasal kullanım ve gizlilik (kvkk) görseli",
+        "caption": "Yasal Kullanım ve Gizlilik (KVKK)",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Ortam ses dinleme cihazı nasıl çalışır?",
+      "answer": "Cihaz içine takılan GSM SIM kart altyapısı sayesinde çalışır. Kullanıcı cihazı aradığında veya cihaz ses algıladığında (VOX) otomatik olarak bağlantı kurarak canlı ses aktarımı sağlar."
+    },
+    {
+      "question": "Dinleme cihazlarında mesafe sınırı var mı?",
+      "answer": "GSM SIM kart tabanlı modellerde hücresel şebeke kapsama alanı olduğu sürece mesafe sınırı olmaksızın dünyanın her yerinden canlı dinleme yapılabilir."
+    },
+    {
+      "question": "Cihazlar ses kaydı da yapar mı?",
+      "answer": "Bu kategorideki cihazlar genellikle canlı ses iletimi odaklıdır. Uzun süreli arşivleme ve kayıt için ses kayıt cihazları kategorisindeki modeller tercih edilmelidir."
+    },
+    {
+      "question": "Batarya süreleri ortalama ne kadardır?",
+      "answer": "Modeline ve kullanım yoğunluğuna göre değişiklik gösterir. Standart Li-Po pilli modeller birkaç gün bekleme sunarken, powerbank veya özel bataryalı modeller çok daha uzun süreler aktif kalabilir."
+    },
+    {
+      "question": "Bu cihazları kullanmak yasal mı?",
+      "answer": "Yalnızca kendi mülkiyetinizdeki ev, ofis, araç ve açık rıza alınan alanlarda güvenlik amaçlı kullanım yasaldır. Üçüncü şahısların izinsiz dinlenmesi suç teşkil eder."
+    },
+    {
+      "question": "Hangi operatörlerle uyumludur?",
+      "answer": "Tüm ürünlerimiz Turkcell, Vodafone ve Türk Telekom (tüm hatlar) GSM altyapıları ile tam uyumlu olarak çalışmaktadır."
+    }
+  ],
+  "closing": {
+    "heading": "Güvenliğiniz İçin Profesyonel Akustik Çözümler",
+    "paragraphs": [
+      {
+        "segments": [
+          {
+            "text": "ses kayıt cihazları kategorisi",
+            "href": "/kategori/ses-kayit-cihazlari"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "text": "KVKK ve gizlilik politikamız",
+            "href": "/kurumsal/kvkk-veri-koruma"
+          }
+        ]
+      }
+    ],
+    "ctaPrimaryLabel": "İndirimli Ürünleri İncele",
+    "ctaPrimaryHref": "/kategori/indirimli-urunler",
+    "ctaSecondaryLabel": "Tüm Ürünleri Gör",
+    "ctaSecondaryHref": "/urunler"
+  },
+  "internalLinks": [
+    {
+      "label": "akustik güvenlik ürünleri",
+      "href": "/kategori/ses-kayit-cihazlari",
+      "type": "category"
+    },
+    {
+      "label": "yasal mevzuatlara tam uyumlu",
+      "href": "/kurumsal/kvkk-veri-koruma",
+      "type": "legal"
+    },
+    {
+      "label": "mesafeli satış koşulları",
+      "href": "/kurumsal/mesafeli-satis",
+      "type": "legal"
+    },
+    {
+      "label": "indirimli ürünler",
+      "href": "/kategori/indirimli-urunler",
+      "type": "category"
+    },
+    {
+      "label": "blog yazılarımızı",
+      "href": "/blog",
+      "type": "blog"
+    },
+    {
+      "label": "takip cihazları",
+      "href": "/kategori/takip-cihazlari",
+      "type": "category"
+    },
+    {
+      "label": "Uzaktan Ses Dinleme Cihazı",
+      "href": "/urun/uzaktan-ses-dinleme-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "Araç İçi Online Dinleme Cihazı",
+      "href": "/urun/arac-ici-online-dinleme-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "Powerbank Ortam Dinleme Cihazı",
+      "href": "/urun/powerbank-ortam-dinleme-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "Gizli Takip Cihazı",
+      "href": "/urun/gizli-takip-cihazi",
+      "type": "product"
+    }
+  ],
+  "images": [
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-genel-gorunum.webp",
+      "alt": "Profesyonel ortam ses dinleme cihazı ve akustik güvenlik sistemleri",
+      "caption": "Modern mülk güvenliği ve uzaktan akustik denetim teknolojileri",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-nedir-nasil-calisir.webp",
+      "alt": "ortam ses dinleme cihazı dinleme cihazları nedir, nasıl çalışır? görseli",
+      "caption": "Dinleme Cihazları Nedir, Nasıl Çalışır?",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-secim-kontrol-listesi.webp",
+      "alt": "Ortam ses dinleme cihazı seçim kontrol listesi ve teknik analiz",
+      "caption": "Doğru ürün seçimi için dikkat edilmesi gereken temel teknik kriterler",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-karsilastirma-infografik.webp",
+      "alt": "ortam ses dinleme cihazı türleri karşılaştırma tablosu",
+      "caption": "Kategorideki farklı modellerin teknik karşılaştırması.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-one-cikan-modeller.webp",
+      "alt": "ortam ses dinleme cihazı öne çıkan modeller görseli",
+      "caption": "Öne Çıkan Modeller",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-kimler-icin-uygun.webp",
+      "alt": "ortam ses dinleme cihazı kimler i̇çin uygun? kullanım senaryoları görseli",
+      "caption": "Kimler İçin Uygun? Kullanım Senaryoları",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-kurulum-ve-ipucu.webp",
+      "alt": "ortam ses dinleme cihazı kurulum ve kullanım i̇puçları görseli",
+      "caption": "Kurulum ve Kullanım İpuçları",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-yasal-kullanim-kvkk.webp",
+      "alt": "ortam ses dinleme cihazı yasal kullanım ve gizlilik (kvkk) görseli",
+      "caption": "Yasal Kullanım ve Gizlilik (KVKK)",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-kullanim-senaryosu-detay.webp",
+      "alt": "ortam ses dinleme cihazı günlük kullanım ve kurulum örneği",
+      "caption": "Günlük kullanımda sade ve pratik konumlandırma örneği.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "url": "/uploads/categories/dinleme-cihazlari/dinleme-cihazlari-teknik-bakim-rehberi.webp",
+      "alt": "ortam ses dinleme cihazı donanım detay ve koruma yapısı",
+      "caption": "Dayanıklı gövde yapısı ve uzun ömürlü donanım tasarımı.",
+      "width": 1200,
+      "height": 675
+    }
+  ]
+}

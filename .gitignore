@@ -47,3 +47,7 @@ Thumbs.db
 /youtube_automation/output/
 /youtube_automation/__pycache__/
 /youtube_automation/client_secret.json
+
+# Studio image generation transient cache & scripts bytecode
+/output/
+/scripts/__pycache__/

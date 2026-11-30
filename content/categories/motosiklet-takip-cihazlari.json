@@ -27,18 +27,37 @@
   "introParagraphs": [
     {
       "segments": [
-        { "text": "Motosiklet, scooter ve ATV gibi iki veya dört tekerlekli açık araçlar, otomobillere kıyasla fiziksel olarak daha kolay taşınabildiği için park halinde ek güvenlik önlemleri gerektirir. Disk kilidi ya da zincir kilit ilk savunma hattını oluştursa da müdahale anında telefonunuza bildirim gönderebilen ve aracın güncel konumunu haritada gösteren bir " },
-        { "text": "motosiklet takip cihazı", "href": "/kategori/takip-cihazlari" },
-        { "text": " kullanmak, mülkiyet güvenliğinde belirleyici bir fark yaratır." }
+        {
+          "text": "Motosiklet, scooter ve ATV gibi iki veya dört tekerlekli açık araçlar, otomobillere kıyasla fiziksel olarak daha kolay taşınabildiği için park halinde ek güvenlik önlemleri gerektirir. Disk kilidi ya da zincir kilit ilk savunma hattını oluştursa da müdahale anında telefonunuza bildirim gönderebilen ve aracın güncel konumunu haritada gösteren bir "
+        },
+        {
+          "text": "motosiklet takip cihazı",
+          "href": "/kategori/takip-cihazlari"
+        },
+        {
+          "text": " kullanmak, mülkiyet güvenliğinde belirleyici bir fark yaratır."
+        }
       ]
     },
     {
       "segments": [
-        { "text": "Günümüzde " },
-        { "text": "4G motosiklet takip cihazı", "href": "/kategori/kablolu-arac-gps-takip" },
-        { "text": " seçeneklerinden kablo kesmeden sabitlenen " },
-        { "text": "motosiklet için mıknatıslı takip cihazı", "href": "/kategori/kablosuz-miknatisli-gps-takip" },
-        { "text": " modellerine, hatta aylık SIM kart maliyeti bulunmayan akıllı konum etiketlerine kadar farklı ihtiyaçlara yönelik çözümler mevcuttur. Bu rehberde cihazların çalışma mantığını, seçim kriterlerini, öne çıkan gerçek modelleri ve yasal kullanım sınırlarını adım adım inceleyebilirsiniz; güncel fiyatlar için her zaman ilgili ürün sayfasına göz atabilirsiniz." }
+        {
+          "text": "Günümüzde "
+        },
+        {
+          "text": "4G motosiklet takip cihazı",
+          "href": "/kategori/kablolu-arac-gps-takip"
+        },
+        {
+          "text": " seçeneklerinden kablo kesmeden sabitlenen "
+        },
+        {
+          "text": "motosiklet için mıknatıslı takip cihazı",
+          "href": "/kategori/kablosuz-miknatisli-gps-takip"
+        },
+        {
+          "text": " modellerine, hatta aylık SIM kart maliyeti bulunmayan akıllı konum etiketlerine kadar farklı ihtiyaçlara yönelik çözümler mevcuttur. Bu rehberde cihazların çalışma mantığını, seçim kriterlerini, öne çıkan gerçek modelleri ve yasal kullanım sınırlarını adım adım inceleyebilirsiniz; güncel fiyatlar için her zaman ilgili ürün sayfasına göz atabilirsiniz."
+        }
       ]
     }
   ],
@@ -52,11 +71,23 @@
         },
         {
           "segments": [
-            { "text": "Konum verisinin telefonunuza ulaşması model tipine göre iki farklı yolla gerçekleşir. İlk grup olan " },
-            { "text": "kablolu motosiklet GPS", "href": "/kategori/kablolu-arac-gps-takip" },
-            { "text": " ve şarjlı mıknatıslı cihazlar, içerisine takılan veri hattı (4G LTE veya 2G GSM SIM kart) aracılığıyla verileri anlık olarak sunucuya gönderir. İkinci grup olan " },
-            { "text": "SIM kartsız motosiklet takip", "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi" },
-            { "text": " etiketleri ise Bluetooth 4.0 üzerinden Apple Find My veya Google Find Hub cihaz bulma ağlarını kullanarak çevredeki akıllı telefonlar üzerinden konum bildirir ve aylık abonelik ücreti gerektirmez." }
+            {
+              "text": "Konum verisinin telefonunuza ulaşması model tipine göre iki farklı yolla gerçekleşir. İlk grup olan "
+            },
+            {
+              "text": "kablolu motosiklet GPS",
+              "href": "/kategori/kablolu-arac-gps-takip"
+            },
+            {
+              "text": " ve şarjlı mıknatıslı cihazlar, içerisine takılan veri hattı (4G LTE veya 2G GSM SIM kart) aracılığıyla verileri anlık olarak sunucuya gönderir. İkinci grup olan "
+            },
+            {
+              "text": "SIM kartsız motosiklet takip",
+              "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi"
+            },
+            {
+              "text": " etiketleri ise Bluetooth 4.0 üzerinden Apple Find My veya Google Find Hub cihaz bulma ağlarını kullanarak çevredeki akıllı telefonlar üzerinden konum bildirir ve aylık abonelik ücreti gerektirmez."
+            }
           ]
         }
       ],
@@ -99,9 +130,16 @@
       "paragraphs": [
         {
           "segments": [
-            { "text": "Kullanıcıların büyük bölümü " },
-            { "text": "motosiklet gps takip cihazı fiyatları", "href": "/kategori/indirimli-urunler" },
-            { "text": " arasında kıyaslama yaparken aslında üç temel mimariden birini seçer: aküden beslenen kablolu cihazlar, kendi bataryasına sahip kablosuz mıknatıslı cihazlar ve Bluetooth tabanlı akıllı konum etiketleri. Her üç yapının montaj kolaylığı, bakım ihtiyacı ve sunduğu güvenlik özellikleri birbirinden farklıdır." }
+            {
+              "text": "Kullanıcıların büyük bölümü "
+            },
+            {
+              "text": "motosiklet gps takip cihazı fiyatları",
+              "href": "/kategori/indirimli-urunler"
+            },
+            {
+              "text": " arasında kıyaslama yaparken aslında üç temel mimariden birini seçer: aküden beslenen kablolu cihazlar, kendi bataryasına sahip kablosuz mıknatıslı cihazlar ve Bluetooth tabanlı akıllı konum etiketleri. Her üç yapının montaj kolaylığı, bakım ihtiyacı ve sunduğu güvenlik özellikleri birbirinden farklıdır."
+            }
           ]
         },
         {
@@ -241,11 +279,23 @@
         },
         {
           "segments": [
-            { "text": "SIM kartlı modellerde aktivasyon öncesi SIM kartı bir telefona takarak PIN kodu korumasını tamamen kaldırmanız ve internet/SMS paketinin açık olduğunu doğrulamanız gerekir. Kablosuz " },
-            { "text": "mıknatıslı GPS takip cihazı", "href": "/kategori/kablosuz-miknatisli-gps-takip" },
-            { "text": " kullanıyorsanız ilk kullanımdan önce bataryayı tam şarj edin, sanal çit yarıçapını park alanınıza göre 100–200 metre aralığında ayarlayın ve bildirim izinlerini telefonunuzda açık bırakın. Teknik kullanım detayları için " },
-            { "text": "Digi Güvenlik blog rehberlerimize", "href": "/blog" },
-            { "text": " de göz atabilirsiniz." }
+            {
+              "text": "SIM kartlı modellerde aktivasyon öncesi SIM kartı bir telefona takarak PIN kodu korumasını tamamen kaldırmanız ve internet/SMS paketinin açık olduğunu doğrulamanız gerekir. Kablosuz "
+            },
+            {
+              "text": "mıknatıslı GPS takip cihazı",
+              "href": "/kategori/kablosuz-miknatisli-gps-takip"
+            },
+            {
+              "text": " kullanıyorsanız ilk kullanımdan önce bataryayı tam şarj edin, sanal çit yarıçapını park alanınıza göre 100–200 metre aralığında ayarlayın ve bildirim izinlerini telefonunuzda açık bırakın. Teknik kullanım detayları için "
+            },
+            {
+              "text": "Digi Güvenlik blog rehberlerimize",
+              "href": "/blog"
+            },
+            {
+              "text": " de göz atabilirsiniz."
+            }
           ]
         }
       ],
@@ -279,18 +329,37 @@
       "paragraphs": [
         {
           "segments": [
-            { "text": "GPS konum verileri, Türkiye Cumhuriyeti 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Türk Ceza Kanunu kapsamında kişisel veri niteliği taşır. Digi Güvenlik üzerinden temin edilen tüm takip sistemleri yalnızca " },
-            { "text": "kendi mülkiyetinizdeki motosiklet, scooter, otomobil ve ticari varlıkların güvenliğini sağlamak", "href": "/kurumsal/kvkk-veri-koruma" },
-            { "text": " amacıyla geliştirilmiştir." }
+            {
+              "text": "GPS konum verileri, Türkiye Cumhuriyeti 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Türk Ceza Kanunu kapsamında kişisel veri niteliği taşır. Digi Güvenlik üzerinden temin edilen tüm takip sistemleri yalnızca "
+            },
+            {
+              "text": "kendi mülkiyetinizdeki motosiklet, scooter, otomobil ve ticari varlıkların güvenliğini sağlamak",
+              "href": "/kurumsal/kvkk-veri-koruma"
+            },
+            {
+              "text": " amacıyla geliştirilmiştir."
+            }
           ]
         },
         {
           "segments": [
-            { "text": "Başka kişilerin bilgisi ve açık rızası olmaksızın araçlarını veya kişileri gizlice takip etmek hukuka aykırıdır ve cezai yaptırımlara tabidir. Ticari kurye veya şirket filolarında araç takip sistemi kullanılacaksa, çalışanlara ve sürücülere KVKK aydınlatma yükümlülüğü kapsamında konum takibinin amacı, kapsamı ve veri saklama süresi hakkında önceden yazılı bilgilendirme yapılmalıdır. Detaylı bilgi için " },
-            { "text": "KVKK ve veri koruma sayfamızı", "href": "/kurumsal/kvkk-veri-koruma" },
-            { "text": " ve " },
-            { "text": "mesafeli satış sözleşmesini", "href": "/kurumsal/mesafeli-satis" },
-            { "text": " inceleyebilirsiniz." }
+            {
+              "text": "Başka kişilerin bilgisi ve açık rızası olmaksızın araçlarını veya kişileri gizlice takip etmek hukuka aykırıdır ve cezai yaptırımlara tabidir. Ticari kurye veya şirket filolarında araç takip sistemi kullanılacaksa, çalışanlara ve sürücülere KVKK aydınlatma yükümlülüğü kapsamında konum takibinin amacı, kapsamı ve veri saklama süresi hakkında önceden yazılı bilgilendirme yapılmalıdır. Detaylı bilgi için "
+            },
+            {
+              "text": "KVKK ve veri koruma sayfamızı",
+              "href": "/kurumsal/kvkk-veri-koruma"
+            },
+            {
+              "text": " ve "
+            },
+            {
+              "text": "mesafeli satış sözleşmesini",
+              "href": "/kurumsal/mesafeli-satis"
+            },
+            {
+              "text": " inceleyebilirsiniz."
+            }
           ]
         }
       ],
@@ -334,11 +403,23 @@
     "paragraphs": [
       {
         "segments": [
-          { "text": "İster 7/24 akü bağlantılı su geçirmez 4G modül, ister tesisatsız mıknatıslı ünite, ister aboneliksiz akıllı konum etiketi arayın; tüm " },
-          { "text": "motosiklet takip cihazı", "href": "/kategori/motosiklet-takip-cihazlari" },
-          { "text": " ve " },
-          { "text": "araç takip sistemlerini", "href": "/kategori/takip-cihazlari" },
-          { "text": " Digi Güvenlik güvencesiyle hemen karşılaştırabilirsiniz. Güncel fiyatlar ve kampanyalar için ürün sayfalarına göz atın." }
+          {
+            "text": "İster 7/24 akü bağlantılı su geçirmez 4G modül, ister tesisatsız mıknatıslı ünite, ister aboneliksiz akıllı konum etiketi arayın; tüm "
+          },
+          {
+            "text": "motosiklet takip cihazı",
+            "href": "/kategori/motosiklet-takip-cihazlari"
+          },
+          {
+            "text": " ve "
+          },
+          {
+            "text": "araç takip sistemlerini",
+            "href": "/kategori/takip-cihazlari"
+          },
+          {
+            "text": " Digi Güvenlik güvencesiyle hemen karşılaştırabilirsiniz. Güncel fiyatlar ve kampanyalar için ürün sayfalarına göz atın."
+          }
         ]
       }
     ],
@@ -348,20 +429,76 @@
     "ctaSecondaryHref": "/kategori/takip-cihazlari"
   },
   "internalLinks": [
-    { "label": "4G Su Geçirmez Kablolu Motosiklet GPS", "href": "/urun/4g-su-gecirmez-hirsizlik-onleyici-kablolu-motosiklet-gps-takip-cihazi", "type": "product" },
-    { "label": "9-90V IP66 Yakıt Kesmeli Motosiklet GPS", "href": "/urun/9-90v-ip66-4g-lte-uzaktan-yakit-kesmeli-ve-sos-alarmli-motosiklet-gps-takip-cihazi", "type": "product" },
-    { "label": "4G Mini Mıknatıslı 35×35 mm GPS", "href": "/urun/4g-mini-miknatisli-35x35mm-motosiklet-bisiklet-ve-arac-gps-takip-cihazi", "type": "product" },
-    { "label": "5000 mAh Mıknatıslı 4G Kablosuz GPS", "href": "/urun/5000-mah-miknatisli-4g-kablosuz-motosiklet-ve-arac-uydu-gps-takip-cihazi", "type": "product" },
-    { "label": "3 Yıl Beklemeli IP65 2700 mAh GPS", "href": "/urun/3-yil-bekleme-sureli-ip65-2700-mah-sokulme-alarmli-mini-motosiklet-gps-cihazi", "type": "product" },
-    { "label": "Kumandalı Sirenli Motor Kesmeli Alarm GPS", "href": "/urun/uzaktan-kumandali-sirenli-sos-ve-motor-kesmeli-motosiklet-alarm-gps-sistemi", "type": "product" },
-    { "label": "IP65 SIM Kartsız Akıllı Konum Etiketi", "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi", "type": "product" },
-    { "label": "Tüm Takip Cihazları Kategorisi", "href": "/kategori/takip-cihazlari", "type": "category" },
-    { "label": "Kablosuz Mıknatıslı GPS Takip", "href": "/kategori/kablosuz-miknatisli-gps-takip", "type": "category" },
-    { "label": "Kablolu Araç GPS Takip", "href": "/kategori/kablolu-arac-gps-takip", "type": "category" },
-    { "label": "İndirimli Ürünler", "href": "/kategori/indirimli-urunler", "type": "category" },
-    { "label": "Digi Güvenlik Blog", "href": "/blog", "type": "blog" },
-    { "label": "KVKK ve Veri Koruma", "href": "/kurumsal/kvkk-veri-koruma", "type": "legal" },
-    { "label": "Mesafeli Satış Sözleşmesi", "href": "/kurumsal/mesafeli-satis", "type": "legal" }
+    {
+      "label": "4G Su Geçirmez Kablolu Motosiklet GPS",
+      "href": "/urun/4g-su-gecirmez-hirsizlik-onleyici-kablolu-motosiklet-gps-takip-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "9-90V IP66 Yakıt Kesmeli Motosiklet GPS",
+      "href": "/urun/9-90v-ip66-4g-lte-uzaktan-yakit-kesmeli-ve-sos-alarmli-motosiklet-gps-takip-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "4G Mini Mıknatıslı 35×35 mm GPS",
+      "href": "/urun/4g-mini-miknatisli-35x35mm-motosiklet-bisiklet-ve-arac-gps-takip-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "5000 mAh Mıknatıslı 4G Kablosuz GPS",
+      "href": "/urun/5000-mah-miknatisli-4g-kablosuz-motosiklet-ve-arac-uydu-gps-takip-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "3 Yıl Beklemeli IP65 2700 mAh GPS",
+      "href": "/urun/3-yil-bekleme-sureli-ip65-2700-mah-sokulme-alarmli-mini-motosiklet-gps-cihazi",
+      "type": "product"
+    },
+    {
+      "label": "Kumandalı Sirenli Motor Kesmeli Alarm GPS",
+      "href": "/urun/uzaktan-kumandali-sirenli-sos-ve-motor-kesmeli-motosiklet-alarm-gps-sistemi",
+      "type": "product"
+    },
+    {
+      "label": "IP65 SIM Kartsız Akıllı Konum Etiketi",
+      "href": "/urun/ip65-su-gecirmez-manyetik-kilifli-motosiklet-ve-bisiklet-akilli-konum-etiketi",
+      "type": "product"
+    },
+    {
+      "label": "Tüm Takip Cihazları Kategorisi",
+      "href": "/kategori/takip-cihazlari",
+      "type": "category"
+    },
+    {
+      "label": "Kablosuz Mıknatıslı GPS Takip",
+      "href": "/kategori/kablosuz-miknatisli-gps-takip",
+      "type": "category"
+    },
+    {
+      "label": "Kablolu Araç GPS Takip",
+      "href": "/kategori/kablolu-arac-gps-takip",
+      "type": "category"
+    },
+    {
+      "label": "İndirimli Ürünler",
+      "href": "/kategori/indirimli-urunler",
+      "type": "category"
+    },
+    {
+      "label": "Digi Güvenlik Blog",
+      "href": "/blog",
+      "type": "blog"
+    },
+    {
+      "label": "KVKK ve Veri Koruma",
+      "href": "/kurumsal/kvkk-veri-koruma",
+      "type": "legal"
+    },
+    {
+      "label": "Mesafeli Satış Sözleşmesi",
+      "href": "/kurumsal/mesafeli-satis",
+      "type": "legal"
+    }
   ],
   "images": [
     {
