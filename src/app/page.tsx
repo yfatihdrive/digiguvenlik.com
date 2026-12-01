@@ -26,6 +26,7 @@ import {
   PawPrint,
   Bike,
   Speaker,
+  Glasses,
   Star,
 } from "lucide-react";
 import { getCategories, getProducts, getSettings, formatPrice } from "@/lib/db";
@@ -73,6 +74,7 @@ export default function HomePage() {
     if (slug.includes("kisisel-ve-personel")) return <UserCheck className="h-6 w-6" />;
     if (slug.includes("hayvan-gps")) return <PawPrint className="h-6 w-6" />;
     if (slug.includes("hoparlor")) return <Speaker className="h-6 w-6" />;
+    if (slug.includes("gozluk")) return <Glasses className="h-6 w-6" />;
     return <Shield className="h-6 w-6" />;
   };
 

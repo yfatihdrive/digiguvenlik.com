@@ -28,7 +28,36 @@ export default function ProductDetailClient({
 }: ProductDetailClientProps) {
   const { addToCart, favorites, toggleFavorite } = useShop();
   const [qty, setQty] = useState(1);
+  const [selectedVariantId, setSelectedVariantId] = useState(
+    product.variants?.[0]?.id ?? ""
+  );
   const isFav = favorites.includes(product.id);
+
+  const activeVariant =
+    product.variants?.find((v) => v.id === selectedVariantId) ??
+    product.variants?.[0];
+  const activePrice = activeVariant ? activeVariant.price : product.price;
+  const activeOldPrice = activeVariant?.oldPrice ?? product.oldPrice;
+  const activeDiscount =
+    activeOldPrice > activePrice
+      ? Math.round((1 - activePrice / activeOldPrice) * 100)
+      : product.discountPercent;
+  const activeName = activeVariant
+    ? `${product.name} — ${activeVariant.label}`
+    : product.name;
+  const activeSku = activeVariant?.skuSuffix
+    ? `${product.sku}-${activeVariant.skuSuffix}`
+    : product.sku;
+  const cartProduct: Product = activeVariant
+    ? {
+        ...product,
+        name: activeName,
+        price: activePrice,
+        oldPrice: activeOldPrice,
+        discountPercent: activeDiscount,
+        sku: activeSku,
+      }
+    : product;
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -58,14 +87,14 @@ export default function ProductDetailClient({
     new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
 
   const havalePrice = Math.round(
-    product.price * (1 - Number(settings.havaleDiscountRate || 10) / 100)
+    activePrice * (1 - Number(settings.havaleDiscountRate || 10) / 100)
   );
 
   const waMessage = encodeURIComponent(
-    `Merhaba ${settings.siteName}, "${product.name}" (${formatTL(
-      product.price
+    `Merhaba ${settings.siteName}, "${activeName}" (${formatTL(
+      activePrice
     )} TL) ürününü sipariş vermek istiyorum. Yardımcı olur musunuz?\nÜrün Kodu: ${
-      product.sku
+      activeSku
     }`
   );
 
@@ -84,15 +113,15 @@ export default function ProductDetailClient({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[16px] font-normal text-[#9B9B9B] line-through">
-                {formatTL(product.oldPrice)} TL
+                {formatTL(activeOldPrice)} TL
               </span>
               <span className="rounded bg-[#FA0000]/10 px-2 py-0.5 text-[15px] font-bold text-[#FA0000]">
-                %{product.discountPercent} İndirim
+                %{activeDiscount} İndirim
               </span>
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-[30px] leading-[38px] font-bold tracking-[-0.02em] text-[#212121] sm:text-[34px]">
-                {formatTL(product.price)}
+                {formatTL(activePrice)}
               </span>
               <span className="text-[20px] font-bold text-[#212121]">TL</span>
             </div>
@@ -120,6 +149,58 @@ export default function ProductDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Model / Kapasite Seçimi (Varyantlı Ürünler İçin) */}
+      {product.variants && product.variants.length > 0 && (
+        <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-2xs">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <span className="text-[15px] font-bold text-[#212121]">
+              Model / Batarya Seçimi:
+            </span>
+            {activeVariant && (
+              <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[13px] font-bold text-[#FF6000]">
+                {activeVariant.label}
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {product.variants.map((v) => {
+              const isSelected = activeVariant?.id === v.id;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => setSelectedVariantId(v.id)}
+                  className={`flex cursor-pointer flex-col items-start rounded-xl border-2 px-3.5 py-2.5 text-left transition ${
+                    isSelected
+                      ? "border-[#FF6000] bg-orange-50/70 shadow-xs"
+                      : "border-[#E5E5E5] bg-white hover:border-orange-300"
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="text-[14px] font-extrabold text-[#212121]">
+                      {v.label}
+                    </span>
+                    {v.badge && (
+                      <span className="rounded bg-[#FF6000] px-1.5 py-0.5 text-[11px] font-bold text-white">
+                        {v.badge}
+                      </span>
+                    )}
+                  </div>
+                  {v.subtitle && (
+                    <span className="mt-0.5 text-[12px] font-medium text-[#666666]">
+                      {v.subtitle}
+                    </span>
+                  )}
+                  <span className="mt-1 text-[15px] font-extrabold text-[#FF6000]">
+                    {formatTL(v.price)} TL
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Highlights Bullet List */}
       <ul className="space-y-1.5 rounded-2xl border border-[#E5E5E5] bg-white p-4 text-[16px] font-normal text-[#484848]">
@@ -155,7 +236,7 @@ export default function ProductDetailClient({
 
         <button
           type="button"
-          onClick={() => addToCart(product, qty)}
+          onClick={() => addToCart(cartProduct, qty)}
           className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF6000] px-5 py-3.5 text-[17px] font-bold text-white shadow-sm transition hover:bg-[#e55500]"
         >
           <ShoppingCart className="h-5 w-5" />
@@ -199,7 +280,7 @@ export default function ProductDetailClient({
             <p className="mt-1.5 text-[15px] font-bold text-[#212121]">
               2 Adet Sepete Ekle, 2. Üründe{" "}
               <span className="font-extrabold text-[#2E7D32]">
-                {formatTL(Math.round(product.price * 0.2))} TL
+                {formatTL(Math.round(activePrice * 0.2))} TL
               </span>{" "}
               Anında İndirim Kazan!
             </p>
@@ -211,7 +292,7 @@ export default function ProductDetailClient({
             type="button"
             onClick={() => {
               setQty(2);
-              addToCart(product, 2);
+              addToCart(cartProduct, 2);
             }}
             className="shrink-0 cursor-pointer rounded-xl bg-[#212121] px-4 py-2.5 text-[14px] font-extrabold text-white shadow-md transition hover:scale-105 hover:bg-[#FF6000]"
           >
@@ -276,9 +357,9 @@ export default function ProductDetailClient({
         items={[
           {
             productId: product.id,
-            name: product.name,
+            name: activeName,
             slug: product.slug,
-            price: product.price,
+            price: activePrice,
             quantity: qty,
             image: product.image,
           },

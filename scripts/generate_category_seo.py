@@ -145,6 +145,11 @@ CATEGORY_CONFIG: Dict[str, Dict[str, Any]] = {
         "siblings": ["masa-saati-gizli-kameralar", "wifi-gizli-kameralar", "aksesuar-gizli-kameralar", "gizli-kameralar"],
         "toneNote": "Bluetooth müzik hoparlörü formunda ev ve ofis iç mekân güvenliği sunan WiFi kameralı cihazlar.",
     },
+    "akilli-gozluk-gizli-kameralar": {
+        "primaryKeyword": "akıllı gözlük kamera",
+        "siblings": ["gizli-kameralar", "wifi-gizli-kameralar", "kol-saati-gizli-kameralar", "aksesuar-gizli-kameralar"],
+        "toneNote": "4K/1080P POV eller serbest video çekimi, yapay zeka çeviri, Bluetooth ses ve giyilebilir kamera teknolojisi sunan akıllı gözlük kameralar rehberi.",
+    },
 }
 
 

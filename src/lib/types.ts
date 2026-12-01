@@ -23,6 +23,16 @@ export interface ProductReview {
   verified: boolean;
 }
 
+export interface ProductVariant {
+  id: string;
+  label: string;
+  subtitle?: string;
+  badge?: string;
+  price: number;
+  oldPrice?: number;
+  skuSuffix?: string;
+}
+
 export interface Product {
   id: number;
   sku: string;
@@ -41,6 +51,7 @@ export interface Product {
   images: string[];
   imageAlts?: string[];
   videoUrl?: string;
+  variants?: ProductVariant[];
   isBestseller: boolean;
   isFeatured: boolean;
   isSuperDeal: boolean;
