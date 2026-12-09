@@ -58,10 +58,12 @@ def main():
         flow = InstalledAppFlow.from_client_config(client_config, SCOPES)
 
     creds = flow.run_local_server(
-        port=0,
+        port=8769,
         prompt="consent",
         access_type="offline",
-        open_browser=True,
+        open_browser=False,
+        authorization_prompt_message="Lutfen bu linki tarayicida acin: {url}",
+        success_message="Yetkilendirme tamamlandi! Bu sekmeyi kapatabilirsiniz.",
     )
     if not creds.refresh_token:
         raise SystemExit("Refresh token alınamadı. Lütfen Google hesabından uygulama erişimini kaldırıp tekrar deneyin.")
