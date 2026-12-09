@@ -7,6 +7,7 @@ import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog";
 import { getProducts } from "@/lib/db";
 import { SITE_CONFIG } from "@/config/site";
 import BlogProductCard from "@/components/BlogProductCard";
+import BlogYoutubePlayer from "@/components/BlogYoutubePlayer";
 
 export const dynamic = "force-dynamic";
 
@@ -122,6 +123,12 @@ export default async function BlogDetailPage({
               {post.readingMinutes} dk okuma
             </span>
           </div>
+
+          {/* Makaleyi Canlı İzle / Dinle (YouTube Embed) */}
+          <BlogYoutubePlayer
+            youtubeUrl={post.youtube16x9Url || post.youtubeVideoUrl}
+            title={post.title}
+          />
 
           {/* Öne Çıkan Görsel (Eager, Google Images Optimize) */}
           {post.featuredImage && (

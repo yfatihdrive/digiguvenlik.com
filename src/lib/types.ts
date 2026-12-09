@@ -215,4 +215,6 @@ export interface BlogPost {
   contentHtml: string;
   faqs: ProductFaq[];
   schemaJsonLd?: Record<string, unknown>;
+  youtubeVideoUrl?: string;
+  youtube16x9Url?: string;
 }

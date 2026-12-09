@@ -40,7 +40,19 @@ def _process_product(
         else None
     )
 
-    if args.existing_video and local_vid_path and local_vid_path.exists():
+    if (
+        args.reuse_local
+        and out_9x16.exists()
+        and out_16x9.exists()
+        and cover_9x16.exists()
+        and cover_16x9.exists()
+    ):
+        dur = round(video_builder._probe_audio_duration(out_9x16), 2)
+        print(
+            f"[YEREL ÜRÜN VİDEOLARI YENİDEN KULLANILDI] {slug} -> 9:16 ({out_9x16.stat().st_size // 1024} KB) & "
+            f"16:9 ({out_16x9.stat().st_size // 1024} KB) ({dur}s)"
+        )
+    elif args.existing_video and local_vid_path and local_vid_path.exists():
         out_9x16 = local_vid_path
         dur = round(video_builder._probe_audio_duration(out_9x16), 2)
         with tempfile.TemporaryDirectory() as tmp:
@@ -176,13 +188,26 @@ def _process_blog_post(
     meta_9x16 = video_builder.build_youtube_metadata(adapted, format_type="9:16")
     meta_16x9 = video_builder.build_youtube_metadata(adapted, format_type="16:9")
 
-    with tempfile.TemporaryDirectory() as tmp:
-        dur = video_builder.build_product_videos(adapted, out_9x16, out_16x9, Path(tmp))
+    if (
+        args.reuse_local
+        and out_9x16.exists()
+        and out_16x9.exists()
+        and cover_9x16.exists()
+        and cover_16x9.exists()
+    ):
+        dur = round(video_builder._probe_audio_duration(out_9x16), 2)
+        print(
+            f"[YEREL MAKALE VİDEOLARI YENİDEN KULLANILDI] {slug} -> 9:16 ({out_9x16.stat().st_size // 1024} KB) & "
+            f"16:9 ({out_16x9.stat().st_size // 1024} KB) ({dur}s)"
+        )
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            dur = video_builder.build_product_videos(adapted, out_9x16, out_16x9, Path(tmp))
 
-    print(
-        f"[MAKALE VİDEOLARI OK] {slug} -> 9:16 ({out_9x16.stat().st_size // 1024} KB) & "
-        f"16:9 ({out_16x9.stat().st_size // 1024} KB) ({dur}s)"
-    )
+        print(
+            f"[MAKALE VİDEOLARI OK] {slug} -> 9:16 ({out_9x16.stat().st_size // 1024} KB) & "
+            f"16:9 ({out_16x9.stat().st_size // 1024} KB) ({dur}s)"
+        )
     print(f"  Başlık (9:16): {meta_9x16['title']}")
     print(f"  Başlık (16:9): {meta_16x9['title']}")
     print(f"  Etiket sayısı: {len(meta_9x16['tags'])} | Site URL: {meta_9x16['url']}")
@@ -232,11 +257,12 @@ def _process_blog_post(
     youtube_uploader.set_thumbnail(up_16x9["id"], cover_16x9)
 
     raw_post["youtubeVideoUrl"] = watch_url
+    raw_post["youtube16x9Url"] = watch_16x9_url
     config.BLOG_POSTS_JSON.write_text(
         json.dumps(blog_posts, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"  [BLOG-POSTS.JSON GÜNCELLENDİ] {slug} youtubeVideoUrl -> {watch_url}")
+    print(f"  [BLOG-POSTS.JSON GÜNCELLENDİ] {slug} youtubeVideoUrl -> {watch_url} | youtube16x9Url -> {watch_16x9_url}")
 
     social_res = social_publisher.publish_all(
         adapted,
@@ -273,6 +299,7 @@ def main() -> int:
     parser.add_argument("--product-count", type=int, default=None, help="Üretilecek ürün video sayısı")
     parser.add_argument("--blog-count", type=int, default=None, help="Üretilecek blog video sayısı")
     parser.add_argument("--no-upload", action="store_true", help="YouTube'a yükleme, sadece MP4 üret")
+    parser.add_argument("--reuse-local", action="store_true", help="Mevcut yerel MP4/kapak dosyaları varsa yeniden render etmeden kullan")
     parser.add_argument("--existing-video", action="store_true", help="Varsa ürünün mevcut yerel video.mp4 dosyasını YouTube'a yükle")
     parser.add_argument("--save-to-gallery", action="store_true", help="Yerel test için üretilen videoyu galeri klasörüne kopyala")
     parser.add_argument("--update-video-id", default=None, help="Mevcut YouTube video ID'sinin SEO/GEO başlık, açıklama ve etiketlerini güncelle")
