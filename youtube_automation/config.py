@@ -122,6 +122,7 @@ def generate_json_via_openrouter(prompt: str, timeout: int = 45) -> dict | None:
     return None
 
 SITE_DB_JSON = REPO_ROOT / "data" / "db.json"
+BLOG_POSTS_JSON = REPO_ROOT / "data" / "blog-posts.json"
 PUBLIC_DIR = REPO_ROOT / "public"
 SQLITE_DB_PATH = BASE_DIR / "youtube.db"
 OUTPUT_DIR = BASE_DIR / "output"

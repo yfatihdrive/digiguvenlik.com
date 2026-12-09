@@ -63,11 +63,62 @@ def _clean_spoken_sentence(text: str) -> str:
     return clean
 
 
+def adapt_blog_post_for_video(post: Dict[str, Any]) -> Dict[str, Any]:
+    """Blog yazısını mevcut video/kapak/metadata üreticisinin beklediği yapıya uyarlar."""
+    html = post.get("contentHtml") or ""
+    h2s = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+        for h in re.findall(r"<h2[^>]*>(.*?)</h2>", html, flags=re.S | re.I)
+    ]
+    h2s = [h for h in h2s if h]
+
+    imgs = [im["url"] for im in (post.get("images") or []) if isinstance(im, dict) and im.get("url")]
+    if not imgs and isinstance(post.get("featuredImage"), dict) and post["featuredImage"].get("url"):
+        imgs = [post["featuredImage"]["url"]]
+
+    tldr = (post.get("tldrSummary") or post.get("metaDescription") or "").strip()
+    kws = [post.get("primaryKeyword", "")] + list(post.get("secondaryKeywords") or [])
+    kws = [k.strip() for k in kws if k and k.strip()]
+
+    return {
+        "is_blog": True,
+        "id": 0,
+        "slug": post["slug"],
+        "name": post["title"],
+        "category": post.get("categoryName") or "Teknik Rehber",
+        "categorySlug": post.get("categorySlug") or "blog",
+        "image": imgs[0] if imgs else "",
+        "images": imgs,
+        "shortDescription": tldr,
+        "highlights": h2s[:5] + ([tldr] if tldr else []),
+        "specs": [{"label": f"Bölüm {i + 1}", "value": h} for i, h in enumerate(h2s[:6])],
+        "faqs": post.get("faqs") or [],
+        "seoKeywords": ", ".join(kws),
+        "blog_url": f"{config.SITE_URL}/blog/{post['slug']}",
+    }
+
+
 def _build_fallback_voice_script(product: Dict[str, Any]) -> List[str]:
-    """Gemini erişilemezse sitedeki cümleleri kopyalamadan ~55-58 sn'lik fiyatsız özgün 11 cümle üretir."""
+    """Gemini/OpenRouter erişilemezse sitedeki cümleleri kopyalamadan ~55-58 sn'lik fiyatsız özgün 11 cümle üretir."""
     name = product["name"].split("—")[0].strip()
     cat = product.get("category", "Güvenlik Çözümleri").strip()
     specs = [s for s in product.get("specs", []) if s.get("label") and s.get("value")]
+
+    if product.get("is_blog"):
+        sentences = [
+            f"Digi Güvenlik teknik rehberine hoş geldiniz; bugün {name} konusunu adım adım inceliyoruz.",
+            f"{cat} kategorisinde doğru ürünü seçerken dikkat etmeniz gereken temel mühendislik kriterlerini özetliyoruz.",
+        ]
+        for s in specs[:5]:
+            sentences.append(f"Rehberimizde öne çıkan başlık: {s['value']}.")
+        while len(sentences) < 7:
+            sentences.append("Kullanım senaryosuna göre pil ömrü, bağlantı kararlılığı ve kurulum kolaylığı birlikte değerlendirilmelidir.")
+        sentences.extend([
+            "Karşılaştırma tablosu ve uzman tavsiyelerinin tamamı Digi Güvenlik blog sayfasında sizi bekliyor.",
+            "Tüm cihazlarımız yirmi dört ay resmi garanti, gizli paketleme ve ücretsiz kargo ile gönderilir.",
+            "Kapıda ödeme avantajıyla modelleri incelemek için digiguvenlik nokta company adresini ziyaret edebilirsiniz.",
+        ])
+        return [_clean_spoken_sentence(s) for s in sentences[:12]]
 
     sentences = [
         f"Digi Güvenlik incelemesine hoş geldiniz; bugün {name} modelini tüm detaylarıyla ele alıyoruz.",
@@ -100,21 +151,38 @@ def build_voice_script(product: Dict[str, Any]) -> List[str]:
 
     if config.USE_OPENROUTER or config.GEMINI_API_KEY:
         try:
-            prompt = (
-                f"Sen Digi Güvenlik markasının YouTube video metni yazarısın.\n"
-                f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
-                f"ÇOK ÖNEMLİ KURALLAR:\n"
-                f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
-                f"2. ASLA ürün fiyatı, TL tutarı, rakamla ücret veya indirim tutarı söyleme; yalnızca teknik özelliklere, kullanım kolaylığına ve güven unsurlarına odaklan.\n"
-                f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret (\"sentences\": [...]); toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
-                f"4. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
-                f"5. Son cümlede 24 ay garanti, ücretsiz gizli kargo ve kapıda ödeme imkanıyla Digi Güvenlik sitemizden sipariş verilebileceğini vurgula.\n\n"
-                f"Ürün: {name}\n"
-                f"Kategori: {cat}\n"
-                f"Teknik Veriler: {specs_txt}\n"
-                f"İlham Alınacak Noktalar (kopyalama, özgün anlat): {ref_notes}\n"
-                f"Müşteri Sorusu Başlıkları: {faq_topics}\n"
-            )
+            if product.get("is_blog"):
+                prompt = (
+                    f"Sen Digi Güvenlik markasının YouTube eğitici rehber video metni yazarısın.\n"
+                    f"Aşağıdaki blog rehberini 55 ile 59 saniye arasında akıcı Türkçe ile özetleyen, izleyiciye pratik seçim bilgisi veren ve siteye yönlendiren bir seslendirme metni yaz.\n"
+                    f"ÇOK ÖNEMLİ KURALLAR:\n"
+                    f"1. Makale özetini ASLA kelimesi kelimesine kopyalama; sadece ana başlıklardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
+                    f"2. ASLA fiyat, TL tutarı veya indirim rakamı söyleme.\n"
+                    f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret (\"sentences\": [...]); toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
+                    f"4. Doğal Türkçe konuşma dili kullan; emoji veya yabancı marka adı koyma.\n"
+                    f"5. Son cümlede rehberin tamamının Digi Güvenlik blogunda yer aldığını ve 24 ay garanti, gizli kargo ve kapıda ödeme ile sipariş verilebileceğini vurgula.\n\n"
+                    f"Rehber Başlığı: {name}\n"
+                    f"Kategori: {cat}\n"
+                    f"Ana Bölümler: {specs_txt}\n"
+                    f"Özet Fikir (kopyalama, özgün anlat): {ref_notes}\n"
+                    f"SSS Konuları: {faq_topics}\n"
+                )
+            else:
+                prompt = (
+                    f"Sen Digi Güvenlik markasının YouTube video metni yazarısın.\n"
+                    f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
+                    f"ÇOK ÖNEMLİ KURALLAR:\n"
+                    f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
+                    f"2. ASLA ürün fiyatı, TL tutarı, rakamla ücret veya indirim tutarı söyleme; yalnızca teknik özelliklere, kullanım kolaylığına ve güven unsurlarına odaklan.\n"
+                    f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret (\"sentences\": [...]); toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
+                    f"4. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
+                    f"5. Son cümlede 24 ay garanti, ücretsiz gizli kargo ve kapıda ödeme imkanıyla Digi Güvenlik sitemizden sipariş verilebileceğini vurgula.\n\n"
+                    f"Ürün: {name}\n"
+                    f"Kategori: {cat}\n"
+                    f"Teknik Veriler: {specs_txt}\n"
+                    f"İlham Alınacak Noktalar (kopyalama, özgün anlat): {ref_notes}\n"
+                    f"Müşteri Sorusu Başlıkları: {faq_topics}\n"
+                )
             if config.USE_OPENROUTER:
                 data = config.generate_json_via_openrouter(prompt) or {}
                 raw_sents = [
@@ -1007,11 +1075,12 @@ def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -
     name = product["name"].split("—")[0].strip()
     name_upper = _tr_upper(name)
     cat_name = product.get("category", "Güvenlik Çözümleri").strip()
-    url = f"{config.SITE_URL}/urun/{product['slug']}"
+    is_blog = bool(product.get("is_blog"))
+    url = product.get("blog_url") if is_blog else f"{config.SITE_URL}/urun/{product['slug']}"
     cat_url = f"{config.SITE_URL}/kategori/{product['categorySlug']}"
 
     raw_kws = [k.strip() for k in (product.get("seoKeywords") or "").split(",") if k.strip()]
-    suffix = "#Shorts" if format_type == "9:16" else "Detaylı İnceleme"
+    suffix = "#Shorts" if format_type == "9:16" else ("Teknik Rehber" if is_blog else "Detaylı İnceleme")
     raw_title = f"{name_upper} | {cat_name} {suffix}" if format_type == "9:16" else f"{name_upper} | {suffix}"
     if len(raw_title) > 95:
         end_part = " | Digi Güvenlik #Shorts" if format_type == "9:16" else " | Digi Güvenlik"
@@ -1028,8 +1097,9 @@ def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -
     hashtags = _build_product_hashtags(product, raw_kws, format_type=format_type)
     tags = _build_long_tail_tags(product, raw_kws, format_type=format_type)
 
+    cta_label = "📖 Rehberin Tamamını Sitede Oku:" if is_blog else "🛒 Ürünü Sitede İncele & Sipariş Ver:"
     sections = [
-        f"🔥 {name_upper}\n\n🛒 Ürünü Sitede İncele & Sipariş Ver:\n👉 {url}\n🌐 Ana Sayfa: {config.SITE_URL}",
+        f"🔥 {name_upper}\n\n{cta_label}\n👉 {url}\n🌐 Ana Sayfa: {config.SITE_URL}",
         f"📌 VİDEO ÖZETİ:\n{copy_data['summary']}",
         f"✅ ÖNE ÇIKAN AVANTAJLAR:\n{bullets_txt}",
     ]
