@@ -70,3 +70,12 @@ jobs:
             git commit -m "chore(blog): daily automated SEO/GEO blog article publish"
             git push origin main
           fi
+      - name: Arama motorlarına anlık indeks bildirimi gönder (IndexNow, WebSub, Google Indexing API)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: "d8f4a2e9c7b14f3a9e6d2c8b5a1f7e3d"
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: |
+          sleep 45
+          python blog_automation/indexer.py --latest
