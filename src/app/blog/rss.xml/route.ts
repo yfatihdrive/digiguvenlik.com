@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { getBlogPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
@@ -27,9 +29,17 @@ export async function GET() {
       const title = escapeXml(post.title);
       const description = escapeXml(post.metaDescription || post.tldrSummary || "");
       const category = escapeXml(post.categoryName || "Güvenlik Rehberi");
-      const imageUrl = post.featuredImage?.url
-        ? `${baseUrl}${post.featuredImage.url}`
-        : "";
+      const imageRel = post.featuredImage?.url || "";
+      const imageUrl = imageRel ? `${baseUrl}${imageRel}` : "";
+      let imageBytes = 0;
+      if (imageRel) {
+        try {
+          const filePath = path.join(process.cwd(), "public", imageRel.replace(/^\//, ""));
+          imageBytes = fs.statSync(filePath).size;
+        } catch {
+          imageBytes = 0;
+        }
+      }
 
       return [
         "    <item>",
@@ -39,8 +49,8 @@ export async function GET() {
         `      <pubDate>${pubDate}</pubDate>`,
         `      <category>${category}</category>`,
         `      <description>${description}</description>`,
-        imageUrl
-          ? `      <enclosure url="${escapeXml(imageUrl)}" type="image/webp" />`
+        imageUrl && imageBytes > 0
+          ? `      <enclosure url="${escapeXml(imageUrl)}" length="${imageBytes}" type="image/webp" />`
           : "",
         "    </item>",
       ]
