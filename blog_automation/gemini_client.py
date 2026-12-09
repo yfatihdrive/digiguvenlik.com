@@ -8,10 +8,11 @@ import queue
 import re
 import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from PIL import Image, ImageDraw, ImageFont
-from google import genai
 import config
 
 ARTICLE_JSON_SCHEMA = {
@@ -60,10 +61,105 @@ ARTICLE_JSON_SCHEMA = {
     ],
 }
 
-def _get_client() -> genai.Client:
+def _get_client():
+    from google import genai
     if not config.GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY ortam değişkeni tanımlı değil.")
     return genai.Client(api_key=config.GEMINI_API_KEY)
+
+
+def _extract_json_obj(raw: str) -> Dict[str, Any]:
+    txt = (raw or "").strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.I)
+        txt = re.sub(r"\s*```$", "", txt)
+    try:
+        obj = json.loads(txt)
+        if isinstance(obj, dict):
+            return obj
+    except Exception:
+        pass
+    start = txt.find("{")
+    end = txt.rfind("}")
+    if start != -1 and end > start:
+        return json.loads(txt[start : end + 1])
+    raise ValueError("Geçerli JSON nesnesi ayrıştırılamadı.")
+
+
+def _openrouter_json_call(
+    prompt_text: str,
+    model_name: str,
+    required_keys: Optional[List[str]] = None,
+    timeout_s: int = 85,
+) -> Dict[str, Any]:
+    if not config.ACTIVE_OPENROUTER_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY tanımlı değil.")
+    schema_hint = ""
+    if required_keys:
+        schema_hint = f"\n\nYALNIZCA geçerli JSON nesnesi döndür; şu anahtarlar zorunludur: {', '.join(required_keys)}."
+    payload = {
+        "model": model_name,
+        "messages": [{"role": "user", "content": prompt_text + schema_hint}],
+        "response_format": {"type": "json_object"},
+        "temperature": 0.4,
+    }
+    req = urllib.request.Request(
+        f"{config.OPENROUTER_BASE_URL}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {config.ACTIVE_OPENROUTER_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": config.SITE_URL,
+            "X-Title": "Digi Guvenlik",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    content = data["choices"][0]["message"]["content"]
+    if isinstance(content, list):
+        content = "".join(
+            part.get("text", "") if isinstance(part, dict) else str(part)
+            for part in content
+        )
+    return _extract_json_obj(str(content))
+
+
+def _openrouter_image_call(prompt_text: str, model_name: str, timeout_s: int = 45) -> Image.Image:
+    if not config.ACTIVE_OPENROUTER_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY tanımlı değil.")
+    payload = {
+        "model": model_name,
+        "messages": [{"role": "user", "content": prompt_text}],
+        "modalities": ["image", "text"],
+    }
+    req = urllib.request.Request(
+        f"{config.OPENROUTER_BASE_URL}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {config.ACTIVE_OPENROUTER_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": config.SITE_URL,
+            "X-Title": "Digi Guvenlik",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    msg = data["choices"][0]["message"]
+    imgs = msg.get("images") or []
+    if not imgs:
+        raise RuntimeError("OpenRouter görsel çıktısı boş döndü.")
+    first = imgs[0]
+    url = first.get("image_url", {}).get("url", "") if isinstance(first, dict) else str(first)
+    if url.startswith("data:image") and "," in url:
+        b64_part = url.split(",", 1)[1]
+        raw_bytes = base64.b64decode(b64_part)
+        return Image.open(io.BytesIO(raw_bytes))
+    if url.startswith("http"):
+        with urllib.request.urlopen(url, timeout=20) as ir:
+            return Image.open(io.BytesIO(ir.read()))
+    raise RuntimeError("OpenRouter görsel URL biçimi tanınamadı.")
 
 def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45):
     delay = 2.0
@@ -90,7 +186,7 @@ def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45)
             last_err = exc
             err_name = type(exc).__name__
             err_msg = str(exc)
-            safe_msg = re.sub(r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+", "[REDACTED]", err_msg)
+            safe_msg = re.sub(r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+|sk-or-v1-[0-9A-Za-z\-_]+", "[REDACTED]", err_msg)
             print(f"  [Gemini Retry {attempt}/{max_attempts}] {label}: {err_name} - {safe_msg[:180]}")
             if attempt < max_attempts:
                 time.sleep(delay)
@@ -98,7 +194,21 @@ def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45)
     raise RuntimeError(f"{label} {max_attempts} denemede başarısız: {type(last_err).__name__}")
 
 def generate_article_json(prompt_text: str) -> Dict[str, Any]:
-    """Gemini metin modeli üzerinden (yoğunlukta otomatik fallback model ile) yapılandırılmış JSON üretir."""
+    """OpenRouter (veya doğrudan Gemini) üzerinden yapılandırılmış JSON makale üretir."""
+    if config.USE_OPENROUTER:
+        models = config.OPENROUTER_TEXT_MODELS
+
+        def _or_call(attempt: int):
+            model_name = models[(attempt - 1) % len(models)]
+            print(f"    -> Kullanılan OpenRouter metin modeli: {model_name}")
+            return _openrouter_json_call(
+                prompt_text,
+                model_name,
+                required_keys=ARTICLE_JSON_SCHEMA["required"],
+            )
+
+        return _with_retry(_or_call, "OpenRouter Metin Üretimi", max_attempts=max(3, len(models)), call_timeout_s=90)
+
     client = _get_client()
     models = config.TEXT_MODEL_FALLBACKS
 
@@ -126,8 +236,8 @@ def refine_article_json(
     current_word_count: int,
 ) -> Dict[str, Any]:
     """Kalite kapısını geçemeyen taslağı sıfırdan üretmek yerine tespit edilen hatalara göre revize eder."""
-    client = _get_client()
-    models = config.TEXT_MODEL_FALLBACKS
+    client = None if config.USE_OPENROUTER else _get_client()
+    models = config.OPENROUTER_TEXT_MODELS if config.USE_OPENROUTER else config.TEXT_MODEL_FALLBACKS
 
     only_word_shortage = (
         current_word_count < 950
@@ -166,6 +276,9 @@ KURALLAR:
         def _add_call(attempt: int):
             model_name = models[(attempt - 1) % len(models)]
             print(f"    -> Eklemeli genişletme modeli ({deficit}-{upper} kelime): {model_name}")
+            if config.USE_OPENROUTER:
+                data = _openrouter_json_call(add_prompt, model_name, required_keys=["extra_html"], timeout_s=55)
+                return data.get("extra_html", "")
             interaction = client.interactions.create(
                 model=model_name,
                 input=add_prompt,
@@ -229,6 +342,8 @@ DÜZELTİLECEK MEVCUT JSON:
     def _call(attempt: int):
         model_name = models[(attempt - 1) % len(models)]
         print(f"    -> Revizyon modeli: {model_name}")
+        if config.USE_OPENROUTER:
+            return _openrouter_json_call(rev_prompt, model_name, required_keys=ARTICLE_JSON_SCHEMA["required"])
         interaction = client.interactions.create(
             model=model_name,
             input=rev_prompt,
@@ -303,7 +418,7 @@ def generate_article_images(
     - Ürün görselleriyle dengeler (ve Gemini görsel API kotası/hatası durumunda gerçek ürün görseli kompozisyonuyla kesintisiz devam eder).
     """
     tpl = (config.PROMPTS_DIR / "image_prompt.txt").read_text(encoding="utf-8")
-    client = _get_client()
+    client = None if config.USE_OPENROUTER else _get_client()
     results: List[Dict[str, Any]] = []
     image_api_timed_out = False
 
@@ -315,11 +430,16 @@ def generate_article_images(
         out_path = out_dir / fname
 
         meta_dim = None
-        # İlk ve 3. görseli Gemini görsel modeliyle üret; 2. görseli gerçek ürün stüdyo fotoğrafından üret (a+b hibrit)
+        # İlk ve 3. görseli OpenRouter/Gemini görsel modeliyle üret; 2. görseli gerçek ürün stüdyo fotoğrafından üret (a+b hibrit)
         if idx != 1 and not image_api_timed_out:
             full_prompt = tpl.replace("{IMAGE_PROMPT}", spec["prompt_en"])
             try:
                 def _img_call(attempt_i: int):
+                    if config.USE_OPENROUTER:
+                        or_img_models = config.OPENROUTER_IMAGE_MODELS
+                        or_m = or_img_models[(attempt_i - 1) % len(or_img_models)]
+                        print(f"    -> OpenRouter görsel modeli: {or_m}")
+                        return _openrouter_image_call(full_prompt, or_m)
                     img_models = [config.IMAGE_MODEL, "gemini-3.1-flash-lite-image"]
                     img_m = img_models[(attempt_i - 1) % len(img_models)]
                     interaction = client.interactions.create(
@@ -338,9 +458,9 @@ def generate_article_images(
                             return Image.open(io.BytesIO(raw_bytes))
                     raise RuntimeError("Görsel çıktısı boş döndü.")
 
-                pil_img = _with_retry(_img_call, f"Görsel Üretimi (#{idx+1})", max_attempts=2, call_timeout_s=25)
+                pil_img = _with_retry(_img_call, f"Görsel Üretimi (#{idx+1})", max_attempts=2, call_timeout_s=45)
                 meta_dim = _compress_to_webp_under_limit(pil_img, out_path)
-                source_type = "gemini_image"
+                source_type = "openrouter_image" if config.USE_OPENROUTER else "gemini_image"
             except Exception as exc:
                 image_api_timed_out = True
                 print(f"  [Görsel Fallback #{idx+1}] Gerçek ürün görseline geçiliyor ({type(exc).__name__})")

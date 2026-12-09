@@ -57,6 +57,20 @@ TTS_VOICE = os.environ.get("YOUTUBE_TTS_VOICE", "tr-TR-AhmetNeural").strip()
 TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+16%").strip()
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+OPENROUTER_BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+ACTIVE_OPENROUTER_KEY = OPENROUTER_API_KEY or (GEMINI_API_KEY if GEMINI_API_KEY.startswith("sk-or-") else "")
+USE_OPENROUTER = bool(ACTIVE_OPENROUTER_KEY)
+
+OPENROUTER_TEXT_MODELS = [
+    m for m in dict.fromkeys([
+        os.environ.get("OPENROUTER_TEXT_MODEL", "google/gemini-3.5-flash-lite").strip(),
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.5-flash",
+        "google/gemini-3.1-flash-lite",
+    ]) if m
+]
+
 GEMINI_TEXT_MODELS = [
     m for m in dict.fromkeys([
         os.environ.get("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite").strip(),
@@ -65,6 +79,47 @@ GEMINI_TEXT_MODELS = [
         "gemini-2.5-flash",
     ]) if m
 ]
+
+
+def generate_json_via_openrouter(prompt: str, timeout: int = 45) -> dict | None:
+    """OpenRouter üzerinden JSON yanıt üretir (anahtarı asla loglamaz)."""
+    if not ACTIVE_OPENROUTER_KEY:
+        return None
+    import json
+    import re
+    import urllib.request
+
+    for model_name in OPENROUTER_TEXT_MODELS:
+        try:
+            payload = {
+                "model": model_name,
+                "messages": [{"role": "user", "content": prompt + "\n\nYALNIZCA geçerli JSON nesnesi döndür."}],
+                "response_format": {"type": "json_object"},
+                "temperature": 0.4,
+            }
+            req = urllib.request.Request(
+                f"{OPENROUTER_BASE_URL}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {ACTIVE_OPENROUTER_KEY}",
+                    "Content-Type": "application/json",
+                    "HTTP-Referer": SITE_URL,
+                    "X-Title": "Digi Guvenlik",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            raw = str(data["choices"][0]["message"]["content"]).strip()
+            if raw.startswith("```"):
+                raw = re.sub(r"^```(?:json)?\s*", "", raw, flags=re.I)
+                raw = re.sub(r"\s*```$", "", raw)
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                return parsed
+        except Exception as exc:
+            print(f"  [OpenRouter uyarısı - {model_name}]: {type(exc).__name__}")
+    return None
 
 SITE_DB_JSON = REPO_ROOT / "data" / "db.json"
 PUBLIC_DIR = REPO_ROOT / "public"

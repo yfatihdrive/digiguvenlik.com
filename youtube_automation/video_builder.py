@@ -98,17 +98,15 @@ def build_voice_script(product: Dict[str, Any]) -> List[str]:
     ref_notes = "; ".join(product.get("highlights", [])[:5])
     faq_topics = "; ".join(f.get("question", "") for f in product.get("faqs", [])[:2])
 
-    if config.GEMINI_API_KEY:
+    if config.USE_OPENROUTER or config.GEMINI_API_KEY:
         try:
-            from google import genai
-
             prompt = (
                 f"Sen Digi Güvenlik markasının YouTube video metni yazarısın.\n"
                 f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
                 f"ÇOK ÖNEMLİ KURALLAR:\n"
                 f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
                 f"2. ASLA ürün fiyatı, TL tutarı, rakamla ücret veya indirim tutarı söyleme; yalnızca teknik özelliklere, kullanım kolaylığına ve güven unsurlarına odaklan.\n"
-                f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret; toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
+                f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret (\"sentences\": [...]); toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
                 f"4. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
                 f"5. Son cümlede 24 ay garanti, ücretsiz gizli kargo ve kapıda ödeme imkanıyla Digi Güvenlik sitemizden sipariş verilebileceğini vurgula.\n\n"
                 f"Ürün: {name}\n"
@@ -117,30 +115,43 @@ def build_voice_script(product: Dict[str, Any]) -> List[str]:
                 f"İlham Alınacak Noktalar (kopyalama, özgün anlat): {ref_notes}\n"
                 f"Müşteri Sorusu Başlıkları: {faq_topics}\n"
             )
-            client = genai.Client(api_key=config.GEMINI_API_KEY)
-            for model_name in config.GEMINI_TEXT_MODELS:
-                try:
-                    inter = client.interactions.create(
-                        model=model_name,
-                        input=prompt,
-                        response_format={
-                            "type": "text",
-                            "mime_type": "application/json",
-                            "schema": YT_VOICE_SCHEMA,
-                        },
-                    )
-                    data = json.loads(inter.output_text or "{}")
-                    raw_sents = [
-                        _clean_spoken_sentence(str(s))
-                        for s in data.get("sentences", [])
-                        if str(s).strip()
-                    ]
-                    if 8 <= len(raw_sents) <= 14:
-                        joined = " ".join(raw_sents)
-                        if not _has_copied_sentences(joined, product) and not re.search(r"\b(?:tl|lira)\b", joined, re.I):
-                            return raw_sents[:12]
-                except Exception as exc:
-                    print(f"  [Gemini Ses Metni uyarısı - {model_name}]: {type(exc).__name__}")
+            if config.USE_OPENROUTER:
+                data = config.generate_json_via_openrouter(prompt) or {}
+                raw_sents = [
+                    _clean_spoken_sentence(str(s))
+                    for s in data.get("sentences", [])
+                    if str(s).strip()
+                ]
+                if 8 <= len(raw_sents) <= 14:
+                    joined = " ".join(raw_sents)
+                    if not _has_copied_sentences(joined, product) and not re.search(r"\b(?:tl|lira)\b", joined, re.I):
+                        return raw_sents[:12]
+            else:
+                from google import genai
+                client = genai.Client(api_key=config.GEMINI_API_KEY)
+                for model_name in config.GEMINI_TEXT_MODELS:
+                    try:
+                        inter = client.interactions.create(
+                            model=model_name,
+                            input=prompt,
+                            response_format={
+                                "type": "text",
+                                "mime_type": "application/json",
+                                "schema": YT_VOICE_SCHEMA,
+                            },
+                        )
+                        data = json.loads(inter.output_text or "{}")
+                        raw_sents = [
+                            _clean_spoken_sentence(str(s))
+                            for s in data.get("sentences", [])
+                            if str(s).strip()
+                        ]
+                        if 8 <= len(raw_sents) <= 14:
+                            joined = " ".join(raw_sents)
+                            if not _has_copied_sentences(joined, product) and not re.search(r"\b(?:tl|lira)\b", joined, re.I):
+                                return raw_sents[:12]
+                    except Exception as exc:
+                        print(f"  [Gemini Ses Metni uyarısı - {model_name}]: {type(exc).__name__}")
         except Exception:
             pass
 
@@ -878,11 +889,7 @@ def _generate_unique_yt_copy_with_gemini(
     product: Dict[str, Any],
     format_type: str = "9:16",
 ) -> Dict[str, Any] | None:
-    if not config.GEMINI_API_KEY:
-        return None
-    try:
-        from google import genai
-    except Exception:
+    if not (config.USE_OPENROUTER or config.GEMINI_API_KEY):
         return None
 
     name = product["name"].split("—")[0].strip()
@@ -908,8 +915,29 @@ def _generate_unique_yt_copy_with_gemini(
         f"- summary: YouTube izleyicisine yönelik 2 cümlelik net GEO ürün özeti (en fazla 45 kelime, fiyatsız).\n"
         f"- bullets: Ürünün gerçek avantajlarını özgün ifadelerle anlatan 4 kısa madde (her biri tek cümle, fiyatsız).\n"
         f"- specs_note: Teknik donanımı özetleyen 1 akıcı cümle.\n"
-        f"- faqs: Videoyu izleyen müşterinin aklına gelebilecek 2 kısa ve özgün Soru-Cevap çifti (fiyat sorusu olmadan)."
+        f"- faqs: Videoyu izleyen müşterinin aklına gelebilecek 2 kısa ve özgün Soru-Cevap çifti (fiyat sorusu olmadan, question ve answer alanları)."
     )
+
+    if config.USE_OPENROUTER:
+        data = config.generate_json_via_openrouter(prompt) or {}
+        joined_check = " ".join([
+            str(data.get("summary", "")),
+            " ".join(str(x) for x in data.get("bullets", [])),
+            str(data.get("specs_note", "")),
+            " ".join(f"{f.get('question','')} {f.get('answer','')}" for f in data.get("faqs", []) if isinstance(f, dict)),
+        ])
+        if (
+            data.get("summary")
+            and not _has_copied_sentences(joined_check, product)
+            and not re.search(r"\b(?:tl|lira)\b", joined_check, re.I)
+        ):
+            return data
+        return None
+
+    try:
+        from google import genai
+    except Exception:
+        return None
 
     client = genai.Client(api_key=config.GEMINI_API_KEY)
     for model_name in config.GEMINI_TEXT_MODELS:

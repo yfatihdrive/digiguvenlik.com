@@ -67,10 +67,8 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
             "tiktok": tt_final[:2000],
         }
 
-    if config.GEMINI_API_KEY:
+    if config.USE_OPENROUTER or config.GEMINI_API_KEY:
         try:
-            from google import genai
-
             prompt = (
                 f"Sen Digi Güvenlik markasının sosyal medya içerik üreticisisin.\n"
                 f"Aşağıdaki ürün için Instagram Reels, Facebook Video ve TikTok için 3 farklı, %100 ÖZGÜN Türkçe paylaşım metni yaz.\n"
@@ -78,38 +76,53 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
                 f"1. Sitedeki cümleleri ASLA birebir kopyalama; tamamen yeni ifadeler kullan.\n"
                 f"2. ASLA fiyat, TL tutarı veya rakamla ücret bilgisi yazma.\n"
                 f"3. Her platform metninde mutlaka '{name}' ürün adından bahset (Instagram 2-3 cümle, Facebook 3-4 cümle + 24 ay garanti/gizli kargo vurgusu, TikTok 1-2 kısa cümle).\n"
-                f"4. Hashtag veya yabancı marka adı yazma (hashtagler sonradan eklenecek).\n\n"
+                f"4. Hashtag veya yabancı marka adı yazma (hashtagler sonradan eklenecek).\n"
+                f"5. JSON alanları: instagram_caption, facebook_caption, tiktok_caption.\n\n"
                 f"Ürün: {name}\n"
                 f"Kategori: {cat}\n"
                 f"Teknik Bilgiler: {specs_txt}\n"
                 f"İlham Alınacak Özellikler: {ref_notes}\n"
                 f"Ürün Linki: {url}\n"
             )
-            client = genai.Client(api_key=config.GEMINI_API_KEY)
-            for model_name in config.GEMINI_TEXT_MODELS:
-                try:
-                    inter = client.interactions.create(
-                        model=model_name,
-                        input=prompt,
-                        response_format={
-                            "type": "text",
-                            "mime_type": "application/json",
-                            "schema": SOCIAL_CAPTION_SCHEMA,
-                        },
-                    )
-                    data = json.loads(inter.output_text or "{}")
-                    ig = _clean_caption(data.get("instagram_caption", ""))
-                    fb = _clean_caption(data.get("facebook_caption", ""))
-                    tt = _clean_caption(data.get("tiktok_caption", ""))
-                    all_txt = f"{ig}\n{fb}\n{tt}"
-                    if (
-                        ig and fb and tt
-                        and not video_builder._has_copied_sentences(all_txt, product)
-                        and not re.search(r"\b(?:tl|lira)\b", all_txt, re.I)
-                    ):
-                        return _finalize(ig, fb, tt)
-                except Exception as exc:
-                    print(f"  [Gemini Sosyal Metin uyarısı - {model_name}]: {type(exc).__name__}")
+            if config.USE_OPENROUTER:
+                data = config.generate_json_via_openrouter(prompt) or {}
+                ig = _clean_caption(data.get("instagram_caption", ""))
+                fb = _clean_caption(data.get("facebook_caption", ""))
+                tt = _clean_caption(data.get("tiktok_caption", ""))
+                all_txt = f"{ig}\n{fb}\n{tt}"
+                if (
+                    ig and fb and tt
+                    and not video_builder._has_copied_sentences(all_txt, product)
+                    and not re.search(r"\b(?:tl|lira)\b", all_txt, re.I)
+                ):
+                    return _finalize(ig, fb, tt)
+            else:
+                from google import genai
+                client = genai.Client(api_key=config.GEMINI_API_KEY)
+                for model_name in config.GEMINI_TEXT_MODELS:
+                    try:
+                        inter = client.interactions.create(
+                            model=model_name,
+                            input=prompt,
+                            response_format={
+                                "type": "text",
+                                "mime_type": "application/json",
+                                "schema": SOCIAL_CAPTION_SCHEMA,
+                            },
+                        )
+                        data = json.loads(inter.output_text or "{}")
+                        ig = _clean_caption(data.get("instagram_caption", ""))
+                        fb = _clean_caption(data.get("facebook_caption", ""))
+                        tt = _clean_caption(data.get("tiktok_caption", ""))
+                        all_txt = f"{ig}\n{fb}\n{tt}"
+                        if (
+                            ig and fb and tt
+                            and not video_builder._has_copied_sentences(all_txt, product)
+                            and not re.search(r"\b(?:tl|lira)\b", all_txt, re.I)
+                        ):
+                            return _finalize(ig, fb, tt)
+                    except Exception as exc:
+                        print(f"  [Gemini Sosyal Metin uyarısı - {model_name}]: {type(exc).__name__}")
         except Exception:
             pass
 
