@@ -72,6 +72,9 @@ export const metadata: Metadata = {
     metadataBase: new URL("https://digiguvenlik.company"),
     alternates: {
       canonical: "https://digiguvenlik.company",
+      types: {
+        "application/rss+xml": "https://digiguvenlik.company/blog/rss.xml",
+      },
     },
     twitter: {
       card: "summary_large_image",

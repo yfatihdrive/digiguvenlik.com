@@ -51,3 +51,11 @@ Thumbs.db
 # Studio image generation transient cache & scripts bytecode
 /output/
 /scripts/__pycache__/
+
+# Local-only tooling, backups, and separate Remotion video projects
+/.agents/
+/skills-lock.json
+/assets/
+/bocek-takip-video/
+/remotion-video/
+/data/db.json.bak_*

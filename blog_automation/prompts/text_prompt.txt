@@ -39,6 +39,7 @@ KESİN İÇERİK, ÜSLUP VE YAPI KURALLARI:
    - Gerçek bir mühendis gibi somut teknik ölçütlerden (voltaj aralığı, mAh pil kapasitesi, SIM kart tipi, görüş açısı, ortam akustiği vb.) yola çıkarak doğal, samimi ve otoriter Türkçe kullan.
    - Türkçenin imla ve noktalama kurallarına (de/da, ki, mi ekleri; noktalamadan önce boşluksuz, sonra tek boşluk) tam uy.
 3. SEO & BAŞLIK KURALLARI:
+   - Başlıkta veya içerikte yıl geçecekse KESİNLİKLE 2027 yılını kullan; asla 2024, 2025 veya geçmiş yıl yazma.
    - "title": Tek H1 olacak ana başlık. "{PRIMARY_KEYWORD}" ifadesini BİREBİR içersin.
    - "meta_title": En fazla 58 karakter, "{PRIMARY_KEYWORD}" ifadesini BİREBİR ve başa yakın içersin.
    - "meta_description": KESİNLİKLE 145 ile 156 karakter arasında olsun, "{PRIMARY_KEYWORD}" ifadesini içersin ve tıklamaya davet etsin.

@@ -108,7 +108,7 @@ def build_json_ld(article: Dict[str, Any], plan: Dict[str, Any], images: List[Di
                     "url": f"{config.SITE_URL}/urun/{p0['slug']}",
                     "priceCurrency": "TRY",
                     "price": int(p0["price"]),
-                    "priceValidUntil": "2026-12-31",
+                    "priceValidUntil": f"{datetime.now(TR_TZ).year + 1}-12-31",
                     "availability": "https://schema.org/InStock",
                 },
             }

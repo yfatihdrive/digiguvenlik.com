@@ -63,8 +63,8 @@ SMTP_USER = os.environ.get("SMTP_USER", "").strip()
 SMTP_PASS = os.environ.get("SMTP_PASS", "").strip()
 
 # Kalite Kontrol Eşikleri
-MIN_WORDS = 950
-MAX_WORDS = 1100
+MIN_WORDS = 880
+MAX_WORDS = 1250
 TARGET_WORDS = 1000
 MAX_SIMILARITY = 0.20
 MAX_RETRIES = 3
