@@ -6,10 +6,14 @@ on:
     - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
-      count:
-        description: "Üretilip yüklenecek günlük video sayısı"
+      product_count:
+        description: "Üretilip yüklenecek günlük ürün video sayısı"
         required: false
-        default: "3"
+        default: "1"
+      blog_count:
+        description: "Üretilip yüklenecek günlük makale video sayısı"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -34,9 +38,10 @@ jobs:
       - name: Bağımlılıkları yükle
         run: pip install -r youtube_automation/requirements.txt
 
-      - name: Günlük YouTube Shorts videosu üret ve kanala yükle
+      - name: Günlük Ürün + Makale YouTube Shorts videosu üret ve kanala yükle
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           YOUTUBE_CHANNEL_ID: "UC1gllxZhl-nhveP3txDMHJg"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -51,17 +56,18 @@ jobs:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: |
-          COUNT="${{ github.event.inputs.count || '3' }}"
-          python youtube_automation/run_daily.py --count "$COUNT"
+          P_COUNT="${{ github.event.inputs.product_count || '1' }}"
+          B_COUNT="${{ github.event.inputs.blog_count || '1' }}"
+          python youtube_automation/run_daily.py --mode both --product-count "$P_COUNT" --blog-count "$B_COUNT"
 
-      - name: Yüklenen video kaydını (youtube.db ve data/db.json) main dalına işle
+      - name: Yüklenen video kaydını (youtube.db, data/db.json, data/blog-posts.json) main dalına işle
         run: |
           git config user.name "Digi Guvenlik YouTube Bot"
           git config user.email "digiguvenlik@gmail.com"
-          git add -A youtube_automation/youtube.db data/db.json public/uploads/products/
+          git add -A youtube_automation/youtube.db data/db.json data/blog-posts.json public/uploads/products/
           if git diff --cached --quiet; then
             echo "Yeni YouTube video kaydı yok."
           else
-            git commit -m "chore(youtube): daily automated Shorts upload + site YouTube embed"
+            git commit -m "chore(youtube): daily automated product + blog YouTube upload & site embed"
             git push origin main
           fi
