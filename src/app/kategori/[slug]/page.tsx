@@ -3,11 +3,11 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategories, getCategoryBySlug, getProducts } from "@/lib/db";
 import { getCategoryArticle } from "@/lib/category-articles";
-import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
+import { formatMetaDescription, formatPageTitle, slimProductForCard } from "@/lib/seo";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import CategorySeoArticle from "@/components/CategorySeoArticle";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,
@@ -75,29 +75,23 @@ export default async function CategoryPage({
     notFound();
   }
 
-  const products = getProducts().map((p) => ({
-    ...p,
-    seoSections: [],
-    faqs: [],
-    reviews: [],
-    specs: [],
-    highlights: [],
-    images: p.images?.slice(0, 1) || [p.image],
-    imageAlts: p.imageAlts?.slice(0, 1) || [p.name],
-  })); // slimProducts for fast RSC hydration
+  const allProducts = getProducts();
   const categories = getCategories();
   const article = getCategoryArticle(slug);
 
   const childSlugs = new Set(
     categories.filter((c) => c.parentSlug === slug).map((c) => c.slug)
   );
-  let filteredCategoryProducts = products.filter(
-    (p) =>
-      p.categorySlug === slug ||
-      childSlugs.has(p.categorySlug) ||
-      Boolean(p.additionalCategorySlugs?.includes(slug)) ||
-      (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
-  );
+  let filteredCategoryProducts =
+    slug === "indirimli-urunler"
+      ? allProducts.filter((p) => p.discountPercent >= 35)
+      : allProducts.filter(
+          (p) =>
+            p.categorySlug === slug ||
+            childSlugs.has(p.categorySlug) ||
+            Boolean(p.additionalCategorySlugs?.includes(slug)) ||
+            (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
+        );
   if (category.bottomProductSlugs && category.bottomProductSlugs.length > 0) {
     const bottomIndex = new Map(category.bottomProductSlugs.map((s, i) => [s, i]));
     const normal = filteredCategoryProducts.filter((p) => !bottomIndex.has(p.slug));
@@ -106,7 +100,8 @@ export default async function CategoryPage({
       .sort((a, b) => bottomIndex.get(a.slug)! - bottomIndex.get(b.slug)!);
     filteredCategoryProducts = [...normal, ...bottom];
   }
-  const categoryProducts = filteredCategoryProducts.slice(0, 20);
+  const slimCategoryProducts = filteredCategoryProducts.map(slimProductForCard);
+  const categoryProducts = slimCategoryProducts.slice(0, 20);
 
   const graphNodes: Record<string, unknown>[] = [
     {
@@ -160,13 +155,14 @@ export default async function CategoryPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd).replace(/</g, "\\u003c") }}
       />
       <CatalogBrowser
-        products={products}
+        products={slimCategoryProducts}
         categories={categories}
         activeCategorySlug={slug}
         pageTitle={article?.h1 || category.name}
         pageDescription={category.description}
+        totalCatalogCount={allProducts.length}
       />
-      {article && <CategorySeoArticle article={article} products={products} />}
+      {article && <CategorySeoArticle article={article} products={allProducts} />}
     </>
   );
 }

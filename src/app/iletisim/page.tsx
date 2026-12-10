@@ -11,7 +11,7 @@ import {
 import { getSettings } from "@/lib/db";
 import ContactFormClient from "@/components/ContactFormClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const ILETISIM_TITLE = "İletişim & Müşteri Hizmetleri Destek Hattı";
 const ILETISIM_DESC =

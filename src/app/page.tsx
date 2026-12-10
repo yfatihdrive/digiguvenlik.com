@@ -30,31 +30,37 @@ import {
   Star,
 } from "lucide-react";
 import { getCategories, getProducts, getSettings, formatPrice } from "@/lib/db";
+import { slimProductForCard } from "@/lib/seo";
 import ProductCard from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default function HomePage() {
   const settings = getSettings();
   const categories = getCategories();
   const allProducts = getProducts();
 
-  const bestsellers = allProducts.filter((p) => p.isBestseller).slice(0, 12);
-  const superDeals = allProducts.slice(0, 12);
+  const bestsellers = allProducts
+    .filter((p) => p.isBestseller)
+    .slice(0, 12)
+    .map(slimProductForCard);
+  const superDeals = allProducts.slice(0, 12).map(slimProductForCard);
   const audioProducts = allProducts
     .filter(
       (p) =>
         p.categorySlug === "ses-kayit-cihazlari" ||
         p.categorySlug === "dinleme-cihazlari"
     )
-    .slice(0, 12);
+    .slice(0, 12)
+    .map(slimProductForCard);
   const wifiProducts = allProducts
     .filter(
       (p) =>
         p.categorySlug === "wifi-gizli-kameralar" ||
         p.categorySlug === "gizli-kameralar"
     )
-    .slice(0, 12);
+    .slice(0, 12)
+    .map(slimProductForCard);
 
   const heroDeal = allProducts[0];
 

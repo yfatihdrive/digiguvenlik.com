@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { getCategories, getProducts } from "@/lib/db";
+import { slimProductForCard } from "@/lib/seo";
 import CatalogBrowser from "@/components/CatalogBrowser";
 
 export const dynamic = "force-dynamic";
@@ -37,16 +38,7 @@ export default async function UrunlerPage({
   searchParams: Promise<{ q?: string; filter?: string }>;
 }) {
   const sp = await searchParams;
-  const products = getProducts().map((p) => ({
-    ...p,
-    seoSections: [],
-    faqs: [],
-    reviews: [],
-    specs: [],
-    highlights: [],
-    images: p.images?.slice(0, 1) || [p.image],
-    imageAlts: p.imageAlts?.slice(0, 1) || [p.name],
-  })); // slimProducts for fast RSC hydration
+  const products = getProducts().map(slimProductForCard);
   const categories = getCategories();
 
   const catalogJsonLd = {

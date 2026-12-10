@@ -1,3 +1,5 @@
+import type { Product } from "@/lib/types";
+
 /**
  * Utilities for clamping SEO titles and meta descriptions cleanly at word boundaries.
  */
@@ -40,4 +42,26 @@ export function formatPageTitle(
 
 export function formatMetaDescription(rawDesc: string, maxLen = 160): string {
   return clampText(rawDesc, maxLen);
+}
+
+/**
+ * Strips heavy detail fields from Product before passing to client card/list components.
+ */
+export function slimProductForCard(p: Product): Product {
+  return {
+    ...p,
+    shortDescription: p.shortDescription ? clampText(p.shortDescription, 120) : "",
+    seoTitle: "",
+    seoDescription: "",
+    seoKeywords: "",
+    seoSections: [],
+    faqs: [],
+    reviews: [],
+    specs: [],
+    highlights: [],
+    videoUrl: undefined,
+    variants: undefined,
+    images: p.images?.slice(0, 1) || [p.image],
+    imageAlts: p.imageAlts?.slice(0, 1) || [p.name],
+  };
 }

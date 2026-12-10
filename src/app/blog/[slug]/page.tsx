@@ -10,7 +10,7 @@ import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 import BlogProductCard from "@/components/BlogProductCard";
 import BlogYoutubePlayer from "@/components/BlogYoutubePlayer";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

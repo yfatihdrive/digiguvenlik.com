@@ -27,6 +27,7 @@ interface CatalogBrowserProps {
   initialFilter?: string;
   pageTitle: string;
   pageDescription: string;
+  totalCatalogCount?: number;
 }
 
 export default function CatalogBrowser({
@@ -37,6 +38,7 @@ export default function CatalogBrowser({
   initialFilter = "",
   pageTitle,
   pageDescription,
+  totalCatalogCount,
 }: CatalogBrowserProps) {
   const [search, setSearch] = useState(initialQuery);
   const [sortBy, setSortBy] = useState<
@@ -239,7 +241,7 @@ export default function CatalogBrowser({
                       : "bg-[#F5F5F5] text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
                   }`}
                 >
-                  Tümü ({products.length})
+                  Tümü ({totalCatalogCount ?? products.length})
                 </Link>
 
                 {topCats.map((cat) => {

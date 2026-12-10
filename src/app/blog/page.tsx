@@ -5,7 +5,7 @@ import { Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
 import { getBlogPosts } from "@/lib/blog";
 import { SITE_CONFIG } from "@/config/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const BLOG_TITLE = "Güvenlik & GPS Takip Blog Rehberi";
 const BLOG_DESC =

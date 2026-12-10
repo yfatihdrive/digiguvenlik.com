@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/db";
 import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const LEGAL_PAGES: Record<
   string,

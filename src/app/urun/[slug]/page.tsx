@@ -17,12 +17,12 @@ import {
   getProducts,
   getSettings,
 } from "@/lib/db";
-import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
+import { formatMetaDescription, formatPageTitle, slimProductForCard } from "@/lib/seo";
 import ProductDetailClient from "@/components/ProductDetailClient";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const TR_MONTHS: Record<string, string> = {
   ocak: "01",
@@ -125,7 +125,8 @@ export default async function ProductDetailPage({
     .filter(
       (p) => p.categorySlug === product.categorySlug && p.id !== product.id
     )
-    .slice(0, 12);
+    .slice(0, 12)
+    .map(slimProductForCard);
 
   const totalReviews = Math.max(1, Number(product.reviewCount || product.reviews?.length || 12));
 
