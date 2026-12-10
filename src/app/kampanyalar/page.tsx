@@ -4,11 +4,36 @@ import Link from "next/link";
 import { Sparkles, Gift, Percent, Truck, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
+const KAMPANYA_TITLE = "Aktif Kampanyalar ve İndirim Fırsatları";
+const KAMPANYA_DESC =
+  "Digi Güvenlik gizli kamera, dinleme cihazı ve ses kayıt cihazlarında 2. üründe %20 indirim, Çarkı Çevir 500 TL'ye varan kupon ve havale %10 indirim fırsatları.";
+
 export const metadata: Metadata = {
-  title: "Aktif Kampanyalar ve İndirim Fırsatları",
-  description:
-    "Digi Güvenlik gizli kamera, dinleme cihazı ve ses kayıt cihazlarında 2. üründe %20 indirim, Çarkı Çevir 500 TL'ye varan kupon ve havale %10 indirim fırsatları.",
+  title: KAMPANYA_TITLE,
+  description: KAMPANYA_DESC,
   alternates: { canonical: `${SITE_CONFIG.url}/kampanyalar` },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.url}/kampanyalar`,
+    title: `${KAMPANYA_TITLE} | Digi Güvenlik`,
+    description: KAMPANYA_DESC,
+    images: [
+      {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${KAMPANYA_TITLE} | Digi Güvenlik`,
+    description: KAMPANYA_DESC,
+    images: ["/digi-guvenlik-logo.png"],
+  },
 };
 
 export default function KampanyalarPage() {

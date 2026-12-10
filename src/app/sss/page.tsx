@@ -5,10 +5,27 @@ import { HelpCircle, Phone, MessageCircle, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Sıkça Sorulan Sorular (SSS) | Gizli Kamera & Dinleme Cihazları",
+  title: "Sıkça Sorulan Sorular (SSS)",
   description:
-    "Digi Güvenlik gizli kameralar, dinleme cihazları, ses kayıt cihazları, kapıda ödeme, gizli paketleme, kargo ve 24 ay garanti hakkında en çok sorulan sorular ve net cevapları.",
+    "Gizli kamera, dinleme ve ses kayıt cihazları, kapıda ödeme, gizli paketleme, ücretsiz kargo ve 24 ay garanti hakkında sıkça sorulan sorular ve cevapları.",
   alternates: { canonical: `${SITE_CONFIG.url}/sss` },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.url}/sss`,
+    title: "Sıkça Sorulan Sorular (SSS) | Digi Güvenlik",
+    description:
+      "Gizli kamera, dinleme ve ses kayıt cihazları, kapıda ödeme, gizli paketleme, ücretsiz kargo ve 24 ay garanti hakkında sıkça sorulan sorular ve cevapları.",
+    images: [
+      {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      },
+    ],
+  },
 };
 
 const FAQ_ITEMS = [

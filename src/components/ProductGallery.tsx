@@ -270,6 +270,8 @@ export default function ProductGallery({
                 <img
                   src={validImages[0]}
                   alt={`${name} — Video Kapak`}
+                  width={135}
+                  height={240}
                   loading="lazy"
                   className="h-full w-full object-cover opacity-55"
                 />
@@ -308,6 +310,8 @@ export default function ProductGallery({
                   src={imgSrc}
                   alt={thumbAlt}
                   title={thumbAlt}
+                  width={135}
+                  height={240}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />

@@ -7,16 +7,35 @@ import { SITE_CONFIG } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
+const BLOG_TITLE = "Güvenlik & GPS Takip Blog Rehberi";
+const BLOG_DESC =
+  "Gizli kameralar, 4G araç ve kişisel GPS takip cihazları, ses kayıt teknolojileri ve KVKK uyumlu kullanım hakkında uzman rehberleri.";
+
 export const metadata: Metadata = {
-  title: "Güvenlik Teknolojileri & GPS Takip Blog Rehberi",
-  description:
-    "Gizli kameralar, 4G araç ve kişisel GPS takip cihazları, ses kayıt teknolojileri ve KVKK uyumlu kullanım hakkında uzman rehberleri.",
+  title: BLOG_TITLE,
+  description: BLOG_DESC,
   alternates: { canonical: `${SITE_CONFIG.url}/blog` },
   openGraph: {
-    title: "Digi Güvenlik Blog — Uzman İncelemeleri ve Seçim Rehberleri",
-    description:
-      "Doğru gizli kamera, dinleme ve GPS takip cihazı seçimi için kapsamlı teknik rehberler.",
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE_CONFIG.name,
     url: `${SITE_CONFIG.url}/blog`,
+    title: `${BLOG_TITLE} | Digi Güvenlik`,
+    description: BLOG_DESC,
+    images: [
+      {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BLOG_TITLE} | Digi Güvenlik`,
+    description: BLOG_DESC,
+    images: ["/digi-guvenlik-logo.png"],
   },
 };
 
@@ -94,7 +113,7 @@ export default function BlogIndexPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, idx) => (
             <article
               key={post.slug}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-2xs transition hover:border-[#FF6000] hover:shadow-md"
@@ -110,7 +129,8 @@ export default function BlogIndexPage() {
                     title={post.title}
                     width={post.featuredImage.width || 1200}
                     height={post.featuredImage.height || 675}
-                    loading="lazy"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : undefined}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
                 </Link>

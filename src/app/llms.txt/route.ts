@@ -81,6 +81,7 @@ ${blogPosts.map((b) => `- Blog: ${b.title} (${SITE_CONFIG.url}/blog/${b.slug})`)
 - KVKK Aydınlatma Metni: ${SITE_CONFIG.url}/kurumsal/kvkk-veri-koruma
 
 ## Site Haritası ve Ürün Feedleri
+- Tam Katalog & Teknik Özet (LLMs Full): ${SITE_CONFIG.url}/llms-full.txt
 - XML Sitemap: ${SITE_CONFIG.url}/sitemap.xml
 - Robots: ${SITE_CONFIG.url}/robots.txt
 - Google Merchant Feed: ${SITE_CONFIG.url}/api/feeds/google-merchant.xml

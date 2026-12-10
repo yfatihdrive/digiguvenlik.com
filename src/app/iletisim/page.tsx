@@ -13,11 +13,36 @@ import ContactFormClient from "@/components/ContactFormClient";
 
 export const dynamic = "force-dynamic";
 
+const ILETISIM_TITLE = "İletişim & Müşteri Hizmetleri Destek Hattı";
+const ILETISIM_DESC =
+  "Digi Güvenlik müşteri hizmetleri, 7/24 WhatsApp sipariş hattı (0 216 825 10 87), kurulum ve teknik destek ile Gebze/Kocaeli merkez adres bilgileri.";
+
 export const metadata: Metadata = {
-  title: "İletişim & Müşteri Hizmetleri Destek Hattı",
-  description:
-    "Digi Güvenlik müşteri hizmetleri, WhatsApp sipariş hattı (0 216 825 10 87), teknik destek ve adres bilgileri.",
+  title: ILETISIM_TITLE,
+  description: ILETISIM_DESC,
   alternates: { canonical: "https://digiguvenlik.company/iletisim" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Digi Güvenlik",
+    url: "https://digiguvenlik.company/iletisim",
+    title: `${ILETISIM_TITLE} | Digi Güvenlik`,
+    description: ILETISIM_DESC,
+    images: [
+      {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${ILETISIM_TITLE} | Digi Güvenlik`,
+    description: ILETISIM_DESC,
+    images: ["/digi-guvenlik-logo.png"],
+  },
 };
 
 export default function IletisimPage() {

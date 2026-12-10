@@ -90,6 +90,8 @@ export default function Footer({ settings, categories }: FooterProps) {
               <img
                 src="/digi-guvenlik-icon.svg"
                 alt="Digi Güvenlik Logo"
+                width={40}
+                height={40}
                 className="h-10 w-10 shrink-0"
               />
               <div className="flex flex-col">

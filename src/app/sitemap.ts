@@ -1,36 +1,52 @@
+import fs from "fs";
+import path from "path";
 import { MetadataRoute } from "next";
 import { getCategories, getProducts } from "@/lib/db";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategoryArticle } from "@/lib/category-articles";
+
+function getDbLastModified(): Date {
+  try {
+    const stat = fs.statSync(path.join(process.cwd(), "data", "db.json"));
+    return stat.mtime;
+  } catch {
+    return new Date("2026-12-01T00:00:00Z");
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://digiguvenlik.company";
   const products = getProducts();
   const categories = getCategories();
   const blogPosts = getBlogPosts();
+  const dbLastMod = getDbLastModified();
+  const latestBlogMod = blogPosts.reduce<Date>((latest, post) => {
+    const d = new Date(post.updatedAt || post.publishedAt);
+    return !Number.isNaN(d.getTime()) && d > latest ? d : latest;
+  }, dbLastMod);
 
   const staticUrls: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
-    { url: `${baseUrl}/urunler`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/iletisim`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/sss`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.75 },
-    { url: `${baseUrl}/kampanyalar`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.75 },
-    { url: `${baseUrl}/kurumsal/gizlilik-politikasi`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/teslimat-kosullari`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/hakkimizda`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/kurumsal/mesafeli-satis`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/on-bilgilendirme`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/kvkk-veri-koruma`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/cerez-politikasi`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/kurumsal/kullanim-sartlari`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/`, lastModified: dbLastMod, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/urunler`, lastModified: dbLastMod, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/blog`, lastModified: latestBlogMod, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/iletisim`, lastModified: dbLastMod, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/sss`, lastModified: dbLastMod, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${baseUrl}/kampanyalar`, lastModified: dbLastMod, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${baseUrl}/kurumsal/gizlilik-politikasi`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/teslimat-kosullari`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/hakkimizda`, lastModified: dbLastMod, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/kurumsal/mesafeli-satis`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/on-bilgilendirme`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/kvkk-veri-koruma`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/cerez-politikasi`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/kurumsal/kullanim-sartlari`, lastModified: dbLastMod, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   const categoryUrls: MetadataRoute.Sitemap = categories.map((c) => {
     const article = getCategoryArticle(c.slug);
     return {
       url: `${baseUrl}/kategori/${c.slug}`,
-      lastModified: article?.updatedAt ? new Date(article.updatedAt) : new Date(),
+      lastModified: article?.updatedAt ? new Date(article.updatedAt) : dbLastMod,
       changeFrequency: "weekly",
       priority: 0.85,
       ...(article?.images && article.images.length > 0
@@ -43,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((p) => p.stock > 0)
     .map((p) => ({
       url: `${baseUrl}/urun/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: dbLastMod,
       changeFrequency: "weekly",
       priority: 0.85,
       images: (p.images && p.images.length > 0 ? p.images : [p.image]).map(

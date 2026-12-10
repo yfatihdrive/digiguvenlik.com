@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/db";
+import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -82,8 +83,8 @@ const LEGAL_PAGES: Record<
     ],
   },
   hakkimizda: {
-    title: "Hakkımızda",
-    description: "Digi Güvenlik kurumsal tanıtım ve iletişim bilgileri.",
+    title: "Hakkımızda ve Kurumsal Bilgiler",
+    description: "Digi Güvenlik kurumsal tanıtım, resmi iletişim bilgileri, 24 ay garanti ve %100 gizli paketleme güvencesi.",
     draft: true,
     content: [
       "Digi Güvenlik, Türkiye genelinde bireysel ve kurumsal kullanıcılar için yeni nesil akıllı gizli kameralar, uzun pil ömürlü dijital ses kayıt cihazları ve uzaktan ses takip teknolojileri sunmaktadır.",
@@ -102,10 +103,37 @@ export async function generateMetadata({
   if (!page) {
     return { title: "Sayfa Bulunamadı", robots: { index: false, follow: false } };
   }
+  const title = formatPageTitle(page.title);
+  const ogTitle = typeof title === "string" ? `${title} | Digi Güvenlik` : title.absolute;
+  const description = formatMetaDescription(page.description);
+  const canonicalUrl = `https://digiguvenlik.company/kurumsal/${slug}`;
+
   return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: `https://digiguvenlik.company/kurumsal/${slug}` },
+    title,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      siteName: "Digi Güvenlik",
+      url: canonicalUrl,
+      title: ogTitle,
+      description,
+      images: [
+        {
+          url: "/digi-guvenlik-logo.png",
+          width: 640,
+          height: 160,
+          alt: "Digi Güvenlik Logo",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
+      images: ["/digi-guvenlik-logo.png"],
+    },
   };
 }
 

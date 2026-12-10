@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategories, getCategoryBySlug, getProducts } from "@/lib/db";
 import { getCategoryArticle } from "@/lib/category-articles";
+import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import CategorySeoArticle from "@/components/CategorySeoArticle";
 
@@ -20,41 +21,46 @@ export async function generateMetadata({
   }
   const article = getCategoryArticle(slug);
   const rawTitle = article?.seoTitle || category.seoTitle || category.name;
-  const cleanTitle = rawTitle.replace(/\s*[|—-]\s*Digi Güvenlik\s*$/i, "").trim();
-  const description = article?.metaDescription || category.seoDescription;
+  const title = formatPageTitle(rawTitle);
+  const ogTitle = typeof title === "string" ? `${title} | Digi Güvenlik` : title.absolute;
+  const rawDescription = article?.metaDescription || category.seoDescription || category.description;
+  const description = formatMetaDescription(rawDescription);
   const canonicalUrl = `https://digiguvenlik.company/kategori/${category.slug}`;
+  const ogImage = article?.ogImage
+    ? {
+        url: `https://digiguvenlik.company${article.ogImage}`,
+        width: 1200,
+        height: 675,
+        alt: article.ogImageAlt,
+      }
+    : {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      };
 
   return {
-    title: cleanTitle,
+    title,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
-    ...(article?.ogImage
-      ? {
-          openGraph: {
-            title: `${cleanTitle} | Digi Güvenlik`,
-            description,
-            url: canonicalUrl,
-            type: "website",
-            locale: "tr_TR",
-            images: [
-              {
-                url: `https://digiguvenlik.company${article.ogImage}`,
-                width: 1200,
-                height: 675,
-                alt: article.ogImageAlt,
-              },
-            ],
-          },
-          twitter: {
-            card: "summary_large_image",
-            title: `${cleanTitle} | Digi Güvenlik`,
-            description,
-            images: [`https://digiguvenlik.company${article.ogImage}`],
-          },
-        }
-      : {}),
+    openGraph: {
+      title: ogTitle,
+      description,
+      url: canonicalUrl,
+      type: "website",
+      locale: "tr_TR",
+      siteName: "Digi Güvenlik",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
+      images: [ogImage.url],
+    },
   };
 }
 

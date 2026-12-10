@@ -13,7 +13,13 @@ import {
 import { Product } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: Product;
+  priority?: boolean;
+}) {
   const { addToCart, openQuickOrder, favorites, toggleFavorite } = useShop();
   const isFav = favorites.includes(product.id);
 
@@ -60,7 +66,11 @@ export default function ProductCard({ product }: { product: Product }) {
             src={product.image}
             alt={product.imageAlts?.[0] || `${product.name} — Orijinal Ürün Görseli`}
             title={product.name}
-            loading="lazy"
+            width={360}
+            height={640}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            decoding="async"
             className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>

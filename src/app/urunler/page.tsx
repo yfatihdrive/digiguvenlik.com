@@ -6,11 +6,28 @@ import CatalogBrowser from "@/components/CatalogBrowser";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tüm Ürünler — Gizli Kameralar, Ses Kayıt ve Dinleme Cihazları",
+  title: "Tüm Ürünler — Gizli Kamera & Ses Kayıt",
   description:
-    "Digi Güvenlik gizli kameralar, uzaktan ses dinleme cihazları ve ses kayıt cihazları. 291 farklı model, ücretsiz kargo ve kapıda ödeme kolaylığıyla.",
+    "Digi Güvenlik gizli kameralar, uzaktan ses dinleme ve ses kayıt cihazları. 445+ model, ücretsiz kargo, gizli paketleme ve kapıda ödeme kolaylığıyla.",
   alternates: {
     canonical: "https://digiguvenlik.company/urunler",
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Digi Güvenlik",
+    url: "https://digiguvenlik.company/urunler",
+    title: "Tüm Ürünler — Gizli Kamera & Ses Kayıt | Digi Güvenlik",
+    description:
+      "Digi Güvenlik gizli kameralar, uzaktan ses dinleme ve ses kayıt cihazları. 445+ model, ücretsiz kargo, gizli paketleme ve kapıda ödeme kolaylığıyla.",
+    images: [
+      {
+        url: "/digi-guvenlik-logo.png",
+        width: 640,
+        height: 160,
+        alt: "Digi Güvenlik Logo",
+      },
+    ],
   },
 };
 

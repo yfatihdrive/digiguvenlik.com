@@ -17,6 +17,7 @@ import {
   getProducts,
   getSettings,
 } from "@/lib/db";
+import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 import ProductDetailClient from "@/components/ProductDetailClient";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
@@ -69,21 +70,37 @@ export async function generateMetadata({
   if (!product) {
     return { title: "Ürün Bulunamadı" };
   }
-  const cleanTitle = (product.seoTitle || product.name).replace(/\s*[|—-]\s*Digi Güvenlik\s*$/i, "").trim();
+  const title = formatPageTitle(product.seoTitle || product.name);
+  const description = formatMetaDescription(
+    product.seoDescription || product.shortDescription || product.name
+  );
+  const ogTitle = typeof title === "string" ? `${title} | Digi Güvenlik` : title.absolute;
+  const canonicalUrl = `https://digiguvenlik.company/urun/${product.slug}`;
+
   return {
-    title: cleanTitle,
-    description: product.seoDescription,
+    title,
+    description,
     keywords: product.seoKeywords,
     alternates: {
-      canonical: `https://digiguvenlik.company/urun/${product.slug}`,
+      canonical: canonicalUrl,
     },
     robots:
       product.stock > 0
         ? { index: true, follow: true }
         : { index: false, follow: true },
     openGraph: {
-      title: cleanTitle,
-      description: product.seoDescription,
+      type: "website",
+      locale: "tr_TR",
+      siteName: "Digi Güvenlik",
+      url: canonicalUrl,
+      title: ogTitle,
+      description,
+      images: [{ url: product.image, alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
       images: [product.image],
     },
   };
@@ -402,6 +419,8 @@ export default async function ProductDetailPage({
                     <img
                       src={(product.images && product.images[idx % product.images.length]) || product.image}
                       alt={(product.imageAlts && product.imageAlts[idx % product.imageAlts.length]) || `${product.name} — ${sec.title}`}
+                      width={360}
+                      height={640}
                       loading="lazy"
                       className="aspect-[9/16] w-full object-contain"
                     />

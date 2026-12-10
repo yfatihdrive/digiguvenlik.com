@@ -152,6 +152,8 @@ export default function HomePage() {
                       <img
                         src={item.image}
                         alt={item.name}
+                        width={64}
+                        height={96}
                         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
@@ -195,6 +197,8 @@ export default function HomePage() {
                           : heroDeal.image
                       }
                       alt={heroDeal.name}
+                      width={480}
+                      height={360}
                       className="h-full w-full object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
                     />
                     <span className="pointer-events-none absolute bottom-2 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 shadow-2xs backdrop-blur-xs">

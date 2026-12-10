@@ -138,6 +138,8 @@ export default function Header({ settings, categories }: HeaderProps) {
             <img
               src="/digi-guvenlik-icon.svg"
               alt="Digi Güvenlik Logo"
+              width={48}
+              height={48}
               className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
             />
             <div className="flex flex-col">
@@ -199,6 +201,8 @@ export default function Header({ settings, categories }: HeaderProps) {
                         <img
                           src={hit.image}
                           alt={hit.name}
+                          width={44}
+                          height={44}
                           className="h-11 w-11 rounded-lg border border-gray-100 bg-white object-contain p-1"
                         />
                         <div>

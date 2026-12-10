@@ -382,9 +382,10 @@ export default function CatalogBrowser({
         </div>
       ) : (
         <>
+          <h2 className="sr-only">Ürün Listesi</h2>
           <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-            {displayedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {displayedProducts.map((product, index) => (
+              <ProductCard key={product.id} product={product} priority={index === 0} />
             ))}
           </div>
 

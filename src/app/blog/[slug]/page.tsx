@@ -6,6 +6,7 @@ import { Calendar, Clock, UserCheck, HelpCircle, ArrowLeft, Sparkles } from "luc
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog";
 import { getProducts } from "@/lib/db";
 import { SITE_CONFIG } from "@/config/site";
+import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 import BlogProductCard from "@/components/BlogProductCard";
 import BlogYoutubePlayer from "@/components/BlogYoutubePlayer";
 
@@ -21,15 +22,19 @@ export async function generateMetadata({
   if (!post) return { title: "Makale Bulunamadı" };
 
   const ogImg = post.featuredImage ? `${SITE_CONFIG.url}${post.featuredImage.url}` : undefined;
+  const title = formatPageTitle(post.metaTitle);
+  const description = formatMetaDescription(post.metaDescription);
+  const ogTitle = typeof title === "string" ? `${title} | Digi Güvenlik` : title.absolute;
+
   return {
-    title: post.metaTitle,
-    description: post.metaDescription,
+    title,
+    description,
     keywords: [post.primaryKeyword, ...(post.secondaryKeywords || [])],
     alternates: { canonical: `${SITE_CONFIG.url}/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.metaTitle,
-      description: post.metaDescription,
+      title: ogTitle,
+      description,
       url: `${SITE_CONFIG.url}/blog/${post.slug}`,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt || post.publishedAt,
@@ -38,8 +43,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.metaTitle,
-      description: post.metaDescription,
+      title: ogTitle,
+      description,
       images: ogImg ? [ogImg] : undefined,
     },
   };

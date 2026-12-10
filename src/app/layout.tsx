@@ -46,11 +46,11 @@ export const metadata: Metadata = {
       },
     },
     title: {
-      default: "Digi Güvenlik — Gizli Kamera, Dinleme Cihazları & Ses Kayıt Cihazları",
+      default: "Digi Güvenlik | Gizli Kamera & Ses Kayıt Cihazları",
       template: "%s | Digi Güvenlik",
     },
     description:
-      "Digi Güvenlik ses dinleme cihazları ve dinleme cihazları, 30 gün ses kayıt cihazları, WiFi IP kameralar ve kompakt gizli kamera çözümleri. Tüm Türkiye ücretsiz kargo, gizli paketleme ve kapıda ödeme kolaylığı.",
+      "Gizli kamera, uzaktan ses dinleme ve 30 gün ses kayıt cihazları. 81 ile ücretsiz kargo, %100 gizli paketleme ve kapıda ödeme kolaylığıyla Digi Güvenlik'te.",
     keywords: [
       "ses dinleme cihazları ve dinleme cihazları",
       "ses kayıt cihazı",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Digi Güvenlik — Gizli Kamera, Dinleme Cihazları & Ses Kayıt Cihazları",
+      title: "Digi Güvenlik | Gizli Kamera & Ses Kayıt Cihazları",
       description:
         "Ücretsiz kargo, özenli kapalı paketleme ve kapıda nakit/kredi kartı ödeme ayrıcalığı.",
       images: ["/digi-guvenlik-logo.png"],
@@ -123,6 +123,17 @@ export default function RootLayout({
         telephone: settings.phone,
         email: settings.email,
         priceRange: "₺₺",
+        areaServed: "TR",
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: settings.phone,
+            email: settings.email,
+            contactType: "customer service",
+            areaServed: "TR",
+            availableLanguage: ["Turkish"],
+          },
+        ],
         sameAs: [
           "https://www.instagram.com/digiguvenlik",
           "https://www.facebook.com/digiguvenlik/",
