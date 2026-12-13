@@ -21,6 +21,7 @@ import { formatMetaDescription, formatPageTitle, slimProductForCard } from "@/li
 import ProductDetailClient from "@/components/ProductDetailClient";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
+import { getYoutubeVideoForEntity } from "@/lib/youtube-videos";
 
 export const revalidate = 300;
 
@@ -295,7 +296,10 @@ export default async function ProductDetailPage({
                   : [product.image]
               }
               imageAlts={product.imageAlts}
-              videoUrl={product.videoUrl}
+              videoUrl={
+                getYoutubeVideoForEntity("product", product.slug)?.youtubeUrl ||
+                product.videoUrl
+              }
               name={product.name}
               slug={product.slug}
               isBestseller={product.isBestseller}

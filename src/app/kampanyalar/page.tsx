@@ -51,7 +51,7 @@ export default function KampanyalarPage() {
       icon: <Gift className="h-6 w-6" />,
       badge: "500 TL'YE VARAN KUPON",
       title: "Çarkı Çevir, Anında Kuponu Kap!",
-      desc: "Sol alttaki Çarkı Çevir butonuna tıklayarak 200 TL, 300 TL, 400 TL veya 500 TL anında indirim kodu kazanın ve tek tıkla sepetinize uygulayın.",
+      desc: "Sol alttaki Çarkı Çevir butonuna tıklayarak 100 TL, 200 TL, 300 TL, 400 TL veya 500 TL anında indirim kodu kazanın ve tek tıkla sepetinize uygulayın.",
       href: "/urunler",
       cta: "Alışverişe Başla",
       accent: "border-purple-300 bg-purple-50/60",

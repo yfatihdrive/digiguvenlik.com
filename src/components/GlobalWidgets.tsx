@@ -177,7 +177,10 @@ export default function GlobalWidgets({ settings }: { settings: SiteSettings }) 
       {/* Quick Order Modal */}
       {quickOrderProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs overflow-y-auto">
-          <div className="relative my-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+          <div
+            data-order-modal-scroll=""
+            className="relative my-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+          >
             <button
               type="button"
               onClick={closeQuickOrder}

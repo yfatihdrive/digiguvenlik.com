@@ -53,6 +53,7 @@ Thumbs.db
 /scripts/__pycache__/
 
 # Local-only tooling, backups, and separate Remotion video projects
+/.cache/
 /.agents/
 /skills-lock.json
 /assets/

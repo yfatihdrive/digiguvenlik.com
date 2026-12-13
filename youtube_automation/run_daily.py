@@ -291,6 +291,16 @@ def _process_blog_post(
 
 
 def main() -> int:
+    import sys
+    if "--legacy-force" not in sys.argv:
+        print(
+            "[IPTAL EDİLDİ] Eski Python youtube_automation sistemi devre dışı bırakıldı. "
+            "Lütfen yeni HyperFrames otomasyonunu kullanın: node scripts/daily-youtube-upload.mjs",
+            file=sys.stderr,
+        )
+        return 1
+    sys.argv = [a for a in sys.argv if a != "--legacy-force"]
+
     parser = argparse.ArgumentParser(description="Digi Güvenlik Günlük YouTube Shorts Otomasyonu")
     parser.add_argument("--mode", choices=["product", "blog", "both"], default=None, help="Çalışma modu: product, blog veya both")
     parser.add_argument("--slug", default=None, help="Belirli bir ürün slug'ı için video üret")

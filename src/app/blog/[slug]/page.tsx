@@ -9,6 +9,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 import BlogProductCard from "@/components/BlogProductCard";
 import BlogYoutubePlayer from "@/components/BlogYoutubePlayer";
+import { getYoutubeVideoForEntity } from "@/lib/youtube-videos";
 
 export const revalidate = 300;
 
@@ -131,7 +132,11 @@ export default async function BlogDetailPage({
 
           {/* Makaleyi Canlı İzle / Dinle (YouTube Embed) */}
           <BlogYoutubePlayer
-            youtubeUrl={post.youtube16x9Url || post.youtubeVideoUrl}
+            youtubeUrl={
+              getYoutubeVideoForEntity("blog", post.slug)?.youtubeUrl ||
+              post.youtube16x9Url ||
+              post.youtubeVideoUrl
+            }
             title={post.title}
           />
 

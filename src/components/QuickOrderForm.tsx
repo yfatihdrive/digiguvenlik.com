@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   CheckCircle2,
   Truck,
@@ -28,6 +28,137 @@ interface QuickOrderFormProps {
   title?: string;
 }
 
+const formatTL = (n: number) =>
+  new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
+
+interface OrderConfirmationCardProps {
+  order: Order;
+  settings: SiteSettings;
+  onNewOrder?: () => void;
+  newOrderLabel?: string;
+}
+
+export function OrderConfirmationCard({
+  order,
+  settings,
+  onNewOrder,
+  newOrderLabel = "Yeni Sipariş",
+}: OrderConfirmationCardProps) {
+  const confirmationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = confirmationRef.current;
+    if (!el) return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const modalScroll = el.closest<HTMLElement>("[data-order-modal-scroll]");
+        if (modalScroll) {
+          modalScroll.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const headerHeight =
+            document.querySelector("header")?.getBoundingClientRect().height ?? 140;
+          const targetY = Math.max(
+            0,
+            window.scrollY + el.getBoundingClientRect().top - headerHeight - 24
+          );
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
+        el.focus({ preventScroll: true });
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [order.id]);
+
+  const waText = encodeURIComponent(
+    `Merhaba ${settings.siteName}, #${order.id} numaralı siparişimi oluşturdum.\n` +
+      `Ad Soyad: ${order.customerFirstName} ${order.customerLastName}\n` +
+      `Ürün: ${order.items.map((i) => `${i.name} (${i.quantity} Adet)`).join(", ")}\n` +
+      `Tutar: ${formatTL(order.totalAmount)} TL (${order.paymentMethod})\n` +
+      `Adres: ${order.customerCity} / ${order.customerDistrict}`
+  );
+
+  return (
+    <div
+      ref={confirmationRef}
+      id="hizli-siparis"
+      role="status"
+      aria-live="polite"
+      tabIndex={-1}
+      className="scroll-mt-36 sm:scroll-mt-44 rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 p-6 text-center shadow-lg outline-none"
+    >
+      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
+        <CheckCircle2 className="h-9 w-9" />
+      </div>
+      <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+        Siparişiniz Başarıyla Alındı ve Maile İletildi
+      </span>
+      <h3 className="mt-2 text-2xl font-extrabold text-gray-900">
+        Teşekkürler, {order.customerFirstName}!
+      </h3>
+      <p className="mt-1 text-sm text-gray-600">
+        Sipariş numaranız:{" "}
+        <strong className="rounded bg-white px-2 py-0.5 font-mono text-base font-extrabold text-[#FF6000] shadow-xs">
+          #{order.id}
+        </strong>
+      </p>
+
+      <div className="mt-4 rounded-xl border border-emerald-200 bg-white p-4 text-left text-sm shadow-xs">
+        <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <span className="text-gray-500">Alıcı:</span>
+          <span className="font-bold text-gray-900">
+            {order.customerFirstName} {order.customerLastName} ({order.customerPhone})
+          </span>
+        </div>
+        <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <span className="text-gray-500">Teslimat Bölgesi:</span>
+          <span className="font-bold text-gray-900">
+            {order.customerCity} / {order.customerDistrict}
+          </span>
+        </div>
+        <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <span className="text-gray-500">Ödeme Yöntemi:</span>
+          <span className="font-bold text-[#FF6000]">{order.paymentMethod}</span>
+        </div>
+        <div className="flex justify-between pt-2 text-base">
+          <span className="font-bold text-gray-800">Ödenecek Tutar:</span>
+          <span className="font-extrabold text-emerald-700">
+            {formatTL(order.totalAmount)} ₺
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        <a
+          href={`https://wa.me/${settings.whatsapp}?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#1ebe5d]"
+        >
+          <MessageCircle className="h-5 w-5" />
+          WhatsApp ile Hemen Onayla ({settings.whatsappDisplay})
+        </a>
+        {onNewOrder && (
+          <button
+            type="button"
+            onClick={onNewOrder}
+            className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
+          >
+            {newOrderLabel}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function QuickOrderForm({
   items: initialItems,
   settings,
@@ -49,7 +180,7 @@ export default function QuickOrderForm({
     "Kapıda Nakit" | "Kapıda Kredi Kartı" | "Havale - EFT"
   >("Kapıda Nakit");
   const [notes, setNotes] = useState("");
-  const [legalAccepted, setLegalAccepted] = useState(false);
+  const [legalAccepted, setLegalAccepted] = useState(true);
 
   // Coupon state
   const [couponInput, setCouponInput] = useState("");
@@ -121,9 +252,6 @@ export default function QuickOrderForm({
       ? Math.round((afterCoupon * havaleRate) / 100)
       : 0;
   const totalPayable = Math.max(0, afterCoupon - havaleDiscount);
-
-  const formatTL = (n: number) =>
-    new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
 
   const handleApplyCoupon = async (codeToUse?: string) => {
     const code = (codeToUse ?? couponInput).trim().toUpperCase();
@@ -222,84 +350,19 @@ export default function QuickOrderForm({
   const districts = city && ilIlceMap[city] ? ilIlceMap[city] : [];
 
   if (completedOrder) {
-    const waText = encodeURIComponent(
-      `Merhaba ${settings.siteName}, #${completedOrder.id} numaralı siparişimi oluşturdum.\n` +
-        `Ad Soyad: ${completedOrder.customerFirstName} ${completedOrder.customerLastName}\n` +
-        `Ürün: ${completedOrder.items.map((i) => `${i.name} (${i.quantity} Adet)`).join(", ")}\n` +
-        `Tutar: ${formatTL(completedOrder.totalAmount)} TL (${completedOrder.paymentMethod})\n` +
-        `Adres: ${completedOrder.customerCity} / ${completedOrder.customerDistrict}`
-    );
-
     return (
-      <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 p-6 text-center shadow-lg">
-        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
-          <CheckCircle2 className="h-9 w-9" />
-        </div>
-        <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
-          Siparişiniz Başarıyla Alındı ve Maile İletildi
-        </span>
-        <h3 className="mt-2 text-2xl font-extrabold text-gray-900">
-          Teşekkürler, {completedOrder.customerFirstName}!
-        </h3>
-        <p className="mt-1 text-sm text-gray-600">
-          Sipariş numaranız:{" "}
-          <strong className="rounded bg-white px-2 py-0.5 font-mono text-base font-extrabold text-[#FF6000] shadow-xs">
-            #{completedOrder.id}
-          </strong>
-        </p>
-
-        <div className="mt-4 rounded-xl border border-emerald-200 bg-white p-4 text-left text-sm shadow-xs">
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
-            <span className="text-gray-500">Alıcı:</span>
-            <span className="font-bold text-gray-900">
-              {completedOrder.customerFirstName} {completedOrder.customerLastName} (
-              {completedOrder.customerPhone})
-            </span>
-          </div>
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
-            <span className="text-gray-500">Teslimat Bölgesi:</span>
-            <span className="font-bold text-gray-900">
-              {completedOrder.customerCity} / {completedOrder.customerDistrict}
-            </span>
-          </div>
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
-            <span className="text-gray-500">Ödeme Yöntemi:</span>
-            <span className="font-bold text-[#FF6000]">{completedOrder.paymentMethod}</span>
-          </div>
-          <div className="flex justify-between pt-2 text-base">
-            <span className="font-bold text-gray-800">Ödenecek Tutar:</span>
-            <span className="font-extrabold text-emerald-700">
-              {formatTL(completedOrder.totalAmount)} ₺
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-          <a
-            href={`https://wa.me/${settings.whatsapp}?text=${waText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#1ebe5d]"
-          >
-            <MessageCircle className="h-5 w-5" />
-            WhatsApp ile Hemen Onayla ({settings.whatsappDisplay})
-          </a>
-          <button
-            type="button"
-            onClick={() => setCompletedOrder(null)}
-            className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
-          >
-            Yeni Sipariş
-          </button>
-        </div>
-      </div>
+      <OrderConfirmationCard
+        order={completedOrder}
+        settings={settings}
+        onNewOrder={() => setCompletedOrder(null)}
+      />
     );
   }
 
   return (
     <div
       id="hizli-siparis"
-      className="overflow-hidden rounded-2xl border-2 border-[#FF6000] bg-white shadow-lg"
+      className="scroll-mt-28 sm:scroll-mt-36 overflow-hidden rounded-2xl border-2 border-[#FF6000] bg-white shadow-lg"
     >
       {/* Top Header Banner */}
       <div className="bg-gradient-to-r from-[#FF6000] to-[#ff7a29] px-5 py-3.5 text-white">

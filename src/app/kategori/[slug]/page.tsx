@@ -6,6 +6,8 @@ import { getCategoryArticle } from "@/lib/category-articles";
 import { formatMetaDescription, formatPageTitle, slimProductForCard } from "@/lib/seo";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import CategorySeoArticle from "@/components/CategorySeoArticle";
+import BlogYoutubePlayer from "@/components/BlogYoutubePlayer";
+import { getYoutubeVideoForEntity } from "@/lib/youtube-videos";
 
 export const revalidate = 300;
 
@@ -148,6 +150,8 @@ export default async function CategoryPage({
     "@graph": graphNodes,
   };
 
+  const categoryVideo = getYoutubeVideoForEntity("category", slug);
+
   return (
     <>
       <script
@@ -162,6 +166,14 @@ export default async function CategoryPage({
         pageDescription={category.description}
         totalCatalogCount={allProducts.length}
       />
+      {categoryVideo?.youtubeUrl && (
+        <div className="hb-container my-6">
+          <BlogYoutubePlayer
+            youtubeUrl={categoryVideo.youtubeUrl}
+            title={`${category.name} — Tanıtım & Rehber Videosu`}
+          />
+        </div>
+      )}
       {article && <CategorySeoArticle article={article} products={allProducts} />}
     </>
   );

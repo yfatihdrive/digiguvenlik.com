@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -9,13 +9,14 @@ import {
   Truck,
   ShieldCheck,
 } from "lucide-react";
-import { SiteSettings } from "@/lib/types";
+import { Order, SiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
-import QuickOrderForm from "./QuickOrderForm";
+import QuickOrderForm, { OrderConfirmationCard } from "./QuickOrderForm";
 import { calculateSecondItemDiscount } from "@/lib/promo";
 
 export default function CartClient({ settings }: { settings: SiteSettings }) {
   const { cart, updateQuantity, removeFromCart, clearCart } = useShop();
+  const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 
   const formatTL = (n: number) =>
     new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
@@ -46,6 +47,19 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cart.length]);
+
+  if (completedOrder) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10">
+        <OrderConfirmationCard
+          order={completedOrder}
+          settings={settings}
+          onNewOrder={() => setCompletedOrder(null)}
+          newOrderLabel="Alışverişe Devam Et"
+        />
+      </div>
+    );
+  }
 
   if (cart.length === 0) {
     return (
@@ -260,6 +274,7 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
             orderType="cart_order"
             allowQuantityChange={false}
             title="SEPET SİPARİŞİNİ TAMAMLA — TESLİMAT BİLGİLERİ"
+            onSuccessOrder={(order) => setCompletedOrder(order)}
           />
         </div>
       </div>
