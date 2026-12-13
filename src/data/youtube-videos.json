@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:39:36.828Z",
+  "updatedAt": "2026-12-13T14:00:05.277Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -8,12 +8,38 @@
       "slug": "tracktok-cy02-4g-kablosuz-miknatisli-gps-takip-cihazi",
       "title": "TrackTok CY02 4G Kablosuz Mıknatıslı GPS Takip Cihazı",
       "categorySlug": "kablosuz-miknatisli-gps-takip",
-      "videoId16x9": "C1xsXsKs454",
-      "shortsId9x16": null,
-      "youtubeUrl": "https://www.youtube.com/watch?v=C1xsXsKs454",
-      "shortsUrl": null,
-      "publishedAt": "2026-12-13T09:39:36.824Z",
-      "source": "migrated"
+      "videoId16x9": "aORRl6jgR-8",
+      "shortsId9x16": "3YBNfcvNuno",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aORRl6jgR-8",
+      "shortsUrl": "https://www.youtube.com/shorts/3YBNfcvNuno",
+      "publishedAt": "2026-12-13T14:00:05.276Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1057584174045995"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18028384301933094"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
     },
     {
       "key": "product:bocek-takip-cihazi",

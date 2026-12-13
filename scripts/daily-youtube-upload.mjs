@@ -135,6 +135,9 @@ async function main() {
         facebook: { status: "dry-run" },
         instagram: { status: "dry-run" },
         tiktok: { status: "dry-run" },
+        pinterest: { status: "dry-run" },
+        x: { status: "dry-run" },
+        linkedin: { status: "dry-run" },
       };
 
       if (!opts.dryRun) {
@@ -167,6 +170,9 @@ async function main() {
               facebook: publishResults.facebook,
               instagram: publishResults.instagram,
               tiktok: publishResults.tiktok,
+              pinterest: publishResults.pinterest,
+              x: publishResults.x,
+              linkedin: publishResults.linkedin,
             },
           };
           if (existingIdx >= 0) {

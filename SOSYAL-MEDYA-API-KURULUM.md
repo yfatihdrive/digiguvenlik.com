@@ -1,8 +1,8 @@
-# Digi Güvenlik — Instagram, Facebook ve TikTok API Kurulum Rehberi
+# Digi Güvenlik — Sosyal Medya API Kurulum Rehberi
 
-YouTube otomasyonu (`youtube_automation/`) şu anda her ürün için **hem 9:16 dikey hem 16:9 yatay** olmak üzere 2 adet 60 saniyelik özgün (fiyatsız) video üretmektedir. Aşağıdaki API bilgilerini **GitHub -> Repository Settings -> Secrets and variables -> Actions** ve yerel `.env.local` içine eklediğiniz anda günlük otomasyon aynı videoları otomatik olarak **Instagram Reels, Facebook (Reels + 16:9) ve TikTok** hesaplarınıza da yüklemeye başlar.
+HyperFrames günlük video otomasyonu (`scripts/daily-youtube-upload.mjs`) şu anda her konu için **hem 9:16 dikey hem 16:9 yatay** olmak üzere 2 adet 60 saniyelik özgün video üretmektedir. Aşağıdaki API bilgilerini **GitHub -> Repository Settings -> Secrets and variables -> Actions** ve yerel `.env.local` içine eklediğiniz anda günlük otomasyon aynı videoları otomatik olarak **YouTube, Facebook, Instagram Reels, TikTok, Pinterest, X (Twitter) ve LinkedIn** hesaplarınıza da yüklemeye başlar.
 
-> API bilgisi henüz eklenmeyen platformlar otomasyonu durdurmadan otomatik atlanır (`[ATLANDI]`), YouTube yüklemeleri kesintisiz devam eder.
+> API bilgisi henüz eklenmeyen platformlar otomasyonu durdurmadan otomatik atlanır (`skipped`), YouTube yüklemeleri kesintisiz devam eder. Yerel bağlantıları test etmek için `node scripts/check-social-connections.mjs` komutunu çalıştırabilirsiniz.
 
 ---
 
@@ -68,11 +68,71 @@ Instagram (`https://www.instagram.com/digiguvenlik`) ve Facebook Sayfanız (`htt
 
 ---
 
-## 3. Desteklenen Video Formatları Özeti
+## 3. Pinterest (API v5 — Video Pin, 9:16 Dikey)
 
-| Platform | 9:16 Dikey (720×1280) | 16:9 Yatay (1280×720) |
+1. https://developers.pinterest.com/ adresinden Pinterest hesabınızla giriş yapıp **Create App** ile uygulama oluşturun.
+2. Uygulama onayından / Sandbox'tan **App ID** (`PINTEREST_APP_ID`) ve **App Secret** (`PINTEREST_APP_SECRET`) değerlerini alın.
+3. OAuth kapsamında **`boards:read`**, **`pins:read`**, **`pins:write`** yetkilerini seçerek **Access Token** (`PINTEREST_ACCESS_TOKEN`) ve **Refresh Token** (`PINTEREST_REFRESH_TOKEN`) üretin.
+4. Videoların pinleneceği panonun ID'sini (`GET https://api.pinterest.com/v5/boards` yanıtındaki `id`) alın -> **`PINTEREST_BOARD_ID`**.
+
+### Eklenecek Pinterest Secrets
+| Secret Adı | Açıklama |
+|---|---|
+| `PINTEREST_APP_ID` | Pinterest App ID (refresh için) |
+| `PINTEREST_APP_SECRET` | Pinterest App Secret (refresh için) |
+| `PINTEREST_ACCESS_TOKEN` | OAuth Access Token |
+| `PINTEREST_REFRESH_TOKEN` | OAuth Refresh Token |
+| `PINTEREST_BOARD_ID` | Video Pin'lerin ekleneceği Pano ID |
+
+---
+
+## 4. X / Twitter (API v2 + Media Upload v1.1 — OAuth 1.0a, 16:9 Yatay)
+
+1. https://developer.x.com/ portalında bir Proje & Uygulama oluşturun.
+2. **User authentication settings** bölümünde uygulama izinlerini **Read and write** olarak ayarlayın ve kaydedin.
+3. **Keys and tokens** sekmesinden şu 4 değeri alın:
+   - API Key (Consumer Key) -> **`X_API_KEY`**
+   - API Key Secret (Consumer Secret) -> **`X_API_SECRET`**
+   - Access Token (Read and write yetkili, izin değişikliğinden sonra yeniden üretilmiş olmalı) -> **`X_ACCESS_TOKEN`**
+   - Access Token Secret -> **`X_ACCESS_TOKEN_SECRET`**
+
+### Eklenecek X (Twitter) Secrets
+| Secret Adı | Açıklama |
+|---|---|
+| `X_API_KEY` | Consumer Key (API Key) |
+| `X_API_SECRET` | Consumer Secret (API Key Secret) |
+| `X_ACCESS_TOKEN` | Read & Write Access Token |
+| `X_ACCESS_TOKEN_SECRET` | Access Token Secret |
+
+---
+
+## 5. LinkedIn (REST Videos + Posts API — 16:9 Yatay)
+
+1. https://www.linkedin.com/developers/apps adresinden şirket sayfanıza bağlı bir uygulama oluşturun.
+2. **Products** sekmesinden **Share on LinkedIn** (ve şirket sayfası paylaşımı için **Community Management API** / `w_organization_social`) ürününü ekleyin.
+3. OAuth 2.0 Token Generator üzerinden şu kapsamlarla token alın -> **`LINKEDIN_ACCESS_TOKEN`**:
+   - Kişisel profil için: `w_member_social` (+ `openid`, `profile`)
+   - Şirket sayfası için: `w_organization_social`
+4. Paylaşım yapılacak **Author URN** değerini belirleyin -> **`LINKEDIN_AUTHOR_URN`**:
+   - Kişisel profil: `urn:li:person:<MEMBER_ID>`
+   - Şirket sayfası: `urn:li:organization:<COMPANY_ID>`
+
+### Eklenecek LinkedIn Secrets
+| Secret Adı | Açıklama |
+|---|---|
+| `LINKEDIN_ACCESS_TOKEN` | OAuth 2.0 Bearer Access Token |
+| `LINKEDIN_AUTHOR_URN` | `urn:li:organization:...` veya `urn:li:person:...` |
+
+---
+
+## 6. Desteklenen Video Formatları Özeti
+
+| Platform | 9:16 Dikey (1080×1920) | 16:9 Yatay (1920×1080) |
 |---|---|---|
-| **YouTube** | ✅ Shorts olarak yüklenir + siteye eklenir | ✅ Normal geniş ekran inceleme videosu olarak yüklenir |
-| **Facebook** | ✅ Facebook Reels (`/video_reels`) | ✅ Facebook Sayfa Videosu (`/videos`) |
-| **Instagram** | ✅ Instagram Reels (desteklenen tek dikey Reels akışı) | ⛔ Reels dikey format kullanır |
+| **YouTube** | ✅ Shorts olarak yüklenir | ✅ Ana inceleme videosu olarak yüklenir + siteye eklenir |
+| **Facebook** | ⏭️ (16:9 sayfa videosu kullanılıyor) | ✅ Facebook Sayfa Videosu (`/videos`) |
+| **Instagram** | ✅ Instagram Reels (Resumable Upload ile doğrudan dosya yükleme) | ⛔ Reels dikey format kullanır |
 | **TikTok** | ✅ TikTok Dikey Video (tam ekran akış formatı) | ⛔ Dikey 9:16 standart önerilir |
+| **Pinterest** | ✅ Video Pin (`/v5/pins`) | ⛔ Dikey Video Pin önerilir |
+| **X (Twitter)** | ⏭️ | ✅ 16:9 Video Tweet (chunked upload + v2 `/tweets`) |
+| **LinkedIn** | ⏭️ | ✅ 16:9 Video Gönderisi (`/rest/videos` + `/rest/posts`) |

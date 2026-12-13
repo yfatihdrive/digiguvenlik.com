@@ -60,3 +60,4 @@ Thumbs.db
 /bocek-takip-video/
 /remotion-video/
 /data/db.json.bak_*
+/public/videos/automation/
