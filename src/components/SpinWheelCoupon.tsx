@@ -28,7 +28,24 @@ interface PersistedWheelState {
   bestSlice: WheelSlice | null;
 }
 
-const MAX_SPINS = 10;
+interface PrizeMilestone {
+  tierAmount: number;
+  sliceIndex: number;
+  spinsRequired: number;
+  cumulativeSpin: number;
+}
+
+// Progressive engagement schedule (2 -> 3 -> 5 -> 10 -> 15 spins per tier):
+// 2nd -> 100 TL, 5th (+3) -> 200 TL, 10th (+5) -> 300 TL, 20th (+10) -> 400 TL, 35th (+15) -> 500 TL
+const PRIZE_MILESTONES: PrizeMilestone[] = [
+  { tierAmount: 100, sliceIndex: 0, spinsRequired: 2, cumulativeSpin: 2 },
+  { tierAmount: 200, sliceIndex: 2, spinsRequired: 3, cumulativeSpin: 5 },
+  { tierAmount: 300, sliceIndex: 4, spinsRequired: 5, cumulativeSpin: 10 },
+  { tierAmount: 400, sliceIndex: 6, spinsRequired: 10, cumulativeSpin: 20 },
+  { tierAmount: 500, sliceIndex: 8, spinsRequired: 15, cumulativeSpin: 35 },
+];
+
+const MAX_SPINS = PRIZE_MILESTONES[PRIZE_MILESTONES.length - 1].cumulativeSpin;
 
 // 10 balanced slices (36° each): 5 prize tiers alternating with 5 motivational retry slices
 const SLICES: WheelSlice[] = [
@@ -44,24 +61,23 @@ const SLICES: WheelSlice[] = [
   { label: "Çok Yaklaştın", amount: 0, code: null, color: "#475569", textColor: "#FDE047" },
 ];
 
-// Progressive engagement schedule:
-// 2nd -> 100 TL, 3rd -> 200 TL, 5th -> 300 TL, 7th -> 400 TL, 10th -> 500 TL
-const SPIN_TARGET_INDEX: Record<number, number> = {
-  1: 1, // Tekrar Dene
-  2: 0, // 100 TL
-  3: 2, // 200 TL
-  4: 3, // Az Kaldı!
-  5: 4, // 300 TL
-  6: 5, // Tekrar Çevir
-  7: 6, // 400 TL
-  8: 7, // Şansını Dene
-  9: 9, // Çok Yaklaştın (right next to 500 TL)
-  10: 8, // 500 TL
-};
+const NON_FINAL_RETRY_INDICES = [1, 3, 5, 7] as const;
+
+function getTargetSliceIndex(nextSpin: number): number {
+  const exactMilestone = PRIZE_MILESTONES.find((m) => m.cumulativeSpin === nextSpin);
+  if (exactMilestone) return exactMilestone.sliceIndex;
+
+  const rightBeforeMilestone = PRIZE_MILESTONES.some(
+    (m) => m.cumulativeSpin === nextSpin + 1
+  );
+  if (rightBeforeMilestone) return 9; // "Çok Yaklaştın"
+
+  return NON_FINAL_RETRY_INDICES[(nextSpin - 1) % NON_FINAL_RETRY_INDICES.length];
+}
 
 const PRIZE_TIERS = [100, 200, 300, 400, 500] as const;
 
-const STORAGE_KEY_STATE = "digiguvenlik_wheel_state_v2";
+const STORAGE_KEY_STATE = "digiguvenlik_wheel_state_v3";
 const STORAGE_KEY_DISMISSED = "digiguvenlik_wheel_dismissed_v1";
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
@@ -245,7 +261,7 @@ export default function SpinWheelCoupon() {
     setCopied(false);
 
     const nextSpin = spinCount + 1;
-    const targetIdx = SPIN_TARGET_INDEX[nextSpin] ?? 8;
+    const targetIdx = getTargetSliceIndex(nextSpin);
     const sliceDeg = 360 / SLICES.length; // 36 deg
     const targetCenter = targetIdx * sliceDeg + sliceDeg / 2;
     const jitter = (Math.random() - 0.5) * 14; // within ±7° of slice center
@@ -337,17 +353,26 @@ export default function SpinWheelCoupon() {
   const canSpinMore = spinCount < MAX_SPINS;
   const isMaxPrizeUnlocked = (bestSlice?.amount ?? 0) >= 500 || spinCount >= MAX_SPINS;
 
+  const nextMilestoneIndex = PRIZE_MILESTONES.findIndex((m) => spinCount < m.cumulativeSpin);
+  const nextMilestone = nextMilestoneIndex >= 0 ? PRIZE_MILESTONES[nextMilestoneIndex] : null;
+  const prevCumulative = nextMilestoneIndex > 0 ? PRIZE_MILESTONES[nextMilestoneIndex - 1].cumulativeSpin : 0;
+  const stageSpins = nextMilestone ? spinCount - prevCumulative : 0;
+  const stageRequired = nextMilestone ? nextMilestone.spinsRequired : 0;
+  const stageRemaining = nextMilestone ? stageRequired - stageSpins : 0;
+  const stageProgressPct = nextMilestone
+    ? Math.min(100, Math.round((stageSpins / stageRequired) * 100))
+    : 100;
+
   const getNextMilestoneHint = () => {
+    if (!nextMilestone) return "Tebrikler! En yüksek 500 TL indirimi kazandın!";
     if (spinCount === 0) return "Şansını dene, 500 TL'ye varan indirim kazan!";
-    if (spinCount === 1) return "Çok yaklaştın! Bir sonraki çevirmede 100 TL seni bekliyor olabilir!";
-    if (spinCount === 2) return "Harika! 200 TL için şansını bir kez daha dene!";
-    if (spinCount === 3) return "Süper gidiyorsun! 300 TL indirime çok az kaldı!";
-    if (spinCount === 4) return "Az kaldı! Bir sonraki çevirmede 300 TL yakalayabilirsin!";
-    if (spinCount === 5) return "Devam et! 400 TL büyük indirim için şansın yüksek!";
-    if (spinCount === 6) return "Neredeyse oldu! 400 TL için tekrar çevir!";
-    if (spinCount === 7 || spinCount === 8) return "500 TL Büyük Ödül'e çok yaklaştın, devam et!";
-    if (spinCount === 9) return "Son adım! 500 TL Büyük İndirim için son kez çevir!";
-    return "Tebrikler! En yüksek 500 TL indirimi kazandın!";
+    if (stageRemaining === 1) {
+      return `Son 1 çevirme! ${nextMilestone.tierAmount} TL indirim kapıda!`;
+    }
+    if (stageRemaining <= 3) {
+      return `Çok yaklaştın! ${nextMilestone.tierAmount} TL ödüle sadece ${stageRemaining} çevirme kaldı!`;
+    }
+    return `Devam et! ${nextMilestone.tierAmount} TL indirim için ${stageRemaining} çevirme daha yap!`;
   };
 
   return (
@@ -440,8 +465,16 @@ export default function SpinWheelCoupon() {
                 <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-gray-300">
                   <span>İndirim Kademeleri</span>
                   <span className="text-amber-300">
-                    Çevirme: {spinCount}/{MAX_SPINS}
+                    {nextMilestone
+                      ? `Hedef ${nextMilestone.tierAmount}₺: ${stageSpins}/${stageRequired}`
+                      : "Tüm Ödüller Açıldı! 🏆"}
                   </span>
+                </div>
+                <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF6000] to-amber-300 transition-all duration-300"
+                    style={{ width: `${stageProgressPct}%` }}
+                  />
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {PRIZE_TIERS.map((tier) => {
