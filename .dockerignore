@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+ftp_yukle
+ftp_yukle.zip
+output
+.git
+.tmp_api_backup
+test-results
+playwright-report
+youtube_automation
+blog_automation
+.env*.local
+*.zip
