@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { readDb } from "./db";
+import { findUserByIdAsync } from "./store";
 import { User } from "./types";
 
 const DEV_FALLBACK_SECRET = "digiguvenlik-local-dev-session-secret-change-in-prod";
@@ -92,8 +92,7 @@ export async function getCurrentUser(): Promise<User | null> {
     if (!token) return null;
     const decoded = verifySessionToken(token);
     if (!decoded) return null;
-    const db = readDb();
-    const user = db.users.find((u) => u.id === decoded.id);
+    const user = await findUserByIdAsync(decoded.id);
     return user || null;
   } catch {
     return null;

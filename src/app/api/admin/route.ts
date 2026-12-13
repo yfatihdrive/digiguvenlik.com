@@ -1,26 +1,51 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { getCategories } from "@/lib/db";
+import {
+  deleteCouponAsync,
+  deleteOrderAsync,
+  deleteProductAsync,
+  getCouponsAsync,
+  getOrdersAsync,
+  getProductsAsync,
+  getSettingsAsync,
+  getStorageStatus,
+  getUsersAsync,
+  saveSettingsAsync,
+  updateOrderAsync,
+  upsertCouponAsync,
+  upsertProductAsync,
+} from "@/lib/store";
 import { getCurrentUser } from "@/lib/auth";
 import { sendOrderEmail } from "@/lib/mailer";
-import { OrderStatus, Product } from "@/lib/types";
+import { Order, OrderStatus, Product } from "@/lib/types";
 
 export async function GET() {
   const user = await getCurrentUser();
   if (!user || user.role !== "admin") {
     return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 403 });
   }
-  const db = readDb();
-  const safeUsers = db.users.map(({ passwordHash: _, ...u }) => {
+  const [settings, orders, products, coupons, users] = await Promise.all([
+    getSettingsAsync(),
+    getOrdersAsync(),
+    getProductsAsync(),
+    getCouponsAsync(),
+    getUsersAsync(),
+  ]);
+  const categories = getCategories();
+  const storage = getStorageStatus();
+  const safeUsers = users.map(({ passwordHash: _, ...u }) => {
     void _;
     return u;
   });
   return NextResponse.json({
-    settings: db.settings,
-    orders: db.orders,
-    products: db.products,
-    categories: db.categories,
-    coupons: db.coupons,
+    settings,
+    orders,
+    products,
+    categories,
+    coupons,
     users: safeUsers,
+    storageMode: storage.mode,
+    storageWarning: storage.warning,
   });
 }
 
@@ -33,24 +58,22 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const action = body.action;
-    const db = readDb();
 
     if (action === "update_order_status") {
       const { orderId, status, trackingNumber } = body;
-      const idx = db.orders.findIndex((o) => o.id === orderId);
-      if (idx === -1) {
+      const updatedOrder = await updateOrderAsync(orderId, {
+        status: status ? (status as OrderStatus) : undefined,
+        trackingNumber,
+      });
+      if (!updatedOrder) {
         return NextResponse.json({ error: "Sipariş bulunamadı." }, { status: 404 });
       }
-      if (status) db.orders[idx].status = status as OrderStatus;
-      if (trackingNumber !== undefined) db.orders[idx].trackingNumber = trackingNumber;
-      writeDb(db);
-      return NextResponse.json({ success: true, order: db.orders[idx] });
+      return NextResponse.json({ success: true, order: updatedOrder });
     }
 
     if (action === "delete_order") {
       const { orderId } = body;
-      db.orders = db.orders.filter((o) => o.id !== orderId);
-      writeDb(db);
+      await deleteOrderAsync(orderId);
       return NextResponse.json({ success: true });
     }
 
@@ -59,6 +82,7 @@ export async function POST(req: NextRequest) {
       if (!prod || !prod.name) {
         return NextResponse.json({ error: "Ürün adı zorunludur." }, { status: 400 });
       }
+      const products = await getProductsAsync();
       const price = Number(prod.price) || 0;
       const oldPrice = Number(prod.oldPrice) || price + 1500;
       const discountPercent = Math.max(
@@ -67,28 +91,28 @@ export async function POST(req: NextRequest) {
       );
 
       if (prod.id) {
-        const idx = db.products.findIndex((p) => p.id === Number(prod.id));
-        if (idx !== -1) {
-          db.products[idx] = {
-            ...db.products[idx],
+        const existing = products.find((p) => p.id === Number(prod.id));
+        if (existing) {
+          const updatedProduct: Product = {
+            ...existing,
             name: prod.name,
             price,
             oldPrice,
             discountPercent,
-            stock: Number(prod.stock ?? db.products[idx].stock),
-            category: prod.category || db.products[idx].category,
-            categorySlug: prod.categorySlug || db.products[idx].categorySlug,
-            image: prod.image || db.products[idx].image,
-            shortDescription: prod.shortDescription || db.products[idx].shortDescription,
+            stock: Number(prod.stock ?? existing.stock),
+            category: prod.category || existing.category,
+            categorySlug: prod.categorySlug || existing.categorySlug,
+            image: prod.image || existing.image,
+            shortDescription: prod.shortDescription || existing.shortDescription,
             isBestseller: Boolean(prod.isBestseller),
             isSuperDeal: Boolean(prod.isSuperDeal),
           };
-          writeDb(db);
-          return NextResponse.json({ success: true, product: db.products[idx] });
+          await upsertProductAsync(updatedProduct);
+          return NextResponse.json({ success: true, product: updatedProduct });
         }
       }
 
-      const maxId = db.products.reduce((m, p) => Math.max(m, p.id), 0);
+      const maxId = products.reduce((m, p) => Math.max(m, p.id), 0);
       const newId = maxId + 1;
       const slug =
         prod.slug ||
@@ -156,15 +180,13 @@ export async function POST(req: NextRequest) {
         reviews: [],
       };
 
-      db.products.unshift(newProduct);
-      writeDb(db);
+      await upsertProductAsync(newProduct);
       return NextResponse.json({ success: true, product: newProduct });
     }
 
     if (action === "delete_product") {
       const { productId } = body;
-      db.products = db.products.filter((p) => p.id !== Number(productId));
-      writeDb(db);
+      await deleteProductAsync(Number(productId));
       return NextResponse.json({ success: true });
     }
 
@@ -174,8 +196,7 @@ export async function POST(req: NextRequest) {
       if (!cleanCode) {
         return NextResponse.json({ error: "Kupon kodu gerekli." }, { status: 400 });
       }
-      db.coupons = db.coupons.filter((c) => c.code.toUpperCase() !== cleanCode);
-      db.coupons.unshift({
+      const coupons = await upsertCouponAsync({
         code: cleanCode,
         type: type === "percent" ? "percent" : "fixed",
         value: Number(value) || 100,
@@ -183,40 +204,71 @@ export async function POST(req: NextRequest) {
         active: true,
         description: description || `${value} İndirim Kuponu`,
       });
-      writeDb(db);
-      return NextResponse.json({ success: true, coupons: db.coupons });
+      return NextResponse.json({ success: true, coupons });
     }
 
     if (action === "delete_coupon") {
       const { code } = body;
-      db.coupons = db.coupons.filter((c) => c.code !== code);
-      writeDb(db);
-      return NextResponse.json({ success: true, coupons: db.coupons });
+      const coupons = await deleteCouponAsync(code);
+      return NextResponse.json({ success: true, coupons });
     }
 
     if (action === "save_settings") {
-      db.settings = {
-        ...db.settings,
+      const currentSettings = await getSettingsAsync();
+      const mergedSettings = await saveSettingsAsync({
+        ...currentSettings,
         ...body.settings,
         smtp: {
-          ...db.settings.smtp,
+          ...currentSettings.smtp,
           ...(body.settings?.smtp || {}),
         },
-      };
-      writeDb(db);
-      return NextResponse.json({ success: true, settings: db.settings });
+      });
+      return NextResponse.json({ success: true, settings: mergedSettings });
     }
 
     if (action === "test_smtp") {
-      const dummyOrder = db.orders[0];
-      if (!dummyOrder) {
-        return NextResponse.json({ error: "Örnek sipariş bulunamadı." }, { status: 400 });
-      }
-      const res = await sendOrderEmail(dummyOrder, db.settings);
+      const [orders, settings] = await Promise.all([
+        getOrdersAsync(),
+        getSettingsAsync(),
+      ]);
+      const sampleOrder: Order = orders[0] || {
+        id: "DGV-TEST-001",
+        orderType: "quick_order",
+        userId: null,
+        customerFirstName: "Test",
+        customerLastName: "Müşteri",
+        customerPhone: "0500 000 00 00",
+        customerEmail: settings.notificationEmail,
+        customerCity: "İstanbul",
+        customerDistrict: "Kadıköy",
+        customerAddress: "SMTP Bağlantı Test Adresi",
+        items: [
+          {
+            productId: 1,
+            name: "SMTP Test Ürünü",
+            slug: "smtp-test",
+            price: 1000,
+            quantity: 1,
+            image: "",
+          },
+        ],
+        subtotal: 1000,
+        couponCode: "",
+        couponDiscount: 0,
+        havaleDiscount: 0,
+        totalAmount: 1000,
+        paymentMethod: "Kapıda Nakit",
+        notes: "Admin panelinden gönderilen SMTP test e-postasıdır.",
+        status: "Yeni Sipariş",
+        trackingNumber: "",
+        mailSent: false,
+        createdAt: new Date().toISOString(),
+      };
+      const res = await sendOrderEmail(sampleOrder, settings);
       return NextResponse.json({
         success: res.sent,
         message: res.sent
-          ? `Test e-postası ${db.settings.notificationEmail} adresine başarıyla gönderildi!`
+          ? `Test e-postası ${settings.notificationEmail} adresine başarıyla gönderildi!`
           : res.error || "E-posta gönderilemedi.",
       });
     }

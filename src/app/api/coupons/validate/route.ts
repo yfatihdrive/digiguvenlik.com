@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb } from "@/lib/db";
+import { getCouponsAsync } from "@/lib/store";
 
 const couponAttempts = new Map<string, { count: number; resetAt: number }>();
 
@@ -24,8 +24,8 @@ export async function POST(req: NextRequest) {
     if (!cleanCode) {
       return NextResponse.json({ valid: false, message: "Lütfen bir kupon kodu girin." });
     }
-    const db = readDb();
-    const coupon = db.coupons.find(
+    const coupons = await getCouponsAsync();
+    const coupon = coupons.find(
       (c) => c.active && c.code.toUpperCase() === cleanCode
     );
     if (!coupon) {
