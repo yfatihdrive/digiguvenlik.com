@@ -72,12 +72,12 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
             from google import genai
 
             prompt = (
-                f"Sen Digi Güvenlik markasının sosyal medya içerik üreticisisin.\n"
+                f"Sen Novasis Teknoloji markasının sosyal medya içerik üreticisisin.\n"
                 f"Aşağıdaki ürün için Instagram Reels, Facebook Video ve TikTok için 3 farklı, %100 ÖZGÜN Türkçe paylaşım metni yaz.\n"
                 f"KURALLAR:\n"
                 f"1. Sitedeki cümleleri ASLA birebir kopyalama; tamamen yeni ifadeler kullan.\n"
                 f"2. ASLA fiyat, TL tutarı veya rakamla ücret bilgisi yazma.\n"
-                f"3. Her platform metninde mutlaka '{name}' ürün adından bahset (Instagram 2-3 cümle, Facebook 3-4 cümle + 24 ay garanti/gizli kargo vurgusu, TikTok 1-2 kısa cümle).\n"
+                f"3. Her platform metninde mutlaka '{name}' ürün adından bahset (Instagram 2-3 cümle, Facebook 3-4 cümle + 24 ay garanti/kompakt kargo vurgusu, TikTok 1-2 kısa cümle).\n"
                 f"4. Hashtag veya yabancı marka adı yazma (hashtagler sonradan eklenecek).\n\n"
                 f"Ürün: {name}\n"
                 f"Kategori: {cat}\n"
@@ -114,15 +114,15 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
             pass
 
     ig_fb = (
-        f"{name} ile {cat.lower()} alanında gizli, pratik ve net çözüm! "
-        f"24 ay resmi garanti, gizli kargo ve kapıda ödeme kolaylığıyla Digi Güvenlik'te."
+        f"{name} ile {cat.lower()} alanında kompakt, pratik ve net çözüm! "
+        f"24 ay resmi garanti, kompakt kargo ve kapıda ödeme kolaylığıyla Novasis Teknoloji'te."
     )
     fb_fb = (
         f"{name} modelinin günlük kullanımdaki avantajlarını ve öne çıkan teknik detaylarını 60 saniyede keşfedin. "
-        f"Türkiye'nin her yerine ücretsiz gizli kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
+        f"Türkiye'nin her yerine ücretsiz kompakt kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
         f"WhatsApp Destek: {config.WHATSAPP_URL} ({config.WHATSAPP_NUMBER})"
     )
-    tt_fb = f"60 saniyede incelemesi! Gizli kargo & 24 ay garanti ile digiguvenlik.company'de."
+    tt_fb = f"60 saniyede incelemesi! kompakt kargo & 24 ay garanti ile novasisteknoloji.com'de."
     return _finalize(ig_fb, fb_fb, tt_fb)
 
 
@@ -210,7 +210,7 @@ def publish_facebook_videos(
         print("  [FACEBOOK ATLANDI] FACEBOOK_PAGE_ID veya FACEBOOK_PAGE_ACCESS_TOKEN tanımlı değil.")
         return out
 
-    upper_title = f"{video_builder._tr_upper(title)} | Digi Güvenlik"
+    upper_title = f"{video_builder._tr_upper(title)} | Novasis Teknoloji"
 
     # 1) 16:9 yatay sayfa videosu + özel kapak görseli
     try:

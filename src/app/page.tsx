@@ -32,7 +32,6 @@ import {
 import { getCategories, getProducts, getSettings, formatPrice } from "@/lib/db";
 import ProductCard from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const settings = getSettings();
@@ -45,34 +44,37 @@ export default function HomePage() {
     .filter(
       (p) =>
         p.categorySlug === "ses-kayit-cihazlari" ||
-        p.categorySlug === "dinleme-cihazlari"
+        p.categorySlug === "akilli-ses-sistemleri"
     )
     .slice(0, 12);
   const wifiProducts = allProducts
     .filter(
       (p) =>
-        p.categorySlug === "wifi-gizli-kameralar" ||
-        p.categorySlug === "gizli-kameralar"
+        p.categorySlug === "wifi-guvenlik-kameralari" ||
+        p.categorySlug === "guvenlik-kameralari"
     )
     .slice(0, 12);
 
-  const heroDeal = allProducts[0];
+  const heroDeal =
+    allProducts.find(
+      (p) => p.slug === "sim-kartli-uzaktan-ortam-akilli-ses-sistemi-pro"
+    ) || allProducts[0];
 
   const getCategoryIcon = (slug: string) => {
     if (slug.includes("ses-kayit")) return <Mic className="h-6 w-6" />;
-    if (slug.includes("dinleme")) return <Radio className="h-6 w-6" />;
+    if (slug.includes("akilli-ses")) return <Radio className="h-6 w-6" />;
     if (slug.includes("wifi")) return <Wifi className="h-6 w-6" />;
-    if (slug.includes("saat")) return <Clock className="h-6 w-6" />;
-    if (slug.includes("kalem")) return <PenTool className="h-6 w-6" />;
-    if (slug.includes("anahtar")) return <Key className="h-6 w-6" />;
-    if (slug.includes("aksesuar")) return <Briefcase className="h-6 w-6" />;
+    if (slug.includes("masaustu") || slug.includes("duvar") || slug.includes("giyilebilir")) return <Clock className="h-6 w-6" />;
+    if (slug.includes("ofis")) return <PenTool className="h-6 w-6" />;
+    if (slug.includes("tasinabilir")) return <Key className="h-6 w-6" />;
+    if (slug.includes("akilli-ev")) return <Briefcase className="h-6 w-6" />;
     if (slug.includes("motosiklet")) return <Bike className="h-6 w-6" />;
-    if (slug.includes("takip-cihazlari")) return <Navigation className="h-6 w-6" />;
+    if (slug.includes("gps-konum")) return <Navigation className="h-6 w-6" />;
     if (slug.includes("kablolu-arac-gps")) return <Navigation className="h-6 w-6" />;
-    if (slug.includes("obd-ve-cakmaklik")) return <Plug className="h-6 w-6" />;
-    if (slug.includes("kablosuz-miknatisli")) return <Magnet className="h-6 w-6" />;
-    if (slug.includes("kisisel-ve-personel")) return <UserCheck className="h-6 w-6" />;
-    if (slug.includes("hayvan-gps")) return <PawPrint className="h-6 w-6" />;
+    if (slug.includes("obd-arac")) return <Plug className="h-6 w-6" />;
+    if (slug.includes("kablosuz-varlik")) return <Magnet className="h-6 w-6" />;
+    if (slug.includes("cocuk-ve-yasli")) return <UserCheck className="h-6 w-6" />;
+    if (slug.includes("evcil-hayvan")) return <PawPrint className="h-6 w-6" />;
     if (slug.includes("hoparlor")) return <Speaker className="h-6 w-6" />;
     if (slug.includes("gozluk")) return <Glasses className="h-6 w-6" />;
     return <Shield className="h-6 w-6" />;
@@ -89,21 +91,21 @@ export default function HomePage() {
               <div className="relative z-10 space-y-3.5">
                 <div className="inline-flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-white px-3.5 py-1 text-[13px] font-extrabold tracking-wide text-[#FF6000] uppercase shadow-2xs sm:text-[14px]">
-                    ÖNCE TESLİM AL SONRA ÖDEME YAP KAPIDA ÖDEME KOLAYLIĞI
+                    KAPIDA NAKİT VEYA KARTLA GÜVENLİ ÖDEME
                   </span>
                   <span className="rounded-full bg-black/25 px-3 py-1 text-[13px] font-semibold text-white backdrop-blur-xs sm:text-[14px]">
-                    81 İle Ücretsiz &amp; Güvenli Kargo
+                    Türkiye Geneli Ücretsiz Kargo
                   </span>
                 </div>
 
                 <h1 className="max-w-3xl text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px]">
-                  Gizli Kamera, Dinleme Cihazları &amp; Ses Kayıt Cihazları
+                  Novassistek Akıllı Güvenlik Kameraları, Ses Kayıt ve GPS Sistemleri
                 </h1>
 
                 <p className="max-w-3xl text-[16px] leading-[1.55] font-normal text-orange-50">
-                  Mesafe sınırı olmaksızın kesintisiz erişim sunan SIM kartlı ses dinleme cihazları ve dinleme cihazları, 30 güne kadar uzun pil ömürlü ses kayıt çözümleri ve kablosuz Wi-Fi gizli kameralarda{" "}
+                  Eviniz, iş yeriniz, aracınız ve sevdikleriniz için kablosuz Wi-Fi kameralar, uzun pil ömürlü dijital ses kayıt cihazları ve 4G konum takip çözümleri.{" "}
                   <strong className="font-semibold underline decoration-amber-300 decoration-2">
-                    kapıda nakit veya kredi kartı ile güvenli ödeme ayrıcalığı.
+                    Ürününüzü teslim alırken kapıda nakit veya kartla ödeyebilirsiniz.
                   </strong>
                 </p>
 
@@ -134,7 +136,7 @@ export default function HomePage() {
                     <PackageCheck className="h-5 w-5 shrink-0 text-amber-300" />
                     <div className="leading-tight">
                       <p className="text-[14px] font-bold text-white">Özenli Paket</p>
-                      <p className="text-[12px] text-orange-100">İçerik Görünmez</p>
+                      <p className="text-[12px] text-orange-100">Darbe Korumalı</p>
                     </div>
                   </div>
                 </div>
@@ -190,8 +192,9 @@ export default function HomePage() {
                   >
                     <img
                       src={
-                        heroDeal.slug === "uzaktan-ses-dinleme-cihazi"
-                          ? "/uploads/products/uzaktan-ses-dinleme-cihazi/hero-spotlight.webp"
+                        heroDeal.slug ===
+                        "sim-kartli-uzaktan-ortam-akilli-ses-sistemi-pro"
+                          ? "/uploads/products/sim-kartli-uzaktan-ortam-akilli-ses-sistemi-pro/hero-spotlight-sim-v6.webp"
                           : heroDeal.image
                       }
                       alt={heroDeal.name}
@@ -238,7 +241,7 @@ export default function HomePage() {
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> 24 Ay Garanti
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> Gizli Paket
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> Korunaklı Paket
                     </span>
                   </div>
 
@@ -317,10 +320,10 @@ export default function HomePage() {
             </div>
             <div>
               <h3 className="text-[16px] font-bold text-[#212121]">
-                %100 Gizli Paketleme
+                Özenli &amp; Korunaklı Paket
               </h3>
               <p className="text-[14px] font-normal text-[#7B7B7B]">
-                Kutu içeriği dışarıdan görünmez
+                Darbelere karşı güvenli ambalaj
               </p>
             </div>
           </div>
@@ -424,10 +427,10 @@ export default function HomePage() {
               </span>
               <div>
                 <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#212121] sm:text-[24px]">
-                  Süper Fiyat, Süper Teklif — Ses Kayıt &amp; Dinleme Cihazları
+                  Süper Fiyat, Süper Teklif — Dijital Ses Kayıt &amp; Akıllı Ses Sistemleri
                 </h2>
                 <p className="text-[15px] font-normal text-[#7B7B7B]">
-                  SIM kartlı mesafe sınırı olmayan dinleme cihazları ve 30 güne varan ses kayıt çözümleri
+                  Toplantı, ders, bebek ve yaşlı bakım süreçleri için uzun pil ömürlü dijital ses kayıt çözümleri
                 </p>
               </div>
             </div>
@@ -453,17 +456,17 @@ export default function HomePage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#212121] sm:text-[24px]">
-              Kablosuz Wi-Fi &amp; Gizli Kameralar
+              Kablosuz Wi-Fi &amp; Akıllı Ev Güvenlik Kameraları
             </h2>
             <p className="text-[15px] font-normal text-[#7B7B7B]">
-              Cep telefonundan 7/24 canlı izlenebilen Full HD &amp; 4K gizli kameralar
+              Cep telefonundan 7/24 canlı izlenebilen Full HD &amp; 4K iç mekan güvenlik kameraları
             </p>
           </div>
           <Link
-            href="/kategori/wifi-gizli-kameralar"
+            href="/kategori/wifi-guvenlik-kameralari"
             className="text-[16px] font-bold text-[#FF6000] hover:underline"
           >
-            Tüm Wi-Fi Gizli Kameraları Gör →
+            Tüm Wi-Fi Güvenlik Kameralarını Gör →
           </Link>
         </div>
 
@@ -523,17 +526,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* %100 Original SEO Guide & Knowledge Base */}
+      {/* Novassistek Original Buying Guide */}
       <section className="hb-container">
         <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <span className="text-[14px] font-bold tracking-wider text-[#FF6000] uppercase">
-            Digi Güvenlik Alışveriş Rehberi
+            Novassistek Seçim Rehberi
           </span>
           <h2 className="mt-1 text-[20px] font-bold text-[#212121] sm:text-[22px]">
-            Ses Dinleme Cihazları ve Dinleme Cihazları, Ses Kayıt Cihazları ve Wi-Fi Gizli Kameralar Hakkında Merak Edilenler
+            İhtiyacınıza Uygun Güvenlik Kamerası, Ses Kayıt veya GPS Cihazını Nasıl Belirlersiniz?
           </h2>
           <p className="mt-1.5 text-[16px] leading-[1.6] text-[#484848]">
-            Ev, ofis, depo, araç veya bakım süreçlerinde doğru güvenlik teknolojisini seçmek hem bütçenizi korur hem de kesintisiz performans almanızı sağlar. Aşağıdaki rehber başlıklarımızdan ihtiyacınıza en uygun kategoriyi belirleyebilirsiniz.
+            Kullanım alanına göre doğru donanımı seçmek hem kurulum kolaylığı hem de uzun pil ve bağlantı kararlılığı kazandırır. Aşağıdaki temel kriterleri inceleyerek doğrudan ilgili ürün kategorisine geçebilirsiniz.
           </p>
 
           <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
@@ -542,10 +545,18 @@ export default function HomePage() {
               className="group rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4"
             >
               <summary className="cursor-pointer list-none text-[16px] font-bold text-[#212121]">
-                1. GSM Tabanlı Uzaktan Ses Dinleme Cihazı Nasıl Çalışır?
+                1. Ev ve Ofis İçin Kablosuz Wi-Fi Kamera Seçimi
               </summary>
               <p className="mt-2 text-[15px] leading-[1.6] text-[#484848]">
-                GSM tabanlı ses dinleme cihazları ve dinleme cihazları, içerisine yerleştirilen standart bir SIM kart (Turkcell, Vodafone veya Türk Telekom) aracılığıyla hücresel şebekeye bağlanır. Wi-Fi bağlantısına ihtiyaç duymadan, Türkiye&apos;nin veya dünyanın neresinde olursanız olun cihazın içindeki hattı telefonunuzdan arayarak ortam sesini canlı ses takibi yapmanıza olanak tanır. VOX ses sensörlü modeller ise ortamda konuşma algıladığında sizi otomatik olarak arar.
+                İnternet bulunan iç mekanlarda{" "}
+                <Link href="/kategori/wifi-guvenlik-kameralari" className="font-semibold text-[#FF6000] hover:underline">
+                  Wi-Fi güvenlik kameraları
+                </Link>{" "}
+                mobil uygulama üzerinden anlık canlı izleme ve hareket bildirimi sağlar. Dekorasyonla uyumlu bir görünüm arayanlar{" "}
+                <Link href="/kategori/akilli-ev-guvenlik-kameralari" className="font-semibold text-[#FF6000] hover:underline">
+                  akıllı ev güvenlik kamerası
+                </Link>{" "}
+                ve masa/duvar tipi modellere yönelir.
               </p>
             </details>
 
@@ -554,28 +565,40 @@ export default function HomePage() {
               className="group rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4"
             >
               <summary className="cursor-pointer list-none text-[16px] font-bold text-[#212121]">
-                2. Profesyonel Ses Kayıt Cihazı Seçerken Nelere Dikkat Edilmeli?
+                2. Ders, Toplantı ve Saha İçin Dijital Ses Kayıt Cihazları
               </summary>
               <p className="mt-2 text-[15px] leading-[1.6] text-[#484848]">
-                Uzun süreli arşivleme gereken senaryolarda cihazın pil kapasitesi, dahili hafızası ve VOX (ses aktivasyonlu kayıt) özelliği belirleyicidir. 15 gün ve 30 gün ses kayıt cihazları, sessiz anlarda uyku modunda kalarak yalnızca ortamda ses olduğunda kayıt yapar. USB bellek, kalem, çakmak veya powerbank formundaki modeller günlük ortamlarda dikkat çekmeden yüksek netlikli DSP mikrofon kaydı sunar.
+                Uzun toplantılarda ve akademik derslerde{" "}
+                <Link href="/kategori/ses-kayit-cihazlari" className="font-semibold text-[#FF6000] hover:underline">
+                  dijital ses kayıt cihazları
+                </Link>{" "}
+                ses algılama (VOX) özelliği sayesinde yalnızca konuşma anında kayıt alarak hem bataryayı hem hafızayı verimli kullanır. Bilgisayar ve telefona ekstra yazılım kurmadan aktarılabilir.
               </p>
             </details>
 
             <details className="group rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
               <summary className="cursor-pointer list-none text-[16px] font-bold text-[#212121]">
-                3. Kablosuz Wi-Fi IP Kameralar ile Canlı İzleme Avantajı
+                3. Araç, Motosiklet ve Kişisel GPS Konum Takibi
               </summary>
               <p className="mt-2 text-[15px] leading-[1.6] text-[#484848]">
-                Wi-Fi gizli kameralar; ampul, masa saati, duvar saati, priz veya adaptör gibi doğal formlarda tasarlanır. iOS ve Android uyumlu Türkçe mobil uygulaması sayesinde canlı görüntüyü anlık izleyebilir, hareket algılandığında cep telefonunuza bildirim alabilir ve Micro SD karttaki geçmiş kayıtları uzaktan izleyebilirsiniz.
+                Sürekli akü beslemesi isteyen araç ve motosikletlerde kablolu veya OBD bağlantılı{" "}
+                <Link href="/kategori/gps-konum-cihazlari" className="font-semibold text-[#FF6000] hover:underline">
+                  GPS takip cihazları
+                </Link>{" "}
+                tercih edilirken, kablosuz taşınabilirlik gereken durumlarda mıknatıslı bataryalı modeller veya{" "}
+                <Link href="/kategori/evcil-hayvan-gps-cihazlari" className="font-semibold text-[#FF6000] hover:underline">
+                  evcil hayvan GPS tasmaları
+                </Link>{" "}
+                pratik çözüm sunar.
               </p>
             </details>
 
             <details className="group rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
               <summary className="cursor-pointer list-none text-[16px] font-bold text-[#212121]">
-                4. Kapıda Ödeme, Gizli Paketleme ve Garanti Süreci
+                4. Novassistek Sipariş, Teslimat ve Garanti Koşulları
               </summary>
               <p className="mt-2 text-[15px] leading-[1.6] text-[#484848]">
-                Digi Güvenlik üzerinden oluşturduğunuz tüm siparişler ücretsiz kargo ve gizli paketleme prensibiyle gönderilir; paket üzerinde ürün içeriğine dair hiçbir ibare bulunmaz. Kapıda nakit veya kapıda kredi kartı ile ödeme yapabilir, Havale/EFT ödemelerinde ise sepette anında %10 indirim kazanabilirsiniz.
+                Saat 16:00&apos;ya kadar onaylanan siparişler aynı iş günü Türkiye&apos;nin 81 iline ücretsiz kargoya verilir. Kapıda nakit, kapıda kredi kartı veya %10 indirimli Havale/EFT seçenekleriyle ödeme yapabilir; 24 ay garanti ve 14 gün iade hakkından yararlanabilirsiniz.
               </p>
             </details>
           </div>

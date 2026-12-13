@@ -19,25 +19,14 @@ export function stripHtml(html: string | undefined | null): string {
     .trim();
 }
 
-/**
- * Policy-safe sanitizer per Section 6.1:
- * Cleans up "orijinal uyumlu" / "orijinal kalite" to avoid Merchant Center counterfeit flags,
- * and optionally normalizes sensitive terms when mode="merchant-safe".
- */
 export function sanitizeFeedText(
   text: string,
   mode: "organic" | "merchant-safe" = "organic"
 ): string {
-  let out = stripHtml(text)
+  const out = stripHtml(text)
     .replace(/orijinal\s+uyumlu/gi, "birebir uyumlu")
     .replace(/orijinal\s+kalite/gi, "yüksek kalite");
-
-  if (mode === "merchant-safe") {
-    out = out
-      .replace(/Gizli\s+Kamera(lar)?/gi, "Mini Güvenlik Kamerası")
-      .replace(/Dinleme\s+Cihaz(ı|ları)/gi, "Akustik Ses Kayıt ve İzleme Cihazı")
-      .replace(/Casus/gi, "Kompakt");
-  }
+  void mode;
   return out;
 }
 
@@ -46,15 +35,18 @@ export function getInStockFeedProducts(): Product[] {
 }
 
 export function getAbsoluteImageUrl(imgPath: string): string {
-  if (!imgPath) return `${SITE_CONFIG.url}/digi-guvenlik-logo.png`;
+  if (!imgPath) return `${SITE_CONFIG.url}/novasis-logo.png`;
   if (imgPath.startsWith("http://") || imgPath.startsWith("https://")) return imgPath;
   const clean = imgPath.startsWith("/") ? imgPath : `/${imgPath}`;
   return `${SITE_CONFIG.url}${clean}`;
 }
 
 export function getGoogleProductCategory(categorySlug: string): string {
-  if (categorySlug.includes("ses") || categorySlug.includes("dinleme")) {
+  if (categorySlug.includes("ses") || categorySlug.includes("akilli-ses")) {
     return "Electronics > Audio > Audio Components > Voice Recorders";
+  }
+  if (categorySlug.includes("gps") || categorySlug.includes("motosiklet")) {
+    return "Electronics > GPS Tracking Devices";
   }
   return "Cameras & Optics > Cameras > Surveillance Cameras";
 }

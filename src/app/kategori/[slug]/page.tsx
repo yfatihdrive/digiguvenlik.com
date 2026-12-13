@@ -5,8 +5,14 @@ import { getCategories, getCategoryBySlug, getProducts } from "@/lib/db";
 import { getCategoryArticle } from "@/lib/category-articles";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import CategorySeoArticle from "@/components/CategorySeoArticle";
+import CategoryKnowledgeGrid from "@/components/CategoryKnowledgeGrid";
+import CategoryReviewsSection, {
+  CategoryReviewItem,
+} from "@/components/CategoryReviewsSection";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getCategories().map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -20,27 +26,31 @@ export async function generateMetadata({
   }
   const article = getCategoryArticle(slug);
   const rawTitle = article?.seoTitle || category.seoTitle || category.name;
-  const cleanTitle = rawTitle.replace(/\s*[|—-]\s*Digi Güvenlik\s*$/i, "").trim();
+  const cleanTitle = rawTitle.replace(/\s*[|—-]\s*Novassistek\s*$/i, "").trim();
   const description = article?.metaDescription || category.seoDescription;
-  const canonicalUrl = `https://digiguvenlik.company/kategori/${category.slug}`;
+  const isEmptyLegacyCat = category.slug === "canli-izleme-wifi-kameralari";
+  const canonicalUrl = isEmptyLegacyCat
+    ? "https://novassistek.com.tr/kategori/wifi-guvenlik-kameralari"
+    : `https://novassistek.com.tr/kategori/${category.slug}`;
 
   return {
     title: cleanTitle,
     description,
+    ...(isEmptyLegacyCat ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
     ...(article?.ogImage
       ? {
           openGraph: {
-            title: `${cleanTitle} | Digi Güvenlik`,
+            title: `${cleanTitle} | Novassistek`,
             description,
             url: canonicalUrl,
             type: "website",
             locale: "tr_TR",
             images: [
               {
-                url: `https://digiguvenlik.company${article.ogImage}`,
+                url: `https://novassistek.com.tr${article.ogImage}`,
                 width: 1200,
                 height: 675,
                 alt: article.ogImageAlt,
@@ -49,9 +59,9 @@ export async function generateMetadata({
           },
           twitter: {
             card: "summary_large_image",
-            title: `${cleanTitle} | Digi Güvenlik`,
+            title: `${cleanTitle} | Novassistek`,
             description,
-            images: [`https://digiguvenlik.company${article.ogImage}`],
+            images: [`https://novassistek.com.tr${article.ogImage}`],
           },
         }
       : {}),
@@ -69,7 +79,8 @@ export default async function CategoryPage({
     notFound();
   }
 
-  const products = getProducts().map((p) => ({
+  const fullProducts = getProducts();
+  const products = fullProducts.map((p) => ({
     ...p,
     seoSections: [],
     faqs: [],
@@ -85,12 +96,52 @@ export default async function CategoryPage({
   const childSlugs = new Set(
     categories.filter((c) => c.parentSlug === slug).map((c) => c.slug)
   );
+  const fullCategoryProducts = fullProducts.filter(
+    (p) =>
+      p.categorySlug === slug ||
+      childSlugs.has(p.categorySlug) ||
+      Boolean(p.additionalCategorySlugs?.includes(slug)) ||
+      (slug === "guvenlik-kameralari" && p.categorySlug.includes("kamera"))
+  );
+
+  // Aggregate unique, high-signal customer reviews for this category
+  const seenCommentKeys = new Set<string>();
+  const categoryReviews: CategoryReviewItem[] = [];
+  let ratingSum = 0;
+  let ratedCount = 0;
+  let totalReviewCount = 0;
+  for (const p of fullCategoryProducts) {
+    if (p.rating > 0) {
+      ratingSum += p.rating;
+      ratedCount += 1;
+    }
+    totalReviewCount += p.reviewCount || 0;
+    for (const r of p.reviews || []) {
+      const normalizedKey = r.comment.replace(p.name, "").trim().toLowerCase();
+      if (seenCommentKeys.has(normalizedKey)) continue;
+      seenCommentKeys.add(normalizedKey);
+      categoryReviews.push({
+        id: `${p.slug}-${r.id}`,
+        author: r.author,
+        city: r.city,
+        rating: r.rating,
+        date: r.date,
+        comment: r.comment,
+        verified: r.verified,
+        productName: p.name,
+        productSlug: p.slug,
+      });
+    }
+  }
+  const averageCategoryRating = ratedCount > 0 ? ratingSum / ratedCount : 4.9;
+  const featuredReviews = categoryReviews.slice(0, 6);
+
   let filteredCategoryProducts = products.filter(
     (p) =>
       p.categorySlug === slug ||
       childSlugs.has(p.categorySlug) ||
       Boolean(p.additionalCategorySlugs?.includes(slug)) ||
-      (slug === "gizli-kameralar" && p.categorySlug.includes("kamera"))
+      (slug === "guvenlik-kameralari" && p.categorySlug.includes("kamera"))
   );
   if (category.bottomProductSlugs && category.bottomProductSlugs.length > 0) {
     const bottomIndex = new Map(category.bottomProductSlugs.map((s, i) => [s, i]));
@@ -106,22 +157,22 @@ export default async function CategoryPage({
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://digiguvenlik.company/" },
-        { "@type": "ListItem", position: 2, name: category.name, item: `https://digiguvenlik.company/kategori/${category.slug}` },
+        { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://novassistek.com.tr/" },
+        { "@type": "ListItem", position: 2, name: category.name, item: `https://novassistek.com.tr/kategori/${category.slug}` },
       ],
     },
     {
       "@type": "CollectionPage",
       name: article?.h1 || category.name,
       description: article?.metaDescription || category.seoDescription || category.description,
-      url: `https://digiguvenlik.company/kategori/${category.slug}`,
+      url: `https://novassistek.com.tr/kategori/${category.slug}`,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: categoryProducts.length,
         itemListElement: categoryProducts.map((p, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
-          url: `https://digiguvenlik.company/urun/${p.slug}`,
+          url: `https://novassistek.com.tr/urun/${p.slug}`,
           name: p.name,
         })),
       },
@@ -160,6 +211,21 @@ export default async function CategoryPage({
         pageTitle={article?.h1 || category.name}
         pageDescription={category.description}
       />
+      {featuredReviews.length > 0 && (
+        <CategoryReviewsSection
+          categoryName={category.name}
+          averageRating={averageCategoryRating}
+          totalReviewCount={totalReviewCount}
+          reviews={featuredReviews}
+        />
+      )}
+      {article?.knowledgeCards && article.knowledgeCards.length > 0 && (
+        <CategoryKnowledgeGrid
+          heading={`${category.name} Bilgi Merkezi`}
+          subheading={`${category.name} nedir, nasıl kullanılır, 2026 fiyatları, kurulum adımları, garanti, kargo ve yasal kullanım hakkında aradığınız tüm yanıtları tek tıkla inceleyin.`}
+          cards={article.knowledgeCards}
+        />
+      )}
       {article && <CategorySeoArticle article={article} products={products} />}
     </>
   );

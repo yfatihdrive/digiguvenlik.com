@@ -27,6 +27,16 @@ export default function StandaloneViewerClient({
   const [index, setIndex] = useState(initialIndex);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const raw = sp.get("i");
+    if (raw !== null) {
+      const parsed = Math.max(0, Math.min(images.length - 1, Number(raw) || 0));
+      setIndex(parsed);
+    }
+  }, [images.length]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") setIndex((i) => (i + 1) % images.length);
       if (e.key === "ArrowLeft")

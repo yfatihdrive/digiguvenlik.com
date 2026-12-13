@@ -1,0 +1,92 @@
+# ==============================================================================
+# Novassistek — Linux Apache / LiteSpeed FTP Kurulum (.htaccess)
+# Veritabanısız (JSON + PHP + Statik HTML) Üretim Ayarları
+# ==============================================================================
+
+Options -Indexes -MultiViews
+<IfModule mod_dir.c>
+    DirectoryIndex index.html index.php
+    DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 0. SSL DOĞRULAMA (Let's Encrypt / cPanel AutoSSL / Plesk doğrulama dosyalarına izin ver)
+    RewriteRule ^\.well-known/ - [L]
+
+    # 0.1. OTOMATİK HTTPS (SSL) ve NON-WWW 301 YÖNLENDİRMESİ
+    # (Cloudflare / Reverse Proxy uyumlu; localhost ve AutoSSL doğrulamasını etkilemez)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://novassistek.com.tr%{REQUEST_URI} [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^www\.novassistek\.com\.tr$ [NC]
+    RewriteRule ^ https://novassistek.com.tr%{REQUEST_URI} [R=301,L]
+
+    # 1. GÜVENLİK: data/ klasörüne ve gizli dosyalara dışarıdan erişimi engelle
+    # (Sadece sipariş formundaki İl/İlçe listesi herkese açıktır)
+    RewriteCond %{REQUEST_URI} !^/data/turkiye-il-ilce\.json$
+    RewriteRule ^data(/.*)?$ - [F,L]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # 2. PHP API ROTALARI (/api/* -> /api/router.php)
+    RewriteRule ^api/(.*)$ api/router.php [QSA,L]
+
+    # 3. KALICI 301 SEO YÖNLENDİRMELERİ
+    RewriteRule ^blog/$ /blog [R=301,L]
+    RewriteRule ^kategori/?$ /urunler [R=301,L]
+    RewriteRule ^urun/?$ /urunler [R=301,L]
+    RewriteRule ^kurumsal/?$ /kurumsal/hakkimizda [R=301,L]
+    RewriteRule ^gorsel/?$ /urunler [R=301,L]
+    RewriteRule ^hakkimizda/?$ /kurumsal/hakkimizda [R=301,L]
+    RewriteRule ^kvkk/?$ /kurumsal/kvkk-veri-koruma [R=301,L]
+    RewriteRule ^gizlilik-politikasi/?$ /kurumsal/gizlilik-politikasi [R=301,L]
+    RewriteRule ^cerez-politikasi/?$ /kurumsal/cerez-politikasi [R=301,L]
+    RewriteRule ^mesafeli-satis-sozlesmesi/?$ /kurumsal/mesafeli-satis [R=301,L]
+    RewriteRule ^on-bilgilendirme-formu/?$ /kurumsal/on-bilgilendirme [R=301,L]
+    RewriteRule ^iade-ve-garanti-kosullari/?$ /kurumsal/kullanim-sartlari [R=301,L]
+    RewriteRule ^teslimat-kosullari/?$ /kurumsal/teslimat-kosullari [R=301,L]
+    RewriteRule ^kargo-takip/?$ /siparis-takip [R=301,L]
+
+    # 4. TEMİZ URL'LER (.html uzantısını gizle)
+    # Mevcut dosya ise doğrudan sun
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Aynı isimde klasör olsa bile önce .html dosyasını sun (örn. /blog -> blog.html)
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+?)/?$ $1.html [L]
+
+    # /urun/ornek/ -> /urun/ornek/index.html
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+    # Diğer mevcut klasörleri doğrudan sun (ör. kök dizin /)
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+</IfModule>
+
+# 5. ÖZEL 404 SAYFASI
+ErrorDocument 404 /404.html
+
+# 6. GÜVENLİK BAŞLIKLARI (SSL / HSTS dahil)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    Header always set Content-Security-Policy "upgrade-insecure-requests" env=HTTPS
+
+    # Statik görseller ve Next.js assetleri için uzun süreli tarayıcı önbelleği
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|avif|svg|ico|woff2|woff|css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# 7. GZIP SIKIŞTIRMA (Hızlı Açılış)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>

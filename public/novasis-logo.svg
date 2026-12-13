@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 68" fill="none" role="img" aria-label="Novassistek Logo">
+  <defs>
+    <linearGradient id="nvsOrangeGrad" x1="0" y1="0" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#E54D00"/>
+    </linearGradient>
+    <linearGradient id="nvsDarkGrad" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(4, 4)">
+    <rect x="2" y="2" width="56" height="56" rx="16" fill="url(#nvsOrangeGrad)"/>
+    <rect x="8" y="8" width="44" height="44" rx="12" fill="url(#nvsDarkGrad)"/>
+    <path d="M19 41V19L39 41V19" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39" cy="19" r="3.5" fill="#FF7A1A"/>
+    <circle cx="19" cy="41" r="2.8" fill="#38BDF8"/>
+  </g>
+
+  <g transform="translate(72, 0)">
+    <text x="0" y="37" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">
+      <tspan fill="#FF6000">Novassis</tspan><tspan fill="#1E293B">tek</tspan>
+    </text>
+    <text x="1" y="56" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#64748B" letter-spacing="0.2">Güvenlik, Ses Kayıt &amp; GPS Çözümleri • novassistek.com.tr</text>
+  </g>
+</svg>

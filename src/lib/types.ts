@@ -64,6 +64,8 @@ export interface Product {
   seoSections: ProductSeoSection[];
   faqs: ProductFaq[];
   reviews: ProductReview[];
+  googleAdsEligible?: boolean;
+  googlePolicyStatus?: "UYGUN" | "ŞÜPHELİ" | "UYGUN DEĞİL";
 }
 
 export interface Category {
@@ -141,8 +143,25 @@ export interface Order {
   status: OrderStatus;
   trackingNumber: string;
   mailSent: boolean;
+  mailTo?: string;
+  mailError?: string;
   mailPreviewHtml?: string;
+  whatsappSent?: boolean;
+  whatsappError?: string;
   createdAt: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  createdAt: string;
+  mailSent?: boolean;
+  mailTo?: string;
+  mailError?: string;
+  mailPreviewHtml?: string;
 }
 
 export interface SmtpSettings {
@@ -152,6 +171,16 @@ export interface SmtpSettings {
   user: string;
   pass: string;
   from: string;
+}
+
+export interface WhatsappSettings {
+  enabled: boolean;
+  apiUrl: string;
+  idInstance: string;
+  apiTokenInstance: string;
+  notifyCustomer: boolean;
+  notifyAdmin: boolean;
+  adminPhone: string;
 }
 
 export interface SiteSettings {
@@ -173,6 +202,7 @@ export interface SiteSettings {
   codBannerTitle: string;
   codBannerSub: string;
   smtp: SmtpSettings;
+  whatsappApi?: WhatsappSettings;
 }
 
 export interface DatabaseSchema {

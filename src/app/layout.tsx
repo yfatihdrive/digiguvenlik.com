@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { getCategories, getSettings } from "@/lib/db";
+import { SITE_CONFIG } from "@/config/site";
 import { ShopProvider } from "@/context/ShopContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -25,78 +26,79 @@ const isStagingNoindex =
   (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production");
 
 export const metadata: Metadata = {
-    robots: isStagingNoindex
-      ? { index: false, follow: false }
-      : {
+  robots: isStagingNoindex
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
           index: true,
           follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-            "max-video-preview": -1,
-          },
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
         },
-    verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION || "_Rnrot5c6XbteumuxIJl2JZsXjnwYxD2gvvWO2rh34o",
-      yandex: process.env.YANDEX_SITE_VERIFICATION || undefined,
-      other: {
-        "msvalidate.01": process.env.BING_SITE_VERIFICATION || "46D2139FF4AF0866240419F21C7791F0",
       },
-    },
-    title: {
-      default: "Digi Güvenlik — Gizli Kamera, Dinleme Cihazları & Ses Kayıt Cihazları",
-      template: "%s | Digi Güvenlik",
-    },
-    description:
-      "Digi Güvenlik ses dinleme cihazları ve dinleme cihazları, 30 gün ses kayıt cihazları, WiFi IP kameralar ve kompakt gizli kamera çözümleri. Tüm Türkiye ücretsiz kargo, gizli paketleme ve kapıda ödeme kolaylığı.",
-    keywords: [
-      "ses dinleme cihazları ve dinleme cihazları",
-      "ses kayıt cihazı",
-      "uzaktan ses dinleme cihazı",
-      "wifi gizli kamera",
-      "mini gizli kamera",
-      "ortam ses dinleme cihazı",
-      "digi güvenlik",
-      "kapıda ödeme gizli kamera",
+  verification: {
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      "HDCYOJYBFZPcO11fkN-aiSCqyZmZT6uamxLnNTP_A1o",
+    yandex: process.env.YANDEX_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  title: {
+    default: "Akıllı Güvenlik Kamerası ve GPS Sistemleri | Novassistek",
+    template: "%s | Novassistek",
+  },
+  description:
+    "Novassistek ile Wi-Fi güvenlik kameraları, dijital ses kayıt cihazları ve araç GPS takip sistemlerini keşfedin. 81 ile ücretsiz kargo ve kapıda ödeme.",
+  keywords: [
+    "akıllı güvenlik kamerası",
+    "mini wifi güvenlik kamerası",
+    "dijital ses kayıt cihazı",
+    "gps takip cihazı",
+    "motosiklet gps takip cihazı",
+    "evcil hayvan gps takip cihazı",
+    "novassistek",
+  ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/novasis-icon.svg", type: "image/svg+xml" },
     ],
-    icons: {
-      icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/digi-guvenlik-icon.svg", type: "image/svg+xml" },
-      ],
-      shortcut: "/favicon.ico",
-      apple: "/apple-touch-icon.png",
-    },
-    metadataBase: new URL("https://digiguvenlik.company"),
-    alternates: {
-      canonical: "https://digiguvenlik.company",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Digi Güvenlik — Gizli Kamera, Dinleme Cihazları & Ses Kayıt Cihazları",
-      description:
-        "Ücretsiz kargo, özenli kapalı paketleme ve kapıda nakit/kredi kartı ödeme ayrıcalığı.",
-      images: ["/digi-guvenlik-logo.png"],
-    },
-    openGraph: {
-      type: "website",
-      locale: "tr_TR",
-      url: "https://digiguvenlik.company",
-      siteName: "Digi Güvenlik",
-      title: "Digi Güvenlik — Güvenlik ve Akıllı İzleme Teknolojileri",
-      description:
-        "Ücretsiz kargo, gizli paketleme ve kapıda nakit/kredi kartı ödeme avantajıyla gizli kameralar ve ses kayıt cihazları.",
-      images: [
-        {
-          url: "/digi-guvenlik-logo.png",
-          width: 640,
-          height: 160,
-          alt: "Digi Güvenlik Logo",
-        },
-      ],
-    },
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  metadataBase: new URL(SITE_CONFIG.url),
+  alternates: {
+    canonical: SITE_CONFIG.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Akıllı Güvenlik Kamerası ve GPS Sistemleri | Novassistek",
+    description:
+      "Wi-Fi güvenlik kameraları, dijital ses kayıt cihazları ve GPS takip sistemleri. Ücretsiz kargo, 24 ay garanti ve kapıda ödeme imkanı.",
+    images: ["/novasis-logo.png"],
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: SITE_CONFIG.url,
+    siteName: "Novassistek",
+    title: "Akıllı Güvenlik Kamerası ve GPS Sistemleri | Novassistek",
+    description:
+      "Ev ve ofis güvenliği için Wi-Fi kameralar, toplantı ve ders kayıtları için dijital ses kaydediciler ve GPS konum çözümleri.",
+    images: [
+      {
+        url: "/novasis-logo.png",
+        width: 680,
+        height: 160,
+        alt: "Novassistek Logo",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -114,17 +116,17 @@ export default function RootLayout({
         "@type": ["Organization", "ElectronicsStore"],
         name: settings.companyName,
         alternateName: settings.siteName,
-        url: "https://digiguvenlik.company",
-        logo: "https://digiguvenlik.company/digi-guvenlik-logo.png",
-        image: "https://digiguvenlik.company/digi-guvenlik-logo.png",
+        url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/novasis-logo.png`,
+        image: `${SITE_CONFIG.url}/novasis-logo.png`,
         telephone: settings.phone,
         email: settings.email,
         priceRange: "₺₺",
         sameAs: [
-          "https://www.instagram.com/digiguvenlik",
-          "https://www.facebook.com/digiguvenlik/",
-          "https://www.tiktok.com/@digiguvenlik",
-          "https://www.youtube.com/channel/UC1gllxZhl-nhveP3txDMHJg",
+          "https://www.instagram.com/novassistek",
+          "https://www.facebook.com/novassistek/",
+          "https://www.tiktok.com/@novassistek",
+          "https://www.youtube.com/@novassistek",
         ],
         address: {
           "@type": "PostalAddress",
@@ -138,13 +140,13 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         name: settings.siteName,
-        url: "https://digiguvenlik.company",
+        url: SITE_CONFIG.url,
         inLanguage: "tr-TR",
         potentialAction: {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: "https://digiguvenlik.company/urunler?q={search_term_string}",
+            urlTemplate: `${SITE_CONFIG.url}/urunler?q={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
@@ -154,12 +156,41 @@ export default function RootLayout({
 
   return (
     <html lang="tr" className={inter.variable}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  analytics_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
+gtag('js', new Date());
+gtag('config', 'AW-18418933350');`,
+          }}
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M6S9W9KK"
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=AW-18418933350"
+        />
+      </head>
       <body
         className={`${inter.className} flex min-h-screen flex-col bg-[#F5F5F5] text-[16px] leading-[1.45] font-normal text-[#484848] antialiased`}
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <a
           href="#main-content"
@@ -169,7 +200,9 @@ export default function RootLayout({
         </a>
         <ShopProvider>
           <Header settings={settings} categories={categories} />
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer settings={settings} categories={categories} />
           <GlobalWidgets settings={settings} />
         </ShopProvider>

@@ -12,10 +12,10 @@ export default function NotFound() {
           404 • SAYFA BULUNAMADI
         </p>
         <h1 className="mt-2 text-[26px] font-bold text-[#212121]">
-          Aradığınız sayfa bulunamadı
+          Aradığınız Sayfaya Ulaşılamadı
         </h1>
         <p className="mt-3 text-[16px] leading-relaxed text-[#666666]">
-          İlgili ürün yayından kaldırılmış veya bağlantı adresi değişmiş olabilir. Ana sayfaya dönerek tüm gizli kameralarmızı ve ses kayıt cihazlarımızı inceleyebilirsiniz.
+          Bağlantı güncellenmiş veya ilgili ürün yayından kaldırılmış olabilir. Novassistek ana sayfasından ya da tüm ürünler kataloğundan güvenlik kamerası, ses kayıt ve GPS modellerini inceleyebilirsiniz.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link

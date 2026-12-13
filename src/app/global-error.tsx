@@ -13,7 +13,7 @@ export default function GlobalRootError({
       <body className="flex min-h-screen items-center justify-center bg-[#F5F5F5] p-6 font-sans text-[#212121]">
         <div className="max-w-md rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-lg">
           <p className="text-sm font-extrabold tracking-widest text-[#FF6000] uppercase">
-            DİGİ GÜVENLİK
+            NOVASSİSTEK
           </p>
           <h1 className="mt-2 text-2xl font-bold">Beklenmeyen Bir Hata Oluştu</h1>
           <p className="mt-3 text-base text-[#666666]">

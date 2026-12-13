@@ -3,8 +3,6 @@ import { Metadata } from "next";
 import { getSettings } from "@/lib/db";
 import CartClient from "@/components/CartClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Alışveriş Sepetim ve Sipariş Tamamlama",
   robots: { index: false, follow: false },

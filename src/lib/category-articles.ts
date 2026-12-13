@@ -9,12 +9,33 @@ export interface CategoryArticleImage {
   height: number;
 }
 
-export interface CategoryArticleParagraph {
-  text?: string;
-  segments?: Array<{
-    text: string;
-    href?: string;
-  }>;
+export type CategoryArticleParagraph =
+  | string
+  | {
+      text?: string;
+      segments?: Array<{
+        text: string;
+        href?: string;
+      }>;
+    };
+
+export interface CategoryArticleComparisonTable {
+  heading: string;
+  description?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface CategoryKnowledgeCard {
+  id: string;
+  group: string;
+  badge: string;
+  title: string;
+  content: string;
+  relatedLink?: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface CategoryArticleProductPick {
@@ -68,6 +89,10 @@ export interface CategoryArticle {
   };
   internalLinks: CategoryArticleLink[];
   images: CategoryArticleImage[];
+  summary?: string;
+  tldr?: string[];
+  comparisonTable?: CategoryArticleComparisonTable;
+  knowledgeCards?: CategoryKnowledgeCard[];
 }
 
 const CATEGORIES_CONTENT_DIR = path.join(process.cwd(), "content", "categories");

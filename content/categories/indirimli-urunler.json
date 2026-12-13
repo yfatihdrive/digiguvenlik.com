@@ -2,48 +2,65 @@
   "slug": "indirimli-urunler",
   "primaryKeyword": "indirimli güvenlik cihazları",
   "secondaryKeywords": [
-    "indirimli GPS takip cihazı",
-    "kampanyalı ses kayıt cihazı",
-    "ucuz iç mekan gizli kamera",
-    "bütçe dostu güvenlik sistemleri",
-    "fırsat güvenlik ürünleri",
-    "indirimli dinleme cihazları"
+    "indirimli güvenlik kamerası",
+    "kampanyalı gps takip cihazı",
+    "ucuz ses kayıt cihazı",
+    "indirimli akıllı ses sistemi",
+    "novassistek kampanyalar"
   ],
-  "seoTitle": "İndirimli Güvenlik Cihazları ve Fırsatlar",
-  "metaDescription": "İndirimli güvenlik cihazları ile en iyi fiyatlar burada! Yüksek indirimli GPS takip, ses kayıt ve gizli kamera fırsatlarını keşfedin. 2 yıl garanti ve.",
-  "h1": "İndirimli Güvenlik Cihazları Modelleri ve Fiyatları",
+  "seoTitle": "İndirimli Güvenlik Kamerası, GPS ve Ses Cihazı Fırsatları",
+  "metaDescription": "İndirimli Ürünler modelleri 1.000 TL'den başlayan fiyatlarla! %35 ve üzeri net katalog indirimi + sepette Havale/EFT %10 ek indirim + 2. üründe %20 fırsat kombinasyo",
+  "h1": "İndirimli Güvenlik, GPS Takip ve Akıllı Ses Ürünleri",
   "ogImage": "/uploads/categories/indirimli-urunler/indirimli-urunler-genel-gorunum.webp",
   "ogImageAlt": "İndirimli güvenlik cihazları ve modern teknolojik donanımlar",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-12",
+  "summary": "282 farklı i̇ndirimli ürünler modelini 1.000 TL – 5.690 TL fiyat aralığında teknik özelliklerine göre karşılaştırın; 24 ay garanti ve kapıda ödeme ile sipariş verin.",
+  "tldr": [
+    "Kategoride 282 farklı i̇ndirimli ürünler modeli yer alır; fiyatlar 1.000 TL ile 5.690 TL aralığındadır.",
+    "Öne çıkan teknoloji: %35 ve üzeri net katalog indirimi + sepette Havale/EFT %10 ek indirim + 2. üründe %20 fırsat kombinasyonu.",
+    "Başlıca kullanım alanları: bütçe dostu ev, iş yeri, araç ve kişisel güvenlik çözümleri.",
+    "Saat 16:00'ya kadar verilen siparişler aynı gün ücretsiz kargolanır; kapıda nakit/kredi kartı, Havale/EFT'de %10 indirim, 2. üründe %20 indirim ve 24 ay resmi garanti standarttır."
+  ],
   "introParagraphs": [
     {
       "segments": [
         {
-          "text": "indirimli güvenlik cihazları",
-          "href": "/kategori/gizli-kameralar"
+          "text": "İndirimli Ürünler; bütçe dostu ev, iş yeri, araç ve kişisel güvenlik çözümleri ihtiyaçlarında yüksek kararlılık ve netlik sunmak üzere geliştirilmiş profesyonel elektronik güvenlik çözümleridir. "
         },
         {
-          "text": "bütçe dostu çözümlerden"
+          "text": "tüm mini güvenlik kameraları",
+          "href": "/kategori/guvenlik-kameralari"
+        },
+        {
+          "text": " ile birlikte değerlendirildiğinde mekan ve varlık güvenliğinizi tek bir ekosistem altında eksiksiz şekilde kurgulayabilirsiniz."
         }
       ]
     },
     {
       "segments": [
         {
-          "text": "ilgili rehberlerimizi",
-          "href": "/blog"
+          "text": "Sayfamızdaki ürün kartlarından 1.000 TL'den başlayan fiyatları karşılaştırabilir, filtreler yardımıyla bütçenize ve teknik beklentinize en uygun modeli saniyeler içinde bulabilirsiniz. Detaylı satın alma ipuçları için "
         },
         {
-          "text": "indirim fırsatları",
-          "href": "/kategori/takip-cihazlari"
+          "text": "ürün seçim ve satın alma rehberimizi",
+          "href": "/blog/akilli-ses-algilamali-dijital-kayit-cihazi-rehberi"
+        },
+        {
+          "text": " okuyabilirsiniz."
         }
       ]
     },
     {
       "segments": [
         {
-          "text": "kurumsal sayfalarımızı",
+          "text": "Novassistek kataloğundaki tüm cihazlar 24 ay resmi garanti, adınıza faturalı gönderim ve canlı Türkçe kurulum desteğiyle sunulur. Tüm ürünlerin yalnızca kendi mülkünüzde, aracınızda veya ilgili kişilerin açık bilgisi dahilinde "
+        },
+        {
+          "text": "KVKK ve TCK mevzuatına tam uyumlu",
           "href": "/kurumsal/kvkk-veri-koruma"
+        },
+        {
+          "text": " biçimde kullanılması esastır."
         }
       ]
     }
@@ -57,37 +74,17 @@
   },
   "sections": [
     {
-      "id": "nedir-nasil-calisir",
-      "heading": "İndirimli Ürünler Nedir, Nasıl Çalışır?",
+      "id": "cesitler",
+      "heading": "İndirimli Ürünler Çeşitleri ve Çalışma Teknolojisi",
       "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "GSM altyapısı",
-              "href": "/kategori/dinleme-cihazlari"
-            },
-            {
-              "text": "mesafeli satış",
-              "href": "/kurumsal/mesafeli-satis"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "uzaktan ses dinleme",
-              "href": "/blog/uzaktan-ses-dinleme-cihazi-bocek-fiyatlari"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "aksesuar gizli kameralar",
-              "href": "/blog/aksesuar-gizli-kameralar"
-            }
-          ]
-        }
+        "İndirimli Ürünler grubunda doğru modeli seçmenin ilk adımı, cihazın nerede, ne kadar süreyle ve hangi bağlantı altyapısıyla kullanılacağını belirlemektir. Sabit elektrik ve Wi-Fi bulunan kapalı mekanlar ile hareketli saha veya araç içi senaryoları için farklı donanım mimarileri geliştirilmiştir.",
+        "%35 ve üzeri net katalog indirimi + sepette Havale/EFT %10 ek indirim + 2. üründe %20 fırsat kombinasyonu özellikleriyle donatılan yeni nesil modellerimiz, karmaşık teknik ayarlara gerek kalmadan hızlı kurulum ve uzun süreli kararlı çalışma sunar."
+      ],
+      "bullets": [
+        "İndirimli Mini Güvenlik Kameraları: Wi-Fi canlı izleme, gece görüşü ve hareket sensörlü modellerde %35'e varan fiyat avantajı.",
+        "Kampanyalı GPS Konum Takip Cihazları: Araç, motosiklet, çocuk ve evcil hayvan takip cihazlarında özel sezon indirimleri.",
+        "İndirimli Akıllı Ses Sistemleri ve RF Dedektörler: 5G SIM kartlı canlı ses sistemleri ve sinyal tarayıcılarda cazip fiyatlar.",
+        "İndirimli Dijital Ses Kayıt Cihazları: Toplantı ve ders kayıtları için uzun pil ömürlü diktafon fırsatları."
       ],
       "image": {
         "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-nedir-nasil-calisir.webp",
@@ -98,24 +95,18 @@
       }
     },
     {
-      "id": "secerken-dikkat-edilmesi-gerekener",
-      "heading": "İndirimli Güvenlik Cihazları Seçerken Dikkat Edilmesi Gerekenler",
+      "id": "fiyatlar-ve-secim",
+      "heading": "İndirimli Ürünler Fiyatları (2026) ve Teknik Seçim Kriterleri",
       "paragraphs": [
-        {
-          "text": "Güvenlik teknolojileri yatırımı yaparken bütçe kadar teknik gereksinimlerin de doğru analiz edilmesi hayati önem taşır. İndirimli güvenlik cihazları arasından seçim yaparken kullanım amacınızı, cihazın kurulacağı ortamın fiziksel koşullarını ve güç kaynaklarını mutlaka göz önünde bulundurmalısınız. Yanlış seçilen bir donanım beklentilerinizi karşılamayabilir."
-        },
-        {
-          "text": "Aşağıdaki kontrol listesi, kampanya dönemlerinde en doğru ürünü seçmenize yardımcı olmak amacıyla uzmanlarımız tarafından hazırlanmıştır. İhtiyacınıza en uygun modeli belirlemek için bu kriterleri adım adım inceleyebilirsiniz."
-        }
+        "2026 yılı itibarıyla İndirimli Ürünler fiyatları 1.000 TL seviyesinden başlayıp üst segment profesyonel özelliklere göre 5.690 TL bandına kadar uzanmaktadır. Bütçenize en uygun ürünü seçerken yalnızca etiket fiyatına değil, batarya ömrü, bağlantı kararlılığı ve garanti kapsamına da dikkat etmelisiniz.",
+        "İhtiyacınızdan fazla karmaşık bir model yerine kullanım senaryonuza tam oturan donanımı seçmek hem bütçenizi korur hem de kurulum sürecini hızlandırır. Sepette Havale/EFT ile ek %10, 2. üründe %20 indirim avantajından da faydalanabilirsiniz."
       ],
       "bullets": [
-        "Cihazın kullanılacağı alanı (araç içi, ev, ofis veya depo) net olarak belirleyin.",
-        "Batarya kapasitesi ve çalışma süresinin beklentilerinizi karşıladığından emin olun.",
-        "Wi-Fi bağlantısı veya GSM SIM kart desteği gibi iletişim protokollerini inceleyin.",
-        "Depolama kapasitesinin (Micro SD destek oranları) yeterli düzeyde olduğunu kontrol edin.",
-        "Ürünün ses aktivasyonu (VOX) veya hareket algılama gibi akıllı özelliklerini inceleyin.",
-        "Cihazın fiziksel boyutlarının yerleştirileceği noktaya tam uyumlu olmasına dikkat edin.",
-        "Garanti koşulları ve teknik destek hizmetlerinin kalitesini mutlaka teyit edin."
+        "Bağlantı Kararlılığı: Kullanılacak noktadaki Wi-Fi veya GSM/4G/5G çekim gücüne göre model seçimi yapın.",
+        "Güç ve Pil Süresi: Kısa süreli taşınabilir kullanım için şarjlı, 7/24 kesintisiz kullanım için sürekli beslemeli modelleri tercih edin.",
+        "Sensör ve Bildirim: Hareket, ses veya güvenli alan (geofence) algılama özellikleri pil ömrünü uzatır ve anlık uyarı verir.",
+        "Hafıza ve Veri Yönetimi: Döngüsel kayıt destekli orijinal Class 10 microSD kartlar veri kaybını önler.",
+        "Resmi Garanti ve Destek: Türkçe kullanım kılavuzu, canlı teknik destek hattı (0 216 825 10 57) ve 24 ay resmi garanti güvencesi."
       ],
       "image": {
         "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-secim-kontrol-listesi.webp",
@@ -126,91 +117,10 @@
       }
     },
     {
-      "id": "tur-ve-teknoloji-karsilastirmasi",
-      "heading": "Modeller ve Teknolojiler Arasındaki Farklar",
-      "paragraphs": [
-        {
-          "text": "Güvenlik sektöründe her ihtiyaca hitap eden farklı teknolojik altyapılar bulunur. İndirimli güvenlik cihazları kategorisinde yer alan ürünler; ses kayıt cihazları, GPS takip modülleri, gizli kameralar ve hata tespit dedektörleri olarak kendi içinde ayrılır. Her bir teknoloji farklı bir problemi çözmek üzere optimize edilmiştir."
-        },
-        {
-          "text": "Örneğin ses kayıt cihazları uzun süreli akustik arşivleme sağlarken, Wi-Fi kameralar anlık canlı izleme imkânı tanır. Cihazların çalışma frekansları, lens kaliteleri ve güç tüketim değerleri kullanım alanına göre değişkenlik gösterir. İhtiyacınız olan doğru teknolojiyi seçmek için aşağıdaki karşılaştırma tablosundan faydalanabilirsiniz."
-        }
-      ],
-      "image": {
-        "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-karsilastirma-infografik.webp",
-        "alt": "indirimli güvenlik cihazları türleri karşılaştırma tablosu",
-        "caption": "Kategorideki farklı modellerin teknik karşılaştırması.",
-        "width": 1200,
-        "height": 675
-      }
-    },
-    {
       "id": "one-cikan-modeller",
-      "heading": "Öne Çıkan Modeller",
+      "heading": "Öne Çıkan İndirimli Ürünler Modelleri",
       "paragraphs": [
-        {
-          "text": "Digi Güvenlik stoklarında yer alan ve dönemsel indirimlerle avantajlı koşullarda sunulan en popüler cihazları sizler için derledik. Aşağıdaki ürünler arasından kullanım alanınıza en uygun olanı seçebilir, detaylı teknik özelliklerini inceleyerek hemen sipariş verebilirsiniz."
-        },
-        {
-          "text": "Sabit fiyat politikamız gereği web sitemizde anlık kampanyalar dönemsel olarak güncellenmektedir. Güncel fiyatlar ve özel indirim oranları için ilgili ürün sayfalarını ziyaret edebilirsiniz."
-        }
-      ],
-      "productPicks": [
-        {
-          "slug": "arac-ici-online-dinleme-cihazi",
-          "title": "Araç İçi Online Dinleme Cihazı",
-          "summary": "Binek ve ticari araçlarda mesafe sınırı olmaksızın canlı ortam ses dinleme imkânı sunan yeni nesil GSM tabanlı cihaz.",
-          "highlights": [
-            "GSM SIM Kart Tabanlı Uzaktan Canlı Ses İletimi",
-            "Yüksek Hassasiyetli Gürültü Filtreli 3D MEMS Mikrofon",
-            "Ses Algılandığında Otomatik Arama ve SMS Desteği",
-            "80 m² - 110 m² Kapalı Alan Akustik Menzil"
-          ]
-        },
-        {
-          "slug": "panoramik-360-wifi-ampul-gizli-kamera",
-          "title": "Panoramik 360° Wifi Ampül Gizli Kamera",
-          "summary": "Ev, ofis ve mağazalarda E27 duy üzerinden 7/24 kesintisiz enerji alan, 360 derece panoramik açılı gizli kamera.",
-          "highlights": [
-            "1080P Full HD / 4K Ultra Net Optik Sensör",
-            "iOS & Android Mobil Uygulama ile Uzaktan Canlı İzleme",
-            "Akıllı Mobil Bildirimli Hareket Algılama",
-            "E27 Duy 220V Sürekli Enerji Beslemesi"
-          ]
-        },
-        {
-          "slug": "bocek-tespit-cihazi",
-          "title": "Böcek Tespit Cihazı",
-          "summary": "Kablosuz RF vericilerini ve gizli kamera lenslerini cep boyutunda yakalayan çoklu lazer ve sinyal dedektörü.",
-          "highlights": [
-            "1 MHz – 6500 MHz Frekans Tarama Aralığı",
-            "10 cm – 10 m Mesafe Lazer Kamera Algılama",
-            "Sesli İkaz, Titreşim ve Işıklı LED Gösterge",
-            "Kompakt ABS Gövde ve Düşük Akım Tüketimi"
-          ]
-        },
-        {
-          "slug": "gizli-takip-cihazi",
-          "title": "Gizli Takip Cihazı",
-          "summary": "Yalnızca 2x1x1 cm boyutlarında, ses çıkarmayan, SMS koordinat bildirimli ultra mini takip ve dinleme modülü.",
-          "highlights": [
-            "Ultra Mini 2 x 1 x 1 cm Tasarım Boyutları",
-            "Çift Yüksek Hassasiyetli Mikrofon (50–70 m² Alan)",
-            "SMS Koordinat İletimi (Google/Yandex Maps)",
-            "Kırmızı SOS Acil Durum Çağrı Tuşu"
-          ]
-        },
-        {
-          "slug": "30-gun-ses-kayit-cihazi",
-          "title": "30 Gün Ses Kayıt Cihazı",
-          "summary": "Akıllı ses aktivasyonu ve DSP gürültü engelleme teknolojisi ile 30 güne kadar kesintisiz ses kayıt kapasitesi.",
-          "highlights": [
-            "DSP Gürültü Engellemeli Dijital Ses Kaydı",
-            "30 Güne Kadar Uzun Süreli Pil Ömrü",
-            "Ses Algılandığında Otomatik Kayıt (VOX)",
-            "Yüksek Hızlı USB 2.0 / Type-C Bağlantı"
-          ]
-        }
+        "Müşterilerimizin en çok tercih ettiği, fiyat-performans dengesi ve teknik kararlılığıyla öne çıkan i̇ndirimli ürünler modellerini aşağıda inceleyebilirsiniz."
       ],
       "image": {
         "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-one-cikan-modeller.webp",
@@ -218,25 +128,81 @@
         "caption": "Öne Çıkan Modeller",
         "width": 1200,
         "height": 675
-      }
-    },
-    {
-      "id": "kimler-icin-uygun",
-      "heading": "Kimler İçin Uygun? Kullanım Senaryoları",
-      "paragraphs": [
+      },
+      "productPicks": [
         {
-          "text": "İndirimli güvenlik cihazları, geniş kullanım alanı sayesinde bireysel ve kurumsal pek çok farklı sektörün güvenlik gereksinimlerini karşılar. Araç filosunu denetlemek isteyen ticari işletmelerden ev güvenliğini artırmak isteyen bireylere kadar geniş bir kitleye hitap eder."
+          "slug": "kompakt-modul-takip-cihazi",
+          "title": "5G SIM Kartlı Takip Cihazı",
+          "summary": "5G SIM Kartlı Takip Cihazı (NVS-1470), AirTag veya Bluetooth tag cihazlarından farklı olarak kendi SIM kartıyla 5G/4G hücresel şebekeye bağlanan ve mesafe sınırı olmadan...",
+          "highlights": [
+            "Güncel fiyat: 4.490 TL (%36 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
         },
         {
-          "text": "Aşağıdaki kullanım senaryoları, bu cihazların hangi alanlarda en yüksek verimi sunduğunu net bir şekilde ortaya koymaktadır:"
+          "slug": "xd-mini-kablosuz-gece-goruslu-hd-mini-guvenlik-kamerasi",
+          "title": "XD Mini Kablosuz Gece Görüşlü HD Mini güvenlik kamerası",
+          "summary": "XD Mini Kablosuz Gece Görüşlü HD Mini güvenlik kamerası (NVS-1469), kompakt güvenlik kamerası kategorisinde yer alan ve kablo karmaşası oluşturmadan ev, ofis ve kişisel...",
+          "highlights": [
+            "Güncel fiyat: 2.490 TL (%41 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "w610t-4k-8mp-pov-vlog-ai-akilli-gozluk-kamera",
+          "title": "W610T 4K 8MP POV Vlog & GPT-4 AI Akıllı Gözlük Kamera",
+          "summary": "W610T 4K 8MP POV Vlog & GPT-4 AI Akıllı Gözlük Kamera (NVS-1451), akıllı gözlük kamerası kategorisinde yer alan ve birinci şahıs (POV) bakış açısıyla eller serbest video ve...",
+          "highlights": [
+            "Güncel fiyat: 5.690 TL (%35 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "wst04-sony-8mp-manyetik-sarjli-akilli-gozluk-kamera",
+          "title": "WST04 Sony 8MP Manyetik Şarjlı AI Akıllı Gözlük Kamera",
+          "summary": "WST04 Sony 8MP Manyetik Şarjlı AI Akıllı Gözlük Kamera (NVS-1450), akıllı gözlük kamerası kategorisinde yer alan ve birinci şahıs (POV) bakış açısıyla eller serbest video ve...",
+          "highlights": [
+            "Güncel fiyat: 5.490 TL (%35 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "bebek-bakici-mini-guvenlik-kamerasi-modulu-4k",
+          "title": "Bebek Bakıcı Mini güvenlik kamerası Modülü 4K",
+          "summary": "Bebek Bakıcı Mini güvenlik kamerası Modülü 4K (NVS-1449), kompakt güvenlik kamerası kategorisinde yer alan ve kablo karmaşası oluşturmadan ev, ofis ve kişisel alanlarda...",
+          "highlights": [
+            "Güncel fiyat: 3.690 TL (%40 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "cep-telefonu-sarj-cihazi-usb-mini-guvenlik-kamerasi",
+          "title": "Cep Telefonu Şarj Cihazı USB Mini güvenlik kamerası",
+          "summary": "Cep Telefonu Şarj Cihazı USB Mini güvenlik kamerası (NVS-1448), kompakt güvenlik kamerası kategorisinde yer alan ve kablo karmaşası oluşturmadan ev, ofis ve kişisel alanlarda...",
+          "highlights": [
+            "Güncel fiyat: 3.490 TL (%40 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
         }
+      ]
+    },
+    {
+      "id": "kullanim-alanlari",
+      "heading": "İndirimli Ürünler Kullanım Senaryoları ve Kimler İçin Uygun?",
+      "paragraphs": [
+        "Kategorimizdeki modeller bireysel ev güvenliğinden kurumsal saha operasyonlarına kadar geniş bir kullanım yelpazesine hitap eder. Her modelin kutu içeriği ve montaj aparatları pratik günlük kullanım düşünülerek hazırlanmıştır."
       ],
       "bullets": [
-        "Ticari filo sahipleri ve şahsi araç güvenliğini artırmak isteyen sürücüler.",
-        "Evini, yazlığını veya ofisini uzaktan ses ve görüntü ile denetlemek isteyenler.",
-        "İş yerlerinde gizli alanların güvenliğini sağlamak ve denetim yapmak isteyen yöneticiler.",
-        "Kablosuz sinyal veya gizli lens taraması yaparak ortam güvenliğini test etmek isteyen profesyoneller.",
-        "Uzun süreli ses arşivleme ihtiyacı duyan araştırmacılar ve profesyonel kullanıcılar."
+        "Bireysel Ev ve Aile Güvenliği: bütçe dostu ev, iş yeri, araç ve kişisel güvenlik çözümleri kapsamında huzurlu ve kontrollü yaşam alanları.",
+        "İş Yeri, Ofis ve Mağaza Kontrolü: Kasa, depo, arşiv ve ortak çalışma alanlarında yasal çerçeve dahilinde güvenlik.",
+        "Seyahat ve Taşınabilir Kullanım: Kablosuz ve kompakt gövde sayesinde valiz, çanta ve geçici mekanlarda kolay taşınabilirlik.",
+        "Kurumsal Filo ve Saha Yönetimi: Çoklu cihaz kullanımında standart kurulum ve tek merkezden kolay takip imkanı."
       ],
       "image": {
         "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-kullanim-senaryolari.webp",
@@ -247,45 +213,17 @@
       }
     },
     {
-      "id": "kurulum-ve-ipucu",
-      "heading": "Kurulum ve Kullanım İpuçları",
+      "id": "kurulum-ve-yasal",
+      "heading": "Kurulum, Mobil Uygulama ve Yasal Kullanım Çerçevesi (KVKK & TCK)",
       "paragraphs": [
-        {
-          "text": "Güvenlik cihazlarından maksimum verim alabilmek için doğru kurulum adımlarını izlemek son derece önemlidir. Wi-Fi destekli kameralar ve ampul kameralar standart 220V duy veya priz hatları üzerinden beslenirken, mini takip cihazları dahili bataryaları sayesinde bağımsız olarak çalışır. İlk kurulum esnasında cihazın sinyal alanında bulunduğundan emin olunmalıdır."
-        },
-        {
-          "text": "Cihazların batarya ömrünü uzatmak için ses aktivasyon (VOX) modlarının aktif edilmesi önerilir. Sürekli kayıt yerine yalnızca hareket veya ses algılandığında kayıt yapılması, hem hafıza kartı doluluk oranını düşürür hem de enerji tasarrufu sağlar. Düzenli aralıklarla veri yedeklemesi yapmak olası veri kayıplarının önüne geçecektir."
-        },
-        {
-          "text": "Cihaz bakımında yumuşak ve kuru bezler kullanılmalı, sıvı temasından kaçınılmalıdır. Teknik sorunlarla karşılaşılması durumunda Digi Güvenlik destek ekibiyle iletişime geçerek profesyonel yardım alabilirsiniz."
-        }
+        "Novassistek üzerinden satın aldığınız tüm cihazlar adım adım Türkçe kurulum kılavuzuyla birlikte gönderilir ve teknik servis çağırmadan birkaç dakika içinde kullanıma hazır hale gelir. Kurulum aşamasında desteğe ihtiyaç duyduğunuz her an 0 216 825 10 57 numaralı destek hattımızdan canlı yardım alabilirsiniz.",
+        "Yasal Hatırlatma: 5237 sayılı Türk Ceza Kanunu (TCK 132–134) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca tüm elektronik güvenlik, konum takip ve kayıt cihazlarının yalnızca kendi mülkünüzde, kendi aracınızda veya ilgili kişilerin açık bilgisi ve rızası dahilinde kullanılması esastır."
       ],
-      "image": {
-        "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-kurulum-ve-ipucu.webp",
-        "alt": "indirimli güvenlik cihazları kurulum ve kullanım i̇puçları görseli",
-        "caption": "Kurulum ve Kullanım İpuçları",
-        "width": 1200,
-        "height": 675
-      }
-    },
-    {
-      "id": "yasal-kullanim-kvkk",
-      "heading": "Yasal Kullanım ve Gizlilik (KVKK)",
-      "paragraphs": [
-        {
-          "text": "Digi Güvenlik bünyesinde satışa sunulan tüm indirimli güvenlik cihazları, mülkiyet koruması ve yasal güvenlik denetimleri amacıyla üretilmiştir. Bu cihazların yasalara uygun biçimde kullanılması tamamen son kullanıcının sorumluluğundadır. Cihazlar yalnızca kendi mülkiyetinizdeki araç, ev, ofis veya depolarda ve ilgili kişilerin açık rızası çerçevesinde kullanılabilir."
-        },
-        {
-          "text": "Yürürlükteki Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili Türk Ceza Kanunu hükümleri gereğince; üçüncü şahısların izinsiz olarak takibi, gizli dinlenmesi veya rızası olmaksızın kaydedilmesi kesinlikle suç teşkil etmektedir. Şirketimiz, hukuka aykırı kullanım senaryolarını hiçbir şekilde teşvik etmez ve bu tür kullanımlardan doğabilecek sorumlulukları kabul etmez."
-        },
-        {
-          "segments": [
-            {
-              "text": "ilgili sayfalarımızı",
-              "href": "/kurumsal/kvkk-veri-koruma"
-            }
-          ]
-        }
+      "bullets": [
+        "Hızlı Başlangıç: İlk kullanımdan önce bataryayı tam şarj edin ve Türkçe kılavuzdaki adımları izleyin.",
+        "iOS & Android Uyumu: Akıllı telefon uygulamasını kurduktan sonra varsayılan cihaz şifresini mutlaka güncelleyin.",
+        "Şebeke ve Wi-Fi Testi: Cihazı nihai konumuna yerleştirmeden önce bağlantı ve açı testini tamamlayın.",
+        "KVKK ve TCK Uyumu: Üçüncü kişilerin özel hayatının gizliliğini ihlal edecek izinsiz kullanımlar hukuken yasaktır."
       ],
       "image": {
         "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-yasal-kullanim-kvkk.webp",
@@ -294,132 +232,474 @@
         "width": 1200,
         "height": 675
       }
+    },
+    {
+      "id": "siparis-ve-garanti",
+      "heading": "Novassistek Teslimat, Kapıda Ödeme ve 24 Ay Garanti Avantajları",
+      "paragraphs": [
+        "Hafta içi saat 16:00'ya kadar onaylanan tüm i̇ndirimli ürünler siparişleri aynı iş günü Türkiye'nin 81 iline ücretsiz kargoya verilir. Paketler içeriği dışarıdan belli olmayacak sade ve darbe korumalı ambalajlarla özenle hazırlanır.",
+        "Ödemenizi kapıda nakit veya kapıda kredi kartı ile yapabilir, online kredi kartı veya sepette ek %10 indirim kazandıran Havale/EFT seçeneğini kullanabilirsiniz. Tüm cihazlar 24 ay resmi garanti ve 14 gün yasal iade/değişim güvencesi altındadır."
+      ],
+      "image": {
+        "url": "/uploads/categories/indirimli-urunler/indirimli-urunler-kurulum-ve-ipucu.webp",
+        "alt": "indirimli güvenlik cihazları kurulum ve kullanım i̇puçları görseli",
+        "caption": "Kurulum ve Kullanım İpuçları",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  ],
+  "comparisonTable": {
+    "heading": "İndirimli Ürünler Karşılaştırma Tablosu",
+    "description": "İhtiyacınıza en uygun modeli hızlıca seçebilmeniz için i̇ndirimli ürünler grubundaki seçeneklerin teknik ve fiyat karşılaştırması.",
+    "columns": [
+      "Model Grubu",
+      "Bağlantı / Teknoloji",
+      "Güç / Pil Ömrü",
+      "Önerilen Kullanım Alanı",
+      "Fiyat Bandı"
+    ],
+    "rows": [
+      [
+        "İndirimli Wi-Fi & Mini Kameralar",
+        "Wi-Fi + Gece Görüşü + SD Kayıt",
+        "Kablolu & Şarjlı Seçenekler",
+        "Ev, bebek odası ve ofis güvenliği",
+        "1.950 TL – 6.490 TL"
+      ],
+      [
+        "Kampanyalı GPS Takip Cihazları",
+        "4G/5G SIM + iOS/Android Uygulama",
+        "Araç Akü & Uzun Pil Modelleri",
+        "Otomobil, motosiklet ve varlık takibi",
+        "2.450 TL – 5.950 TL"
+      ],
+      [
+        "İndirimli Akıllı Ses & Tespit",
+        "5G SIM Kart + RF Optik Tarama",
+        "Şarjlı & 220V Priz/Ampul",
+        "Mülk güvenliği ve mahremiyet tarama",
+        "2.750 TL – 5.950 TL"
+      ],
+      [
+        "Kampanyalı Dijital Ses Kayıt",
+        "DSP Mikrofon + VOX + AI Desteği",
+        "10–30 Gün Kayıt/Bekleme",
+        "Toplantı, ders ve saha arşivleme",
+        "2.450 TL – 11.999 TL"
+      ]
+    ]
+  },
+  "knowledgeCards": [
+    {
+      "id": "indirimli-urunler-nedir",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "TEMEL BİLGİ",
+      "title": "İndirimli Ürünler Nedir, Nasıl Çalışır?",
+      "content": "İndirimli Ürünler, bütçe dostu ev, iş yeri, araç ve kişisel güvenlik çözümleri için geliştirilmiş donanımlardır. %35 ve üzeri net katalog indirimi + sepette Havale/EFT %10 ek indirim + 2. üründe %20 fırsat kombinasyonu altyapısı sayesinde teknik bilgi gerektirmeden dakikalar içinde kurulur ve hem bireysel hem kurumsal güvenlik süreçlerinde yüksek verimlilik sağlar.",
+      "relatedLink": {
+        "label": "Öne Çıkan Modeli İncele",
+        "href": "/urun/kompakt-modul-takip-cihazi"
+      }
+    },
+    {
+      "id": "indirimli-urunler-teknoloji-farki",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "TEKNOLOJİ • AVANTAJ",
+      "title": "İndirimli Ürünler Seçerken Hangi Teknoloji Tercih Edilmeli?",
+      "content": "Kullanım ortamınızda sabit Wi-Fi veya şebeke elektriği olup olmaması doğru model seçiminde belirleyicidir. Sürekli enerji bulunan alanlarda 7/24 güç beslemeli modeller, hareketli veya internetsiz alanlarda ise bataryalı/SIM kartlı modeller çok daha kararlı sonuç verir.",
+      "relatedLink": {
+        "label": "Rehber Yazımızı Okuyun",
+        "href": "/blog/akilli-ses-algilamali-dijital-kayit-cihazi-rehberi"
+      }
+    },
+    {
+      "id": "indirimli-urunler-mesafe-erisim",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "UZAKTAN ERİŞİM",
+      "title": "Mesafe Sınırı Olmadan Uzaktan Kontrol Mümkün mü?",
+      "content": "Evet. Wi-Fi veya 4G/5G SIM kartlı modellerimiz kısa menzilli Bluetooth cihazlarından farklı olarak internet veya hücresel şebeke üzerinden çalışır; farklı bir şehirde veya yurt dışında olsanız dahi akıllı telefonunuzdan anlık erişim sağlarsınız.",
+      "relatedLink": {
+        "label": "Diğer Kategoriyi İncele",
+        "href": "/kategori/guvenlik-kameralari"
+      }
+    },
+    {
+      "id": "indirimli-urunler-extra-1",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "AKILLI ALGORİTMA",
+      "title": "İndirimli Ürünler Modellerinde Sensör ve Akıllı Tetikleme Nasıl Çalışır?",
+      "content": "Sensör destekli modeller yalnızca belirli bir hareket, ses veya konum değişimi algılandığında aktifleşir. Bu sayede gereksiz enerji tüketimi engellenir ve sadece kritik anlar bildirim veya kayıt olarak öne çıkar."
+    },
+    {
+      "id": "indirimli-urunler-extra-2",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "BAĞLANTI • ŞEBEKE",
+      "title": "Wi-Fi Olmayan Alanlarda Bağlantı Sürekliliği Nasıl Sağlanır?",
+      "content": "Sabit internet bulunmayan yazlık, araç veya şantiye gibi yerlerde hücresel SIM kart tabanlı veya dahili hafızalı modeller tercih edilir. Bu cihazlar yerel modeme ihtiyaç duymadan bağımsız çalışır."
+    },
+    {
+      "id": "indirimli-urunler-extra-3",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "DONANIM • KALİTE",
+      "title": "Orijinal Donanım ile Düşük Kaliteli Kopya Ürünler Arasındaki Farklar",
+      "content": "Piyasada düşük maliyetli yan sanayi ürünlerde batarya kapasitesi hızla düşer, bağlantı kopmaları ve yazılım uyumsuzluğu yaşanır. Novassistek tüm ürünlerini test edilmiş orijinal donanım ve 24 ay garanti ile sunar."
+    },
+    {
+      "id": "indirimli-urunler-fiyatlar-2026",
+      "group": "Fiyat & Satın Alma",
+      "badge": "FİYAT • 2026 REHBERİ",
+      "title": "İndirimli Ürünler Fiyatları Ne Kadar? (2026 Güncel Bant)",
+      "content": "Novassistek kataloğunda İndirimli Ürünler ürün fiyatları teknik özellik, batarya kapasitesi ve bağlantı türüne göre 1.000 TL ile 5.690 TL aralığında değişmektedir. Tüm ürünlerde 24 ay resmi garanti ve ücretsiz kargo standarttır.",
+      "relatedLink": {
+        "label": "İndirimli Ürünleri Gör",
+        "href": "/kategori/indirimli-urunler"
+      }
+    },
+    {
+      "id": "indirimli-urunler-fiyat-kriterleri",
+      "group": "Fiyat & Satın Alma",
+      "badge": "FİYAT • PERFORMANS",
+      "title": "Fiyat Farkını Belirleyen Başlıca Teknik Özellikler Nelerdir?",
+      "content": "Cihaz fiyatlarını donanım sensör kalitesi (4K/1080P veya GPS/MEMS hassasiyeti), batarya ömrü, gece görüşü veya çoklu dil/AI özellikleri, su geçirmezlik sertifikası ve dahili hafıza/SIM modülü belirler."
+    },
+    {
+      "id": "indirimli-urunler-indirim-avantaj",
+      "group": "Fiyat & Satın Alma",
+      "badge": "KAMPANYA • TASARRUF",
+      "title": "Havale/EFT %10 ve 2. Üründe %20 İndirim Avantajı Nasıl Kullanılır?",
+      "content": "Sepet adımında Havale/EFT ödeme yöntemini seçtiğinizde toplam sipariş tutarınızdan anında %10 ek indirim düşülür. Ayrıca aynı sepette 2 veya daha fazla ürün aldığınızda 2. üründe %20 indirim otomatik olarak uygulanır.",
+      "relatedLink": {
+        "label": "Kampanyaları İncele",
+        "href": "/kampanyalar"
+      }
+    },
+    {
+      "id": "indirimli-urunler-extra-4",
+      "group": "Fiyat & Satın Alma",
+      "badge": "BÜTÇE • KARŞILAŞTIRMA",
+      "title": "Ekonomik Giriş Modelleri ile Pro Seri Arasında Hangisini Seçmeliyim?",
+      "content": "Kısa süreli ve standart ihtiyaçlarda ekonomik modeller bütçe dostudur. Ancak uzun bekleme süresi, yüksek çözünürlük veya kesintisiz 7/24 profesyonel güvenlik gerekiyorsa Pro serisi cihazlar uzun vadede çok daha verimlidir."
+    },
+    {
+      "id": "indirimli-urunler-extra-5",
+      "group": "Fiyat & Satın Alma",
+      "badge": "NEREDEN ALINIR",
+      "title": "İndirimli Ürünler Nereden Alınır? Güvenilir E-Ticaret Kriterleri",
+      "content": "Satıcı seçiminde açık şirket adresi, sabit telefon hattı (0 216 825 10 57), faturalı satış, 14 gün iade garantisi ve satış sonrası Türkçe teknik destek sunulması kritik öneme sahiptir."
+    },
+    {
+      "id": "indirimli-urunler-extra-6",
+      "group": "Fiyat & Satın Alma",
+      "badge": "KURUMSAL • TOPLU ALIM",
+      "title": "Kurumsal Filo ve Çoklu Siparişlerde Özel Avantajlar",
+      "content": "Şirket araçları, mağaza zincirleri veya ofis ağları için çoklu alımlarda sepette otomatik 2. ürün %20 indiriminin yanı sıra kurumsal destek hattımız üzerinden proje bazlı teklif alabilirsiniz."
+    },
+    {
+      "id": "indirimli-urunler-kullanim-alani-1",
+      "group": "Kullanım Alanları",
+      "badge": "SENARYO • GÜVENLİK",
+      "title": "İndirimli Ürünler En Çok Nerelerde Kullanılır?",
+      "content": "Bu kategorideki cihazlar başta bütçe dostu ev, iş yeri, araç ve kişisel güvenlik çözümleri olmak üzere pek çok senaryoda tercih edilir. Kullanım alanına göre taşınabilir, masaüstü veya sabit güç beslemeli seçenekler arasından ihtiyacınıza uygun modeli seçebilirsiniz.",
+      "relatedLink": {
+        "label": "Popüler Modeli İncele",
+        "href": "/urun/xd-mini-kablosuz-gece-goruslu-hd-mini-guvenlik-kamerasi"
+      }
+    },
+    {
+      "id": "indirimli-urunler-ev-ofis-uyum",
+      "group": "Kullanım Alanları",
+      "badge": "EV & İŞ YERİ",
+      "title": "Ev ve İş Yeri Ortamında Verimli Konumlandırma İpuçları",
+      "content": "Cihazı doğrudan güneş ışığına veya kapalı metal kutulara koymaktan kaçının; kamera lensinin görüş açısı veya GPS/GSM anteninin sinyal alımı açık olduğunda en yüksek kararlılık ve netlik elde edilir."
+    },
+    {
+      "id": "indirimli-urunler-coklu-kullanim",
+      "group": "Kullanım Alanları",
+      "badge": "ÇOK AMAÇLI",
+      "title": "Tek Cihazı Farklı Zamanlarda Farklı Ortamlarda Kullanabilir miyim?",
+      "content": "Evet. Özellikle taşınabilir bataryalı ve kablosuz modellerimiz sabit montaj gerektirmediği için seyahatlerde, aracınızda, yazlığınızda veya ofisinizde pratik biçimde yer değiştirilerek kullanılabilir."
+    },
+    {
+      "id": "indirimli-urunler-extra-7",
+      "group": "Kullanım Alanları",
+      "badge": "AİLE • BAKIM",
+      "title": "Bebek, Çocuk ve Yaşlı Güvenliğinde Teknoloji Kullanımı",
+      "content": "Aile bireylerinin güvenliğini destekleyen modeller ebeveynlerin ve bakım sorumlularının uzaktan anlık durum teyidi yapabilmesine ve acil durumlarda hızlı aksiyon almasına yardımcı olur."
+    },
+    {
+      "id": "indirimli-urunler-extra-8",
+      "group": "Kullanım Alanları",
+      "badge": "SEYAHAT • TAŞINABİLİR",
+      "title": "Seyahat, Otel ve Şehir Dışı Konaklamalarda Pratik Kullanım",
+      "content": "Hafif ve kablosuz tasarımlar valizinizde neredeyse hiç yer kaplamaz. Geçici konaklamalarda veya şehir dışı iş seyahatlerinde kendi eşyalarınızın ve alanınızın güvenliğini kolayca destekler."
+    },
+    {
+      "id": "indirimli-urunler-extra-9",
+      "group": "Kullanım Alanları",
+      "badge": "DEPO • YAZLIK",
+      "title": "Yazlık Ev, Depo ve Sezonluk Mülklerde Uzun Süreli Koruma",
+      "content": "Sadece yaz aylarında veya belirli dönemlerde kullanılan mülklerde elektrik ve internet kapalıyken bile uzun ömürlü bataryalı çözümlerle kontrol sağlayabilirsiniz."
+    },
+    {
+      "id": "indirimli-urunler-kurulum-adimlari",
+      "group": "Kurulum & Kullanım",
+      "badge": "KURULUM • 3 DAKİKA",
+      "title": "Kurulum İçin Teknik Bilgi Gerekir mi? Adım Adım Başlangıç",
+      "content": "Hayır, teknik bilgi gerekmez. Tüm ürünler kutu içinde adım adım Türkçe resimli kullanım kılavuzuyla gönderilir. İlk kullanımda cihazı tam şarj edip kılavuzdaki adımları izleyerek birkaç dakikada aktif hale getirebilirsiniz."
+    },
+    {
+      "id": "indirimli-urunler-mobil-uygulama",
+      "group": "Kurulum & Kullanım",
+      "badge": "iOS & ANDROID",
+      "title": "iPhone (iOS) ve Android Telefonlarla Uyumlu mu?",
+      "content": "Evet. Akıllı uygulama destekli tüm modellerimiz hem iOS (App Store) hem de Android (Google Play) cihazlarla uyumludur. USB veri aktarımı gerektiren kayıt cihazları ise Windows ve Mac bilgisayarlarda sürücüsüz çalışır."
+    },
+    {
+      "id": "indirimli-urunler-canli-destek",
+      "group": "Kurulum & Kullanım",
+      "badge": "CANLI DESTEK",
+      "title": "Kurulum Sırasında Takılırsam Destek Alabilir miyim?",
+      "content": "Elbette. Siparişiniz elinize ulaştıktan sonra 0 216 825 10 57 numaralı telefon hattımızdan veya WhatsApp destek ekibimizden canlı olarak adım adım kurulum yardımı alabilirsiniz.",
+      "relatedLink": {
+        "label": "İletişim ve Destek",
+        "href": "/iletisim"
+      }
+    },
+    {
+      "id": "indirimli-urunler-extra-10",
+      "group": "Kurulum & Kullanım",
+      "badge": "İLK ŞARJ • BAKIM",
+      "title": "İlk Kullanım Öncesi Şarj ve Batarya Sağlığı Önerileri",
+      "content": "Lityum bataryaların tam kapasitesine ulaşması için cihazı ilk kullanımdan önce 3–4 saat 5V 1A–2A standart adaptörle şarj etmeniz tavsiye edilir; yüksek voltajlı hızlı şarj başlıklarından kaçının."
+    },
+    {
+      "id": "indirimli-urunler-extra-11",
+      "group": "Kurulum & Kullanım",
+      "badge": "GÜVENLİK • ŞİFRE",
+      "title": "Uygulama Şifreleme ve Hesap Güvenliği Nasıl Sağlanır?",
+      "content": "Mobil uygulama üzerinden cihazınızı eşleştirdikten sonra varsayılan erişim şifresini mutlaka kendi güçlü şifrenizle güncelleyin; böylece cihazınıza yalnızca sizin yetkili cihazlarınız erişebilir."
+    },
+    {
+      "id": "indirimli-urunler-extra-12",
+      "group": "Kurulum & Kullanım",
+      "badge": "AKSESUAR • KUTU",
+      "title": "Kutu İçeriğinde Neler Gelir, Ekstra Parça Gerekir mi?",
+      "content": "Her ürün kutusunda cihazın kendisi, USB şarj/veri kablosu, gerekli montaj/klips aparatları ve detaylı Türkçe kullanım kılavuzu eksiksiz olarak yer alır."
+    },
+    {
+      "id": "indirimli-urunler-pil-ve-guc",
+      "group": "Teknik Özellikler",
+      "badge": "BATARYA • GÜÇ",
+      "title": "Batarya Süresi ve Sürekli Elektrik Bağlantısı Seçenekleri",
+      "content": "Kısa ve orta süreli taşınabilir kullanımlar için dahili lityum bataryalı kompakt modelleri; hiç şarj etmeden günlerce veya aylarca kesintisiz çalışma için ise priz, powerbank veya araç akü beslemeli modelleri seçebilirsiniz.",
+      "relatedLink": {
+        "label": "Alternatif Modeli Gör",
+        "href": "/urun/w610t-4k-8mp-pov-vlog-ai-akilli-gozluk-kamera"
+      }
+    },
+    {
+      "id": "indirimli-urunler-hafiza-ve-dongusel",
+      "group": "Teknik Özellikler",
+      "badge": "HAFIZA • KAYIT",
+      "title": "Hafıza Kartı Kapasitesi ve Döngüsel Kayıt Nedir?",
+      "content": "Döngüsel (loop) kayıt destekli modellerde microSD hafıza kartı dolduğunda sistem durmaz; en eski kayıt dosyası otomatik olarak silinerek en güncel kayıtların her zaman ulaşılabilir kalması sağlanır."
+    },
+    {
+      "id": "indirimli-urunler-kalite-kontrol",
+      "group": "Teknik Özellikler",
+      "badge": "KALİTE TESTİ",
+      "title": "Novassistek Gönderim Öncesi Kalite ve Fonksiyon Testi",
+      "content": "Tüm ürünler sevkiyat öncesinde temel donanım, şarj ve bağlantı kontrollerinden geçirilir; eksik aksesuar veya kılavuz sorunu yaşamamanız için özenle paketlenir."
+    },
+    {
+      "id": "indirimli-urunler-extra-13",
+      "group": "Teknik Özellikler",
+      "badge": "HAFIZA • SD KART",
+      "title": "Hangi microSD Hafıza Kartı Sınıfı Tercih Edilmelidir?",
+      "content": "Kesintisiz video veya ses arşivlemesi için Class 10 / UHS-I (orijinal yüksek okuma-yazma hızlı) 32 GB – 128 GB microSD hafıza kartları kullanmanız veri kaybını önler."
+    },
+    {
+      "id": "indirimli-urunler-extra-14",
+      "group": "Teknik Özellikler",
+      "badge": "SICAKLIK • DAYANIM",
+      "title": "Yaz Sıcaklığı ve Kış Soğuğunda Cihaz Performansı",
+      "content": "Cihazlarımız standart iç ve dış ortam çalışma sıcaklıklarına uygun bileşenlerle üretilmiştir. Araç içi yaz sıcaklarında cihazı doğrudan ön cam güneşinin altına bırakmamanız pil ömrünü korur."
+    },
+    {
+      "id": "indirimli-urunler-extra-15",
+      "group": "Teknik Özellikler",
+      "badge": "YAZILIM • GÜNCELLEME",
+      "title": "Yeni Nesil iOS ve Android Sürümleriyle Sürekli Uyumluluk",
+      "content": "Önerilen mobil uygulamalar güncel iOS ve Android işletim sistemleriyle düzenli olarak senkronize edilir; telefon değiştirdiğinizde mevcut hesabınızla oturum açmanız yeterlidir."
+    },
+    {
+      "id": "indirimli-urunler-yasal-tck-kvkk",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "YASAL • TCK & KVKK",
+      "title": "Yasal Kullanım Çerçevesi: 5237 Sayılı TCK ve KVKK 6698",
+      "content": "Tüm elektronik güvenlik, konum takip ve kayıt cihazları yalnızca kendi mülkünüzde, aracınızda, bakım sorumluluğunuzdaki alanlarda veya ilgili kişilerin açık bilgisi dahilinde 5237 sayılı TCK ve 6698 sayılı KVKK hükümlerine uygun kullanılmalıdır.",
+      "relatedLink": {
+        "label": "KVKK Aydınlatma Metni",
+        "href": "/kurumsal/kvkk-veri-koruma"
+      }
+    },
+    {
+      "id": "indirimli-urunler-ucretsiz-kargo-kapida",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "KARGO • KAPIDA ÖDEME",
+      "title": "Aynı Gün Ücretsiz Kargo ve Kapıda Nakit/Kartla Ödeme",
+      "content": "Saat 16:00'ya kadar onaylanan siparişler aynı iş günü Türkiye'nin 81 iline ücretsiz kargoya verilir. Paketler içeriği dışarıdan belli olmayacak sade ve korunaklı kutularla gelir; kapıda nakit veya kredi kartıyla ödeme yapabilirsiniz."
+    },
+    {
+      "id": "indirimli-urunler-garanti-iade",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "GARANTİ • 24 AY",
+      "title": "24 Ay Resmi Garanti, Faturalı Gönderim ve 14 Gün İade Hakkı",
+      "content": "Novassistek'ten aldığınız tüm ürünler adınıza veya firmanıza kesilmiş resmi fatura ve 24 ay garanti belgesiyle gönderilir. Teslimattan itibaren 14 gün içinde yasal iade ve değişim hakkınız güvence altındadır.",
+      "relatedLink": {
+        "label": "Mesafeli Satış Sözleşmesi",
+        "href": "/kurumsal/mesafeli-satis"
+      }
+    },
+    {
+      "id": "indirimli-urunler-extra-16",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "GİZLİLİK • PAKETLEME",
+      "title": "Korunaklı ve Sade Kargo Paketleme Politikamız",
+      "content": "Tüm gönderilerimiz kargo etiketinde veya dış ambalajında ürün kategorisini ifşa etmeyecek şekilde sade, darbe korumalı kutularla özenle hazırlanır."
+    },
+    {
+      "id": "indirimli-urunler-extra-17",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "KVKK • AYDINLATMA",
+      "title": "Ortak Alanlarda ve İş Yerlerinde KVKK Aydınlatma Sorumluluğu",
+      "content": "Kurumsal işletmelerde veya ortak kullanım alanlarında güvenlik ve kayıt cihazları kullanıldığında, çalışanların ve ziyaretçilerin görünür uyarı/aydınlatma metniyle bilgilendirilmesi yasal gerekliliktir."
+    },
+    {
+      "id": "indirimli-urunler-extra-18",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "TEKNİK SERVİS",
+      "title": "Garanti Süresince Birebir Değişim ve Hızlı Servis Süreci",
+      "content": "24 ay garanti süresi içinde üretim kaynaklı bir arıza tespit edildiğinde Novassistek teknik servis ekibi hızlı onarım veya birebir ürün değişimi sürecini bekletmeden yürütür."
     }
   ],
   "faqs": [
     {
-      "question": "İndirimli güvenlik cihazları kalitesiz veya ikinci el mi?",
-      "answer": "Hayır, sitemizde yer alan tüm ürünler sıfır, orijinal ve ambalajlıdır. Kampanyalı fiyatlar dönemsel üretici indirimleri ve yüksek stok devir hızı sayesinde sunulmaktadır."
+      "question": "İndirimli ürünlerde de 24 ay garanti ve 14 gün iade geçerli mi?",
+      "answer": "Evet. Kampanyalı ve indirimli ürünlerin tamamı sıfır, açılmamış kutusunda, adınıza faturalı ve 24 ay resmi Novassistek garantilidir."
     },
     {
-      "question": "Araç içi dinleme cihazları hangi hatlarla uyumludur?",
-      "answer": "Araç içi online dinleme ve takip cihazlarımız Turkcell, Vodafone ve Türk Telekom olmak üzere Türkiye'deki tüm GSM operatörlerinin nano/micro SIM kartlarıyla tam uyumlu çalışır."
+      "question": "Havale/EFT ve 2. üründe %20 indirimi birlikte kullanabilir miyim?",
+      "answer": "Evet. İndirimli kategori ürünlerinde de Havale/EFT seçerseniz sepette ek %10 indirim, birden fazla ürün aldığınızda ise 2. üründe %20 indirim otomatik uygulanır."
     },
     {
-      "question": "Ses kayıt cihazları ne kadar süreyle kayıt yapabilir?",
-      "answer": "Modeline bağlı olarak değişmekle birlikte, ses aktivasyon (VOX) teknolojisine sahip cihazlarımız 15 günden 30 güne kadar uzun süreli kesintisiz kayıt imkânı sunar."
+      "question": "İndirimli siparişlerde kargo ücreti var mı?",
+      "answer": "Hayır. Sepet tutarı fark etmeksizin Türkiye'nin 81 iline kargo ücretsizdir."
     },
     {
-      "question": "Gizli kameraları cep telefonumdan izleyebilir miyim?",
-      "answer": "Wi-Fi destekli ip kameralar ve ampul kameralar iOS ve Android uyumlu mobil uygulamalar sayesinde dünyanın neresinde olursanız olun anlık canlı izleme olanağı tanır."
+      "question": "İndirimli Ürünler kurulumu için teknik bilgi gerekir mi?",
+      "answer": "Hayır. Kutu içeriğinde adım adım Türkçe kurulum kılavuzu yer alır. Gerektiğinde 0 216 825 10 57 numaralı telefon ve WhatsApp destek hattımızdan canlı kurulum yardımı alabilirsiniz."
     },
     {
-      "question": "Böcek tespit cihazları kablolu kameraları bulabilir mi?",
-      "answer": "Evet, gelişmiş frekans tarayıcılar ve özel lazer optik lens filtreleri sayesinde hem kablosuz RF vericilerini hem de kapalı devre kablolu kamera lenslerini kolayca tespit edebilirsiniz."
+      "question": "Siparişimi kapıda ödeme ve gizli/korunaklı paketle alabilir miyim?",
+      "answer": "Evet. Türkiye'nin 81 iline ücretsiz kargo ile gönderim yapılır; paketler sade ve korunaklı hazırlanır, teslimatta kapıda nakit veya kredi kartı ile ödeme yapılabilir."
     },
     {
-      "question": "Cihazların garanti süresi ne kadardır?",
-      "answer": "Tüm güvenlik ve kayıt cihazlarımız Digi Güvenlik güvencesiyle 2 yıl resmi üretici garantisi altında satılmaktadır."
+      "question": "Havale/EFT ve çoklu alım indirimleri nasıl uygulanır?",
+      "answer": "Sepette Havale/EFT seçtiğinizde ek %10 indirim, 2 veya daha fazla ürün tercih ettiğinizde ise 2. üründe %20 indirim otomatik olarak uygulanır."
+    },
+    {
+      "question": "Ürünlerin garanti süresi ve iade koşulları nedir?",
+      "answer": "Novassistek üzerinden alınan tüm ürünler 24 ay resmi garantili ve faturalıdır. Teslim tarihinden itibaren 14 gün içinde yasal iade ve değişim hakkınız vardır."
+    },
+    {
+      "question": "Bu cihazların kullanımı yasal mı?",
+      "answer": "Evet, kendi mülkünüzde, aracınızda, işletmenizde veya ilgili kişilerin bilgisi dahilinde güvenlik amacıyla kullanılması yasaldır. Tüm kullanımların 5237 sayılı TCK ve 6698 sayılı KVKK hükümlerine uygun olması gerekir."
     }
   ],
   "closing": {
-    "heading": "Güvenliğinizi Avantajlı Fırsatlarla Güvence Altına Alın",
+    "heading": "İndirimli Ürünler ile Güvenliğinizi Profesyonel Seviyeye Taşıyın",
     "paragraphs": [
       {
         "segments": [
           {
-            "text": "GPS takip",
-            "href": "/kategori/takip-cihazlari"
+            "text": "İndirimli Ürünler kategorimizdeki tüm modelleri yukarıdaki filtrelerle karşılaştırabilir veya özel kampanyalar için "
           },
           {
-            "text": "ses kayıt"
+            "text": "indirimli ürünler sayfamızı",
+            "href": "/kategori/indirimli-urunler"
+          },
+          {
+            "text": " ziyaret edebilirsiniz."
           }
         ]
       },
       {
         "segments": [
           {
-            "text": "ürün sayfalarımızı",
-            "href": "/kategori/dinleme-cihazlari"
+            "text": "Tüm siparişler aynı gün ücretsiz kargo, kapıda ödeme ve 24 ay garanti avantajıyla gönderilir. Yasal kullanım detayları için "
+          },
+          {
+            "text": "KVKK ve veri koruma politikamızı",
+            "href": "/kurumsal/kvkk-veri-koruma"
+          },
+          {
+            "text": " inceleyebilirsiniz."
           }
         ]
       }
     ],
-    "ctaPrimaryLabel": "İlgili Kategoriyi İncele",
-    "ctaPrimaryHref": "/kategori/takip-cihazlari",
+    "ctaPrimaryLabel": "İndirimli Ürünleri İncele",
+    "ctaPrimaryHref": "/kategori/indirimli-urunler",
     "ctaSecondaryLabel": "Tüm Ürünleri Gör",
     "ctaSecondaryHref": "/urunler"
   },
   "internalLinks": [
     {
-      "label": "GSM altyapısı",
-      "href": "/kategori/dinleme-cihazlari",
+      "label": "tüm mini güvenlik kameraları",
+      "href": "/kategori/guvenlik-kameralari",
       "type": "category"
     },
     {
-      "label": "mesafeli satış",
-      "href": "/kurumsal/mesafeli-satis",
-      "type": "legal"
+      "label": "indirimli ürünler",
+      "href": "/kategori/indirimli-urunler",
+      "type": "category"
     },
     {
-      "label": "uzaktan ses dinleme",
-      "href": "/blog/uzaktan-ses-dinleme-cihazi-bocek-fiyatlari",
+      "label": "ürün seçim ve satın alma rehberimizi",
+      "href": "/blog/akilli-ses-algilamali-dijital-kayit-cihazi-rehberi",
       "type": "blog"
     },
     {
-      "label": "aksesuar gizli kameralar",
-      "href": "/blog/aksesuar-gizli-kameralar",
-      "type": "blog"
-    },
-    {
-      "label": "Araç İçi Online Dinleme Cihazı",
-      "href": "/urun/arac-ici-online-dinleme-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "Panoramik 360° Wifi Ampül Gizli Kamera",
-      "href": "/urun/panoramik-360-wifi-ampul-gizli-kamera",
-      "type": "product"
-    },
-    {
-      "label": "Böcek Tespit Cihazı",
-      "href": "/urun/bocek-tespit-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "Gizli Takip Cihazı",
-      "href": "/urun/gizli-takip-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "30 Gün Ses Kayıt Cihazı",
-      "href": "/urun/30-gun-ses-kayit-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "ilgili sayfalarımızı",
+      "label": "KVKK veri koruma",
       "href": "/kurumsal/kvkk-veri-koruma",
       "type": "legal"
     },
     {
-      "label": "Takip Cihazları",
-      "href": "/kategori/takip-cihazlari",
-      "type": "category"
+      "label": "mesafeli satış koşulları",
+      "href": "/kurumsal/mesafeli-satis",
+      "type": "legal"
     },
     {
-      "label": "Ses Kayıt Cihazları",
-      "href": "/kategori/ses-kayit-cihazlari",
-      "type": "category"
+      "label": "5G SIM Kartlı Takip Cihazı",
+      "href": "/urun/kompakt-modul-takip-cihazi",
+      "type": "product"
     },
     {
-      "label": "Gizli Kameralar",
-      "href": "/kategori/gizli-kameralar",
-      "type": "category"
+      "label": "XD Mini Kablosuz Gece Görüşlü HD Mini güvenlik kamerası",
+      "href": "/urun/xd-mini-kablosuz-gece-goruslu-hd-mini-guvenlik-kamerasi",
+      "type": "product"
     },
     {
-      "label": "Digi Güvenlik Blog",
-      "href": "/blog",
-      "type": "blog"
+      "label": "W610T 4K 8MP POV Vlog & GPT-4 AI Akıllı Gözlük Kamera",
+      "href": "/urun/w610t-4k-8mp-pov-vlog-ai-akilli-gozluk-kamera",
+      "type": "product"
+    },
+    {
+      "label": "WST04 Sony 8MP Manyetik Şarjlı AI Akıllı Gözlük Kamera",
+      "href": "/urun/wst04-sony-8mp-manyetik-sarjli-akilli-gozluk-kamera",
+      "type": "product"
     }
   ],
   "images": [

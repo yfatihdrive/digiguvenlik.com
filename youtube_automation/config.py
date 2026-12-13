@@ -26,17 +26,17 @@ def _load_env_file(path: Path) -> None:
 _load_env_file(REPO_ROOT / ".env.local")
 _load_env_file(REPO_ROOT / ".env")
 
-SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://digiguvenlik.company").rstrip("/")
-SITE_NAME = "Digi Güvenlik"
-WHATSAPP_TEXT = "0 216 825 10 57"
+SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://novasisteknoloji.com").rstrip("/")
+SITE_NAME = "Novasis Teknoloji"
+WHATSAPP_TEXT = "0 216 825 10 87"
 WHATSAPP_NUMBER = "0 216 825 10 87"
 WHATSAPP_URL = "https://wa.me/902168251087"
 
 YOUTUBE_CHANNEL_ID = os.environ.get("YOUTUBE_CHANNEL_ID", "UC1gllxZhl-nhveP3txDMHJg").strip()
 YOUTUBE_CHANNEL_URL = f"https://www.youtube.com/channel/{YOUTUBE_CHANNEL_ID}"
-INSTAGRAM_URL = os.environ.get("INSTAGRAM_URL", "https://www.instagram.com/digiguvenlik").strip()
-FACEBOOK_URL = os.environ.get("FACEBOOK_URL", "https://www.facebook.com/digiguvenlik/").strip()
-TIKTOK_URL = os.environ.get("TIKTOK_URL", "https://www.tiktok.com/@digiguvenlik").strip()
+INSTAGRAM_URL = os.environ.get("INSTAGRAM_URL", "https://www.instagram.com/novasisteknoloji").strip()
+FACEBOOK_URL = os.environ.get("FACEBOOK_URL", "https://www.facebook.com/novasisteknoloji/").strip()
+TIKTOK_URL = os.environ.get("TIKTOK_URL", "https://www.tiktok.com/@novasisteknoloji").strip()
 
 YOUTUBE_CLIENT_ID = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
 YOUTUBE_CLIENT_SECRET = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()

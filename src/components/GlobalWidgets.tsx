@@ -214,7 +214,7 @@ export default function GlobalWidgets({ settings }: { settings: SiteSettings }) 
       {/* 10-Second Sound-Enabled Spin Wheel Coupon System */}
       <SpinWheelCoupon />
 
-      {/* Interactive WhatsApp AI Assistant (0 216 825 10 57) */}
+      {/* Interactive WhatsApp AI Assistant (0 216 825 10 87) */}
       <WhatsAppAiBot />
     </>
   );

@@ -288,7 +288,7 @@ def _pick_external_sources(category_slug: str) -> List[Dict[str, str]]:
             "https://tr.wikipedia.org/wiki/IP_kodu",
             "https://www.kvkk.gov.tr/",
         ]
-    elif "dinleme" in category_slug or "ses" in category_slug:
+    elif "ses izleme" in category_slug or "ses" in category_slug:
         preferred = [
             "https://www.kvkk.gov.tr/",
             "https://www.btk.gov.tr/",

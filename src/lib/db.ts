@@ -21,16 +21,16 @@ export function readDb(): DatabaseSchema {
     console.error("Failed reading db.json:", err);
     return {
       settings: {
-        siteName: "Digi Güvenlik",
-        siteSlogan: "Güvenlik ve İzleme Teknolojileri",
+        siteName: "Novassistek",
+        siteSlogan: "Akıllı Güvenlik Kameraları, Dijital Ses Kayıt & GPS Çözümleri",
         phone: "0 216 825 10 57",
         whatsapp: "902168251087",
         whatsappDisplay: "0 216 825 10 87",
         supportPhone: "0 216 825 10 57",
-        email: "siparis@digiguvenlik.company",
-        notificationEmail: "siparis@digiguvenlik.company",
+        email: "siparis@novassistek.com.tr",
+        notificationEmail: "siparis@novassistek.com.tr",
         address: "Sultan Orhan, İlyasbey Cd. No:21/C, 41400 Gebze / Kocaeli",
-        companyName: "DİGİ GÜVENLİK TEKNOLOJİ A.Ş.",
+        companyName: "Novassistek",
         havaleDiscountRate: 10,
         bankAccountHolder: "LIFE TEKNOLOJİ TURİZM İNŞAAT REKLAM DIŞ TİC LTD ŞTİ.",
         bankIban: "TR43 0011 1000 0000 0089 5849 57",
@@ -44,7 +44,7 @@ export function readDb(): DatabaseSchema {
           secure: false,
           user: "",
           pass: "",
-          from: "Digi Güvenlik Sipariş <siparis@digiguvenlik.company>",
+          from: "Novassistek Sipariş <siparis@novassistek.com.tr>",
         },
       },
       categories: [],
@@ -81,12 +81,7 @@ export function getProducts(): Product[] {
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  const normalized =
-    slug === "15-gun-gizli-ses-kayit-yapan-power-bank" ||
-    slug === "15-gun-guvenlik-ses-kayit-yapan-power-bank"
-      ? "90-gun-gizli-ses-kayit-yapan-power-bank"
-      : slug;
-  return readDb().products.find((p) => p.slug === normalized);
+  return readDb().products.find((p) => p.slug === slug);
 }
 
 export function getProductById(id: number): Product | undefined {

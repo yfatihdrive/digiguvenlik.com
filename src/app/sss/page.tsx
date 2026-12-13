@@ -5,44 +5,44 @@ import { HelpCircle, Phone, MessageCircle, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Sıkça Sorulan Sorular (SSS) | Gizli Kamera & Dinleme Cihazları",
+  title: "Güvenlik Kamerası ve GPS Sıkça Sorulan Sorular",
   description:
-    "Digi Güvenlik gizli kameralar, dinleme cihazları, ses kayıt cihazları, kapıda ödeme, gizli paketleme, kargo ve 24 ay garanti hakkında en çok sorulan sorular ve net cevapları.",
+    "Novassistek güvenlik kameraları, dijital ses kayıt cihazları, GPS takip sistemleri, kapıda ödeme, ücretsiz kargo ve 24 ay garanti hakkında net yanıtlar.",
   alternates: { canonical: `${SITE_CONFIG.url}/sss` },
 };
 
 const FAQ_ITEMS = [
   {
     q: "Siparişlerde kapıda nakit veya kredi kartı ile ödeme yapabilir miyim?",
-    a: "Evet. Digi Güvenlik'te tüm gizli kamera, dinleme cihazı ve ses kayıt cihazı siparişlerinizde kargonuzu kapıda teslim alırken nakit veya kredi kartı ile güvenle ödeme yapabilirsiniz. Havale/EFT ödemelerinde ayrıca %10 anında indirim uygulanır.",
+    a: "Evet. Novassistek üzerinden vereceğiniz tüm güvenlik kamerası, dijital ses kayıt cihazı ve GPS takip cihazı siparişlerinde kargonuzu teslim alırken kapıda nakit ya da kredi kartıyla ödeme yapabilirsiniz. Havale/EFT seçeneğinde ise sepette ayrıca %10 indirim uygulanır.",
   },
   {
-    q: "Kargo paketinde ürün içeriği dışarıdan belli olur mu?",
-    a: "Hayır. Tüm siparişler %100 gizli paketleme standartlarıyla hazırlanır. Kargo paketi ve sevk etiketi üzerinde ürün adı, görseli veya içeriğine dair hiçbir bilgi yer almaz.",
+    q: "Kargo paketlemesi nasıl yapılıyor ve ürün güvenliği nasıl korunuyor?",
+    a: "Tüm siparişler taşıma sırasında oluşabilecek darbelere karşı koruyucu iç ambalajla hazırlanır. Cihazlar orijinal kutusunda, kullanım kılavuzu ve adınıza kesilmiş faturasıyla eksiksiz sevk edilir.",
   },
   {
-    q: "SIM kartlı uzaktan ses dinleme cihazları mesafe sınırı olmadan çalışır mı?",
-    a: "Evet. GSM SIM kartlı dinleme cihazları cep telefonu şebekesi üzerinden çalıştığı için mesafe sınırı yoktur. Türkiye'nin veya dünyanın herhangi bir yerinden cihazdaki numarayı arayarak ortam sesini canlı dinleyebilirsiniz.",
+    q: "GSM destekli akıllı ses takip sistemleri nasıl çalışır?",
+    a: "GSM tabanlı cihazlar içine takılan standart bir SIM kart (Turkcell, Vodafone veya Türk Telekom) üzerinden çalışır. Wi-Fi altyapısı bulunmayan yazlık, ofis veya araç gibi alanlarda bebek, çocuk ve yaşlı yakınlarınızın ortam güvenliğini uzaktan kontrol etmeye yardımcı olur.",
   },
   {
-    q: "30 gün ve 15 gün ses kayıt cihazları bilgisayarsız veya telefonda dinlenebilir mi?",
-    a: "Evet. Ses kayıt cihazlarımız USB / Type-C üzerinden bilgisayar, Mac ve OTG destekli telefonlarda program kurulumu gerektirmeden WAV/MP3 formatında anında dinlenebilir.",
+    q: "Dijital ses kayıt cihazındaki kayıtları telefon veya bilgisayarda nasıl dinlerim?",
+    a: "Toplantı ve ders kayıt cihazları USB veya Type-C bağlantısı üzerinden Windows, Mac ve OTG destekli akıllı telefonlarda harici program kurmadan doğrudan WAV/MP3 formatında açılıp dinlenebilir.",
   },
   {
-    q: "Wi-Fi gizli kameralar cep telefonundan canlı izlenebilir mi?",
-    a: "Evet. Wi-Fi gizli kameralar ev veya ofis internetine bağlandıktan sonra iOS ve Android uygulaması üzerinden mesafe sınırı olmaksızın canlı izlenebilir, hareket algılandığında telefonunuza bildirim gönderir.",
+    q: "Wi-Fi iç mekan güvenlik kameraları uzaktan canlı izlenebilir mi?",
+    a: "Evet. Kamerayı bulunduğunuz ortamdaki kablosuz internete bağladıktan sonra iOS ve Android uygulaması üzerinden canlı görüntü izleyebilir, hareket algılama bildirimleri alabilir ve hafıza kartındaki geçmiş kayıtlara ulaşabilirsiniz.",
   },
   {
-    q: "Kargo ücreti ne kadar ve siparişim kaç günde teslim edilir?",
-    a: "Tüm Türkiye'ye (81 il) kargo tamamen ücretsizdir. Saat 16:00'ya kadar verilen siparişler aynı gün kargoya teslim edilir ve genellikle 1–2 iş günü içinde adresinize ulaşır.",
+    q: "Kargo ücreti ne kadar ve teslimat kaç gün sürer?",
+    a: "Türkiye'nin 81 iline kargo tamamen ücretsizdir. Hafta içi ve cumartesi saat 16:00'ya kadar onaylanan siparişler aynı gün kargoya verilir; bulunduğunuz ile göre genellikle 1–2 iş günü içinde teslim edilir.",
   },
   {
-    q: "Ürünler garantili mi? İade ve değişim hakkım var mı?",
-    a: "Tüm ürünlerimiz 24 ay (2 yıl) Digi Güvenlik resmi garantili ve adınıza faturalıdır. Teslim tarihinden itibaren 14 gün içinde yasal cayma, iade ve değişim hakkınız bulunmaktadır.",
+    q: "Ürünlerin garanti süresi ve iade koşulları nelerdir?",
+    a: "Novassistek'te satılan tüm cihazlar 24 ay garanti kapsamındadır ve faturalı gönderilir. Ürünü teslim aldığınız tarihten itibaren 14 gün içinde yasal cayma, iade ve değişim hakkınızı kullanabilirsiniz.",
   },
   {
-    q: "2. üründe %20 indirim ve Çarkı Çevir kuponu nasıl kullanılır?",
-    a: "Sepetinize aynı üründen 2 adet veya farklı 2 ürün eklediğinizde 2. üründe %20 indirim otomatik olarak uygulanır. Ayrıca Çarkı Çevir ile kazandığınız 200–500 TL indirim kodunu tek tıkla sepetinize tanımlayabilirsiniz.",
+    q: "2. üründe %20 indirim ve kupon çarkı nasıl kullanılır?",
+    a: "Sepete aynı üründen 2 adet veya farklı 2 ürün eklediğinizde 2. ürüne %20 indirim otomatik yansıtılır. Ek olarak ekranın sol altındaki kupon çarkından kazandığınız indirim kodunu sepet veya hızlı sipariş formunda tek tıkla uygulayabilirsiniz.",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function SssPage() {
           </div>
 
           <p className="mt-3 text-[16px] text-[#555555]">
-            Gizli kameralar, dinleme cihazları, ses kayıt cihazları, kapıda ödeme, gizli paketleme ve garanti süreçleri hakkında merak edilen tüm soruların net yanıtları.
+            Akıllı güvenlik kameraları, dijital ses kayıt cihazları, GPS konum sistemleri, kapıda ödeme, özenli paketleme ve garanti süreçleri hakkında merak edilen tüm soruların net yanıtları.
           </p>
 
           <div className="mt-6 space-y-3">

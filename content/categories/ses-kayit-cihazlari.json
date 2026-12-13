@@ -2,53 +2,67 @@
   "slug": "ses-kayit-cihazlari",
   "primaryKeyword": "ses kayıt cihazı",
   "secondaryKeywords": [
+    "ses kayıt cihazı",
     "dijital ses kayıt cihazı",
-    "mini ses kayıt cihazı",
     "yapay zeka ses kayıt",
-    "uzun süreli ses kayıt cihazı",
     "toplantı ses kayıt cihazı",
-    "profesyonel ses kayıt cihazları"
+    "plaud note",
+    "30 gün ses kayıt cihazı",
+    "mini diktafon"
   ],
-  "seoTitle": "Ses Kayıt Cihazı Modelleri ve Fiyatları",
-  "metaDescription": "Ses kayıt cihazı çeşitleri ile ders, toplantı ve mülk güvenliğinizi sağlayın. Yapay zeka destekli ve uzun süreli modellerle hemen keşfedin!; kapıda ödeme.",
-  "h1": "Ses Kayıt Cihazı Modelleri ve Profesyonel Çözümler",
+  "seoTitle": "Dijital Ses Kayıt Cihazları ve Yapay Zeka Diktafon Fiyatları",
+  "metaDescription": "Dijital Ses Kayıt Cihazları modelleri 2.897 TL'den başlayan fiyatlarla! HD PCM stereo mikrofon özellikli 56 ürünü karşılaştırın. 24 ay garanti ve kapıda ödeme Novass",
+  "h1": "Dijital Ses Kayıt Cihazları ve Yapay Zeka Destekli Modeller",
   "ogImage": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazlari-genel-gorunum.webp",
   "ogImageAlt": "Profesyonel ses kayıt cihazı masada çalışırken",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-12",
+  "summary": "67 farklı dijital ses kayıt cihazları modelini 2.897 TL – 9.750 TL fiyat aralığında teknik özelliklerine göre karşılaştırın; 24 ay garanti ve kapıda ödeme ile sipariş verin.",
+  "tldr": [
+    "Kategoride 67 farklı dijital ses kayıt cihazları modeli yer alır; fiyatlar 2.897 TL ile 9.750 TL aralığındadır.",
+    "Öne çıkan teknoloji: HD PCM stereo mikrofon, DSP gürültü azaltma, VOX ses algılama, 15–30 gün pil ömrü ve yapay zeka (AI) yazıya döküm/özetleme desteği.",
+    "Başlıca kullanım alanları: iş toplantıları, üniversite dersleri, konferanslar, gazetecilik röportajları, avukatlık/danışmanlık notları ve saha kayıtları.",
+    "Saat 16:00'ya kadar verilen siparişler aynı gün ücretsiz kargolanır; kapıda nakit/kredi kartı, Havale/EFT'de %10 indirim, 2. üründe %20 indirim ve 24 ay resmi garanti standarttır."
+  ],
   "introParagraphs": [
     {
       "segments": [
         {
-          "text": "dijital ses kayıt cihazı",
-          "href": "/urun/plaud-note-pro-yapay-zeka-destekli-dijital-ses-kayit-cihazi"
+          "text": "Dijital Ses Kayıt Cihazları; iş toplantıları, üniversite dersleri, konferanslar, gazetecilik röportajları, avukatlık/danışmanlık notları ve saha kayıtları ihtiyaçlarında yüksek kararlılık ve netlik sunmak üzere geliştirilmiş profesyonel elektronik güvenlik çözümleridir. "
         },
         {
-          "text": "kategori sayfamızı",
-          "href": "/kategori/dinleme-cihazlari"
+          "text": "akıllı ses sistemleri",
+          "href": "/kategori/akilli-ses-sistemleri"
+        },
+        {
+          "text": " ile birlikte değerlendirildiğinde mekan ve varlık güvenliğinizi tek bir ekosistem altında eksiksiz şekilde kurgulayabilirsiniz."
         }
       ]
     },
     {
       "segments": [
         {
-          "text": "indirimli ürünler",
-          "href": "/kategori/indirimli-urunler"
+          "text": "Sayfamızdaki ürün kartlarından 2.897 TL'den başlayan fiyatları karşılaştırabilir, filtreler yardımıyla bütçenize ve teknik beklentinize en uygun modeli saniyeler içinde bulabilirsiniz. Detaylı satın alma ipuçları için "
         },
         {
-          "text": "blog yazılarımızı",
-          "href": "/blog"
+          "text": "dijital ses kayıt cihazı seçim rehberimizi",
+          "href": "/blog/kompakt-tasinabilir-dijital-ses-kayit-cihazi-rehberi"
+        },
+        {
+          "text": " okuyabilirsiniz."
         }
       ]
     },
     {
       "segments": [
         {
-          "text": "KVKK veri koruma",
+          "text": "Novassistek kataloğundaki tüm cihazlar 24 ay resmi garanti, adınıza faturalı gönderim ve canlı Türkçe kurulum desteğiyle sunulur. Tüm ürünlerin yalnızca kendi mülkünüzde, aracınızda veya ilgili kişilerin açık bilgisi dahilinde "
+        },
+        {
+          "text": "KVKK ve TCK mevzuatına tam uyumlu",
           "href": "/kurumsal/kvkk-veri-koruma"
         },
         {
-          "text": "mesafeli satış",
-          "href": "/kurumsal/mesafeli-satis"
+          "text": " biçimde kullanılması esastır."
         }
       ]
     }
@@ -62,45 +76,18 @@
   },
   "sections": [
     {
-      "id": "nedir-nasil-calisir",
-      "heading": "Ses Kayıt Cihazları Nedir, Nasıl Çalışır?",
+      "id": "cesitler",
+      "heading": "Dijital Ses Kayıt Cihazları Çeşitleri ve Çalışma Teknolojisi",
       "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "uzun süreli ses dinleme cihazı modelleri",
-              "href": "/blog/uzaktan-ses-dinleme-cihazi-bocek-fiyatlari"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "taşınabilir aksesuarlar",
-              "href": "/blog/aksesuar-gizli-kameralar"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "64 GB manyetik model",
-              "href": "/urun/64-gb-manyetik-dijital-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "text": "Profesyonel ses kayit cihazlari, akustik ortamin dogasini ve ses dalgalarinin yayilim karakteristigini en saf haliyle yakalamak uzere gelistirilmis karmasik elektronik sistemlerdir. Bu cihazlarin temel yapi tasi olan analog-dijital donusturuculer (ADC), cevredeki ses basinci degisimlerini mikrosaniyeler bazinda ornekleyerek dijital verilere donusturur. Yuksek ornekleme frekanslari ve genis bit derinligi destegi, en dusuk genlikli ses detaylarinin bile kaybolmadan islenmesine olanak tanir. Ozellikle muzik prodüksiyonu, sinema sektorü ve saha calismalarinda, kullanilan preamplifikatorlerin gurultu tabaninin (noise floor) dusuk olmasi, kaydin dinamik araligini dogrudan belirleyen kritik bir faktor olarak on plana cikar."
-        },
-        {
-          "text": "Ses kaydi sirasinda karsilastirilan en buyuk teknik zorluklardan biri, farkli yonlerden gelen akustik yansimalarin ve cevre gurultulerinin kontrol altina alinmasidir. Bu dogrultuda gelistirilen cok yonlu kapsul tasarimlari ve degistirilebilir mikrofon basliklari, kullanicilara akustik kosullara en uygun yonlenme oruntusunu (polar pattern) secme esnekligi tanir. Kardioid, superkardioid veya cift yonlu gibi farkli modlar, istenmeyen arka plan seslerini bastirirken, ana ses kaynagini maksimum netlikle odaklamayi saglar. Ayrica, dahili sinyal isleme devreleri ve esik degeri ayarlanabilir sinirlendiriciler (limiters), ani ses yukselmelerinde olusabilecek dijital kirilmalarin ve distorsiyonlarin onune gecer."
-        },
-        {
-          "text": "Profesyonel ses kayıt cihazlarının seçiminde teknik kullanım ve donanım mimarisi, elde edilen verinin akustik kalitesini doğrudan etkileyen en temel unsurdur. Dahili mikrofon kapsüllerinin yönsel özellikleri, özellikle çok yönlü (omnidirectional) veya kardioid (cardioid) polar desen seçenekleri, kayıt ortamındaki yankılanma ve arka plan gürültüsünü bloke etmek açısından kritik bir rol oynar. Cihazların sinyal-gürültü oranı (SNR) ve maksimum ses basıncı seviyesi (SPL) gibi teknik parametreleri, yüksek desibelli ses kaynaklarında dahi bozulma (distorsiyon) olmaksızın kayıt yapabilme kapasitesini belirler. Ayrıca, analog-dijital dönüştürücü (ADC) kalitesi ve örnekleme frekansı derinliği (örneğin 24-bit/96kHz çözünürlük), ses dalgalarının dijital ortama en saf haliyle aktarılmasını sağlar. Dahili bellek kapasitelerinin yanı sıra harici MicroSD kart desteği sunan profesyonel modeller, yüksek veri akış hızına sahip depolama birimleriyle uyumlu çalışarak uzun süreli ve kesintisiz veri akışını güvence altına alır."
-        },
-        {
-          "text": "Sinyal kararlılığı ve iletim güvenliği, kritik ses kayıt süreçlerinde veri kaybını önlemek için titizlikle yönetilmesi gereken teknik süreçlerdir. Elektromanyetik parazitlerin yoğun olduğu endüstriyel veya kalabalık alanlarda, cihazların gövde izolasyonu ve sinyal işleme devrelerinin kalitesi frekans karışmalarını engeller. Harici mikrofon bağlantılarında kullanılan XLR konnektörler ve dengeli (balanced) kablolama sistemleri, uzun hat mesafelerinde bile dış kaynaklı gürültülerin sinyale nüfuz etmesini minimum seviyeye indirir. Çift kayıt (dual recording) özelliğine sahip gelişmiş profesyonel cihazlar, ana sinyalin yanı sıra eş zamanlı olarak daha düşük desibelli bir yedek sinyal oluşturarak ani ses patlamalarından kaynaklanan veri kayıplarının önüne geçer. Bu teknik altyapı, post-prodüksiyon aşamasında ses mühendislerine geniş bir dinamik aralık ve esneklik kazandırarak akustik düzenleme süreçlerini optimize eder."
-        }
+        "Dijital Ses Kayıt Cihazları grubunda doğru modeli seçmenin ilk adımı, cihazın nerede, ne kadar süreyle ve hangi bağlantı altyapısıyla kullanılacağını belirlemektir. Sabit elektrik ve Wi-Fi bulunan kapalı mekanlar ile hareketli saha veya araç içi senaryoları için farklı donanım mimarileri geliştirilmiştir.",
+        "HD PCM stereo mikrofon, DSP gürültü azaltma, VOX ses algılama, 15–30 gün pil ömrü ve yapay zeka (AI) yazıya döküm/özetleme desteği özellikleriyle donatılan yeni nesil modellerimiz, karmaşık teknik ayarlara gerek kalmadan hızlı kurulum ve uzun süreli kararlı çalışma sunar."
+      ],
+      "bullets": [
+        "Yapay Zeka (AI) Destekli Akıllı Kayıt Cihazları (Plaud Serisi): Toplantı ve görüşmeleri yüksek netlikte kaydedip çoklu dilde metne döker ve özet çıkarır.",
+        "Uzun Pil Ömürlü (15–30 Gün) Kayıt Cihazları: Haftalarca şarj gerektirmeden ders, seminer ve saha kayıtlarını güvenle arşivler.",
+        "Manyetik & Ultra Mini Diktafonlar: Metal yüzeylere sabitlenebilen veya cepte taşınabilen kompakt ses kaydedicilerdir.",
+        "Kalem & USB Flash Bellek Tipi Kayıt Cihazları: Günlük yazı ve veri taşıma işlevini yüksek kaliteli ses kaydıyla birleştirir.",
+        "VOX Ses Sensörlü Kayıt Cihazları: Sessizlikte kaydı durdurup sadece konuşma başladığında kaydederek hafızadan ve pilden tasarruf sağlar."
       ],
       "image": {
         "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazi-calisma-prensipleri.webp",
@@ -111,42 +98,18 @@
       }
     },
     {
-      "id": "secerken-dikkat-edilmesi-gerekenler",
-      "heading": "Ses Kayıt Cihazı Seçerken Dikkat Edilmesi Gerekenler",
+      "id": "fiyatlar-ve-secim",
+      "heading": "Dijital Ses Kayıt Cihazları Fiyatları (2026) ve Teknik Seçim Kriterleri",
       "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "kalem şeklindeki cihazlar",
-              "href": "/urun/64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "giyilebilir yapay zeka kapsülü",
-              "href": "/urun/plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "tüm ürünleri keşfetmek için tıklayın",
-              "href": "/kategori/dinleme-cihazlari"
-            }
-          ]
-        }
+        "2026 yılı itibarıyla Dijital Ses Kayıt Cihazları fiyatları 2.897 TL seviyesinden başlayıp üst segment profesyonel özelliklere göre 9.750 TL bandına kadar uzanmaktadır. Bütçenize en uygun ürünü seçerken yalnızca etiket fiyatına değil, batarya ömrü, bağlantı kararlılığı ve garanti kapsamına da dikkat etmelisiniz.",
+        "İhtiyacınızdan fazla karmaşık bir model yerine kullanım senaryonuza tam oturan donanımı seçmek hem bütçenizi korur hem de kurulum sürecini hızlandırır. Sepette Havale/EFT ile ek %10, 2. üründe %20 indirim avantajından da faydalanabilirsiniz."
       ],
       "bullets": [
-        "Kullanım amacını belirleyin (ders, toplantı, ofis güvenliği, mülk koruması).",
-        "Dahili bellek ve kayıt kapasitesi süresini göz önünde bulundurun.",
-        "Pil ömrü ve şarj süresi performansını inceleyin.",
-        "Ses aktivasyonu (VOX / VOR) özelliğinin bulunup bulunmadığına bakın.",
-        "Gürültü engelleme (DSP / AI) teknolojisinin kalitesini kontrol edin.",
-        "Veri aktarım kolaylığı (USB-C, OTG, Bluetooth, Wi-Fi) desteğini değerlendirin.",
-        "Yasal kullanım standartlarına ve KVKK uyumluluğuna dikkat edin."
+        "Bağlantı Kararlılığı: Kullanılacak noktadaki Wi-Fi veya GSM/4G/5G çekim gücüne göre model seçimi yapın.",
+        "Güç ve Pil Süresi: Kısa süreli taşınabilir kullanım için şarjlı, 7/24 kesintisiz kullanım için sürekli beslemeli modelleri tercih edin.",
+        "Sensör ve Bildirim: Hareket, ses veya güvenli alan (geofence) algılama özellikleri pil ömrünü uzatır ve anlık uyarı verir.",
+        "Hafıza ve Veri Yönetimi: Döngüsel kayıt destekli orijinal Class 10 microSD kartlar veri kaybını önler.",
+        "Resmi Garanti ve Destek: Türkçe kullanım kılavuzu, canlı teknik destek hattı (0 216 825 10 57) ve 24 ay resmi garanti güvencesi."
       ],
       "image": {
         "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazlari-secim-kontrol-listesi.webp",
@@ -157,114 +120,10 @@
       }
     },
     {
-      "id": "tur-ve-teknoloji-karsilastirmasi",
-      "heading": "Modeller ve Teknolojiler Arasındaki Farklar",
-      "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "30 günlük uzun süreli model",
-              "href": "/urun/30-gun-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "15 günlük gizli kayıt cihazı",
-              "href": "/urun/15-gun-kayitli-ultra-gizli-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "flash bellek tasarımlı cihazlar",
-              "href": "/urun/flash-bellek-ses-kayit-cihazi"
-            }
-          ]
-        }
-      ],
-      "image": {
-        "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazlari-karsilastirma-infografik.webp",
-        "alt": "Ses kayıt cihazı teknolojileri karşılaştırma tablosu",
-        "caption": "Klasik, manyetik ve yapay zeka destekli ses kayıt cihazlarının teknolojik karşılaştırması.",
-        "width": 1200,
-        "height": 675
-      }
-    },
-    {
       "id": "one-cikan-modeller",
-      "heading": "Öne Çıkan Modeller",
+      "heading": "Öne Çıkan Dijital Ses Kayıt Cihazları Modelleri",
       "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "tüm ses kayıt cihazları kataloğu",
-              "href": "/kategori/dinleme-cihazlari"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "indirimli ürünler sayfamızı",
-              "href": "/kategori/indirimli-urunler"
-            }
-          ]
-        }
-      ],
-      "productPicks": [
-        {
-          "slug": "plaud-note-pro-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
-          "title": "Plaud Note Pro Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
-          "summary": "Kredi kartı inceliğinde gövdesi ve 4 MEMS + 1 VPU mikrofon dizilimiyle stüdyo netliğinde kayıt sunar.",
-          "highlights": [
-            "112 dilde konuşmacı etiketli transkripsiyon",
-            "Kutu içi MagSafe manyetik kılıf",
-            "30 ila 50 saat arasında değişen pil ömrü"
-          ]
-        },
-        {
-          "slug": "64-gb-manyetik-dijital-ses-kayit-cihazi",
-          "title": "64 GB Manyetik Dijital Ses Kayıt Cihazı",
-          "summary": "Güçlü dahili mıknatıslı tabanı ve AI üçlü gürültü azaltma mikrofonu ile zahmetsiz kullanım sağlar.",
-          "highlights": [
-            "64 GB hafıza ile 768 saate kadar kayıt",
-            "40 saat kesintisiz kayıt performansı",
-            "Akıllı telefon OTG desteği"
-          ]
-        },
-        {
-          "slug": "64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi",
-          "title": "64 GB Oynatmalı Dijital Kalem Ses Kayıt Cihazı",
-          "summary": "Klasik kalem gövdesinde profesyonel ses arşivleme ve doğrudan kulaklıktan oynatma imkanı sunar.",
-          "highlights": [
-            "360° tam otomatik mikrofon",
-            "AI+DSP akıllı gürültü azaltma çipi",
-            "Zaman damgalı otomatik dosya isimlendirme"
-          ]
-        },
-        {
-          "slug": "plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi",
-          "title": "Plaud NotePin S Giyilebilir Yapay Zeka Destekli Ses Kayıt Cihazı",
-          "summary": "Başparmak boyutunda ultra hafif kapsül tasarımı ve 4 farklı giyilebilir aksesuarla eller serbest kayıt.",
-          "highlights": [
-            "17,4 gram giyilebilir kapsül form",
-            "112+ dilde yapay zeka transkripsiyonu",
-            "Çevrimdışı kayıt desteği"
-          ]
-        },
-        {
-          "slug": "30-gun-ses-kayit-cihazi",
-          "title": "30 Gün Ses Kayıt Cihazı",
-          "summary": "İç mekanlarda güvenli kullanım sunan, DSP gürültü engellemeli uzun süreli profesyonel kayıt çözümü.",
-          "highlights": [
-            "30 güne kadar uzun süreli kayıt kapasitesi",
-            "Akıllı ses aktivasyonu (VOX) teknolojisi",
-            "Yüksek kaliteli WAV ve MP3 formatı"
-          ]
-        }
+        "Müşterilerimizin en çok tercih ettiği, fiyat-performans dengesi ve teknik kararlılığıyla öne çıkan dijital ses kayıt cihazları modellerini aşağıda inceleyebilirsiniz."
       ],
       "image": {
         "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazlari-one-cikan-modeller.webp",
@@ -272,43 +131,81 @@
         "caption": "Öne Çıkan Modeller",
         "width": 1200,
         "height": 675
-      }
-    },
-    {
-      "id": "kimler-icin-uygun",
-      "heading": "Kimler İçin Uygun? Kullanım Senaryoları",
-      "paragraphs": [
+      },
+      "productPicks": [
         {
-          "segments": [
-            {
-              "text": "Plaud Note modeli",
-              "href": "/urun/plaud-note-yapay-zeka-destekli-dijital-ses-kayit-cihazi"
-            }
+          "slug": "plaud-note-pro-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
+          "title": "Plaud Note Pro Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
+          "summary": "Plaud Note Pro Yapay Zeka Destekli Dijital Ses Kayıt Cihazı (NVS-1343), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net ses...",
+          "highlights": [
+            "Güncel fiyat: 9.750 TL (%6 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
           ]
         },
         {
-          "segments": [
-            {
-              "text": "kalem ses kayıt cihazı",
-              "href": "/urun/64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi"
-            }
+          "slug": "64-gb-manyetik-dijital-ses-kayit-cihazi",
+          "title": "64 GB Manyetik Dijital Ses Kayıt Cihazı",
+          "summary": "64 GB Manyetik Dijital Ses Kayıt Cihazı (NVS-1344), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net ses kaydı ve kolay...",
+          "highlights": [
+            "Güncel fiyat: 8.079 TL (%19 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
           ]
         },
         {
-          "segments": [
-            {
-              "text": "blog içeriklerimizi okuyun",
-              "href": "/blog"
-            }
+          "slug": "64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi",
+          "title": "64 GB Oynatmalı Dijital Kalem Ses Kayıt Cihazı",
+          "summary": "64 GB Oynatmalı Dijital Kalem Ses Kayıt Cihazı (NVS-1345), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net ses kaydı ve...",
+          "highlights": [
+            "Güncel fiyat: 3.950 TL (%20 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi",
+          "title": "Plaud NotePin S Giyilebilir Yapay Zeka Destekli Ses Kayıt Cihazı",
+          "summary": "Plaud NotePin S Giyilebilir Yapay Zeka Destekli Ses Kayıt Cihazı (NVS-1346), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net...",
+          "highlights": [
+            "Güncel fiyat: 10.599 TL (%29 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "plaud-note-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
+          "title": "Plaud Note Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
+          "summary": "Plaud Note Yapay Zeka Destekli Dijital Ses Kayıt Cihazı (NVS-1347), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net ses...",
+          "highlights": [
+            "Güncel fiyat: 11.999 TL (%8 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
+          ]
+        },
+        {
+          "slug": "30-gun-ses-kayit-cihazi",
+          "title": "30 Gün Ses Kayıt Cihazı",
+          "summary": "30 Gün Ses Kayıt Cihazı (NVS-1010), dijital ses kayıt cihazı kategorisinde yer alan ve toplantı, ders, seminer ve saha notlarında net ses kaydı ve kolay bilgisayar aktarımı...",
+          "highlights": [
+            "Güncel fiyat: 4.250 TL (%37 indirimli)",
+            "24 ay resmi Novassistek garantisi ve Türkçe kurulum kılavuzu",
+            "Aynı gün ücretsiz kargo ve kapıda nakit/kartla ödeme imkanı"
           ]
         }
+      ]
+    },
+    {
+      "id": "kullanim-alanlari",
+      "heading": "Dijital Ses Kayıt Cihazları Kullanım Senaryoları ve Kimler İçin Uygun?",
+      "paragraphs": [
+        "Kategorimizdeki modeller bireysel ev güvenliğinden kurumsal saha operasyonlarına kadar geniş bir kullanım yelpazesine hitap eder. Her modelin kutu içeriği ve montaj aparatları pratik günlük kullanım düşünülerek hazırlanmıştır."
       ],
       "bullets": [
-        "İş insanları ve yöneticiler için toplantı transkripsiyonu",
-        "Öğrenciler ve akademisyenler için ders ve seminer kaydı",
-        "Gazeteciler ve medya çalışanları için röportaj arşivleme",
-        "Bireysel kullanıcılar için kendi mülkünü denetleme ve güvenlik",
-        "Hukukçular ve danışmanlar için mülakat ve duruşma notu tutma"
+        "Bireysel Ev ve Aile Güvenliği: iş toplantıları, üniversite dersleri, konferanslar, gazetecilik röportajları, avukatlık/danışmanlık notları ve saha kayıtları kapsamında huzurlu ve kontrollü yaşam alanları.",
+        "İş Yeri, Ofis ve Mağaza Kontrolü: Kasa, depo, arşiv ve ortak çalışma alanlarında yasal çerçeve dahilinde güvenlik.",
+        "Seyahat ve Taşınabilir Kullanım: Kablosuz ve kompakt gövde sayesinde valiz, çanta ve geçici mekanlarda kolay taşınabilirlik.",
+        "Kurumsal Filo ve Saha Yönetimi: Çoklu cihaz kullanımında standart kurulum ve tek merkezden kolay takip imkanı."
       ],
       "image": {
         "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazi-kullanim-senaryolari.webp",
@@ -319,82 +216,17 @@
       }
     },
     {
-      "id": "kurulum-ve-ipucu",
-      "heading": "Kurulum ve Kullanım İpuçları",
+      "id": "kurulum-ve-yasal",
+      "heading": "Kurulum, Mobil Uygulama ve Yasal Kullanım Çerçevesi (KVKK & TCK)",
       "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "şarj edilebilir cihazlar",
-              "href": "/urun/flash-bellek-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "manyetik cihaz seçenekleri",
-              "href": "/urun/64-gb-manyetik-dijital-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "giyilebilir kapsül modeli",
-              "href": "/urun/plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi"
-            }
-          ]
-        },
-        {
-          "text": "Kullanisli bir ses kayit cihazi secilirken goz onunde bulundurulmasi gereken en onemli teknik kriterlerden biri de giris ve cikis esnekligidir. Profesyonel seviyedeki cihazlar, harici mikrofonlar ve enstrumanlar icin XLR ve TRS kombinasyonlu baglanti portlari sunar. Bu dengeli (balanced) baglantilar, uzun kablo kullanimlarinda olusabilecek elektromanyetik girisimleri ve sinyal kayiplarini minimuma indirir. Ayrica fantom guc (phantom power) destegi, harici kondenser mikrofonlarin calisabilmesi icin gereken dogru akim voltajini dogrudan kayit cihazinin girislerinden saglayabilmesini mumkun kilar ve boylece ekstra guclendirme ekipmani tasima zorunlulugunu ortadan kaldirir."
-        },
-        {
-          "text": "Dijital veri depolama ve dosya formatu yonetimi, modern ses kayit cihazlarinin islevselligini belirleyen bir diger teknik alandir. Sıkistirilmamis PCM (Linear PCM) ve Broadcast WAV Format (BWF) gibi standartlar, ses verilerinin herhangi bir kalibrasyon kaybi yasamadan saklanmasini saglar. Zaman kodu (timecode) senkronizasyon ozelligi ise, ozellikle coklu kamera ve ses kaynagi kullanilan yapimlarda, goruntu ve sesin kusursuz bir hassasiyetle birlestirilmesine yardimci olur. Dahili depolama birimlerinin yanı sıra yuksek kapasiteli hafiza karti yuvalari, uzun soluklu cekimler ve kesintisiz kayit surekliligi acisindan guvenilir bir altyapi sunar."
-        },
-        {
-          "text": "Batarya yönetimi ve enerji verimliliği, özellikle saha çalışmalarında ve uzun süreli röportaj kayıtlarında cihazların kesintisiz operasyonel devamlılığı için hayati önem taşır. Lityum-iyon batarya teknolojileri ile donatılmış profesyonel ses kayıt cihazları, şarj döngü ömrü ve enerji yoğunluğu dengesini en iyi şekilde kurarak kullanıcıya güvenilir bir güç kaynağı sunar. Bununla birlikte, harici taşınabilir güç istasyonları (powerbank) veya AA pil yuvası adaptörleri ile desteklenebilen hibrit güç sistemleri, şebeke elektriğinin bulunmadığı zorlu dış mekan koşullarında dahi kaydın yarıda kalmasını önler. Güç tasarruf modları, arka plan aydınlatma zaman aşımları ve otomatik uyku özellikleri, batarya tüketimini optimize eden yazılımsal bileşenler arasında yer alır. Enerji yönetiminin etkin bir şekilde planlanması, özellikle kritik anların kaydedildiği profesyonel senaryolarda donanımsal aksaklık riskini sıfıra indirir."
-        },
-        {
-          "text": "Ses kayıt cihazlarının kullanımı sırasında yasal mülkiyet sınırları ve kişisel verilerin korunması kanunlarına tam uyum sağlanması zorunludur. Profesyonel çözümler genellikle gazetecilik, akademik araştırma, toplantı tutanakları ve ses sanatları gibi yasal çerçeveleri net bir şekilde belirlenmiş alanlarda konumlandırılır. Gizli dinleme, izinsiz takip veya üçüncü şahısların rızası olmaksızın özel iletişimlerin kaydedilmesi ulusal mevzuatlarda ve uluslararası hukuki standartlarda ağır suç teşkil edebileceğinden, cihazların kullanım amacı her zaman şeffaflık ve bilgilendirme ilkelerine dayanmalıdır. Kaydedilen verilerin saklanması, şifrelenmesi ve üçüncü taraflarla paylaşılması süreçlerinde KVKK ve benzeri veri koruma düzenlemelerinin öngördüğü güvenlik protokollerine sıkı sıkıya bağlı kalınmalıdır. Bu bağlamda, teknik yetkinliklerin yanı sıra yasal sorumluluk bilinciyle hareket etmek, profesyonel ses kayıt süreçlerinin sürdürülebilirliği açısından temel bir kuraldır."
-        }
+        "Novassistek üzerinden satın aldığınız tüm cihazlar adım adım Türkçe kurulum kılavuzuyla birlikte gönderilir ve teknik servis çağırmadan birkaç dakika içinde kullanıma hazır hale gelir. Kurulum aşamasında desteğe ihtiyaç duyduğunuz her an 0 216 825 10 57 numaralı destek hattımızdan canlı yardım alabilirsiniz.",
+        "Yasal Hatırlatma: 5237 sayılı Türk Ceza Kanunu (TCK 132–134) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca tüm elektronik güvenlik, konum takip ve kayıt cihazlarının yalnızca kendi mülkünüzde, kendi aracınızda veya ilgili kişilerin açık bilgisi ve rızası dahilinde kullanılması esastır."
       ],
-      "image": {
-        "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazi-kurulum-ipucu.webp",
-        "alt": "Bilgisayara bağlı ses kayıt cihazı veri aktarımı",
-        "caption": "Ses kayıt cihazı kurulumu ve USB üzerinden dosya aktarım süreci.",
-        "width": 1200,
-        "height": 675
-      }
-    },
-    {
-      "id": "yasal-kullanim-kvkk",
-      "heading": "Yasal Kullanım ve Gizlilik (KVKK)",
-      "paragraphs": [
-        {
-          "segments": [
-            {
-              "text": "KVKK veri koruma kuralları",
-              "href": "/kurumsal/kvkk-veri-koruma"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "mesafeli satış sözleşmesi",
-              "href": "/kurumsal/mesafeli-satis"
-            }
-          ]
-        },
-        {
-          "segments": [
-            {
-              "text": "güvenli alışveriş için tıklayın",
-              "href": "/kategori/dinleme-cihazlari"
-            }
-          ]
-        }
+      "bullets": [
+        "Hızlı Başlangıç: İlk kullanımdan önce bataryayı tam şarj edin ve Türkçe kılavuzdaki adımları izleyin.",
+        "iOS & Android Uyumu: Akıllı telefon uygulamasını kurduktan sonra varsayılan cihaz şifresini mutlaka güncelleyin.",
+        "Şebeke ve Wi-Fi Testi: Cihazı nihai konumuna yerleştirmeden önce bağlantı ve açı testini tamamlayın.",
+        "KVKK ve TCK Uyumu: Üçüncü kişilerin özel hayatının gizliliğini ihlal edecek izinsiz kullanımlar hukuken yasaktır."
       ],
       "image": {
         "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazi-yasal-kullanim.webp",
@@ -403,50 +235,424 @@
         "width": 1200,
         "height": 675
       }
+    },
+    {
+      "id": "siparis-ve-garanti",
+      "heading": "Novassistek Teslimat, Kapıda Ödeme ve 24 Ay Garanti Avantajları",
+      "paragraphs": [
+        "Hafta içi saat 16:00'ya kadar onaylanan tüm dijital ses kayıt cihazları siparişleri aynı iş günü Türkiye'nin 81 iline ücretsiz kargoya verilir. Paketler içeriği dışarıdan belli olmayacak sade ve darbe korumalı ambalajlarla özenle hazırlanır.",
+        "Ödemenizi kapıda nakit veya kapıda kredi kartı ile yapabilir, online kredi kartı veya sepette ek %10 indirim kazandıran Havale/EFT seçeneğini kullanabilirsiniz. Tüm cihazlar 24 ay resmi garanti ve 14 gün yasal iade/değişim güvencesi altındadır."
+      ],
+      "image": {
+        "url": "/uploads/categories/ses-kayit-cihazlari/ses-kayit-cihazi-kurulum-ipucu.webp",
+        "alt": "Bilgisayara bağlı ses kayıt cihazı veri aktarımı",
+        "caption": "Ses kayıt cihazı kurulumu ve USB üzerinden dosya aktarım süreci.",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  ],
+  "comparisonTable": {
+    "heading": "Dijital Ses Kayıt Cihazları Karşılaştırma Tablosu",
+    "description": "İhtiyacınıza en uygun modeli hızlıca seçebilmeniz için dijital ses kayıt cihazları grubundaki seçeneklerin teknik ve fiyat karşılaştırması.",
+    "columns": [
+      "Model Grubu",
+      "Bağlantı / Teknoloji",
+      "Güç / Pil Ömrü",
+      "Önerilen Kullanım Alanı",
+      "Fiyat Bandı"
+    ],
+    "rows": [
+      [
+        "Yapay Zeka (AI) Plaud Serisi",
+        "Çift MEMS + Bluetooth + Mobil AI App",
+        "30–60 Saat Sürekli / Günlerce Bekleme",
+        "Yönetici toplantıları, mülakat, özetleme",
+        "7.950 TL – 9.750 TL"
+      ],
+      [
+        "Uzun Süreli (15–30 Gün) Modeller",
+        "Yüksek mAh + VOX + Manyetik Gövde",
+        "15–30 Gün Kayıt ve Bekleme",
+        "Uzun konferans, ders, saha arşivi",
+        "3.817 TL – 5.950 TL"
+      ],
+      [
+        "Dijital Kalem & USB Bellek Modeller",
+        "Dahili 64GB Bellek + USB Tak-Çalıştır",
+        "15–40 Saat Aktif Kayıt",
+        "Üniversite dersleri, ofis ve röportaj",
+        "2.950 TL – 3.950 TL"
+      ],
+      [
+        "Mini Taşınabilir Diktafonlar",
+        "DSP Gürültü Filtreli 360° Mikrofon",
+        "20–72 Saat Sürekli Kayıt",
+        "Kişisel sesli notlar, müzisyen/yazar",
+        "2.450 TL – 4.950 TL"
+      ]
+    ]
+  },
+  "knowledgeCards": [
+    {
+      "id": "ses-kayit-cihazlari-nedir",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "TEMEL BİLGİ",
+      "title": "Dijital Ses Kayıt Cihazları Nedir, Nasıl Çalışır?",
+      "content": "Dijital Ses Kayıt Cihazları, iş toplantıları, üniversite dersleri, konferanslar, gazetecilik röportajları, avukatlık/danışmanlık notları ve saha kayıtları için geliştirilmiş donanımlardır. HD PCM stereo mikrofon, DSP gürültü azaltma, VOX ses algılama, 15–30 gün pil ömrü ve yapay zeka (AI) yazıya döküm/özetleme desteği altyapısı sayesinde teknik bilgi gerektirmeden dakikalar içinde kurulur ve hem bireysel hem kurumsal güvenlik süreçlerinde yüksek verimlilik sağlar.",
+      "relatedLink": {
+        "label": "Öne Çıkan Modeli İncele",
+        "href": "/urun/plaud-note-pro-yapay-zeka-destekli-dijital-ses-kayit-cihazi"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-teknoloji-farki",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "TEKNOLOJİ • AVANTAJ",
+      "title": "Dijital Ses Kayıt Cihazları Seçerken Hangi Teknoloji Tercih Edilmeli?",
+      "content": "Kullanım ortamınızda sabit Wi-Fi veya şebeke elektriği olup olmaması doğru model seçiminde belirleyicidir. Sürekli enerji bulunan alanlarda 7/24 güç beslemeli modeller, hareketli veya internetsiz alanlarda ise bataryalı/SIM kartlı modeller çok daha kararlı sonuç verir.",
+      "relatedLink": {
+        "label": "Rehber Yazımızı Okuyun",
+        "href": "/blog/kompakt-tasinabilir-dijital-ses-kayit-cihazi-rehberi"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-mesafe-erisim",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "UZAKTAN ERİŞİM",
+      "title": "Mesafe Sınırı Olmadan Uzaktan Kontrol Mümkün mü?",
+      "content": "Evet. Wi-Fi veya 4G/5G SIM kartlı modellerimiz kısa menzilli Bluetooth cihazlarından farklı olarak internet veya hücresel şebeke üzerinden çalışır; farklı bir şehirde veya yurt dışında olsanız dahi akıllı telefonunuzdan anlık erişim sağlarsınız.",
+      "relatedLink": {
+        "label": "Diğer Kategoriyi İncele",
+        "href": "/kategori/akilli-ses-sistemleri"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-1",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "AKILLI ALGORİTMA",
+      "title": "Dijital Ses Kayıt Cihazları Modellerinde Sensör ve Akıllı Tetikleme Nasıl Çalışır?",
+      "content": "Sensör destekli modeller yalnızca belirli bir hareket, ses veya konum değişimi algılandığında aktifleşir. Bu sayede gereksiz enerji tüketimi engellenir ve sadece kritik anlar bildirim veya kayıt olarak öne çıkar."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-2",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "BAĞLANTI • ŞEBEKE",
+      "title": "Wi-Fi Olmayan Alanlarda Bağlantı Sürekliliği Nasıl Sağlanır?",
+      "content": "Sabit internet bulunmayan yazlık, araç veya şantiye gibi yerlerde hücresel SIM kart tabanlı veya dahili hafızalı modeller tercih edilir. Bu cihazlar yerel modeme ihtiyaç duymadan bağımsız çalışır."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-3",
+      "group": "Nedir & Nasıl Çalışır",
+      "badge": "DONANIM • KALİTE",
+      "title": "Orijinal Donanım ile Düşük Kaliteli Kopya Ürünler Arasındaki Farklar",
+      "content": "Piyasada düşük maliyetli yan sanayi ürünlerde batarya kapasitesi hızla düşer, bağlantı kopmaları ve yazılım uyumsuzluğu yaşanır. Novassistek tüm ürünlerini test edilmiş orijinal donanım ve 24 ay garanti ile sunar."
+    },
+    {
+      "id": "ses-kayit-cihazlari-fiyatlar-2026",
+      "group": "Fiyat & Satın Alma",
+      "badge": "FİYAT • 2026 REHBERİ",
+      "title": "Dijital Ses Kayıt Cihazları Fiyatları Ne Kadar? (2026 Güncel Bant)",
+      "content": "Novassistek kataloğunda Dijital Ses Kayıt Cihazları ürün fiyatları teknik özellik, batarya kapasitesi ve bağlantı türüne göre 2.897 TL ile 9.750 TL aralığında değişmektedir. Tüm ürünlerde 24 ay resmi garanti ve ücretsiz kargo standarttır.",
+      "relatedLink": {
+        "label": "İndirimli Ürünleri Gör",
+        "href": "/kategori/indirimli-urunler"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-fiyat-kriterleri",
+      "group": "Fiyat & Satın Alma",
+      "badge": "FİYAT • PERFORMANS",
+      "title": "Fiyat Farkını Belirleyen Başlıca Teknik Özellikler Nelerdir?",
+      "content": "Cihaz fiyatlarını donanım sensör kalitesi (4K/1080P veya GPS/MEMS hassasiyeti), batarya ömrü, gece görüşü veya çoklu dil/AI özellikleri, su geçirmezlik sertifikası ve dahili hafıza/SIM modülü belirler."
+    },
+    {
+      "id": "ses-kayit-cihazlari-indirim-avantaj",
+      "group": "Fiyat & Satın Alma",
+      "badge": "KAMPANYA • TASARRUF",
+      "title": "Havale/EFT %10 ve 2. Üründe %20 İndirim Avantajı Nasıl Kullanılır?",
+      "content": "Sepet adımında Havale/EFT ödeme yöntemini seçtiğinizde toplam sipariş tutarınızdan anında %10 ek indirim düşülür. Ayrıca aynı sepette 2 veya daha fazla ürün aldığınızda 2. üründe %20 indirim otomatik olarak uygulanır.",
+      "relatedLink": {
+        "label": "Kampanyaları İncele",
+        "href": "/kampanyalar"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-4",
+      "group": "Fiyat & Satın Alma",
+      "badge": "BÜTÇE • KARŞILAŞTIRMA",
+      "title": "Ekonomik Giriş Modelleri ile Pro Seri Arasında Hangisini Seçmeliyim?",
+      "content": "Kısa süreli ve standart ihtiyaçlarda ekonomik modeller bütçe dostudur. Ancak uzun bekleme süresi, yüksek çözünürlük veya kesintisiz 7/24 profesyonel güvenlik gerekiyorsa Pro serisi cihazlar uzun vadede çok daha verimlidir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-5",
+      "group": "Fiyat & Satın Alma",
+      "badge": "NEREDEN ALINIR",
+      "title": "Dijital Ses Kayıt Cihazları Nereden Alınır? Güvenilir E-Ticaret Kriterleri",
+      "content": "Satıcı seçiminde açık şirket adresi, sabit telefon hattı (0 216 825 10 57), faturalı satış, 14 gün iade garantisi ve satış sonrası Türkçe teknik destek sunulması kritik öneme sahiptir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-6",
+      "group": "Fiyat & Satın Alma",
+      "badge": "KURUMSAL • TOPLU ALIM",
+      "title": "Kurumsal Filo ve Çoklu Siparişlerde Özel Avantajlar",
+      "content": "Şirket araçları, mağaza zincirleri veya ofis ağları için çoklu alımlarda sepette otomatik 2. ürün %20 indiriminin yanı sıra kurumsal destek hattımız üzerinden proje bazlı teklif alabilirsiniz."
+    },
+    {
+      "id": "ses-kayit-cihazlari-kullanim-alani-1",
+      "group": "Kullanım Alanları",
+      "badge": "SENARYO • GÜVENLİK",
+      "title": "Dijital Ses Kayıt Cihazları En Çok Nerelerde Kullanılır?",
+      "content": "Bu kategorideki cihazlar başta iş toplantıları, üniversite dersleri, konferanslar, gazetecilik röportajları, avukatlık/danışmanlık notları ve saha kayıtları olmak üzere pek çok senaryoda tercih edilir. Kullanım alanına göre taşınabilir, masaüstü veya sabit güç beslemeli seçenekler arasından ihtiyacınıza uygun modeli seçebilirsiniz.",
+      "relatedLink": {
+        "label": "Popüler Modeli İncele",
+        "href": "/urun/64-gb-manyetik-dijital-ses-kayit-cihazi"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-ev-ofis-uyum",
+      "group": "Kullanım Alanları",
+      "badge": "EV & İŞ YERİ",
+      "title": "Ev ve İş Yeri Ortamında Verimli Konumlandırma İpuçları",
+      "content": "Cihazı doğrudan güneş ışığına veya kapalı metal kutulara koymaktan kaçının; kamera lensinin görüş açısı veya GPS/GSM anteninin sinyal alımı açık olduğunda en yüksek kararlılık ve netlik elde edilir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-coklu-kullanim",
+      "group": "Kullanım Alanları",
+      "badge": "ÇOK AMAÇLI",
+      "title": "Tek Cihazı Farklı Zamanlarda Farklı Ortamlarda Kullanabilir miyim?",
+      "content": "Evet. Özellikle taşınabilir bataryalı ve kablosuz modellerimiz sabit montaj gerektirmediği için seyahatlerde, aracınızda, yazlığınızda veya ofisinizde pratik biçimde yer değiştirilerek kullanılabilir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-7",
+      "group": "Kullanım Alanları",
+      "badge": "AİLE • BAKIM",
+      "title": "Bebek, Çocuk ve Yaşlı Güvenliğinde Teknoloji Kullanımı",
+      "content": "Aile bireylerinin güvenliğini destekleyen modeller ebeveynlerin ve bakım sorumlularının uzaktan anlık durum teyidi yapabilmesine ve acil durumlarda hızlı aksiyon almasına yardımcı olur."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-8",
+      "group": "Kullanım Alanları",
+      "badge": "SEYAHAT • TAŞINABİLİR",
+      "title": "Seyahat, Otel ve Şehir Dışı Konaklamalarda Pratik Kullanım",
+      "content": "Hafif ve kablosuz tasarımlar valizinizde neredeyse hiç yer kaplamaz. Geçici konaklamalarda veya şehir dışı iş seyahatlerinde kendi eşyalarınızın ve alanınızın güvenliğini kolayca destekler."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-9",
+      "group": "Kullanım Alanları",
+      "badge": "DEPO • YAZLIK",
+      "title": "Yazlık Ev, Depo ve Sezonluk Mülklerde Uzun Süreli Koruma",
+      "content": "Sadece yaz aylarında veya belirli dönemlerde kullanılan mülklerde elektrik ve internet kapalıyken bile uzun ömürlü bataryalı çözümlerle kontrol sağlayabilirsiniz."
+    },
+    {
+      "id": "ses-kayit-cihazlari-kurulum-adimlari",
+      "group": "Kurulum & Kullanım",
+      "badge": "KURULUM • 3 DAKİKA",
+      "title": "Kurulum İçin Teknik Bilgi Gerekir mi? Adım Adım Başlangıç",
+      "content": "Hayır, teknik bilgi gerekmez. Tüm ürünler kutu içinde adım adım Türkçe resimli kullanım kılavuzuyla gönderilir. İlk kullanımda cihazı tam şarj edip kılavuzdaki adımları izleyerek birkaç dakikada aktif hale getirebilirsiniz."
+    },
+    {
+      "id": "ses-kayit-cihazlari-mobil-uygulama",
+      "group": "Kurulum & Kullanım",
+      "badge": "iOS & ANDROID",
+      "title": "iPhone (iOS) ve Android Telefonlarla Uyumlu mu?",
+      "content": "Evet. Akıllı uygulama destekli tüm modellerimiz hem iOS (App Store) hem de Android (Google Play) cihazlarla uyumludur. USB veri aktarımı gerektiren kayıt cihazları ise Windows ve Mac bilgisayarlarda sürücüsüz çalışır."
+    },
+    {
+      "id": "ses-kayit-cihazlari-canli-destek",
+      "group": "Kurulum & Kullanım",
+      "badge": "CANLI DESTEK",
+      "title": "Kurulum Sırasında Takılırsam Destek Alabilir miyim?",
+      "content": "Elbette. Siparişiniz elinize ulaştıktan sonra 0 216 825 10 57 numaralı telefon hattımızdan veya WhatsApp destek ekibimizden canlı olarak adım adım kurulum yardımı alabilirsiniz.",
+      "relatedLink": {
+        "label": "İletişim ve Destek",
+        "href": "/iletisim"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-10",
+      "group": "Kurulum & Kullanım",
+      "badge": "İLK ŞARJ • BAKIM",
+      "title": "İlk Kullanım Öncesi Şarj ve Batarya Sağlığı Önerileri",
+      "content": "Lityum bataryaların tam kapasitesine ulaşması için cihazı ilk kullanımdan önce 3–4 saat 5V 1A–2A standart adaptörle şarj etmeniz tavsiye edilir; yüksek voltajlı hızlı şarj başlıklarından kaçının."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-11",
+      "group": "Kurulum & Kullanım",
+      "badge": "GÜVENLİK • ŞİFRE",
+      "title": "Uygulama Şifreleme ve Hesap Güvenliği Nasıl Sağlanır?",
+      "content": "Mobil uygulama üzerinden cihazınızı eşleştirdikten sonra varsayılan erişim şifresini mutlaka kendi güçlü şifrenizle güncelleyin; böylece cihazınıza yalnızca sizin yetkili cihazlarınız erişebilir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-12",
+      "group": "Kurulum & Kullanım",
+      "badge": "AKSESUAR • KUTU",
+      "title": "Kutu İçeriğinde Neler Gelir, Ekstra Parça Gerekir mi?",
+      "content": "Her ürün kutusunda cihazın kendisi, USB şarj/veri kablosu, gerekli montaj/klips aparatları ve detaylı Türkçe kullanım kılavuzu eksiksiz olarak yer alır."
+    },
+    {
+      "id": "ses-kayit-cihazlari-pil-ve-guc",
+      "group": "Teknik Özellikler",
+      "badge": "BATARYA • GÜÇ",
+      "title": "Batarya Süresi ve Sürekli Elektrik Bağlantısı Seçenekleri",
+      "content": "Kısa ve orta süreli taşınabilir kullanımlar için dahili lityum bataryalı kompakt modelleri; hiç şarj etmeden günlerce veya aylarca kesintisiz çalışma için ise priz, powerbank veya araç akü beslemeli modelleri seçebilirsiniz.",
+      "relatedLink": {
+        "label": "Alternatif Modeli Gör",
+        "href": "/urun/64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-hafiza-ve-dongusel",
+      "group": "Teknik Özellikler",
+      "badge": "HAFIZA • KAYIT",
+      "title": "Hafıza Kartı Kapasitesi ve Döngüsel Kayıt Nedir?",
+      "content": "Döngüsel (loop) kayıt destekli modellerde microSD hafıza kartı dolduğunda sistem durmaz; en eski kayıt dosyası otomatik olarak silinerek en güncel kayıtların her zaman ulaşılabilir kalması sağlanır."
+    },
+    {
+      "id": "ses-kayit-cihazlari-kalite-kontrol",
+      "group": "Teknik Özellikler",
+      "badge": "KALİTE TESTİ",
+      "title": "Novassistek Gönderim Öncesi Kalite ve Fonksiyon Testi",
+      "content": "Tüm ürünler sevkiyat öncesinde temel donanım, şarj ve bağlantı kontrollerinden geçirilir; eksik aksesuar veya kılavuz sorunu yaşamamanız için özenle paketlenir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-13",
+      "group": "Teknik Özellikler",
+      "badge": "HAFIZA • SD KART",
+      "title": "Hangi microSD Hafıza Kartı Sınıfı Tercih Edilmelidir?",
+      "content": "Kesintisiz video veya ses arşivlemesi için Class 10 / UHS-I (orijinal yüksek okuma-yazma hızlı) 32 GB – 128 GB microSD hafıza kartları kullanmanız veri kaybını önler."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-14",
+      "group": "Teknik Özellikler",
+      "badge": "SICAKLIK • DAYANIM",
+      "title": "Yaz Sıcaklığı ve Kış Soğuğunda Cihaz Performansı",
+      "content": "Cihazlarımız standart iç ve dış ortam çalışma sıcaklıklarına uygun bileşenlerle üretilmiştir. Araç içi yaz sıcaklarında cihazı doğrudan ön cam güneşinin altına bırakmamanız pil ömrünü korur."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-15",
+      "group": "Teknik Özellikler",
+      "badge": "YAZILIM • GÜNCELLEME",
+      "title": "Yeni Nesil iOS ve Android Sürümleriyle Sürekli Uyumluluk",
+      "content": "Önerilen mobil uygulamalar güncel iOS ve Android işletim sistemleriyle düzenli olarak senkronize edilir; telefon değiştirdiğinizde mevcut hesabınızla oturum açmanız yeterlidir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-yasal-tck-kvkk",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "YASAL • TCK & KVKK",
+      "title": "Yasal Kullanım Çerçevesi: 5237 Sayılı TCK ve KVKK 6698",
+      "content": "Tüm elektronik güvenlik, konum takip ve kayıt cihazları yalnızca kendi mülkünüzde, aracınızda, bakım sorumluluğunuzdaki alanlarda veya ilgili kişilerin açık bilgisi dahilinde 5237 sayılı TCK ve 6698 sayılı KVKK hükümlerine uygun kullanılmalıdır.",
+      "relatedLink": {
+        "label": "KVKK Aydınlatma Metni",
+        "href": "/kurumsal/kvkk-veri-koruma"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-ucretsiz-kargo-kapida",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "KARGO • KAPIDA ÖDEME",
+      "title": "Aynı Gün Ücretsiz Kargo ve Kapıda Nakit/Kartla Ödeme",
+      "content": "Saat 16:00'ya kadar onaylanan siparişler aynı iş günü Türkiye'nin 81 iline ücretsiz kargoya verilir. Paketler içeriği dışarıdan belli olmayacak sade ve korunaklı kutularla gelir; kapıda nakit veya kredi kartıyla ödeme yapabilirsiniz."
+    },
+    {
+      "id": "ses-kayit-cihazlari-garanti-iade",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "GARANTİ • 24 AY",
+      "title": "24 Ay Resmi Garanti, Faturalı Gönderim ve 14 Gün İade Hakkı",
+      "content": "Novassistek'ten aldığınız tüm ürünler adınıza veya firmanıza kesilmiş resmi fatura ve 24 ay garanti belgesiyle gönderilir. Teslimattan itibaren 14 gün içinde yasal iade ve değişim hakkınız güvence altındadır.",
+      "relatedLink": {
+        "label": "Mesafeli Satış Sözleşmesi",
+        "href": "/kurumsal/mesafeli-satis"
+      }
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-16",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "GİZLİLİK • PAKETLEME",
+      "title": "Korunaklı ve Sade Kargo Paketleme Politikamız",
+      "content": "Tüm gönderilerimiz kargo etiketinde veya dış ambalajında ürün kategorisini ifşa etmeyecek şekilde sade, darbe korumalı kutularla özenle hazırlanır."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-17",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "KVKK • AYDINLATMA",
+      "title": "Ortak Alanlarda ve İş Yerlerinde KVKK Aydınlatma Sorumluluğu",
+      "content": "Kurumsal işletmelerde veya ortak kullanım alanlarında güvenlik ve kayıt cihazları kullanıldığında, çalışanların ve ziyaretçilerin görünür uyarı/aydınlatma metniyle bilgilendirilmesi yasal gerekliliktir."
+    },
+    {
+      "id": "ses-kayit-cihazlari-extra-18",
+      "group": "Garanti, Kargo & KVKK",
+      "badge": "TEKNİK SERVİS",
+      "title": "Garanti Süresince Birebir Değişim ve Hızlı Servis Süreci",
+      "content": "24 ay garanti süresi içinde üretim kaynaklı bir arıza tespit edildiğinde Novassistek teknik servis ekibi hızlı onarım veya birebir ürün değişimi sürecini bekletmeden yürütür."
     }
   ],
   "faqs": [
     {
-      "question": "Ses kayıt cihazı alırken en önemli kriter nedir?",
-      "answer": "Kullanım amacınız (toplantı, ders, mülk güvenliği) doğrultusunda pil ömrü, hafıza kapasitesi, mikrofon hassasiyeti ve yapay zeka destekli transkripsiyon yetenekleri en önemli kriterlerdir."
+      "question": "Yapay zeka destekli Plaud modelleri Türkçe toplantıları metne döküyor mu?",
+      "answer": "Evet. Plaud Note, Note Pro ve NotePin modelleri Türkçe dahil onlarca dilde yüksek doğrulukla ses-metin dönüşümü (transkripsiyon) ve akıllı toplantı özeti sunar."
     },
     {
-      "question": "Yapay zeka destekli ses kayıt cihazları nasıl çalışır?",
-      "answer": "Bulut veya yerleşik yapay zeka entegrasyonu sayesinde kaydedilen sesleri saniyeler içinde metne dönüştürür, konuşmacıları etiketler ve toplantı özetleri hazırlar."
+      "question": "Dijital ses kayıt cihazları için internet veya SIM kart gerekir mi?",
+      "answer": "Hayır. Dahili hafızaya kayıt yaptıkları için SIM kart, aylık fatura veya Wi-Fi bağlantısı olmadan her ortamda çalışırlar."
     },
     {
-      "question": "Ses kayıt cihazları ne kadar süre kesintisiz kayıt yapabilir?",
-      "answer": "Modeline ve batarya kapasitesine bağlı olarak cihazlar 30 ila 40 saat kesintisiz kayıt yapabilir; VOX akıllı ses aktivasyon modlarıyla bu süre günlerce sürebilir."
+      "question": "Kayıtları bilgisayara veya telefona nasıl aktarabilirim?",
+      "answer": "USB/Type-C kablosuyla bilgisayara bağlandığında ek sürücü gerektirmeden WAV/MP3 dosyaları açılır; OTG ile doğrudan Android/iOS telefona da aktarılabilir."
     },
     {
-      "question": "Ses kayıt cihazları yasal mı, KVKK'ya uygun mu?",
-      "answer": "Cihazlar yalnızca kendi mülkiyetinizdeki alanlarda ve açık rıza çerçevesinde yasal olarak kullanılabilir. İzinsiz üçüncü taraf dinlemeleri hukuka aykırıdır."
+      "question": "VOX (ses algılama) modu ne işe yarar?",
+      "answer": "Ortamda konuşma yokken kaydı bekletir, yalnızca ses duyulduğunda kaydeder; böylece saatlerce boş ses dinlemek zorunda kalmazsınız."
     },
     {
-      "question": "Kayıt edilen ses dosyaları bilgisayara nasıl aktarılır?",
-      "answer": "USB-C kablosu, OTG akıllı telefon bağlantısı veya Bluetooth/Wi-Fi kablosuz veri aktarım teknolojileriyle dosyalarınızı kolayca bilgisayara veya mobil cihaza aktarabilirsiniz."
+      "question": "Dijital Ses Kayıt Cihazları kurulumu için teknik bilgi gerekir mi?",
+      "answer": "Hayır. Kutu içeriğinde adım adım Türkçe kurulum kılavuzu yer alır. Gerektiğinde 0 216 825 10 57 numaralı telefon ve WhatsApp destek hattımızdan canlı kurulum yardımı alabilirsiniz."
     },
     {
-      "question": "Gürültülü ortamlarda ses kaydı net anlaşılır mı?",
-      "answer": "Gelişmiş AI ve DSP gürültü azaltma çipleri ile donatılmış profesyonel cihazlar, arka plan seslerini filtreleyerek insan sesini stüdyo netliğinde yakalar."
+      "question": "Siparişimi kapıda ödeme ve gizli/korunaklı paketle alabilir miyim?",
+      "answer": "Evet. Türkiye'nin 81 iline ücretsiz kargo ile gönderim yapılır; paketler sade ve korunaklı hazırlanır, teslimatta kapıda nakit veya kredi kartı ile ödeme yapılabilir."
+    },
+    {
+      "question": "Havale/EFT ve çoklu alım indirimleri nasıl uygulanır?",
+      "answer": "Sepette Havale/EFT seçtiğinizde ek %10 indirim, 2 veya daha fazla ürün tercih ettiğinizde ise 2. üründe %20 indirim otomatik olarak uygulanır."
+    },
+    {
+      "question": "Ürünlerin garanti süresi ve iade koşulları nedir?",
+      "answer": "Novassistek üzerinden alınan tüm ürünler 24 ay resmi garantili ve faturalıdır. Teslim tarihinden itibaren 14 gün içinde yasal iade ve değişim hakkınız vardır."
+    },
+    {
+      "question": "Bu cihazların kullanımı yasal mı?",
+      "answer": "Evet, kendi mülkünüzde, aracınızda, işletmenizde veya ilgili kişilerin bilgisi dahilinde güvenlik amacıyla kullanılması yasaldır. Tüm kullanımların 5237 sayılı TCK ve 6698 sayılı KVKK hükümlerine uygun olması gerekir."
     }
   ],
   "closing": {
-    "heading": "Profesyonel Ses Kayıt Çözümleriyle Verimliliğinizi Artırın",
+    "heading": "Dijital Ses Kayıt Cihazları ile Güvenliğinizi Profesyonel Seviyeye Taşıyın",
     "paragraphs": [
       {
         "segments": [
           {
-            "text": "tüm ses kayıt cihazları",
-            "href": "/kategori/dinleme-cihazlari"
+            "text": "Dijital Ses Kayıt Cihazları kategorimizdeki tüm modelleri yukarıdaki filtrelerle karşılaştırabilir veya özel kampanyalar için "
+          },
+          {
+            "text": "indirimli ürünler sayfamızı",
+            "href": "/kategori/indirimli-urunler"
+          },
+          {
+            "text": " ziyaret edebilirsiniz."
           }
         ]
       },
       {
         "segments": [
           {
-            "text": "indirimli ürünler",
-            "href": "/kategori/indirimli-urunler"
+            "text": "Tüm siparişler aynı gün ücretsiz kargo, kapıda ödeme ve 24 ay garanti avantajıyla gönderilir. Yasal kullanım detayları için "
+          },
+          {
+            "text": "KVKK ve veri koruma politikamızı",
+            "href": "/kurumsal/kvkk-veri-koruma"
+          },
+          {
+            "text": " inceleyebilirsiniz."
           }
         ]
       }
@@ -458,49 +664,29 @@
   },
   "internalLinks": [
     {
-      "label": "uzun süreli ses dinleme cihazı modelleri",
-      "href": "/blog/uzaktan-ses-dinleme-cihazi-bocek-fiyatlari",
-      "type": "blog"
-    },
-    {
-      "label": "taşınabilir aksesuarlar",
-      "href": "/blog/aksesuar-gizli-kameralar",
-      "type": "blog"
-    },
-    {
-      "label": "64 GB manyetik model",
-      "href": "/urun/64-gb-manyetik-dijital-ses-kayit-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "kalem şeklindeki cihazlar",
-      "href": "/urun/64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "giyilebilir yapay zeka kapsülü",
-      "href": "/urun/plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi",
-      "type": "product"
-    },
-    {
-      "label": "tüm ürünleri keşfetmek için tıklayın",
-      "href": "/kategori/dinleme-cihazlari",
+      "label": "akıllı ses sistemleri",
+      "href": "/kategori/akilli-ses-sistemleri",
       "type": "category"
     },
     {
-      "label": "30 günlük uzun süreli model",
-      "href": "/urun/30-gun-ses-kayit-cihazi",
-      "type": "product"
+      "label": "indirimli ürünler",
+      "href": "/kategori/indirimli-urunler",
+      "type": "category"
     },
     {
-      "label": "15 günlük gizli kayıt cihazı",
-      "href": "/urun/15-gun-kayitli-ultra-gizli-ses-kayit-cihazi",
-      "type": "product"
+      "label": "dijital ses kayıt cihazı seçim rehberimizi",
+      "href": "/blog/kompakt-tasinabilir-dijital-ses-kayit-cihazi-rehberi",
+      "type": "blog"
     },
     {
-      "label": "flash bellek tasarımlı cihazlar",
-      "href": "/urun/flash-bellek-ses-kayit-cihazi",
-      "type": "product"
+      "label": "KVKK veri koruma",
+      "href": "/kurumsal/kvkk-veri-koruma",
+      "type": "legal"
+    },
+    {
+      "label": "mesafeli satış koşulları",
+      "href": "/kurumsal/mesafeli-satis",
+      "type": "legal"
     },
     {
       "label": "Plaud Note Pro Yapay Zeka Destekli Dijital Ses Kayıt Cihazı",
@@ -508,29 +694,19 @@
       "type": "product"
     },
     {
-      "label": "indirimli ürünler sayfamızı",
-      "href": "/kategori/indirimli-urunler",
-      "type": "category"
-    },
-    {
-      "label": "Plaud Note modeli",
-      "href": "/urun/plaud-note-yapay-zeka-destekli-dijital-ses-kayit-cihazi",
+      "label": "64 GB Manyetik Dijital Ses Kayıt Cihazı",
+      "href": "/urun/64-gb-manyetik-dijital-ses-kayit-cihazi",
       "type": "product"
     },
     {
-      "label": "blog içeriklerimizi okuyun",
-      "href": "/blog",
-      "type": "blog"
+      "label": "64 GB Oynatmalı Dijital Kalem Ses Kayıt Cihazı",
+      "href": "/urun/64-gb-oynatmali-dijital-kalem-ses-kayit-cihazi",
+      "type": "product"
     },
     {
-      "label": "KVKK veri koruma kuralları",
-      "href": "/kurumsal/kvkk-veri-koruma",
-      "type": "legal"
-    },
-    {
-      "label": "mesafeli satış sözleşmesi",
-      "href": "/kurumsal/mesafeli-satis",
-      "type": "legal"
+      "label": "Plaud NotePin S Giyilebilir Yapay Zeka Destekli Ses Kayıt Cihazı",
+      "href": "/urun/plaud-notepin-s-giyilebilir-yapay-zeka-destekli-ses-kayit-cihazi",
+      "type": "product"
     }
   ],
   "images": [

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   CheckCircle2,
   Truck,
@@ -14,6 +14,7 @@ import {
   MessageCircle,
   Sparkles,
   AlertCircle,
+  X,
 } from "lucide-react";
 import { OrderItem, SiteSettings, Order } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
@@ -49,7 +50,7 @@ export default function QuickOrderForm({
     "Kapıda Nakit" | "Kapıda Kredi Kartı" | "Havale - EFT"
   >("Kapıda Nakit");
   const [notes, setNotes] = useState("");
-  const [legalAccepted, setLegalAccepted] = useState(false);
+  const [legalAccepted, setLegalAccepted] = useState(true);
 
   // Coupon state
   const [couponInput, setCouponInput] = useState("");
@@ -68,6 +69,19 @@ export default function QuickOrderForm({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const successBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!completedOrder) return;
+    setShowSuccessModal(true);
+    const timer = window.setTimeout(() => {
+      if (successBoxRef.current) {
+        successBoxRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [completedOrder]);
 
   useEffect(() => {
     fetch("/data/turkiye-il-ilce.json")
@@ -191,15 +205,53 @@ export default function QuickOrderForm({
 
       setCompletedOrder(data.order);
       if (typeof window !== "undefined" && data.order) {
+        const mappedItems = (data.order.items || []).map(
+          (it: { productId: number; name: string; price: number; quantity: number }) => ({
+            item_id: String(it.productId),
+            item_name: it.name,
+            item_brand: "Novassistek",
+            price: it.price,
+            quantity: it.quantity,
+          })
+        );
         window.dispatchEvent(
-          new CustomEvent("digi-track-event", {
+          new CustomEvent("novasis-track-event", {
+            detail: {
+              eventName: "add_shipping_info",
+              params: {
+                currency: "TRY",
+                value: data.order.totalAmount,
+                shipping_tier: "Ücretsiz Kargo",
+                items: mappedItems,
+              },
+            },
+          })
+        );
+        window.dispatchEvent(
+          new CustomEvent("novasis-track-event", {
+            detail: {
+              eventName: "add_payment_info",
+              params: {
+                currency: "TRY",
+                value: data.order.totalAmount,
+                payment_type: data.order.paymentMethod,
+                items: mappedItems,
+              },
+            },
+          })
+        );
+        window.dispatchEvent(
+          new CustomEvent("novasis-track-event", {
             detail: {
               eventName: "purchase",
               params: {
                 transaction_id: String(data.order.id),
                 value: data.order.totalAmount,
                 currency: "TRY",
+                shipping: 0,
+                coupon: data.order.couponCode || undefined,
                 payment_type: data.order.paymentMethod,
+                items: mappedItems,
               },
             },
           })
@@ -221,6 +273,29 @@ export default function QuickOrderForm({
   const provinces = Object.keys(ilIlceMap).sort((a, b) => a.localeCompare(b, "tr"));
   const districts = city && ilIlceMap[city] ? ilIlceMap[city] : [];
 
+  useEffect(() => {
+    if (typeof window === "undefined" || effectiveItems.length === 0) return;
+    window.dispatchEvent(
+      new CustomEvent("novasis-track-event", {
+        detail: {
+          eventName: "begin_checkout",
+          params: {
+            currency: "TRY",
+            value: subtotal,
+            items: effectiveItems.map((it) => ({
+              item_id: String(it.productId),
+              item_name: it.name,
+              item_brand: "Novassistek",
+              price: it.price,
+              quantity: it.quantity,
+            })),
+          },
+        },
+      })
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   if (completedOrder) {
     const waText = encodeURIComponent(
       `Merhaba ${settings.siteName}, #${completedOrder.id} numaralı siparişimi oluşturdum.\n` +
@@ -230,43 +305,62 @@ export default function QuickOrderForm({
         `Adres: ${completedOrder.customerCity} / ${completedOrder.customerDistrict}`
     );
 
-    return (
-      <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 p-6 text-center shadow-lg">
+    const renderConfirmationContent = (inModal: boolean) => (
+      <div
+        className={`relative rounded-2xl border-2 border-emerald-500 bg-emerald-50/95 p-6 text-center shadow-xl ${
+          inModal ? "w-full max-w-xl bg-white" : ""
+        }`}
+      >
+        {inModal && (
+          <button
+            type="button"
+            onClick={() => setShowSuccessModal(false)}
+            aria-label="Kapat"
+            className="absolute top-3.5 right-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-gray-200 hover:text-gray-900"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        )}
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
           <CheckCircle2 className="h-9 w-9" />
         </div>
-        <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
-          Siparişiniz Başarıyla Alındı ve Maile İletildi
+        <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+          {completedOrder.mailSent
+            ? "Siparişiniz Başarıyla Alındı ve Maile İletildi"
+            : "Siparişiniz Başarıyla Alındı"}
         </span>
         <h3 className="mt-2 text-2xl font-extrabold text-gray-900">
           Teşekkürler, {completedOrder.customerFirstName}!
         </h3>
         <p className="mt-1 text-sm text-gray-600">
           Sipariş numaranız:{" "}
-          <strong className="rounded bg-white px-2 py-0.5 font-mono text-base font-extrabold text-[#FF6000] shadow-xs">
+          <strong className="rounded bg-emerald-50 px-2.5 py-0.5 font-mono text-base font-extrabold text-[#FF6000] border border-emerald-200">
             #{completedOrder.id}
           </strong>
         </p>
+        <p className="mt-1.5 text-xs font-semibold text-emerald-800">
+          Siparişiniz sistemimize kaydedildi. Ekibimiz en kısa sürede kargoya hazırlayacaktır.
+        </p>
 
         <div className="mt-4 rounded-xl border border-emerald-200 bg-white p-4 text-left text-sm shadow-xs">
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <div className="flex justify-between gap-2 border-b border-gray-100 py-1.5">
             <span className="text-gray-500">Alıcı:</span>
-            <span className="font-bold text-gray-900">
+            <span className="text-right font-bold text-gray-900">
               {completedOrder.customerFirstName} {completedOrder.customerLastName} (
               {completedOrder.customerPhone})
             </span>
           </div>
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <div className="flex justify-between gap-2 border-b border-gray-100 py-1.5">
             <span className="text-gray-500">Teslimat Bölgesi:</span>
-            <span className="font-bold text-gray-900">
+            <span className="text-right font-bold text-gray-900">
               {completedOrder.customerCity} / {completedOrder.customerDistrict}
             </span>
           </div>
-          <div className="flex justify-between border-b border-gray-100 py-1.5">
+          <div className="flex justify-between gap-2 border-b border-gray-100 py-1.5">
             <span className="text-gray-500">Ödeme Yöntemi:</span>
             <span className="font-bold text-[#FF6000]">{completedOrder.paymentMethod}</span>
           </div>
-          <div className="flex justify-between pt-2 text-base">
+          <div className="flex justify-between gap-2 pt-2 text-base">
             <span className="font-bold text-gray-800">Ödenecek Tutar:</span>
             <span className="font-extrabold text-emerald-700">
               {formatTL(completedOrder.totalAmount)} ₺
@@ -286,13 +380,38 @@ export default function QuickOrderForm({
           </a>
           <button
             type="button"
-            onClick={() => setCompletedOrder(null)}
-            className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
+            onClick={() => {
+              setShowSuccessModal(false);
+              setCompletedOrder(null);
+            }}
+            className="cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
           >
             Yeni Sipariş
           </button>
         </div>
       </div>
+    );
+
+    return (
+      <>
+        <div ref={successBoxRef} id="siparis-onay" className="scroll-mt-28">
+          {renderConfirmationContent(false)}
+        </div>
+
+        {showSuccessModal && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Siparişiniz Başarıyla Alındı"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowSuccessModal(false);
+            }}
+          >
+            {renderConfirmationContent(true)}
+          </div>
+        )}
+      </>
     );
   }
 
@@ -499,18 +618,76 @@ export default function QuickOrderForm({
           </div>
         ) : null}
 
-        {/* Active Wheel Coupon Auto-Applied Banner */}
-        {appliedCoupon && (
-          <div className="flex items-center justify-between rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-[14px] font-bold text-emerald-800">
-            <span>
-              🎉 Çark Kuponunuz Uygulandı:{" "}
-              <strong className="font-mono">{appliedCoupon.code}</strong>
-            </span>
-            <span className="rounded-lg bg-emerald-600 px-2.5 py-0.5 text-white">
-              -{formatTL(appliedCoupon.discount)} TL
-            </span>
-          </div>
-        )}
+        {/* Discount / Coupon Code Section */}
+        <div className="rounded-xl border border-gray-200 bg-[#FAFAFA] p-3.5">
+          <label
+            htmlFor="quick-order-coupon"
+            className="mb-2 flex items-center gap-1.5 text-[15px] font-bold text-[#212121]"
+          >
+            <Tag className="h-4 w-4 text-[#FF6000]" />
+            <span>İndirim / Kupon Kodu</span>
+            <span className="font-normal text-[#9B9B9B]">(Varsa)</span>
+          </label>
+
+          {appliedCoupon ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-[14px] font-bold text-emerald-800">
+              <span>
+                🎉 Kupon Uygulandı:{" "}
+                <strong className="font-mono">{appliedCoupon.code}</strong>
+              </span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-lg bg-emerald-600 px-2.5 py-0.5 text-white">
+                  −{formatTL(appliedCoupon.discount)} TL
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedCoupon(null);
+                    setCouponInput("");
+                    setCouponMsg(null);
+                  }}
+                  className="cursor-pointer rounded-lg border border-emerald-300 bg-white px-2.5 py-0.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                >
+                  Kaldır
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <input
+                id="quick-order-coupon"
+                type="text"
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleApplyCoupon();
+                  }
+                }}
+                placeholder="İndirim kodunuzu girin (Örn: NOVASIS200)"
+                className="flex-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 font-mono text-[15px] font-bold uppercase text-[#212121] focus:border-[#FF6000] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => handleApplyCoupon()}
+                className="shrink-0 cursor-pointer rounded-lg bg-[#212121] px-4 py-2 text-[14px] font-bold text-white transition hover:bg-[#FF6000]"
+              >
+                Uygula
+              </button>
+            </div>
+          )}
+
+          {couponMsg && (
+            <p
+              className={`mt-1.5 text-[13px] font-bold ${
+                couponMsg.ok ? "text-emerald-700" : "text-rose-600"
+              }`}
+            >
+              {couponMsg.text}
+            </p>
+          )}
+        </div>
 
         {/* Payment Method Selection */}
         <div>

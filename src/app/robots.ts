@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   const disallowIndexing =
     process.env.ALLOW_INDEXING === "false" ||

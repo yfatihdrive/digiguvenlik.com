@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const key =
       (process.env.INDEXNOW_API_KEY || "").trim() ||
-      "digiguvenlik2026indexnowkey902168251057";
+      "novassistek2026indexnowkey902168251057";
 
     let urlList: string[] = Array.isArray(body?.urls) ? body.urls : [];
     if (urlList.length === 0) {

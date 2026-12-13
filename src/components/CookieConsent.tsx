@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Cookie, ShieldCheck } from "lucide-react";
 
-const CONSENT_KEY = "digiguvenlik_cookie_consent_v1";
+const CONSENT_KEY = "novasis_cookie_consent_v1";
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -19,9 +19,9 @@ export default function CookieConsent() {
       // ignore
     }
     const onOpen = () => setVisible(true);
-    window.addEventListener("digiguvenlik-open-cookie-settings", onOpen);
+    window.addEventListener("novasis-open-cookie-settings", onOpen);
     return () =>
-      window.removeEventListener("digiguvenlik-open-cookie-settings", onOpen);
+      window.removeEventListener("novasis-open-cookie-settings", onOpen);
   }, []);
 
   const saveChoice = (choice: "accepted" | "rejected") => {
@@ -31,7 +31,7 @@ export default function CookieConsent() {
         JSON.stringify({ status: choice, updatedAt: new Date().toISOString() })
       );
       window.dispatchEvent(
-        new CustomEvent("digiguvenlik-cookie-consent", { detail: choice })
+        new CustomEvent("novasis-cookie-consent", { detail: choice })
       );
     } catch {
       // ignore

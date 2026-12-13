@@ -44,8 +44,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-2.1' }}
-          BLOG_AUTHOR_NAME: "Digi Güvenlik Teknik Ekibi"
-          BLOG_NOTIFY_EMAIL: "siparis@digiguvenlik.company"
+          BLOG_AUTHOR_NAME: "Novasis Teknoloji Teknik Ekibi"
+          BLOG_NOTIFY_EMAIL: "siparis@novasisteknoloji.com"
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -62,7 +62,7 @@ jobs:
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "Digi Guvenlik Blog Bot"
-          git config user.email "siparis@digiguvenlik.company"
+          git config user.email "siparis@novasisteknoloji.com"
           git add data/blog-posts.json blog_automation/blog.db public/uploads/blog/
           if git diff --cached --quiet; then
             echo "Yeni yayınlanan değişiklik yok."

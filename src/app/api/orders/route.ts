@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readDb, writeDb } from "@/lib/db";
 import { sendOrderEmail } from "@/lib/mailer";
+import { sendOrderWhatsApp } from "@/lib/whatsapp";
 import { getCurrentUser } from "@/lib/auth";
 import { Order, OrderItem } from "@/lib/types";
 import { calculateSecondItemDiscount } from "@/lib/promo";
@@ -279,7 +280,7 @@ export async function POST(req: NextRequest) {
     }
 
     const randomNum = Math.floor(100000 + Math.random() * 900000);
-    const orderId = `DGV-${randomNum}`;
+    const orderId = `NVS-${randomNum}`;
 
     const newOrder: Order = {
       id: orderId,
@@ -313,7 +314,13 @@ export async function POST(req: NextRequest) {
 
     const mailRes = await sendOrderEmail(newOrder, db.settings);
     newOrder.mailSent = mailRes.sent;
+    newOrder.mailTo = mailRes.to;
+    newOrder.mailError = mailRes.error || "";
     newOrder.mailPreviewHtml = mailRes.html;
+
+    const waRes = await sendOrderWhatsApp(newOrder, db.settings);
+    newOrder.whatsappSent = waRes.sent;
+    newOrder.whatsappError = waRes.error || "";
 
     db.orders.unshift(newOrder);
     writeDb(db);

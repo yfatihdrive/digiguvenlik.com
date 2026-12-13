@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_CONFIG.name} — ${SITE_CONFIG.slogan}`,
     short_name: SITE_CONFIG.name,
     description:
-      "Gizli kamera, dinleme cihazları, ses dinleme cihazları ve ses kayıt cihazları. Ücretsiz kargo, gizli paketleme ve kapıda ödeme.",
+      "Akıllı ev güvenlik kameraları, Wi-Fi iç mekan kameraları, dijital ses kayıt cihazları ve GPS konum sistemleri. Ücretsiz kargo ve kapıda ödeme.",
     start_url: "/",
     display: "standalone",
     background_color: "#F5F5F5",
@@ -14,12 +16,12 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "tr",
     icons: [
       {
-        src: "/digi-guvenlik-icon.svg",
+        src: "/novasis-icon.svg",
         sizes: "any",
         type: "image/svg+xml",
       },
       {
-        src: "/digi-guvenlik-logo.png",
+        src: "/novasis-logo.png",
         sizes: "680x160",
         type: "image/png",
       },

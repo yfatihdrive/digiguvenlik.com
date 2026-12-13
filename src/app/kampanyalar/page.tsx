@@ -5,9 +5,9 @@ import { Sparkles, Gift, Percent, Truck, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Aktif Kampanyalar ve İndirim Fırsatları",
+  title: "Güncel Kampanyalar ve İndirim Fırsatları",
   description:
-    "Digi Güvenlik gizli kamera, dinleme cihazı ve ses kayıt cihazlarında 2. üründe %20 indirim, Çarkı Çevir 500 TL'ye varan kupon ve havale %10 indirim fırsatları.",
+    "Novassistek güvenlik kameraları, ses kayıt cihazları ve GPS sistemlerinde 2. üründe %20 indirim, kupon çarkı ve Havale/EFT %10 ekstra indirim fırsatları.",
   alternates: { canonical: `${SITE_CONFIG.url}/kampanyalar` },
 };
 
@@ -36,17 +36,17 @@ export default function KampanyalarPage() {
       badge: "EKSTRA %10 İNDİRİM",
       title: "Havale / EFT Ödemelerinde %10 İndirim",
       desc: "Sipariş formunda Havale / EFT ödeme yöntemini seçtiğinizde toplam tutar üzerinden anında %10 ek indirim kazanırsınız.",
-      href: "/kategori/dinleme-cihazlari",
-      cta: "Dinleme Cihazları",
+      href: "/kategori/ses-kayit-cihazlari",
+      cta: "Dijital Ses Kayıt Cihazları",
       accent: "border-emerald-300 bg-emerald-50/60",
     },
     {
       icon: <Truck className="h-6 w-6" />,
       badge: "81 İL ÜCRETSİZ",
-      title: "Aynı Gün Ücretsiz Kargo & Gizli Paketleme",
-      desc: "Saat 16:00'ya kadar verilen tüm siparişler aynı gün ücretsiz kargolanır ve dışarıdan içeriği belli olmayan gizli paketle teslim edilir.",
-      href: "/kategori/gizli-kameralar",
-      cta: "Gizli Kameralar",
+      title: "Aynı Gün Ücretsiz Kargo & Özenli Paketleme",
+      desc: "Saat 16:00'ya kadar verilen tüm siparişler aynı gün ücretsiz kargolanır ve darbelere karşı korunaklı orijinal ambalajıyla teslim edilir.",
+      href: "/kategori/guvenlik-kameralari",
+      cta: "Güvenlik Kameraları",
       accent: "border-sky-300 bg-sky-50/60",
     },
   ];
@@ -62,7 +62,7 @@ export default function KampanyalarPage() {
             Kampanyalar ve İndirim Fırsatları
           </h1>
           <p className="mt-2 max-w-2xl text-[16px] text-orange-50">
-            Gizli kameralar, dinleme cihazları ve ses kayıt cihazlarında sepette otomatik uygulanan güncel indirimler.
+            Akıllı güvenlik kameraları, dijital ses kayıt cihazları ve GPS sistemlerinde sepette otomatik uygulanan güncel indirimler.
           </p>
         </div>
 

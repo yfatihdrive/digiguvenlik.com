@@ -34,7 +34,7 @@ export default function ContactFormClient() {
         setMessage("");
         if (typeof window !== "undefined") {
           window.dispatchEvent(
-            new CustomEvent("digiguvenlik-analytics-event", {
+            new CustomEvent("novasis-analytics-event", {
               detail: { event: "generate_lead", form: "contact" },
             })
           );
@@ -61,7 +61,7 @@ export default function ContactFormClient() {
         Bize Mesaj Gönderin (Hızlı İletişim Formu)
       </h2>
       <p className="mt-1 text-[14px] text-[#666666]">
-        Gizli kamera, dinleme cihazı veya ses kayıt cihazı seçimi için sorunuzu yazın; uzman ekibimiz en kısa sürede dönüş yapsın.
+        Akıllı güvenlik kamerası, dijital ses kayıt cihazı veya GPS sistemi seçimi için sorunuzu yazın; uzman ekibimiz en kısa sürede dönüş yapsın.
       </p>
 
       {/* Invisible Honeypot Field for Spam Bots */}

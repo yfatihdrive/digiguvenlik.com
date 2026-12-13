@@ -34,12 +34,12 @@ interface ChatMessage {
   showWhatsAppCta?: boolean;
 }
 
-const BOT_WA_INTL = "902168251057";
-const BOT_WA_DISPLAY = "0 216 825 10 57";
+const BOT_WA_INTL = "902168251087";
+const BOT_WA_DISPLAY = "0 216 825 10 87";
 
 const QUICK_REPLIES = [
   "🔥 En çok satanlar",
-  "🎙️ Uzaktan ses dinleme cihazı",
+  "🎙️ Dijital ses kayıt cihazı",
   "💳 Kapıda ödeme & kargo",
   "🎁 200 TL indirim kuponu",
   "🛒 Sipariş vermek istiyorum",
@@ -69,7 +69,7 @@ export default function WhatsAppAiBot() {
     {
       id: "welcome-1",
       sender: "bot",
-      text: `Merhaba! 👋 Ben Digi Güvenlik WhatsApp Yapay Zeka Asistanı.\n\nÜrünlerimiz, fiyatlar, kurulum, kapıda ödeme veya kargo hakkında her şeyi buradan sorabilirsiniz.\n\nSipariş vermek veya canlı temsilcimize bağlanmak isterseniz sizi hemen **${BOT_WA_DISPLAY}** WhatsApp hattımıza aktarabilirim.`,
+      text: `Merhaba! 👋 Ben Novassistek WhatsApp Yapay Zeka Asistanı.\n\nÜrünlerimiz, fiyatlar, kurulum, kapıda ödeme veya kargo hakkında her şeyi buradan sorabilirsiniz.\n\nSipariş vermek veya canlı temsilcimize bağlanmak isterseniz sizi hemen **${BOT_WA_DISPLAY}** WhatsApp hattımıza aktarabilirim.`,
       time: nowTime(),
     },
   ]);
@@ -195,7 +195,7 @@ export default function WhatsAppAiBot() {
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[15px] font-bold">
-                    Digi Güvenlik WhatsApp AI
+                    Novassistek WhatsApp AI
                   </span>
                   <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 </div>
@@ -296,7 +296,7 @@ export default function WhatsAppAiBot() {
                     </div>
                   )}
 
-                  {/* Handoff Button to 0 216 825 10 57 WhatsApp */}
+                  {/* Handoff Button to 0 216 825 10 87 WhatsApp */}
                   {m.showWhatsAppCta && (
                     <a
                       href={m.waLink || directWaUrl}

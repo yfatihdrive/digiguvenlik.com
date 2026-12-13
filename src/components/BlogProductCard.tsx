@@ -53,7 +53,7 @@ export default function BlogProductCard({ product }: { product: Product }) {
 
         <div className="flex flex-wrap items-center gap-3 pt-1 text-[12px] font-semibold text-emerald-700">
           <span className="inline-flex items-center gap-1">
-            <Truck className="h-3.5 w-3.5" /> Ücretsiz Gizli Kargo
+            <Truck className="h-3.5 w-3.5" /> Ücretsiz Güvenli Kargo
           </span>
           <span className="inline-flex items-center gap-1 text-[#FF6000]">
             <ShieldCheck className="h-3.5 w-3.5" /> Kapıda Ödeme &amp; 2 Yıl Garanti

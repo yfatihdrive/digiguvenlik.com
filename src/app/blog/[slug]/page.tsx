@@ -8,7 +8,9 @@ import { getProducts } from "@/lib/db";
 import { SITE_CONFIG } from "@/config/site";
 import BlogProductCard from "@/components/BlogProductCard";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getBlogPosts().map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,

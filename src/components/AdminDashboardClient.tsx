@@ -20,9 +20,16 @@ import {
   Save,
   X,
   Send,
+  Copy,
+  Check,
+  Phone,
+  MapPin,
+  RefreshCw,
+  AlertCircle,
 } from "lucide-react";
 import {
   Category,
+  ContactMessage,
   Coupon,
   Order,
   OrderStatus,
@@ -57,11 +64,12 @@ export default function AdminDashboardClient() {
   const { user, setUser, showToast } = useShop();
 
   const [activeTab, setActiveTab] = useState<
-    "dashboard" | "orders" | "products" | "users" | "coupons" | "settings"
+    "dashboard" | "orders" | "mails" | "products" | "users" | "coupons" | "settings"
   >("orders");
 
   const [loading, setLoading] = useState(true);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [contactMessages, setContactMessages] = useState<ContactMessage[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [coupons, setCoupons] = useState<Coupon[]>([]);
@@ -77,6 +85,12 @@ export default function AdminDashboardClient() {
   const [orderSearch, setOrderSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [previewHtml, setPreviewHtml] = useState<string | null>(null);
+
+  // Incoming mails tab state
+  const [mailFilter, setMailFilter] = useState<"all" | "orders" | "contact">("all");
+  const [mailSearch, setMailSearch] = useState("");
+  const [resendingOrderId, setResendingOrderId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Product filters & editing modal
   const [prodSearch, setProdSearch] = useState("");
@@ -96,6 +110,7 @@ export default function AdminDashboardClient() {
       if (res.ok) {
         const data = await res.json();
         setOrders(data.orders || []);
+        setContactMessages(data.contactMessages || []);
         setProducts(data.products || []);
         setCategories(data.categories || []);
         setCoupons(data.coupons || []);
@@ -273,6 +288,61 @@ export default function AdminDashboardClient() {
     showToast(data.message || "Test işlemi tamamlandı.", data.success ? "success" : "info");
   };
 
+  const handleTestWhatsApp = async () => {
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "test_whatsapp",
+        phone: settings?.whatsappApi?.adminPhone || settings?.whatsapp || "",
+      }),
+    });
+    const data = await res.json();
+    showToast(data.message || "WhatsApp testi tamamlandı.", data.success ? "success" : "info");
+  };
+
+  const handleResendOrderEmail = async (orderId: string) => {
+    setResendingOrderId(orderId);
+    try {
+      const res = await fetch("/api/admin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "resend_order_email", orderId }),
+      });
+      const data = await res.json();
+      if (data.order) {
+        setOrders((prev) =>
+          prev.map((o) => (o.id === orderId ? data.order : o))
+        );
+      }
+      showToast(
+        data.message || "Mail işlemi tamamlandı.",
+        data.success ? "success" : "info"
+      );
+    } finally {
+      setResendingOrderId(null);
+    }
+  };
+
+  const handleDeleteContactMessage = async (messageId: string) => {
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "delete_contact_message", messageId }),
+    });
+    if (res.ok) {
+      setContactMessages((prev) => prev.filter((m) => m.id !== messageId));
+      showToast("İletişim mesajı silindi.", "info");
+    }
+  };
+
+  const handleCopyDetails = (text: string, id: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    showToast("Müşteri ve sipariş bilgileri kopyalandı!");
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
   const formatTL = (n: number) =>
     new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
 
@@ -284,7 +354,7 @@ export default function AdminDashboardClient() {
             <Lock className="h-7 w-7" />
           </div>
           <h1 className="text-center text-xl font-black text-gray-900">
-            Digi Güvenlik Yönetici (Admin) Girişi
+            Novassistek Yönetici (Admin) Girişi
           </h1>
           <p className="mt-1 text-center text-xs text-gray-500">
             Siparişleri, 291 ürünü, üyeleri ve mail ayarlarını yönetmek için giriş yapın.
@@ -362,6 +432,54 @@ export default function AdminDashboardClient() {
     })
     .slice(0, 60);
 
+  const totalIncomingMails = orders.length + contactMessages.length;
+
+  type UnifiedMailItem =
+    | { kind: "order"; id: string; createdAt: string; order: Order }
+    | { kind: "contact"; id: string; createdAt: string; msg: ContactMessage };
+
+  const unifiedMails: UnifiedMailItem[] = [
+    ...orders.map((order): UnifiedMailItem => ({
+      kind: "order",
+      id: order.id,
+      createdAt: order.createdAt,
+      order,
+    })),
+    ...contactMessages.map((msg): UnifiedMailItem => ({
+      kind: "contact",
+      id: msg.id,
+      createdAt: msg.createdAt,
+      msg,
+    })),
+  ]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .filter((item) => {
+      if (mailFilter === "orders" && item.kind !== "order") return false;
+      if (mailFilter === "contact" && item.kind !== "contact") return false;
+      const q = mailSearch.trim().toLowerCase();
+      if (!q) return true;
+      if (item.kind === "order") {
+        const o = item.order;
+        return (
+          o.id.toLowerCase().includes(q) ||
+          `${o.customerFirstName} ${o.customerLastName}`.toLowerCase().includes(q) ||
+          o.customerPhone.toLowerCase().includes(q) ||
+          (o.customerEmail || "").toLowerCase().includes(q) ||
+          o.customerCity.toLowerCase().includes(q) ||
+          o.customerDistrict.toLowerCase().includes(q) ||
+          o.customerAddress.toLowerCase().includes(q)
+        );
+      }
+      const m = item.msg;
+      return (
+        m.id.toLowerCase().includes(q) ||
+        m.name.toLowerCase().includes(q) ||
+        m.phone.toLowerCase().includes(q) ||
+        m.email.toLowerCase().includes(q) ||
+        m.message.toLowerCase().includes(q)
+      );
+    });
+
   return (
     <div className="hb-container py-6">
       {/* Top Admin Header */}
@@ -372,7 +490,7 @@ export default function AdminDashboardClient() {
           </div>
           <div>
             <h1 className="text-lg font-black sm:text-xl">
-              Digi Güvenlik E-Ticaret Yönetim Paneli
+              Novassistek E-Ticaret Yönetim Paneli
             </h1>
             <p className="text-xs text-gray-400">
               Siparişler, Ürün Kataloğu ({products.length} Ürün), Üyeler ve Mail Ayarları
@@ -384,6 +502,7 @@ export default function AdminDashboardClient() {
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: "orders", label: `Siparişler (${orders.length})`, icon: ShoppingBag },
+            { id: "mails", label: `Gelen Mailler (${totalIncomingMails})`, icon: Mail },
             { id: "dashboard", label: "Özet & Ciro", icon: LayoutDashboard },
             { id: "products", label: `Ürünler (${products.length})`, icon: Package },
             { id: "users", label: `Üyeler (${users.length})`, icon: Users },
@@ -520,6 +639,20 @@ export default function AdminDashboardClient() {
                           <span className="text-xs font-semibold text-gray-500">
                             {new Date(ord.createdAt).toLocaleString("tr-TR")}
                           </span>
+                          {ord.mailSent ? (
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                              <CheckCircle2 className="h-3 w-3" />
+                              Mail İletildi ({ord.mailTo || settings?.notificationEmail})
+                            </span>
+                          ) : (
+                            <span
+                              title={ord.mailError || "SMTP ayarlanmadığı için yalnızca panele kaydedildi"}
+                              className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-800"
+                            >
+                              <AlertCircle className="h-3 w-3" />
+                              Panelde Kayıtlı (SMTP Bekliyor)
+                            </span>
+                          )}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
@@ -536,7 +669,7 @@ export default function AdminDashboardClient() {
 
                           <a
                             href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
-                              `Merhaba ${ord.customerFirstName} ${ord.customerLastName}, Digi Güvenlik #${ord.id} numaralı siparişiniz hakkında bilgilendirme için yazıyoruz.`
+                              `Merhaba ${ord.customerFirstName} ${ord.customerLastName}, Novassistek #${ord.id} numaralı siparişiniz hakkında bilgilendirme için yazıyoruz.`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -670,6 +803,416 @@ export default function AdminDashboardClient() {
             </div>
           )}
 
+          {/* TAB 1.5: INCOMING MAILS (GELEN MAİLLER) */}
+          {activeTab === "mails" && (
+            <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-4">
+                <div>
+                  <h2 className="flex items-center gap-2 text-lg font-black text-gray-900">
+                    <Mail className="h-5 w-5 text-[#FF6000]" />
+                    <span>Gelen Mailler ve Müşteri Detayları ({unifiedMails.length})</span>
+                  </h2>
+                  <p className="mt-1 text-xs text-gray-500">
+                    Mail kutusuna girmenize gerek kalmadan tüm sipariş bildirimleri ve iletişim formu mesajları;{" "}
+                    <strong>İsim, Soyisim, Telefon, İl/İlçe ve Açık Adres</strong> detaylarıyla anında burada listelenir.
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-lg bg-orange-50 border border-orange-200 px-2.5 py-1 font-bold text-[#FF6000]">
+                      Bildirim Maili: {settings?.notificationEmail || "siparis@novassistek.com.tr"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("settings")}
+                      className="cursor-pointer rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-bold text-gray-700 hover:bg-gray-100"
+                    >
+                      SMTP / Mail Ayarlarını Düzenle
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex rounded-xl border border-gray-200 bg-gray-50 p-1 text-xs font-bold">
+                    {[
+                      { id: "all", label: `Tümü (${totalIncomingMails})` },
+                      { id: "orders", label: `Sipariş Mailleri (${orders.length})` },
+                      { id: "contact", label: `İletişim (${contactMessages.length})` },
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setMailFilter(f.id as typeof mailFilter)}
+                        className={`cursor-pointer rounded-lg px-3 py-1.5 transition ${
+                          mailFilter === f.id
+                            ? "bg-[#FF6000] text-white shadow-xs"
+                            : "text-gray-600 hover:text-gray-900"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                    <input
+                      type="search"
+                      value={mailSearch}
+                      onChange={(e) => setMailSearch(e.target.value)}
+                      placeholder="İsim, soyisim, tel, adres ara..."
+                      className="rounded-xl border border-gray-300 py-2 pr-3 pl-9 text-xs font-medium"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {unifiedMails.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-10 text-center text-sm font-semibold text-gray-500">
+                  Arama kriterine uygun gelen mail bulunamadı.
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {unifiedMails.map((item) => {
+                    if (item.kind === "order") {
+                      const ord = item.order;
+                      const cleanPhone = ord.customerPhone.replace(/\D/g, "");
+                      const waPhone = cleanPhone.startsWith("0")
+                        ? "9" + cleanPhone
+                        : cleanPhone.startsWith("90")
+                        ? cleanPhone
+                        : "90" + cleanPhone;
+
+                      const copyText = [
+                        `Sipariş No: #${ord.id}`,
+                        `Tarih: ${new Date(ord.createdAt).toLocaleString("tr-TR")}`,
+                        `İsim: ${ord.customerFirstName}`,
+                        `Soyisim: ${ord.customerLastName}`,
+                        `Telefon: ${ord.customerPhone}`,
+                        ord.customerEmail ? `E-Posta: ${ord.customerEmail}` : null,
+                        `İl / İlçe: ${ord.customerCity} / ${ord.customerDistrict}`,
+                        `Açık Adres: ${ord.customerAddress}`,
+                        `Ürünler: ${ord.items
+                          .map((i) => `${i.name} (${i.quantity} Adet - ${formatTL(i.price * i.quantity)} TL)`)
+                          .join(", ")}`,
+                        `Ödeme: ${ord.paymentMethod}`,
+                        `Toplam Tutar: ${formatTL(ord.totalAmount)} TL`,
+                        ord.notes ? `Not: ${ord.notes}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join("\n");
+
+                      return (
+                        <div
+                          key={`mail-order-${ord.id}`}
+                          className="rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-2xs transition hover:border-orange-300 sm:p-5"
+                        >
+                          {/* Mail Top Bar */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="rounded-lg bg-[#FF6000] px-2.5 py-1 text-xs font-black text-white">
+                                SİPARİŞ MAİLİ
+                              </span>
+                              <span className="rounded-lg bg-gray-900 px-2.5 py-1 font-mono text-xs font-extrabold text-white">
+                                #{ord.id}
+                              </span>
+                              <span className="text-xs font-semibold text-gray-500">
+                                {new Date(ord.createdAt).toLocaleString("tr-TR")}
+                              </span>
+                              {ord.mailSent ? (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                                  <CheckCircle2 className="h-3.5 w-3.5" />
+                                  {ord.mailTo || settings?.notificationEmail} adresine iletildi
+                                </span>
+                              ) : (
+                                <span
+                                  title={ord.mailError || "SMTP gönderimi yapılmadı"}
+                                  className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800"
+                                >
+                                  <AlertCircle className="h-3.5 w-3.5" />
+                                  Panelde Kayıtlı • Alıcı: {ord.mailTo || settings?.notificationEmail}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleCopyDetails(copyText, ord.id)}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-xs font-bold text-gray-800 hover:bg-gray-100"
+                              >
+                                {copiedId === ord.id ? (
+                                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                                ) : (
+                                  <Copy className="h-3.5 w-3.5" />
+                                )}
+                                <span>{copiedId === ord.id ? "Kopyalandı" : "Bilgileri Kopyala"}</span>
+                              </button>
+
+                              {ord.mailPreviewHtml && (
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewHtml(ord.mailPreviewHtml || null)}
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100"
+                                >
+                                  <Mail className="h-3.5 w-3.5" />
+                                  <span>HTML Mail</span>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                disabled={resendingOrderId === ord.id}
+                                onClick={() => handleResendOrderEmail(ord.id)}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-bold text-[#FF6000] hover:bg-orange-100 disabled:opacity-50"
+                              >
+                                <RefreshCw
+                                  className={`h-3.5 w-3.5 ${
+                                    resendingOrderId === ord.id ? "animate-spin" : ""
+                                  }`}
+                                />
+                                <span>Maile Tekrar Gönder</span>
+                              </button>
+
+                              <a
+                                href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
+                                  `Merhaba ${ord.customerFirstName} ${ord.customerLastName}, Novassistek #${ord.id} numaralı siparişiniz hakkında yazıyoruz.`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-lg bg-[#25D366] px-2.5 py-1.5 text-xs font-extrabold text-white hover:bg-[#1ebe5d]"
+                              >
+                                <MessageCircle className="h-3.5 w-3.5" />
+                                <span>WhatsApp</span>
+                              </a>
+                            </div>
+                          </div>
+
+                          {/* Structured Customer Details Grid */}
+                          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                              <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                                İsim
+                              </span>
+                              <span className="mt-0.5 block text-sm font-black text-gray-900">
+                                {ord.customerFirstName}
+                              </span>
+                            </div>
+
+                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                              <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                                Soyisim
+                              </span>
+                              <span className="mt-0.5 block text-sm font-black text-gray-900">
+                                {ord.customerLastName}
+                              </span>
+                            </div>
+
+                            <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-3">
+                              <span className="block text-[11px] font-bold text-gray-500 uppercase">
+                                Telefon
+                              </span>
+                              <a
+                                href={`tel:${cleanPhone}`}
+                                className="mt-0.5 inline-flex items-center gap-1 text-sm font-black text-[#FF6000] hover:underline"
+                              >
+                                <Phone className="h-3.5 w-3.5" />
+                                {ord.customerPhone}
+                              </a>
+                            </div>
+
+                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                              <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                                E-Posta / Ödeme
+                              </span>
+                              <span className="mt-0.5 block truncate text-xs font-bold text-gray-800">
+                                {ord.customerEmail || "Belirtilmedi"}
+                              </span>
+                              <span className="mt-1 inline-block rounded bg-orange-100 px-2 py-0.5 text-[11px] font-extrabold text-[#FF6000]">
+                                {ord.paymentMethod} • {formatTL(ord.totalAmount)} ₺
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Full Address Box */}
+                          <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs">
+                            <div className="flex flex-wrap items-center gap-2 font-bold text-gray-800">
+                              <MapPin className="h-4 w-4 text-[#FF6000]" />
+                              <span className="text-gray-500 uppercase">İl / İlçe:</span>
+                              <span className="text-gray-900">
+                                {ord.customerCity} / {ord.customerDistrict}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-sm font-semibold text-gray-900">
+                              <span className="text-xs font-bold text-gray-500 uppercase">
+                                Açık Adres:{" "}
+                              </span>
+                              {ord.customerAddress}
+                            </p>
+                          </div>
+
+                          {/* Ordered Products & Notes */}
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3 text-xs">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-extrabold text-gray-500 uppercase">
+                                Ürünler:
+                              </span>
+                              {ord.items.map((it, idx) => (
+                                <span
+                                  key={idx}
+                                  className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-bold text-gray-900"
+                                >
+                                  {it.name} × {it.quantity} ({formatTL(it.price * it.quantity)} ₺)
+                                </span>
+                              ))}
+                            </div>
+                            <span className="text-sm font-black text-[#FF6000]">
+                              Toplam: {formatTL(ord.totalAmount)} ₺
+                            </span>
+                          </div>
+
+                          {ord.notes && (
+                            <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-xs font-semibold text-amber-900">
+                              <strong>Müşteri Notu:</strong> {ord.notes}
+                            </div>
+                          )}
+
+                          {!ord.mailSent && ord.mailError && (
+                            <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] font-semibold text-rose-700">
+                              <strong>SMTP Bilgisi:</strong> {ord.mailError}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+
+                    // Contact Form Message Card
+                    const msg = item.msg;
+                    const cleanPhone = (msg.phone || "").replace(/\D/g, "");
+                    const waPhone = cleanPhone
+                      ? cleanPhone.startsWith("0")
+                        ? "9" + cleanPhone
+                        : cleanPhone.startsWith("90")
+                        ? cleanPhone
+                        : "90" + cleanPhone
+                      : "";
+
+                    const copyText = [
+                      `İletişim Mesajı: #${msg.id}`,
+                      `Tarih: ${new Date(msg.createdAt).toLocaleString("tr-TR")}`,
+                      `Ad Soyad: ${msg.name}`,
+                      msg.phone ? `Telefon: ${msg.phone}` : null,
+                      msg.email ? `E-Posta: ${msg.email}` : null,
+                      `Mesaj: ${msg.message}`,
+                    ]
+                      .filter(Boolean)
+                      .join("\n");
+
+                    return (
+                      <div
+                        key={`mail-contact-${msg.id}`}
+                        className="rounded-2xl border-2 border-blue-100 bg-white p-4 shadow-2xs transition hover:border-blue-300 sm:p-5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-black text-white">
+                              İLETİŞİM MESAJI
+                            </span>
+                            <span className="rounded-lg bg-gray-100 px-2.5 py-1 font-mono text-xs font-bold text-gray-700">
+                              #{msg.id}
+                            </span>
+                            <span className="text-xs font-semibold text-gray-500">
+                              {new Date(msg.createdAt).toLocaleString("tr-TR")}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleCopyDetails(copyText, msg.id)}
+                              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-xs font-bold text-gray-800 hover:bg-gray-100"
+                            >
+                              {copiedId === msg.id ? (
+                                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-3.5 w-3.5" />
+                              )}
+                              <span>{copiedId === msg.id ? "Kopyalandı" : "Bilgileri Kopyala"}</span>
+                            </button>
+
+                            {msg.mailPreviewHtml && (
+                              <button
+                                type="button"
+                                onClick={() => setPreviewHtml(msg.mailPreviewHtml || null)}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100"
+                              >
+                                <Mail className="h-3.5 w-3.5" />
+                                <span>HTML Mail</span>
+                              </button>
+                            )}
+
+                            {waPhone && (
+                              <a
+                                href={`https://wa.me/${waPhone}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-lg bg-[#25D366] px-2.5 py-1.5 text-xs font-extrabold text-white hover:bg-[#1ebe5d]"
+                              >
+                                <MessageCircle className="h-3.5 w-3.5" />
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteContactMessage(msg.id)}
+                              className="rounded-lg p-1.5 text-gray-400 hover:bg-rose-50 hover:text-rose-600"
+                              title="Mesajı Sil"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                            <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                              Ad Soyad
+                            </span>
+                            <span className="mt-0.5 block text-sm font-black text-gray-900">
+                              {msg.name}
+                            </span>
+                          </div>
+                          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                            <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                              Telefon
+                            </span>
+                            <span className="mt-0.5 block text-sm font-black text-[#FF6000]">
+                              {msg.phone || "-"}
+                            </span>
+                          </div>
+                          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                            <span className="block text-[11px] font-bold text-gray-400 uppercase">
+                              E-Posta
+                            </span>
+                            <span className="mt-0.5 block text-sm font-bold text-gray-800">
+                              {msg.email || "-"}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50/40 p-3 text-sm text-gray-800 whitespace-pre-wrap">
+                          <span className="mb-1 block text-[11px] font-bold text-blue-700 uppercase">
+                            Mesaj İçeriği
+                          </span>
+                          {msg.message}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* TAB 2: PRODUCTS MANAGEMENT */}
           {activeTab === "products" && (
             <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs sm:p-6">
@@ -704,7 +1247,7 @@ export default function AdminDashboardClient() {
                         price: 3950,
                         oldPrice: 6450,
                         stock: 25,
-                        image: "/uploads/products/uzaktan-ses-dinleme-cihazi/uzaktan-ses-dinleme-cihazi-1-ana-gorsel-v2.webp",
+                        image: "/novasis-logo.png",
                         shortDescription: "",
                         isBestseller: true,
                       })
@@ -1078,7 +1621,7 @@ export default function AdminDashboardClient() {
                         notificationEmail: e.target.value,
                       })
                     }
-                    placeholder="siparis@digiguvenlik.company"
+                    placeholder="siparis@novassistek.com.tr"
                     className="w-full rounded-xl border border-gray-300 px-3 py-2 font-bold text-[#FF6000]"
                   />
                 </div>
@@ -1177,6 +1720,210 @@ export default function AdminDashboardClient() {
                   </button>
                 </div>
               </div>
+
+              {/* Automatic WhatsApp Notification Settings (Green-API) */}
+              <div className="space-y-4 rounded-3xl border-2 border-emerald-200 bg-white p-6 shadow-xs lg:col-span-12">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="flex items-center gap-2 text-base font-black text-gray-900">
+                      <MessageCircle className="h-5 w-5 text-[#25D366]" />
+                      <span>Otomatik WhatsApp Sipariş Bildirimi (Green-API)</span>
+                    </h2>
+                    <p className="mt-0.5 text-xs text-gray-500">
+                      Siz bilgisayar başında olmasanız bile müşteri sipariş verdiğinde 7/24 otomatik olarak müşteriye WhatsApp onay mesajı ve size yeni sipariş bildirimi gider.
+                    </p>
+                  </div>
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-emerald-800">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(settings.whatsappApi?.enabled)}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: e.target.checked,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Otomatik WhatsApp Aktif</span>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      Green-API URL
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.apiUrl || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: e.target.value,
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="https://7107.api.greenapi.com"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      Instance ID (idInstance)
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.idInstance || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: e.target.value,
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="710722824759"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      API Token (apiTokenInstance)
+                    </label>
+                    <input
+                      type="password"
+                      value={settings.whatsappApi?.apiTokenInstance || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: e.target.value,
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="••••••••••••••••"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 font-bold text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={settings.whatsappApi?.notifyCustomer ?? true}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: e.target.checked,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Müşteriye otomatik onay mesajı gönder</span>
+                  </label>
+
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 font-bold text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={settings.whatsappApi?.notifyAdmin ?? true}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: e.target.checked,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Yöneticiye de yeni sipariş bildirimi gönder</span>
+                  </label>
+
+                  <div>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.adminPhone || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "https://7107.api.greenapi.com",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="Yönetici Tel (Örn: 905321112233)"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2.5 font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#FF6000] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#e55500]"
+                  >
+                    <Save className="h-4 w-4" />
+                    <span>WhatsApp Ayarlarını Kaydet</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleTestWhatsApp}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1ebe5d]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Test WhatsApp Mesajı Gönder</span>
+                  </button>
+                </div>
+              </div>
             </form>
           )}
         </>
@@ -1272,13 +2019,13 @@ export default function AdminDashboardClient() {
                   Kategori
                 </label>
                 <select
-                  value={editingProduct.categorySlug || "gizli-kameralar"}
+                  value={editingProduct.categorySlug || "guvenlik-kameralari"}
                   onChange={(e) => {
                     const catObj = categories.find((c) => c.slug === e.target.value);
                     setEditingProduct({
                       ...editingProduct,
                       categorySlug: e.target.value,
-                      category: catObj ? catObj.name : "Gizli Kameralar",
+                      category: catObj ? catObj.name : "Mini Güvenlik Kameraları",
                     });
                   }}
                   className="w-full rounded-xl border border-gray-300 px-3 py-2"

@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return Object.keys(LEGAL_PAGES).map((slug) => ({ slug }));
+}
 
 const LEGAL_PAGES: Record<
   string,
   { title: string; description: string; draft?: boolean; content: string[] }
 > = {
   "mesafeli-satis": {
-    title: "Mesafeli Satış Sözleşmesi",
-    description: "6502 sayılı kanun kapsamında Mesafeli Satış Sözleşmesi metni.",
+    title: "Mesafeli Satış Sözleşmesi ve Alıcı Hakları",
+    description: "Novassistek 6502 sayılı kanun kapsamında Mesafeli Satış Sözleşmesi, teslimat, garanti ve 14 gün cayma hakkı şartlarını inceleyin.",
     draft: true,
     content: [
       "İşbu Mesafeli Satış Sözleşmesi, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca alıcı ile satıcı arasında elektronik ortamda kurulmuştur.",
@@ -21,19 +23,19 @@ const LEGAL_PAGES: Record<
     ],
   },
   "on-bilgilendirme": {
-    title: "Ön Bilgilendirme Formu",
-    description: "Sipariş öncesi tüketici ön bilgilendirme formu.",
+    title: "Ön Bilgilendirme Formu ve Sipariş Koşulları",
+    description: "Novassistek sipariş öncesi tüketici ön bilgilendirme formu; vergiler dahil fiyat, ücretsiz kargo ve 14 gün cayma hakkı detayları.",
     draft: true,
     content: [
       "Bu form, 6502 sayılı Tüketicinin Korunması Hakkında Kanun gereğince sipariş öncesinde alıcının ürün özellikleri, vergiler dâhil toplam satış fiyatı, kargo ve cayma hakkı konularında bilgilendirilmesi amacıyla düzenlenmiştir.",
       "Tüm ürün fiyatlarına KDV dâhildir ve Türkiye genelinde kargo tamamen ücretsizdir.",
       "Alıcı teslim tarihinden itibaren 14 gün içinde cayma hakkını kullanabilir. Cayma bildirimi destek hattımız veya e-posta adresimiz üzerinden iletilebilir.",
-      "Eksik Şirket Bilgileri (EKSİK VERİ): Vergi Dairesi, Vergi Kimlik No, MERSİS No ve KEP adresi hukuki inceleme sonrası eklenecektir.",
+      "Şirket Resmi Bilgileri [DOĞRULANACAK]: Vergi Dairesi, Vergi Kimlik No, MERSİS No ve KEP adresi hukuki onay sonrası güncellenecektir.",
     ],
   },
   "kvkk-veri-koruma": {
-    title: "KVKK ve Veri Koruma Aydınlatma Metni",
-    description: "6698 sayılı KVKK kapsamında kişisel veri işleme aydınlatma metni.",
+    title: "KVKK ve Kişisel Veri Koruma Aydınlatma Metni",
+    description: "Novassistek 6698 sayılı KVKK kapsamında müşteri verilerinin işlenme amaçları, saklama güvenliği ve veri sahibi başvuru hakları.",
     draft: true,
     content: [
       "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında müşteri bilgilerinizin güvenliğine en üst düzeyde önem veriyoruz.",
@@ -42,8 +44,8 @@ const LEGAL_PAGES: Record<
     ],
   },
   "cerez-politikasi": {
-    title: "Çerez Politikası",
-    description: "Sitede kullanılan zorunlu ve tercih çerezleri hakkında bilgilendirme.",
+    title: "Çerez Politikası ve Tercih Yönetimi Rehberi",
+    description: "Novassistek web sitesinde kullanılan zorunlu ve tercih çerezleri, rıza yönetimi ve tarayıcı ayarlarıyla çerez kontrolü hakkında bilgi alın.",
     draft: true,
     content: [
       "Web sitemizde alışveriş sepetinin korunması, oturum güvenliği ve temel site işlevlerinin çalışması amacıyla zorunlu çerezler kullanılmaktadır.",
@@ -52,42 +54,43 @@ const LEGAL_PAGES: Record<
     ],
   },
   "kullanim-sartlari": {
-    title: "Kullanım, Teslimat ve İade Şartları",
-    description: "Teslimat koşulları, garanti ve 14 gün iade/değişim şartları.",
+    title: "Kullanım, İade ve 24 Ay Garanti Şartları",
+    description: "Novassistek ürün kullanım sorumlulukları, aynı gün ücretsiz kargo, 24 ay garanti ve 14 gün iade/değişim koşulları hakkında detaylı bilgi.",
     draft: true,
     content: [
-      "Sitemizde satışa sunulan gizli kameralar, ses kayıt cihazları ve uzaktan dinleme sistemleri; mülk güvenliği, iş yeri denetimi, kişisel güvenlik ve yasal çerçevedeki gözlem ihtiyaçları için tasarlanmıştır.",
-      "Cihazların üçüncü kişilerin özel yaşamının ve kişisel verilerin korunmasını ihlal edecek biçimde izinsiz kullanılması 5237 sayılı Türk Ceza Kanunu ve 6698 sayılı KVKK uyarınca yasaktır; yasal kullanım sorumluluğu alıcıya aittir.",
-      "Teslimatlar saat 16:00'ya kadar verilen siparişlerde aynı gün ücretsiz kargo ile yapılmaktadır. İade ve değişim talepleriniz için 0 216 825 10 57 destek hattımızdan 7/24 yardım alabilirsiniz.",
+      "Sitemizde satışa sunulan akıllı güvenlik kameraları, dijital ses kayıt cihazları ve GPS konum sistemleri; ev ve ofis güvenliği, bebek ve bakıcı takibi, toplantı ve ders kaydı ile araç/filo güvenliği için tasarlanmıştır.",
+      "Tüm elektronik ürünlerin yürürlükteki 5237 sayılı Türk Ceza Kanunu ve 6698 sayılı KVKK hükümlerine uygun biçimde kullanılması esastır; yasal kullanım sorumluluğu alıcıya aittir.",
+      "Teslimatlar saat 16:00'ya kadar verilen siparişlerde aynı gün ücretsiz kargo ile yapılmaktadır. İade ve değişim talepleriniz için 0 216 825 10 57 destek hattımızdan yardım alabilirsiniz.",
     ],
   },
   "gizlilik-politikasi": {
-    title: "Gizlilik Politikası",
-    description: "Digi Güvenlik gizlilik ve kişisel veri güvenliği politikası.",
+    title: "Gizlilik Politikası ve Müşteri Veri Güvenliği",
+    description: "Novassistek gizlilik ilkeleri, sipariş ve iletişim verilerinin korunması, SSL şifreleme ve güvenli teslimat standartlarını inceleyin.",
     draft: true,
     content: [
-      "Digi Güvenlik olarak müşterilerimizin kişisel bilgilerini ve sipariş verilerini en üst düzey güvenlik önlemleriyle korumaktayız.",
-      "Sipariş sırasında paylaşılan iletişim ve teslimat bilgileri yalnızca siparişin teslimi, faturalandırma ve garanti/destek hizmetleri için kullanılır; izinsiz üçüncü taraflarla paylaşılmaz.",
-      "Tüm bağlantılar 256-bit SSL şifreleme ile korunur ve kargo gönderileri %100 gizli paketleme ile sevk edilir.",
+      "Novassistek olarak müşterilerimizin kişisel bilgilerini ve sipariş verilerini en üst düzey güvenlik önlemleriyle korumaktayız.",
+      "Sipariş sırasında paylaşılan iletişim ve teslimat bilgileri yalnızca siparişin teslimi, faturalandırma ve garanti/destek hizmetleri için kullanılır; açık rıza olmaksızın üçüncü taraflarla paylaşılmaz.",
+      "Tüm bağlantılar SSL şifreleme ile korunur ve kargo gönderileri darbelere dayanıklı koruyucu ambalaj ile sevk edilir.",
     ],
   },
   "teslimat-kosullari": {
-    title: "Teslimat ve Kargo Koşulları",
-    description: "Aynı gün ücretsiz kargo, gizli paketleme ve kapıda ödeme teslimat koşulları.",
+    title: "Kargo, Teslimat ve Kapıda Ödeme Koşulları",
+    description: "Novassistek 81 ile ücretsiz kargo, saat 16:00'ya kadar aynı gün çıkış, özenli paketleme ve kapıda nakit/kartla ödeme detayları.",
     draft: true,
     content: [
-      "Saat 16:00'ya kadar oluşturulan tüm siparişler aynı iş günü içinde kargoya teslim edilir.",
-      "Türkiye'nin 81 iline kargo tamamen ücretsizdir. Paket üzerinde ürün içeriğini belli edecek herhangi bir ibare bulunmaz.",
-      "Teslimat esnasında kargonuzu kontrol ederek kapıda nakit veya kredi kartı ile güvenle ödeme yapabilirsiniz.",
+      "Saat 16:00'ya kadar onaylanan siparişler aynı iş günü içinde kargoya teslim edilir.",
+      "Türkiye'nin 81 iline kargo ücretsizdir. Tüm cihazlar darbelere karşı korunaklı ambalajında ve faturasıyla gönderilir.",
+      "Kargonuzu teslim alırken kapıda nakit veya kredi kartı ile ödeme yapabilir; dilerseniz %10 indirimli Havale/EFT seçeneğini tercih edebilirsiniz.",
     ],
   },
   hakkimizda: {
-    title: "Hakkımızda",
-    description: "Digi Güvenlik kurumsal tanıtım ve iletişim bilgileri.",
-    draft: true,
+    title: "Novassistek Hakkında — Güvenlik ve GPS Çözümleri",
+    description: "Novassistek; ev ve ofis güvenlik kameraları, dijital ses kayıt cihazları ve GPS takip sistemlerini Türkiye geneline ücretsiz kargo ile sunar.",
+    draft: false,
     content: [
-      "Digi Güvenlik, Türkiye genelinde bireysel ve kurumsal kullanıcılar için yeni nesil akıllı gizli kameralar, uzun pil ömürlü dijital ses kayıt cihazları ve uzaktan ses takip teknolojileri sunmaktadır.",
-      "Tüm ürünlerimiz 24 ay resmi garanti, ücretsiz kargo, özenli kapalı paketleme ve kapıda nakit/kredi kartı ödeme güvencesiyle gönderilmektedir.",
+      "Novassistek, bireysel kullanıcıların ve işletmelerin günlük güvenlik, kayıt ve konum takibi ihtiyaçlarına pratik donanım çözümleri sunmak amacıyla faaliyet göstermektedir.",
+      "Ürün yelpazemiz; kablosuz Wi-Fi iç mekan kameraları, ders ve toplantılara uygun uzun pil ömürlü dijital ses kayıt cihazları, araç/motosiklet GPS sistemleri ve çocuk, yaşlı ya da evcil hayvan güvenliğine yönelik taşınabilir takip cihazlarından oluşur.",
+      "Gebze / Kocaeli merkezimizden Türkiye'nin 81 iline ücretsiz kargo ile gönderim yapıyor; kapıda nakit/kredi kartı ödeme, 24 ay garanti, 14 gün iade hakkı ve Türkçe kurulum desteği sağlıyoruz.",
     ],
   },
 };
@@ -105,7 +108,7 @@ export async function generateMetadata({
   return {
     title: page.title,
     description: page.description,
-    alternates: { canonical: `https://digiguvenlik.company/kurumsal/${slug}` },
+    alternates: { canonical: `https://novassistek.com.tr/kurumsal/${slug}` },
   };
 }
 

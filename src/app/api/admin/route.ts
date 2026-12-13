@@ -1,8 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 import { readDb, writeDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { sendOrderEmail } from "@/lib/mailer";
-import { OrderStatus, Product } from "@/lib/types";
+import { buildOrderEmailHtml, sendOrderEmail } from "@/lib/mailer";
+import { sendGreenApiMessage } from "@/lib/whatsapp";
+import { ContactMessage, OrderStatus, Product } from "@/lib/types";
+
+function readContactMessages(): ContactMessage[] {
+  try {
+    const dir = path.join(process.cwd(), "data", "contact-logs");
+    if (!fs.existsSync(dir)) return [];
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+    const items: ContactMessage[] = [];
+    for (const file of files) {
+      try {
+        const raw = fs.readFileSync(path.join(dir, file), "utf-8");
+        const parsed = JSON.parse(raw) as ContactMessage;
+        if (parsed && parsed.id) {
+          items.push(parsed);
+        }
+      } catch {
+        // skip corrupted file
+      }
+    }
+    return items.sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  } catch {
+    return [];
+  }
+}
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -14,9 +42,16 @@ export async function GET() {
     void _;
     return u;
   });
+  const ordersWithPreview = db.orders.map((o) => ({
+    ...o,
+    mailTo: o.mailTo || db.settings.notificationEmail || db.settings.email,
+    mailPreviewHtml: o.mailPreviewHtml || buildOrderEmailHtml(o, db.settings),
+  }));
+  const contactMessages = readContactMessages();
   return NextResponse.json({
     settings: db.settings,
-    orders: db.orders,
+    orders: ordersWithPreview,
+    contactMessages,
     products: db.products,
     categories: db.categories,
     coupons: db.coupons,
@@ -106,39 +141,39 @@ export async function POST(req: NextRequest) {
 
       const newProduct: Product = {
         id: newId,
-        sku: `DGV-${1000 + newId}`,
+        sku: `NVS-${1000 + newId}`,
         slug,
         name: prod.name,
-        category: prod.category || "Gizli Kameralar",
-        categorySlug: prod.categorySlug || "gizli-kameralar",
+        category: prod.category || "Mini Güvenlik Kameraları",
+        categorySlug: prod.categorySlug || "guvenlik-kameralari",
         price,
         oldPrice,
         discountPercent,
         stock: Number(prod.stock ?? 25),
         rating: 4.9,
         reviewCount: 12,
-        image: prod.image || "/uploads/products/uzaktan-ses-dinleme-cihazi/uzaktan-ses-dinleme-cihazi-1-ana-gorsel-v2.webp",
-        images: [prod.image || "/uploads/products/uzaktan-ses-dinleme-cihazi/uzaktan-ses-dinleme-cihazi-1-ana-gorsel-v2.webp"],
+        image: prod.image || "/novasis-logo.png",
+        images: [prod.image || "/novasis-logo.png"],
         isBestseller: Boolean(prod.isBestseller),
         isFeatured: true,
         isSuperDeal: Boolean(prod.isSuperDeal),
         shortDescription:
           prod.shortDescription ||
-          `${prod.name}, yüksek performanslı ve kullanımı kolay profesyonel güvenlik çözümüdür.`,
+          `${prod.name}, yüksek performanslı ve kullanımı kolay akıllı güvenlik çözümüdür.`,
         highlights: [
           "Yüksek çözünürlüklü sensör ve net ses/görüntü kalitesi",
           "Kolay kurulum ve Türkçe kullanım kılavuzu",
-          "2 Yıl Digi Güvenlik Garantisi ve Ücretsiz Kargo",
+          "2 Yıl Novassistek Garantisi ve Ücretsiz Kargo",
           "Kapıda Nakit veya Kredi Kartı ile Ödeme Kolaylığı",
         ],
         specs: [
-          { label: "Ürün Kodu", value: `DGV-${1000 + newId}` },
-          { label: "Kategori", value: prod.category || "Gizli Kameralar" },
-          { label: "Garanti Süresi", value: "24 Ay Digi Güvenlik Garantili" },
+          { label: "Ürün Kodu", value: `NVS-${1000 + newId}` },
+          { label: "Kategori", value: prod.category || "Mini Güvenlik Kameraları" },
+          { label: "Garanti Süresi", value: "24 Ay Novassistek Garantili" },
         ],
         seoTitle: `${prod.name} Fiyatı ve Özellikleri`,
-        seoDescription: `${prod.name} ücretsiz kargo ve kapıda ödeme imkanıyla Digi Güvenlik'te.`,
-        seoKeywords: `${prod.name.toLowerCase()}, digi güvenlik`,
+        seoDescription: `${prod.name} ücretsiz kargo ve kapıda ödeme imkanıyla Novassistek'te.`,
+        seoKeywords: `${prod.name.toLowerCase()}, novassistek`,
         seoSections: [
           {
             title: `${prod.name} Nedir?`,
@@ -202,9 +237,77 @@ export async function POST(req: NextRequest) {
           ...db.settings.smtp,
           ...(body.settings?.smtp || {}),
         },
+        whatsappApi: {
+          enabled: false,
+          apiUrl: "https://7107.api.greenapi.com",
+          idInstance: "",
+          apiTokenInstance: "",
+          notifyCustomer: true,
+          notifyAdmin: true,
+          adminPhone: db.settings.whatsapp || "902168251087",
+          ...(db.settings.whatsappApi || {}),
+          ...(body.settings?.whatsappApi || {}),
+        },
       };
       writeDb(db);
       return NextResponse.json({ success: true, settings: db.settings });
+    }
+
+    if (action === "test_whatsapp") {
+      const wa = db.settings.whatsappApi;
+      const targetPhone = String(body.phone || wa?.adminPhone || db.settings.whatsapp || "").trim();
+      if (!wa?.apiUrl || !wa?.idInstance || !wa?.apiTokenInstance) {
+        return NextResponse.json(
+          { success: false, message: "Green-API bilgileri eksik." },
+          { status: 400 }
+        );
+      }
+      const res = await sendGreenApiMessage(
+        wa.apiUrl,
+        wa.idInstance,
+        wa.apiTokenInstance,
+        targetPhone,
+        `✅ *Novassistek Test Mesajı*\n\nOtomatik WhatsApp sipariş bildirim sistemi başarıyla bağlandı! (${new Date().toLocaleString("tr-TR")})`
+      );
+      return NextResponse.json({
+        success: res.sent,
+        message: res.sent
+          ? `Test WhatsApp mesajı ${targetPhone} numarasına gönderildi!`
+          : res.error || "WhatsApp mesajı gönderilemedi (QR kod bağlantısını kontrol edin).",
+      });
+    }
+
+    if (action === "resend_order_email") {
+      const { orderId } = body;
+      const idx = db.orders.findIndex((o) => o.id === orderId);
+      if (idx === -1) {
+        return NextResponse.json({ error: "Sipariş bulunamadı." }, { status: 404 });
+      }
+      const res = await sendOrderEmail(db.orders[idx], db.settings);
+      db.orders[idx].mailSent = res.sent;
+      db.orders[idx].mailTo = res.to;
+      db.orders[idx].mailError = res.error || "";
+      db.orders[idx].mailPreviewHtml = res.html;
+      writeDb(db);
+      return NextResponse.json({
+        success: res.sent,
+        order: db.orders[idx],
+        message: res.sent
+          ? `Sipariş #${orderId} maili ${res.to} adresine gönderildi!`
+          : res.error || "E-posta gönderilemedi.",
+      });
+    }
+
+    if (action === "delete_contact_message") {
+      const id = String(body.messageId || "").trim();
+      if (!/^MSG-\d+$/.test(id)) {
+        return NextResponse.json({ error: "Geçersiz mesaj ID." }, { status: 400 });
+      }
+      const filePath = path.join(process.cwd(), "data", "contact-logs", `${id}.json`);
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+      return NextResponse.json({ success: true });
     }
 
     if (action === "test_smtp") {
@@ -216,7 +319,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: res.sent,
         message: res.sent
-          ? `Test e-postası ${db.settings.notificationEmail} adresine başarıyla gönderildi!`
+          ? `Test e-postası ${res.to} adresine başarıyla gönderildi!`
           : res.error || "E-posta gönderilemedi.",
       });
     }

@@ -22,18 +22,18 @@ interface WheelSlice {
 }
 
 const SLICES: WheelSlice[] = [
-  { label: "200 TL", amount: 200, code: "DIGI200", color: "#FF6000", textColor: "#FFFFFF" },
-  { label: "300 TL", amount: 300, code: "DIGI300", color: "#1E293B", textColor: "#FACC15" },
-  { label: "400 TL", amount: 400, code: "DIGI400", color: "#16A34A", textColor: "#FFFFFF" },
-  { label: "500 TL", amount: 500, code: "DIGI500", color: "#7C3AED", textColor: "#FFFFFF" },
-  { label: "200 TL", amount: 200, code: "DIGI200", color: "#0284C7", textColor: "#FFFFFF" },
-  { label: "300 TL", amount: 300, code: "DIGI300", color: "#EA580C", textColor: "#FFFFFF" },
-  { label: "400 TL", amount: 400, code: "DIGI400", color: "#0F766E", textColor: "#FFFFFF" },
-  { label: "500 TL", amount: 500, code: "DIGI500", color: "#DC2626", textColor: "#FFFFFF" },
+  { label: "200 TL", amount: 200, code: "NVS200", color: "#FF6000", textColor: "#FFFFFF" },
+  { label: "300 TL", amount: 300, code: "NVS300", color: "#1E293B", textColor: "#FACC15" },
+  { label: "400 TL", amount: 400, code: "NVS400", color: "#16A34A", textColor: "#FFFFFF" },
+  { label: "500 TL", amount: 500, code: "NVS500", color: "#7C3AED", textColor: "#FFFFFF" },
+  { label: "200 TL", amount: 200, code: "NVS200", color: "#0284C7", textColor: "#FFFFFF" },
+  { label: "300 TL", amount: 300, code: "NVS300", color: "#EA580C", textColor: "#FFFFFF" },
+  { label: "400 TL", amount: 400, code: "NVS400", color: "#0F766E", textColor: "#FFFFFF" },
+  { label: "500 TL", amount: 500, code: "NVS500", color: "#DC2626", textColor: "#FFFFFF" },
 ];
 
-const STORAGE_KEY_RESULT = "digiguvenlik_wheel_result_v1";
-const STORAGE_KEY_DISMISSED = "digiguvenlik_wheel_dismissed_v1";
+const STORAGE_KEY_RESULT = "novasis_wheel_result_v1";
+const STORAGE_KEY_DISMISSED = "novasis_wheel_dismissed_v1";
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;

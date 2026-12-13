@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Novassistek İkon">
+  <defs>
+    <linearGradient id="nvsIconOrange" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#E54D00"/>
+    </linearGradient>
+    <linearGradient id="nvsIconDark" x1="0" y1="8" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#nvsIconOrange)"/>
+  <rect x="8" y="8" width="48" height="48" rx="13" fill="url(#nvsIconDark)"/>
+  <path d="M21 44V20L43 44V20" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="20" r="3.8" fill="#FF7A1A"/>
+  <circle cx="21" cy="44" r="3" fill="#38BDF8"/>
+</svg>

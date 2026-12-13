@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { getProducts } from "@/lib/db";
 import AccountClient from "@/components/AccountClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Hesabım",
   robots: { index: false, follow: false },

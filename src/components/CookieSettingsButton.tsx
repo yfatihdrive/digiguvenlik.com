@@ -8,7 +8,7 @@ export default function CookieSettingsButton() {
     <button
       type="button"
       onClick={() => {
-        window.dispatchEvent(new CustomEvent("digiguvenlik-open-cookie-settings"));
+        window.dispatchEvent(new CustomEvent("novasis-open-cookie-settings"));
       }}
       className="inline-flex cursor-pointer items-center gap-1.5 text-[15px] font-normal text-[#484848] hover:text-[#FF6000] hover:underline"
     >

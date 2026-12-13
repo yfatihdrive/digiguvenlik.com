@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -8,14 +8,18 @@ import {
   ArrowRight,
   Truck,
   ShieldCheck,
+  CheckCircle2,
+  MessageCircle,
+  PackageCheck,
 } from "lucide-react";
-import { SiteSettings } from "@/lib/types";
+import { Order, SiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 import QuickOrderForm from "./QuickOrderForm";
 import { calculateSecondItemDiscount } from "@/lib/promo";
 
 export default function CartClient({ settings }: { settings: SiteSettings }) {
   const { cart, updateQuantity, removeFromCart, clearCart } = useShop();
+  const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 
   const formatTL = (n: number) =>
     new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
@@ -27,7 +31,7 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
     if (typeof window !== "undefined" && cart.length > 0) {
       const value = cart.reduce((s, i) => s + i.price * i.quantity, 0);
       window.dispatchEvent(
-        new CustomEvent("digi-track-event", {
+        new CustomEvent("novasis-track-event", {
           detail: {
             eventName: "begin_checkout",
             params: {
@@ -47,6 +51,113 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cart.length]);
 
+  if (completedOrder) {
+    const waText = encodeURIComponent(
+      `Merhaba ${settings.siteName}, #${completedOrder.id} numaralı siparişimi oluşturdum.\n` +
+        `Ad Soyad: ${completedOrder.customerFirstName} ${completedOrder.customerLastName}\n` +
+        `Ürün: ${completedOrder.items.map((i) => `${i.name} (${i.quantity} Adet)`).join(", ")}\n` +
+        `Tutar: ${formatTL(completedOrder.totalAmount)} TL (${completedOrder.paymentMethod})\n` +
+        `Adres: ${completedOrder.customerCity} / ${completedOrder.customerDistrict}`
+    );
+
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 p-6 text-center shadow-lg sm:p-10">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
+            <CheckCircle2 className="h-9 w-9" />
+          </div>
+          <h1 className="text-[24px] font-extrabold text-emerald-900 sm:text-[28px]">
+            Siparişiniz Başarıyla Alındı!
+          </h1>
+          <p className="mt-1.5 text-[15px] font-medium text-emerald-800">
+            Sipariş Numaranız:{" "}
+            <strong className="rounded bg-white px-2.5 py-0.5 font-mono text-[17px] text-[#FF6000] shadow-2xs">
+              #{completedOrder.id}
+            </strong>
+          </p>
+
+          <div className="mt-6 rounded-xl border border-emerald-200 bg-white p-5 text-left text-[14px] text-[#484848] shadow-2xs space-y-2.5">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2">
+              <span className="text-[#7B7B7B]">Ad Soyad:</span>
+              <strong className="text-[#212121]">
+                {completedOrder.customerFirstName} {completedOrder.customerLastName}
+              </strong>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2">
+              <span className="text-[#7B7B7B]">Teslimat:</span>
+              <strong className="text-[#212121]">
+                {completedOrder.customerCity} / {completedOrder.customerDistrict}
+              </strong>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2">
+              <span className="text-[#7B7B7B]">Ödeme Yöntemi:</span>
+              <strong className="text-[#212121]">{completedOrder.paymentMethod}</strong>
+            </div>
+            <div className="border-b border-gray-100 pb-2">
+              <span className="block text-[#7B7B7B] mb-1">Sipariş Edilen Ürünler:</span>
+              <ul className="space-y-1">
+                {completedOrder.items.map((item, idx) => (
+                  <li key={`${item.productId}-${idx}`} className="flex justify-between gap-2 font-medium text-[#212121]">
+                    <span>
+                      {item.name} × {item.quantity}
+                    </span>
+                    <span className="shrink-0 font-bold">
+                      {formatTL(item.price * item.quantity)} TL
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 pt-1 text-[16px]">
+              <strong className="text-[#212121]">Toplam Tutar:</strong>
+              <strong className="text-[19px] font-extrabold text-[#FF6000]">
+                {formatTL(completedOrder.totalAmount)} TL
+              </strong>
+            </div>
+          </div>
+
+          {completedOrder.paymentMethod === "Havale - EFT" && (
+            <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-left text-[13px] text-blue-900">
+              <p className="font-bold">Banka Havale / EFT Bilgileri:</p>
+              <p className="mt-1">Banka: {settings.bankName}</p>
+              <p>Alıcı: {settings.bankAccountHolder}</p>
+              <p className="font-mono font-bold mt-0.5">IBAN: {settings.bankIban}</p>
+              <p className="mt-1 text-blue-800">
+                Açıklamaya <strong>#{completedOrder.id}</strong> yazmayı unutmayın.
+              </p>
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={`https://wa.me/${settings.whatsapp}?text=${waText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-[15px] font-bold text-white shadow-sm transition hover:bg-[#1ebe5d] sm:w-auto"
+            >
+              <MessageCircle className="h-5 w-5 fill-white text-[#25D366]" />
+              <span>WhatsApp ile Siparişi Onayla</span>
+            </a>
+            <Link
+              href="/siparis-takip"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600 bg-white px-5 py-3 text-[15px] font-bold text-emerald-700 transition hover:bg-emerald-50 sm:w-auto"
+            >
+              <PackageCheck className="h-5 w-5" />
+              <span>Siparişimi Takip Et</span>
+            </Link>
+            <Link
+              href="/urunler"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6000] px-5 py-3 text-[15px] font-bold text-white shadow-sm transition hover:bg-[#e55500] sm:w-auto"
+            >
+              <span>Alışverişe Devam Et</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (cart.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
@@ -58,7 +169,7 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
             Sepetin şu an boş
           </h1>
           <p className="mt-2 text-[16px] font-normal text-[#7B7B7B]">
-            İhtiyacınız olan gizli kamera, ses kayıt veya uzaktan dinleme cihazlarını hemen sepetinize ekleyebilirsiniz.
+            İhtiyacınız olan güvenlik kameralarını, dijital ses kayıt cihazlarını veya GPS konum sistemlerini hemen sepetinize ekleyebilirsiniz.
           </p>
           <Link
             href="/urunler"
@@ -260,6 +371,12 @@ export default function CartClient({ settings }: { settings: SiteSettings }) {
             orderType="cart_order"
             allowQuantityChange={false}
             title="SEPET SİPARİŞİNİ TAMAMLA — TESLİMAT BİLGİLERİ"
+            onSuccessOrder={(order) => {
+              setCompletedOrder(order);
+              if (typeof window !== "undefined") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
           />
         </div>
       </div>

@@ -19,7 +19,7 @@ def send_alert(subject: str, body: str) -> bool:
 
     try:
         msg = EmailMessage()
-        msg["Subject"] = f"[Digi Güvenlik Blog Otomasyon] {subject}"
+        msg["Subject"] = f"[Novasis Teknoloji Blog Otomasyon] {subject}"
         msg["From"] = config.SMTP_USER
         msg["To"] = config.NOTIFY_EMAIL
         msg.set_content(body)

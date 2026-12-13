@@ -51,3 +51,8 @@ Thumbs.db
 # Studio image generation transient cache & scripts bytecode
 /output/
 /scripts/__pycache__/
+
+# FTP build package & temporary API backup
+/ftp_yukle/
+/ftp_yukle.zip
+/.tmp_api_backup/

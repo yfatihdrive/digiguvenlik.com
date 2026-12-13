@@ -5,17 +5,15 @@ import { Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
 import { getBlogPosts } from "@/lib/blog";
 import { SITE_CONFIG } from "@/config/site";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
-  title: "Güvenlik Teknolojileri & GPS Takip Blog Rehberi",
+  title: "Güvenlik Kamerası, Ses Kayıt ve GPS Rehberleri",
   description:
-    "Gizli kameralar, 4G araç ve kişisel GPS takip cihazları, ses kayıt teknolojileri ve KVKK uyumlu kullanım hakkında uzman rehberleri.",
+    "Novassistek teknik blogunda Wi-Fi güvenlik kamerası, dijital ses kayıt cihazı ve 4G GPS takip cihazı seçimi için pratik ve anlaşılır rehberleri okuyun.",
   alternates: { canonical: `${SITE_CONFIG.url}/blog` },
   openGraph: {
-    title: "Digi Güvenlik Blog — Uzman İncelemeleri ve Seçim Rehberleri",
+    title: "Güvenlik Kamerası, Ses Kayıt ve GPS Rehberleri | Novassistek",
     description:
-      "Doğru gizli kamera, dinleme ve GPS takip cihazı seçimi için kapsamlı teknik rehberler.",
+      "Ev ve ofis güvenlik kamerası, dijital ses kayıt cihazı ve GPS konum sistemi seçimi için kapsamlı teknik rehberler.",
     url: `${SITE_CONFIG.url}/blog`,
   },
 };
@@ -36,10 +34,10 @@ export default function BlogIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Digi Güvenlik Blog",
+    name: "Novassistek Blog",
     url: `${SITE_CONFIG.url}/blog`,
     description:
-      "Gizli kamera, GPS takip ve ses kayıt teknolojileri üzerine teknik makaleler.",
+      "Akıllı güvenlik kameraları, GPS konum sistemleri ve dijital ses kayıt teknolojileri üzerine teknik makaleler.",
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: posts.length,
@@ -67,10 +65,10 @@ export default function BlogIndexPage() {
           <span>TEKNİK REHBER &amp; İNCELEMELER</span>
         </div>
         <h1 className="text-[28px] font-extrabold tracking-tight text-[#212121] sm:text-[34px]">
-          Digi Güvenlik Blog &amp; Uzman Rehberleri
+          Novassistek Blog &amp; Uzman Rehberleri
         </h1>
         <p className="mt-2 max-w-3xl text-[16px] text-[#555555]">
-          GPS araç takip cihazları, gizli kameralar, WiFi IP izleme sistemleri ve ses kayıt
+          GPS araç konum cihazları, akıllı ev güvenlik kameraları, Wi-Fi iç mekan izleme sistemleri ve dijital ses kayıt
           cihazları hakkında saha tecrübesine dayalı karşılaştırmalar, kurulum ipuçları ve
           seçim rehberleri.
         </p>

@@ -20,7 +20,7 @@
 | PG-12 | `/iletisim` (İletişim & Destek) | SSR | Tümü | ✅ | Production build doğrulandı |
 | PG-13 | `/kurumsal/[slug]` (Mesafeli Satış, Ön Bilgilendirme, KVKK, Çerez, Kullanım, Hakkımızda) | SSR | Tümü | ✅ | HTTP 200 + TASLAK uyarısı + geçersiz slug'da gerçek HTTP 404 |
 | PG-14 | `/robots.txt` | Teknik SEO | Bot | ✅ | HTTP 200, `Sitemap:` ve `Disallow: /admin` doğrulandı |
-| PG-15 | `/sitemap.xml` | Teknik SEO | Bot | ✅ | HTTP 200, `312` geçerli `https://digiguvenlik.company/...` URL |
+| PG-15 | `/sitemap.xml` | Teknik SEO | Bot | ✅ | HTTP 200, `312` geçerli `https://novasisteknoloji.com/...` URL |
 | PG-16 | `404 Not Found` (`src/app/not-found.tsx`) | Hata | Tümü | ✅ | `/olmayan-bir-sayfa-test-404` ve `/urun/olmayan-urun-xyz` gerçek HTTP 404 |
 | PG-17 | `500 Error` (`src/app/error.tsx`) | Hata | Tümü | ✅ | Özel Türkçe Error Boundary eklendi ve production build ile derlendi |
 
@@ -56,7 +56,7 @@
 |---|---|---|---|---|
 | FLW-01 | Ana Sayfa → Kategori → Filtre/Sırala → Arama (TR) → Ürün Detay | Ziyaretçi | ✅ | Playwright #1 & #2 geçti |
 | FLW-02 | Sepete Ekle → 2. Üründe %30 İndirim → Sayfa Yenileme Kalıcılığı | Ziyaretçi | ✅ | Playwright #3 geçti |
-| FLW-03 | Misafir Siparişi (İl/İlçe, Sözleşme Onayı, Kapıda Ödeme) + Mail Logu | Ziyaretçi | ✅ | Playwright #4 geçti (`DGV-*` sipariş oluşturuldu) |
+| FLW-03 | Misafir Siparişi (İl/İlçe, Sözleşme Onayı, Kapıda Ödeme) + Mail Logu | Ziyaretçi | ✅ | Playwright #4 geçti (`NVS-*` sipariş oluşturuldu) |
 | FLW-04 | Çarkı Çevir → Kupon Kopyala / Sepete Uygula → Siparişte İndirim | Ziyaretçi | ✅ | API-02 (`DIGI400`) + `ShopContext` + `QuickOrderForm` doğrulandı |
 | FLW-05 | Yeni Üyelik → Giriş → Profil Güncelle → Sipariş Geçmişi | Üye | ✅ | Phase 2 API suite (`register` 201, `scrypt` hash) doğrulandı |
 | FLW-06 | Admin Girişi → Sipariş / Ürün / Kupon Yönetimi | Admin | ✅ | Playwright #5 + Phase 2 API (`GET /api/admin` 200, 291 ürün) geçti |

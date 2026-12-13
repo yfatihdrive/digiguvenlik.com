@@ -3,7 +3,7 @@ import { getCategories, getProducts } from "@/lib/db";
 import { getBlogPosts } from "@/lib/blog";
 import { SITE_CONFIG } from "@/config/site";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export async function GET() {
   const categories = getCategories();
@@ -40,7 +40,7 @@ export async function GET() {
 
 ## Kargo, Ödeme, Garanti ve İade Politikaları
 - Kargo: Türkiye'nin 81 iline ücretsiz kargo; saat ${SITE_CONFIG.shipping.sameDayCutoff}'ya kadar verilen siparişlerde aynı gün kargo.
-- Paketleme: %100 gizli paketleme (kargo üzerinde ürün içeriği yazmaz).
+- Paketleme: Darbelere karşı özenli ve korunaklı orijinal ambalaj.
 - Ödeme Seçenekleri: Kapıda Nakit Ödeme, Kapıda Kredi Kartı, Havale/EFT (%10 anında indirim).
 - Garanti: Tüm ürünlerde ${SITE_CONFIG.shipping.warrantyMonths} ay (2 yıl) resmi garanti ve fatura.
 - İade Hakkı: Teslimattan itibaren ${SITE_CONFIG.shipping.returnDays} gün içinde yasal cayma ve iade hakkı.
@@ -52,7 +52,7 @@ ${catLines}
 ## GPS Takip Uygulama Alanları (9 Sektör ve Kullanım Senaryosu)
 - Binek Otomobil GPS Takibi: Gerçek zamanlı konum izleme, aşırı hız alarmı, kontak (ACC) algılama ve uzaktan yakıt/elektrik kesme ile araç güvenliği.
 - Motosiklet GPS Takibi: Kompakt ve su geçirmez gövdeli kablolu GPS cihazları ile titreşim alarmı ve akü koruma (9–90V DC geniş voltaj).
-- Bisiklet ve E-Bike GPS Takibi: Kolay gizlenebilir mini kablolu ve mıknatıslı konum belirleyiciler ile şehir içi çalınmaya karşı takip.
+- Bisiklet ve E-Bike GPS Takibi: Kompakt ve pratik montajlı konum belirleyiciler ile şehir içi araç güvenliği.
 - Kişisel ve Personel Güvenliği (Çocuk, Yaşlı, Saha Ekibi): Tek tuş SOS acil çağrı butonu, çift yönlü sesli görüşme, TTS sesli anons ve WiFi destekli iç/dış mekan konumu.
 - Evcil Hayvan (Kedi ve Köpek) GPS Takibi: Su, toz, düşme ve ısırmaya dayanıklı hafif akıllı tasma modülleri ile elektronik güvenli alan (Geofence) bildirimleri.
 - Büyükbaş ve Küçükbaş Hayvan (Mera) Takibi: 12.000 mAh batarya ve entegre güneş panelli IP68 su geçirmez tasma cihazları ile kesintisiz sürü yönetimi.

@@ -94,15 +94,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedCart =
-        localStorage.getItem("digiguvenlik_cart_v1") ||
-        localStorage.getItem("digi güvenlik_cart");
+      const savedCart = localStorage.getItem("novasis_cart_v1");
       if (savedCart) setCart(JSON.parse(savedCart));
-      const savedFavs =
-        localStorage.getItem("digiguvenlik_favs_v1") ||
-        localStorage.getItem("digi güvenlik_favs");
+      const savedFavs = localStorage.getItem("novasis_favs_v1");
       if (savedFavs) setFavorites(JSON.parse(savedFavs));
-      const savedCoupon = localStorage.getItem("digiguvenlik_wheel_coupon_v1");
+      const savedCoupon = localStorage.getItem("novasis_wheel_coupon_v1");
       if (savedCoupon) setActiveCoupon(JSON.parse(savedCoupon));
     } catch {
       // ignore
@@ -112,7 +108,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("digiguvenlik_cart_v1", JSON.stringify(cart));
+      localStorage.setItem("novasis_cart_v1", JSON.stringify(cart));
     } catch {
       // ignore
     }
@@ -120,7 +116,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("digiguvenlik_favs_v1", JSON.stringify(favorites));
+      localStorage.setItem("novasis_favs_v1", JSON.stringify(favorites));
     } catch {
       // ignore
     }
@@ -153,10 +149,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       showToast(`"${product.name}" sepete eklendi!`);
       if (typeof window !== "undefined") {
         window.dispatchEvent(
-          new CustomEvent("digi-track-event", {
+          new CustomEvent("novasis-track-event", {
             detail: {
               eventName: "add_to_cart",
               params: {
+                google_ads_eligible: "googleAdsEligible" in product ? Boolean(product.googleAdsEligible) : true,
                 currency: "TRY",
                 value: product.price * qty,
                 items: [
@@ -235,7 +232,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     const clean = { code: code.trim().toUpperCase(), discount };
     setActiveCoupon(clean);
     try {
-      localStorage.setItem("digiguvenlik_wheel_coupon_v1", JSON.stringify(clean));
+      localStorage.setItem("novasis_wheel_coupon_v1", JSON.stringify(clean));
     } catch {
       // ignore
     }
@@ -244,7 +241,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const clearWheelCoupon = useCallback(() => {
     setActiveCoupon(null);
     try {
-      localStorage.removeItem("digiguvenlik_wheel_coupon_v1");
+      localStorage.removeItem("novasis_wheel_coupon_v1");
     } catch {
       // ignore
     }

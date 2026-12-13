@@ -1,7 +1,7 @@
 # NEXT.JS E-TİCARET — KAPSAMLI SİTE İYİLEŞTİRME, TEKNİK SEO, GEO, ÖLÇÜM VE GÜVENLİK REHBERİ
 
 > **Kullanım Amacı:** Bu doküman, Next.js (App Router) tabanlı herhangi bir Türkiye e-ticaret projesini üretim kalitesine taşımak için uçtan uca uygulanan **teknik denetim, SEO, yapay zekâ arama görünürlüğü (GEO), ölçüm (GA4/GTM/Consent Mode v2/Yandex/Bing), Merchant Center/fiyat karşılaştırma feedleri, performans/erişilebilirlik ve güvenlik** adımlarının tekrar kullanılabilir kontrol listesidir.  
-> **Not:** Tüm örneklerde `[SITE_ADI]`, `[DOMAIN]`, `[ID]` yer tutucularını kendi projenize göre değiştirin; gizli anahtarları asla koda gömmeyin (`.env` / Vercel Env kullanın).
+> **Not:** Tüm örneklerde `[SITE_ADI]`, `[DOMAIN]`, `[ID]` yer tutucularını kendi projenize göre değiştirin; kompakt anahtarları asla koda gömmeyin (`.env` / Vercel Env kullanın).
 
 ---
 
@@ -139,7 +139,7 @@ Aşağıdaki sayfaların tamamı özgün (veya hukuk onaylı) içerikle yayında
 ## 6. MERCHANT CENTER, FİYAT KARŞILAŞTIRMA VE GOOGLE ADS
 
 ### 6.1 Politika Risk Kontrolü (Kampanya Öncesi Zorunlu!)
-- Katalog ve feed metinlerini yasaklı/kısıtlı ürünlere karşı tarayın (casus/gizli kamera, gizli ses kaydedici, izinsiz GPS takip, sinyal kesici/jammer, elektroşok, biber gazı, e-sigara).
+- Katalog ve feed metinlerini yasaklı/kısıtlı ürünlere karşı tarayın (kompakt/mini güvenlik kamerası, kompakt ses kaydedici, izinsiz GPS takip, sinyal kesici/jammer, elektroşok, biber gazı, e-sigara).
 - **Kritik E-Ticaret Uyarısı:** Muadil/uyumlu yedek parçalarda *"orijinal uyumlu"* veya *"orijinal kalite"* ifadeleri Google Merchant Center'da **Sahte Ürün / Yanıltıcı Marka askısı** sebebidir → otomatik olarak **"birebir uyumlu / yüksek kalite"** şeklinde temizleyin.
 
 ### 6.2 Otomatik XML Feedler (Tek Veri Kaynağından)
@@ -151,7 +151,7 @@ Aşağıdaki sayfaların tamamı özgün (veya hukuk onaylı) içerikle yayında
 - **4 Bağlantı:** Merchant Center + GA4 (Key Events içe aktarımı) + Search Console + İşletme Profili.
 - **Kampanya 1 — Standard Shopping (`PAUSED`, bütçenin ~%60'ı):** Yeni hesapta arama terimi kontrolü ve negatif kelime temizliği için Performance Max yerine **Standard Shopping (Manuel TBM)** ile başlayın; 30+ gerçek `purchase` dönüşümü birikince PMax'e geçin.
 - **Kampanya 2 — Arama Ağı (`PAUSED`, bütçenin ~%40'ı):** Yalnızca Google Arama Ağı (Görüntülü Reklam Ağı ve Arama Ortakları kapalı), tam `[ ]` ve sıralı `" "` eşlemeli yüksek satın alma niyetli kelimeler + marka kelimesi + Türkçe RSA başlık/açıklamaları.
-- **Paylaşılan Negatif Liste:** `ücretsiz`, `bedava`, `pdf`, `şema`, `tamir nasıl yapılır`, `ikinci el`, `2. el`, `sahibinden`, `letgo`, `kiralık`, `iş ilanı`, `staj`, `casus`, `gizli`, `jammer`, `apk`.
+- **Paylaşılan Negatif Liste:** `ücretsiz`, `bedava`, `pdf`, `şema`, `tamir nasıl yapılır`, `ikinci el`, `2. el`, `sahibinden`, `letgo`, `kiralık`, `iş ilanı`, `staj`, `kompakt`, `kompakt`, `jammer`, `apk`.
 - **Yeniden Pazarlama:** İlk 30 günde 1.000+ ziyaretçi / 100+ sepet terk kitlesi oluşunca ayrı açılır.
 
 ---

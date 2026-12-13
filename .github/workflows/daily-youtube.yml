@@ -57,7 +57,7 @@ jobs:
       - name: Yüklenen video kaydını (youtube.db ve data/db.json) main dalına işle
         run: |
           git config user.name "Digi Guvenlik YouTube Bot"
-          git config user.email "digiguvenlik@gmail.com"
+          git config user.email "novasisteknoloji@gmail.com"
           git add -A youtube_automation/youtube.db data/db.json public/uploads/products/
           if git diff --cached --quiet; then
             echo "Yeni YouTube video kaydı yok."

@@ -11,13 +11,11 @@ import {
 import { getSettings } from "@/lib/db";
 import ContactFormClient from "@/components/ContactFormClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
-  title: "İletişim & Müşteri Hizmetleri Destek Hattı",
+  title: "İletişim, Sipariş ve Teknik Destek Hattı",
   description:
-    "Digi Güvenlik müşteri hizmetleri, WhatsApp sipariş hattı (0 216 825 10 87), teknik destek ve adres bilgileri.",
-  alternates: { canonical: "https://digiguvenlik.company/iletisim" },
+    "Novassistek telefon, WhatsApp sipariş hattı (0 216 825 10 87), kurulum desteği ve Gebze/Kocaeli adres bilgileri. Sorularınız için bize hemen ulaşın.",
+  alternates: { canonical: "https://novassistek.com.tr/iletisim" },
 };
 
 export default function IletisimPage() {

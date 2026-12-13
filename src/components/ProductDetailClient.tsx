@@ -62,18 +62,21 @@ export default function ProductDetailClient({
   useEffect(() => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(
-        new CustomEvent("digi-track-event", {
+        new CustomEvent("novasis-track-event", {
           detail: {
             eventName: "view_item",
             params: {
+              google_ads_eligible: Boolean(product.googleAdsEligible),
               currency: "TRY",
               value: product.price,
               items: [
                 {
                   item_id: String(product.id),
                   item_name: product.name,
+                  item_brand: "Novassistek",
                   item_category: product.category,
                   price: product.price,
+                  quantity: 1,
                 },
               ],
             },
@@ -155,7 +158,7 @@ export default function ProductDetailClient({
         <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-2xs">
           <div className="mb-2.5 flex items-center justify-between gap-2">
             <span className="text-[15px] font-bold text-[#212121]">
-              Model / Batarya Seçimi:
+              Model / Paket Seçimi:
             </span>
             {activeVariant && (
               <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[13px] font-bold text-[#FF6000]">
@@ -314,7 +317,7 @@ export default function ProductDetailClient({
           </div>
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
             <PackageCheck className="h-4 w-4 shrink-0 text-[#FF6000]" />
-            <span>Gizli Paketleme</span>
+            <span>Korunaklı Paketleme</span>
           </div>
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#FF6000]" />

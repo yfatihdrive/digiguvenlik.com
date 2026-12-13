@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-digiguvenlik@gmail.com YouTube kanalı (UC1gllxZhl-nhveP3txDMHJg) için
+novasisteknoloji@gmail.com YouTube kanalı (UC1gllxZhl-nhveP3txDMHJg) için
 tek seferlik OAuth 2.0 Refresh Token alma aracı.
 Alınan anahtarları doğrudan yerel .env.local dosyasına (ekrana basmadan) yazar.
 """

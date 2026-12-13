@@ -19,6 +19,206 @@ import ProductCard from "./ProductCard";
 const INITIAL_COUNT = 36;
 const LOAD_STEP = 24;
 
+interface QuickFilterOption {
+  id: string;
+  label: string;
+  match: (p: Product) => boolean;
+}
+
+const CATEGORY_QUICK_FILTERS: Record<string, QuickFilterOption[]> = {
+  "akilli-ses-sistemleri": [
+    { id: "all", label: "Tüm Modeller", match: () => true },
+    {
+      id: "gsm",
+      label: "SIM Kartlı Ortam Ses",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return (
+          (hay.includes("sim") || hay.includes("gsm") || hay.includes("ortam") || hay.includes("ses sensorlu") || hay.includes("bebek")) &&
+          !hay.includes("dedektor") &&
+          !hay.includes("tespit") &&
+          !hay.includes("tarama")
+        );
+      },
+    },
+    {
+      id: "arac-gps",
+      label: "Araç İçi & Takip",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("arac") || hay.includes("takip") || hay.includes("konum") || hay.includes("gps");
+      },
+    },
+    {
+      id: "uzun-sureli",
+      label: "Priz & Powerbank (Sürekli Güç)",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("priz") || hay.includes("powerbank") || hay.includes("lamba") || hay.includes("ampul") || hay.includes("magsafe") || hay.includes("kesintisiz") || hay.includes("sinirsiz");
+      },
+    },
+    {
+      id: "tespit",
+      label: "RF Tespit & Dedektör",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("dedektor") || hay.includes("tespit") || hay.includes("tarama") || hay.includes("bulucu");
+      },
+    },
+    {
+      id: "ses-kayit",
+      label: "Mini & Dijital Ses Kayıt",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("plaud") || hay.includes("dijital") || hay.includes("kalem") || hay.includes("30 gun") || hay.includes("10 gun") || hay.includes("cakmak") || hay.includes("yapay zeka");
+      },
+    },
+  ],
+  "gps-konum-cihazlari": [
+    { id: "all", label: "Tüm Modeller", match: () => true },
+    {
+      id: "arac-obd",
+      label: "Araç & OBD Takip",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name}`);
+        return p.categorySlug === "kablolu-arac-gps-sistemleri" || p.categorySlug === "obd-arac-gps-sistemleri" || hay.includes("arac") || hay.includes("obd");
+      },
+    },
+    {
+      id: "motosiklet",
+      label: "Motosiklet GPS",
+      match: (p) => p.categorySlug === "motosiklet-gps-sistemleri" || normalizeTurkish(p.name).includes("motosiklet"),
+    },
+    {
+      id: "kablosuz",
+      label: "Kablosuz Mıknatıslı",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name} ${p.shortDescription}`);
+        return p.categorySlug === "kablosuz-varlik-gps-sistemleri" || hay.includes("miknatis") || hay.includes("kablosuz");
+      },
+    },
+    {
+      id: "cocuk-yasli",
+      label: "Çocuk & Yaşlı Takip",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name}`);
+        return p.categorySlug === "cocuk-ve-yasli-guvenlik-gps" || hay.includes("cocuk") || hay.includes("yasli") || hay.includes("saat");
+      },
+    },
+    {
+      id: "evcil-hayvan",
+      label: "Evcil Hayvan GPS",
+      match: (p) => p.categorySlug === "evcil-hayvan-gps-cihazlari" || normalizeTurkish(p.name).includes("evcil") || normalizeTurkish(p.name).includes("kedi") || normalizeTurkish(p.name).includes("kopek"),
+    },
+  ],
+  "guvenlik-kameralari": [
+    { id: "all", label: "Tüm Modeller", match: () => true },
+    {
+      id: "wifi-canli",
+      label: "Wi-Fi Canlı İzleme",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name}`);
+        return p.categorySlug === "wifi-guvenlik-kameralari" || p.categorySlug === "akilli-ev-guvenlik-kameralari" || hay.includes("wifi");
+      },
+    },
+    {
+      id: "mini-tasinabilir",
+      label: "Mini Taşınabilir",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name}`);
+        return p.categorySlug === "mini-tasinabilir-kameralar" || p.categorySlug === "giyilebilir-mini-kameralar" || hay.includes("mini");
+      },
+    },
+    {
+      id: "akilli-gozluk",
+      label: "Akıllı Gözlük",
+      match: (p) => p.categorySlug === "akilli-gozluk-kameralari" || normalizeTurkish(p.name).includes("gozluk"),
+    },
+    {
+      id: "gece-4k",
+      label: "Gece Görüşlü / 4K",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("gece") || hay.includes("4k") || hay.includes("full hd") || hay.includes("1080p");
+      },
+    },
+    {
+      id: "masaustu-ofis",
+      label: "Masaüstü & Ofis",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.categorySlug} ${p.slug} ${p.name}`);
+        return p.categorySlug === "masaustu-guvenlik-kameralari" || p.categorySlug === "kompakt-ofis-kameralari" || p.categorySlug === "ic-mekan-duvar-kameralari";
+      },
+    },
+  ],
+  "ses-kayit-cihazlari": [
+    { id: "all", label: "Tüm Modeller", match: () => true },
+    {
+      id: "yapay-zeka",
+      label: "Yapay Zeka (Plaud/AI)",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("plaud") || hay.includes("yapay zeka") || hay.includes("ai");
+      },
+    },
+    {
+      id: "uzun-sureli",
+      label: "Uzun Süreli (15–30 Gün)",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("30 gun") || hay.includes("15 gun") || hay.includes("10 gun") || hay.includes("uzun");
+      },
+    },
+    {
+      id: "mini-manyetik",
+      label: "Mini & Manyetik",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("mini") || hay.includes("manyetik") || hay.includes("miknatis");
+      },
+    },
+    {
+      id: "kalem-usb",
+      label: "Kalem & USB Tipi",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("kalem") || hay.includes("usb") || hay.includes("flash");
+      },
+    },
+    {
+      id: "vox",
+      label: "VOX Ses Sensörlü",
+      match: (p) => {
+        const hay = normalizeTurkish(`${p.slug} ${p.name} ${p.shortDescription}`);
+        return hay.includes("vox") || hay.includes("ses sensor") || hay.includes("ses algila");
+      },
+    },
+  ],
+  "indirimli-urunler": [
+    { id: "all", label: "Tüm Fırsatlar", match: () => true },
+    {
+      id: "gps",
+      label: "GPS Takip",
+      match: (p) => p.categorySlug.includes("gps") || normalizeTurkish(p.category).includes("gps"),
+    },
+    {
+      id: "kamera",
+      label: "Güvenlik Kameraları",
+      match: (p) => p.categorySlug.includes("kamera") || normalizeTurkish(p.category).includes("kamera"),
+    },
+    {
+      id: "akilli-ses",
+      label: "Akıllı Ses Sistemleri",
+      match: (p) => p.categorySlug === "akilli-ses-sistemleri" || Boolean(p.additionalCategorySlugs?.includes("akilli-ses-sistemleri")),
+    },
+    {
+      id: "ses-kayit",
+      label: "Ses Kayıt Cihazları",
+      match: (p) => p.categorySlug === "ses-kayit-cihazlari" || Boolean(p.additionalCategorySlugs?.includes("ses-kayit-cihazlari")),
+    },
+  ],
+};
+
 interface CatalogBrowserProps {
   products: Product[];
   categories: Category[];
@@ -43,13 +243,28 @@ export default function CatalogBrowser({
     "recommended" | "bestseller" | "price_asc" | "price_desc" | "discount"
   >(initialFilter === "bestseller" ? "bestseller" : initialFilter === "super" ? "discount" : "recommended");
   const [priceRange, setPriceRange] = useState<"all" | "under3500" | "3500to4500" | "over4500">("all");
+  const [quickFilter, setQuickFilter] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const q = sp.get("q");
+    const filter = sp.get("filter");
+    if (q && !initialQuery) {
+      setSearch(q);
+    }
+    if (filter && !initialFilter) {
+      if (filter === "bestseller") setSortBy("bestseller");
+      else if (filter === "super") setSortBy("discount");
+    }
+  }, [initialQuery, initialFilter]);
+
+  useEffect(() => {
     if (typeof window !== "undefined" && products.length > 0) {
       window.dispatchEvent(
-        new CustomEvent("digi-track-event", {
+        new CustomEvent("novasis-track-event", {
           detail: {
             eventName: "view_item_list",
             params: {
@@ -74,13 +289,13 @@ export default function CatalogBrowser({
       );
       if (activeCategorySlug === "indirimli-urunler") {
         list = list.filter((p) => p.discountPercent >= 35);
-      } else if (activeCategorySlug === "gizli-kameralar") {
+      } else if (activeCategorySlug === "guvenlik-kameralari") {
         list = list.filter(
           (p) =>
-            p.categorySlug === "gizli-kameralar" ||
+            p.categorySlug === "guvenlik-kameralari" ||
             childSlugs.has(p.categorySlug) ||
             p.categorySlug.includes("kamera") ||
-            Boolean(p.additionalCategorySlugs?.includes("gizli-kameralar"))
+            Boolean(p.additionalCategorySlugs?.includes("guvenlik-kameralari"))
         );
       } else {
         list = list.filter(
@@ -102,6 +317,15 @@ export default function CatalogBrowser({
         );
         return tokens.every((t) => hay.includes(t));
       });
+    }
+
+    // Quick intent sub-filter for main categories
+    const activeQuickOptions = activeCategorySlug ? CATEGORY_QUICK_FILTERS[activeCategorySlug] : undefined;
+    if (activeQuickOptions && quickFilter !== "all") {
+      const selectedOpt = activeQuickOptions.find((opt) => opt.id === quickFilter);
+      if (selectedOpt) {
+        list = list.filter((p) => selectedOpt.match(p));
+      }
     }
 
     // Price range
@@ -136,7 +360,7 @@ export default function CatalogBrowser({
     }
 
     return list;
-  }, [products, categories, activeCategorySlug, search, priceRange, sortBy]);
+  }, [products, categories, activeCategorySlug, search, priceRange, sortBy, quickFilter]);
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProducts.length;
@@ -147,6 +371,7 @@ export default function CatalogBrowser({
 
   useEffect(() => {
     setVisibleCount(INITIAL_COUNT);
+    setQuickFilter("all");
   }, [activeCategorySlug]);
 
   useEffect(() => {
@@ -214,7 +439,7 @@ export default function CatalogBrowser({
               <Award className="h-3.5 w-3.5" /> 2 Yıl Garanti
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-3 py-1.5 text-purple-700">
-              <PackageCheck className="h-3.5 w-3.5" /> Gizli Paketleme
+              <PackageCheck className="h-3.5 w-3.5" /> Korunaklı Paketleme
             </span>
           </div>
         </div>
@@ -304,6 +529,35 @@ export default function CatalogBrowser({
           );
         })()}
 
+        {/* Quick Intent Sub-Filters for Top-Level Categories */}
+        {CATEGORY_QUICK_FILTERS[activeCategorySlug] && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-orange-200 bg-orange-50/40 px-3 py-2.5 rounded-xl">
+            <span className="mr-1 text-[13px] font-extrabold tracking-wide text-[#FF6000] uppercase">
+              Kullanım Türüne Göre Filtrele:
+            </span>
+            {CATEGORY_QUICK_FILTERS[activeCategorySlug].map((f) => {
+              const active = quickFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    setQuickFilter(f.id);
+                    setVisibleCount(INITIAL_COUNT);
+                  }}
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-[14px] font-semibold transition ${
+                    active
+                      ? "bg-[#FF6000] text-white shadow-2xs"
+                      : "bg-white text-[#484848] border border-gray-200 hover:border-[#FF6000] hover:text-[#FF6000]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Filter & Sort Toolbar (Hepsiburada style) */}
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-gray-100 pt-4 sm:grid-cols-3">
           {/* Quick Search in Catalog */}
@@ -373,6 +627,7 @@ export default function CatalogBrowser({
             onClick={() => {
               setSearch("");
               setPriceRange("all");
+              setQuickFilter("all");
               setSortBy("recommended");
             }}
             className="mt-4 rounded-xl bg-[#FF6000] px-5 py-2.5 text-xs font-extrabold text-white"

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { readDb } from "@/lib/db";
+import { sendContactEmail } from "@/lib/mailer";
+import { ContactMessage } from "@/lib/types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const contactRate = new Map<string, { count: number; resetAt: number }>();
@@ -51,7 +54,7 @@ export async function POST(req: NextRequest) {
 
     const logDir = path.join(process.cwd(), "data", "contact-logs");
     fs.mkdirSync(logDir, { recursive: true });
-    const entry = {
+    const entry: ContactMessage = {
       id: `MSG-${Date.now()}`,
       name,
       phone,
@@ -59,6 +62,18 @@ export async function POST(req: NextRequest) {
       message,
       createdAt: new Date().toISOString(),
     };
+
+    try {
+      const db = readDb();
+      const mailRes = await sendContactEmail(entry, db.settings);
+      entry.mailSent = mailRes.sent;
+      entry.mailTo = mailRes.to;
+      entry.mailError = mailRes.error || "";
+      entry.mailPreviewHtml = mailRes.html;
+    } catch (e) {
+      console.error("Contact mail error:", e);
+    }
+
     fs.writeFileSync(
       path.join(logDir, `${entry.id}.json`),
       JSON.stringify(entry, null, 2),

@@ -22,6 +22,12 @@ interface CategorySeoArticleProps {
 }
 
 function ParagraphBlock({ para }: { para: CategoryArticleParagraph }) {
+  if (typeof para === "string") {
+    if (!para.trim()) return null;
+    return (
+      <p className="text-[16px] leading-[1.78] text-[#374151]">{para}</p>
+    );
+  }
   if (para.segments && para.segments.length > 0) {
     return (
       <p className="text-[16px] leading-[1.78] text-[#374151]">
@@ -41,6 +47,7 @@ function ParagraphBlock({ para }: { para: CategoryArticleParagraph }) {
       </p>
     );
   }
+  if (!para.text?.trim()) return null;
   return (
     <p className="text-[16px] leading-[1.78] text-[#374151]">{para.text}</p>
   );
@@ -68,11 +75,32 @@ export default function CategorySeoArticle({
             {article.h1}: Kapsamlı Teknik ve Seçim Rehberi
           </h2>
           <p className="mt-1.5 text-[14px] text-[#6B7280]">
-            Güncelleme: {article.updatedAt} • Digi Güvenlik Teknik İçerik Ekibi
+            Güncelleme: {article.updatedAt} • Novassistek Teknik İçerik Ekibi
           </p>
         </div>
 
         <div className="space-y-10 px-5 py-7 sm:px-8 sm:py-10">
+          {/* 0) Hızlı Özet (TL;DR) */}
+          {article.tldr && article.tldr.length > 0 && (
+            <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-5">
+              <h3 className="mb-3 flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#111827]">
+                <Sparkles className="h-4 w-4 text-[#FF6000]" />
+                Öne Çıkan Bilgiler ve Hızlı Özet
+              </h3>
+              <ul className="space-y-2">
+                {article.tldr.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#374151]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6000]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* 1) Giriş + İlk Görsel (eager) */}
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
@@ -118,13 +146,28 @@ export default function CategorySeoArticle({
                   </a>
                 </li>
               ))}
+              {article.comparisonTable && article.comparisonTable.rows.length > 0 && (
+                <li>
+                  <a
+                    href="#karsilastirma-tablosu"
+                    className="flex items-center gap-1.5 text-[15px] font-semibold text-[#374151] transition hover:text-[#FF6000]"
+                  >
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#FF6000]" />
+                    <span>
+                      {article.sections.length + 1}. {article.comparisonTable.heading}
+                    </span>
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href="#sss"
                   className="flex items-center gap-1.5 text-[15px] font-semibold text-[#374151] transition hover:text-[#FF6000]"
                 >
                   <ChevronRight className="h-4 w-4 shrink-0 text-[#FF6000]" />
-                  <span>{article.sections.length + 1}. Sık Sorulan Sorular</span>
+                  <span>
+                    {article.sections.length + (article.comparisonTable?.rows.length ? 2 : 1)}. Sık Sorulan Sorular
+                  </span>
                 </a>
               </li>
             </ol>
@@ -251,6 +294,61 @@ export default function CategorySeoArticle({
             </section>
           ))}
 
+          {/* 3.5) Karşılaştırma Tablosu */}
+          {article.comparisonTable && article.comparisonTable.rows.length > 0 && (
+            <section
+              id="karsilastirma-tablosu"
+              className="scroll-mt-28 space-y-4 border-t border-gray-100 pt-8"
+            >
+              <h2 className="text-[21px] font-extrabold tracking-[-0.015em] text-[#111827] sm:text-[25px]">
+                {article.comparisonTable.heading}
+              </h2>
+              {article.comparisonTable.description && (
+                <p className="text-[15.5px] leading-relaxed text-[#4B5563]">
+                  {article.comparisonTable.description}
+                </p>
+              )}
+              <div className="overflow-x-auto rounded-xl border border-gray-200">
+                <table className="w-full min-w-[640px] border-collapse text-left text-[14.5px]">
+                  <thead className="bg-[#111827] text-white">
+                    <tr>
+                      {article.comparisonTable.columns.map((col, ci) => (
+                        <th
+                          key={ci}
+                          scope="col"
+                          className="px-4 py-3.5 font-bold whitespace-nowrap"
+                        >
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 bg-white">
+                    {article.comparisonTable.rows.map((row, ri) => (
+                      <tr
+                        key={ri}
+                        className={ri % 2 === 1 ? "bg-[#F9FAFB]" : "bg-white"}
+                      >
+                        {row.map((cell, ci) => (
+                          <td
+                            key={ci}
+                            className={`px-4 py-3.5 align-top leading-relaxed ${
+                              ci === 0
+                                ? "font-bold text-[#111827]"
+                                : "text-[#374151]"
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
           {/* 4) Ek Görseller (varsa bölüm dışı kalanlar) */}
           {(() => {
             const usedUrls = new Set<string>([article.heroImage.url]);
@@ -324,31 +422,36 @@ export default function CategorySeoArticle({
               <div className="space-y-3 lg:col-span-8">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6000]/20 px-3 py-1 text-[13px] font-bold text-[#FF8A40]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Digi Güvenlik Güvencesi
+                  Novassistek Güvencesi
                 </div>
                 <h2 className="text-[22px] font-extrabold text-white sm:text-[26px]">
                   {article.closing.heading}
                 </h2>
                 <div className="space-y-2.5 text-[15.5px] leading-relaxed text-gray-200">
-                  {article.closing.paragraphs.map((para, pIdx) => (
-                    <p key={pIdx}>
-                      {para.segments
-                        ? para.segments.map((seg, si) =>
-                            seg.href ? (
-                              <Link
-                                key={si}
-                                href={seg.href}
-                                className="font-semibold text-[#FF8A40] underline underline-offset-4 hover:text-white"
-                              >
-                                {seg.text}
-                              </Link>
-                            ) : (
-                              <React.Fragment key={si}>{seg.text}</React.Fragment>
+                  {article.closing.paragraphs.map((para, pIdx) => {
+                    if (typeof para === "string") {
+                      return <p key={pIdx}>{para}</p>;
+                    }
+                    return (
+                      <p key={pIdx}>
+                        {para.segments
+                          ? para.segments.map((seg, si) =>
+                              seg.href ? (
+                                <Link
+                                  key={si}
+                                  href={seg.href}
+                                  className="font-semibold text-[#FF8A40] underline underline-offset-4 hover:text-white"
+                                >
+                                  {seg.text}
+                                </Link>
+                              ) : (
+                                <React.Fragment key={si}>{seg.text}</React.Fragment>
+                              )
                             )
-                          )
-                        : para.text}
-                    </p>
-                  ))}
+                          : para.text}
+                      </p>
+                    );
+                  })}
                 </div>
                 <div className="flex flex-wrap gap-3 pt-2 text-[13.5px] font-semibold text-gray-200">
                   <span className="inline-flex items-center gap-1.5">

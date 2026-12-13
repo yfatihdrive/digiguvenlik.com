@@ -21,7 +21,9 @@ import ProductDetailClient from "@/components/ProductDetailClient";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getProducts().map((p) => ({ slug: p.slug }));
+}
 
 const TR_MONTHS: Record<string, string> = {
   ocak: "01",
@@ -69,13 +71,13 @@ export async function generateMetadata({
   if (!product) {
     return { title: "Ürün Bulunamadı" };
   }
-  const cleanTitle = (product.seoTitle || product.name).replace(/\s*[|—-]\s*Digi Güvenlik\s*$/i, "").trim();
+  const cleanTitle = (product.seoTitle || product.name).replace(/\s*[|—-]\s*Novassistek\s*$/i, "").trim();
   return {
     title: cleanTitle,
     description: product.seoDescription,
     keywords: product.seoKeywords,
     alternates: {
-      canonical: `https://digiguvenlik.company/urun/${product.slug}`,
+      canonical: `https://novassistek.com.tr/urun/${product.slug}`,
     },
     robots:
       product.stock > 0
@@ -116,16 +118,16 @@ export default async function ProductDetailPage({
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    url: `https://digiguvenlik.company/urun/${product.slug}`,
+    url: `https://novassistek.com.tr/urun/${product.slug}`,
     image: (product.images && product.images.length > 0 ? product.images : [product.image]).map(
-      (img) => `https://digiguvenlik.company${img}`
+      (img) => `https://novassistek.com.tr${img}`
     ),
     description: product.shortDescription?.trim() || product.name,
     sku: product.sku || product.slug,
     mpn: product.sku || product.slug,
     brand: {
       "@type": "Brand",
-      name: settings.siteName || "Digi Güvenlik",
+      name: settings.siteName || "Novassistek",
     },
     aggregateRating: {
       "@type": "AggregateRating",
@@ -149,7 +151,7 @@ export default async function ProductDetailPage({
     })),
     offers: {
       "@type": "Offer",
-      url: `https://digiguvenlik.company/urun/${product.slug}`,
+      url: `https://novassistek.com.tr/urun/${product.slug}`,
       priceCurrency: "TRY",
       price: product.price,
       validFrom: "2026-01-01",
@@ -206,9 +208,9 @@ export default async function ProductDetailPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://digiguvenlik.company/" },
-      { "@type": "ListItem", position: 2, name: product.category, item: `https://digiguvenlik.company/kategori/${product.categorySlug}` },
-      { "@type": "ListItem", position: 3, name: product.name, item: `https://digiguvenlik.company/urun/${product.slug}` },
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://novassistek.com.tr/" },
+      { "@type": "ListItem", position: 2, name: product.category, item: `https://novassistek.com.tr/kategori/${product.categorySlug}` },
+      { "@type": "ListItem", position: 3, name: product.name, item: `https://novassistek.com.tr/urun/${product.slug}` },
     ],
   };
 
@@ -317,7 +319,7 @@ export default async function ProductDetailPage({
                 href={`/kategori/${product.categorySlug}`}
                 className="text-[16px] font-bold text-[#FF6000] hover:underline"
               >
-                Digi Güvenlik • {product.category}
+                Novassistek • {product.category}
               </Link>
               <span className="text-[15px] font-normal text-[#7B7B7B]">
                 Ürün Kodu:{" "}

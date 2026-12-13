@@ -78,7 +78,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
           <Link href={`/urun/${product.slug}`} className="mt-0.5 block">
             <h3 className="line-clamp-2 min-h-[44px] text-[15px] font-medium leading-[22px] text-[#484848] group-hover:text-[#212121]">
-              <strong className="font-semibold text-[#212121]">Digi Güvenlik</strong>{" "}
+              <strong className="font-semibold text-[#212121]">Novassistek</strong>{" "}
               {product.name}
             </h3>
           </Link>

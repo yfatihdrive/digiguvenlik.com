@@ -6,7 +6,7 @@ import path from "path";
 const SCREENSHOT_DIR = path.join(process.cwd(), "screenshots");
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
-test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebilirlik Testleri", () => {
+test.describe("Novasis Teknoloji — Uçtan Uca E-Ticaret, Responsive ve Erişilebilirlik Testleri", () => {
   test("1. Ana sayfa yükleme, sıfır konsol hatası, çerez reddetme ve kategori menüsü", async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on("console", (msg) => {
@@ -43,8 +43,8 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     await expect(page.locator("main")).toContainText(/Ses Kayıt/i);
 
     // Navigate to flagship product and test 9:16 popup lightbox (no new tab!)
-    await page.goto("/urun/uzaktan-ses-dinleme-cihazi", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("Uzaktan Ses Dinleme Cihazı");
+    await page.goto("/urun/uzaktan-ses-ses izleme-cihazi", { waitUntil: "networkidle" });
+    await expect(page.locator("h1")).toContainText("Uzaktan Ses akıllı ses kayıt sistemi");
     // Open 9:16 popup lightbox (advances image & opens popup)
     await page.locator("main img").first().click();
     await expect(page.getByText(/Görsel \d+ \/ 5/i)).toBeVisible();
@@ -55,7 +55,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
 
   test("3. Sepet, 2. Üründe %30 İndirim, Çarkı Çevir ve sayfa yenileme kalıcılığı", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/urun/uzaktan-ses-dinleme-cihazi", { waitUntil: "networkidle" });
+    await page.goto("/urun/uzaktan-ses-ses izleme-cihazi", { waitUntil: "networkidle" });
 
     // Dismiss cookie banner if present
     const rej = page.getByRole("button", { name: /Reddet/i });
@@ -73,7 +73,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
 
   test("4. Misafir sipariş akışı: zorunlu sözleşme onayı, adres seçimi ve sipariş tamamlama", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/urun/arac-ici-online-dinleme-cihazi", { waitUntil: "networkidle" });
+    await page.goto("/urun/arac-ici-online-ses izleme-cihazi", { waitUntil: "networkidle" });
     const rej = page.getByRole("button", { name: /Reddet/i });
     if (await rej.isVisible()) await rej.click();
 
@@ -103,7 +103,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     await expect(page.getByText(/Siparişiniz Başarıyla Alındı/i)).toBeVisible({
       timeout: 15000,
     });
-    await expect(page.getByText(/DGV-/)).toBeVisible();
+    await expect(page.getByText(/NVS-/)).toBeVisible();
   });
 
   test("5. Üye kayıt/giriş ve Admin giriş + ürün yönetimi akışı", async ({ page }) => {
@@ -111,7 +111,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
 
     // Login as Admin via /admin
     await page.goto("/admin", { waitUntil: "networkidle" });
-    await page.locator('input[type="email"]').fill("admin@digiguvenlik.company");
+    await page.locator('input[type="email"]').fill("admin@novasisteknoloji.com");
     await page.locator('input[type="password"]').fill("admin123");
     await page.locator('main form button[type="submit"]').click();
 
@@ -122,7 +122,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     const widths = [360, 390, 768, 1024, 1440];
     const pagesToSnap = [
       { path: "/", name: "home" },
-      { path: "/urun/uzaktan-ses-dinleme-cihazi", name: "product" },
+      { path: "/urun/uzaktan-ses-ses izleme-cihazi", name: "product" },
       { path: "/urunler", name: "catalog" },
     ];
 
@@ -130,10 +130,10 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => {
       localStorage.setItem(
-        "digiguvenlik_cookie_consent_v1",
+        "novasisteknoloji_cookie_consent_v1",
         JSON.stringify({ status: "rejected" })
       );
-      sessionStorage.setItem("digiguvenlik_wheel_dismissed_v1", "1");
+      sessionStorage.setItem("novasisteknoloji_wheel_dismissed_v1", "1");
     });
 
     const overflows: string[] = [];
@@ -161,14 +161,14 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => {
       localStorage.setItem(
-        "digiguvenlik_cookie_consent_v1",
+        "novasisteknoloji_cookie_consent_v1",
         JSON.stringify({ status: "rejected" })
       );
-      sessionStorage.setItem("digiguvenlik_wheel_dismissed_v1", "1");
+      sessionStorage.setItem("novasisteknoloji_wheel_dismissed_v1", "1");
     });
 
     const axeReport: Record<string, unknown> = {};
-    for (const url of ["/", "/urunler", "/urun/uzaktan-ses-dinleme-cihazi", "/sepet"]) {
+    for (const url of ["/", "/urunler", "/urun/uzaktan-ses-ses izleme-cihazi", "/sepet"]) {
       await page.goto(url, { waitUntil: "networkidle" });
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

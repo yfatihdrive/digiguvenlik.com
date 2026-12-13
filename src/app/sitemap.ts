@@ -3,8 +3,12 @@ import { getCategories, getProducts } from "@/lib/db";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategoryArticle } from "@/lib/category-articles";
 
+import { SITE_CONFIG } from "@/config/site";
+
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://digiguvenlik.company";
+  const baseUrl = SITE_CONFIG.url;
   const products = getProducts();
   const categories = getCategories();
   const blogPosts = getBlogPosts();
@@ -26,7 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/kurumsal/kullanim-sartlari`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
   ];
 
-  const categoryUrls: MetadataRoute.Sitemap = categories.map((c) => {
+  const categoryUrls: MetadataRoute.Sitemap = categories
+    .filter((c) => c.slug !== "canli-izleme-wifi-kameralari")
+    .map((c) => {
     const article = getCategoryArticle(c.slug);
     return {
       url: `${baseUrl}/kategori/${c.slug}`,

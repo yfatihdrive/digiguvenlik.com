@@ -3,10 +3,10 @@ import { cookies } from "next/headers";
 import { readDb } from "./db";
 import { User } from "./types";
 
-const DEV_FALLBACK_SECRET = "digiguvenlik-local-dev-session-secret-change-in-prod";
+const DEV_FALLBACK_SECRET = "novasis-teknoloji-local-dev-session-secret-change-in-prod";
 const SECRET = process.env.AUTH_SECRET || DEV_FALLBACK_SECRET;
 
-export const COOKIE_NAME = "digiguvenlik_session";
+export const COOKIE_NAME = "novasis_session";
 
 /**
  * Yeni şifreleri rastgele salt + scrypt ile hash'ler.

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Digi Güvenlik — Günlük Otomatik Blog Üretim ve Yayın Orkestratörü
+Novasis Teknoloji — Günlük Otomatik Blog Üretim ve Yayın Orkestratörü
 Kullanım:
   python blog_automation/run_daily.py --dry-run --count 2
   python blog_automation/run_daily.py
@@ -84,7 +84,7 @@ def _normalize_meta(article: dict, primary_kw: str) -> None:
     kw_title = primary_kw.strip().title()
     mt = (article.get("meta_title") or "").strip()
     if primary_kw.lower() not in mt.lower():
-        candidate = f"{kw_title} | Digi Güvenlik"
+        candidate = f"{kw_title} | Novasis Teknoloji"
         mt = candidate if len(candidate) <= 60 else kw_title
     if len(mt) > 60:
         cut = mt[:60]
@@ -120,7 +120,7 @@ def _normalize_meta(article: dict, primary_kw: str) -> None:
                 break
         else:
             base = md.rstrip(".") + "."
-            extra = " Teknik rehber ve güncel fiyat seçeneklerini Digi Güvenlik güvencesiyle inceleyin."
+            extra = " Teknik rehber ve güncel fiyat seçeneklerini Novasis Teknoloji güvencesiyle inceleyin."
             combined = (base + extra).strip()
             if len(combined) > 160:
                 cut = combined[:159].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
@@ -259,7 +259,7 @@ def process_one_article(dry_run: bool, exclude_slugs: set, exclude_cats: set) ->
     }
 
 def main():
-    parser = argparse.ArgumentParser(description="Digi Güvenlik Otomatik Günlük Blog Üreticisi")
+    parser = argparse.ArgumentParser(description="Novasis Teknoloji Otomatik Günlük Blog Üreticisi")
     parser.add_argument("--dry-run", action="store_true", help="Canlıya basmadan önizleme üretir")
     parser.add_argument("--count", type=int, default=1, help="Üretilecek makale adedi")
     args = parser.parse_args()

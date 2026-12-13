@@ -1,10 +1,12 @@
 import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProductBySlug } from "@/lib/db";
+import { getProductBySlug, getProducts } from "@/lib/db";
 import StandaloneViewerClient from "@/components/StandaloneViewerClient";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getProducts().map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -15,37 +17,30 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return { title: "Görsel Bulunamadı" };
   return {
-    title: `${product.name} — 9:16 Ürün Görsel Galerisi`,
+    title: `${product.name} Görsel Galerisi`,
     description: product.seoDescription,
+    robots: { index: false, follow: true },
+    alternates: {
+      canonical: `https://novassistek.com.tr/urun/${product.slug}`,
+    },
   };
 }
 
 export default async function GorselViewerPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ i?: string }>;
 }) {
   const { slug } = await params;
-  const sp = await searchParams;
   const product = getProductBySlug(slug);
   if (!product) {
     notFound();
   }
 
-  const initialIndex = Math.max(
-    0,
-    Math.min(
-      (product.images?.length || 1) - 1,
-      Number(sp.i) || 0
-    )
-  );
-
   return (
     <StandaloneViewerClient
       product={product}
-      initialIndex={initialIndex}
+      initialIndex={0}
     />
   );
 }

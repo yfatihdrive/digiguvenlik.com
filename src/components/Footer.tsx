@@ -71,10 +71,10 @@ export default function Footer({ settings, categories }: FooterProps) {
             </div>
             <div>
               <h4 className="text-[16px] font-bold text-[#212121]">
-                %100 Gizli Paketleme
+                Özenli &amp; Korunaklı Paketleme
               </h4>
               <p className="text-[14px] font-normal text-[#7B7B7B]">
-                Paket içeriği dışarıdan belli olmaz
+                Darbelere karşı güvenli orijinal ambalaj
               </p>
             </div>
           </div>
@@ -88,28 +88,25 @@ export default function Footer({ settings, categories }: FooterProps) {
           <div className="space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
               <img
-                src="/digi-guvenlik-icon.svg"
-                alt="Digi Güvenlik Logo"
+                src="/novasis-icon.svg"
+                alt="Novassistek Logo"
                 className="h-10 w-10 shrink-0"
               />
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[22px] leading-none font-extrabold tracking-[-0.03em]">
-                    <span className="text-[#FF6000]">Digi</span>
-                    <span className="text-[#212121]"> Güvenlik</span>
-                  </span>
-                  <span className="rounded bg-[#FF6000] px-1.5 py-0.5 text-[11px] font-bold text-white">
-                    TÜRKİYE
+                  <span className="text-[21px] leading-none font-extrabold tracking-[-0.03em]">
+                    <span className="text-[#FF6000]">Novassis</span>
+                    <span className="text-[#1E293B]"> Teknoloji</span>
                   </span>
                 </div>
                 <span className="text-[12px] font-semibold text-[#7B7B7B]">
-                  digiguvenlik.company
+                  novassistek.com.tr
                 </span>
               </div>
             </Link>
             <p className="text-[15px] leading-[1.6] font-normal text-[#7B7B7B]">
-              {settings.companyName} güvencesiyle profesyonel gizli kameralar,
-              uzaktan ses dinleme sistemleri ve dijital ses kayıt teknolojileri.
+              {settings.companyName} güvencesiyle akıllı ev ve ofis güvenlik kameraları,
+              dijital ses kayıt cihazları ve GPS konum sistemleri.
             </p>
             <div className="space-y-2 pt-2 text-[15px]">
               <a
@@ -139,11 +136,11 @@ export default function Footer({ settings, categories }: FooterProps) {
               </p>
               <div className="flex items-center gap-2.5">
                 <a
-                  href="https://www.instagram.com/digiguvenlik"
+                  href="https://www.instagram.com/novassistek"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Digi Güvenlik Instagram"
-                  title="Instagram (@digiguvenlik)"
+                  aria-label="Novassistek Instagram"
+                  title="Instagram (@novassistek)"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#E1306C] hover:bg-[#E1306C]/10 hover:text-[#E1306C]"
                 >
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
@@ -151,11 +148,11 @@ export default function Footer({ settings, categories }: FooterProps) {
                   </svg>
                 </a>
                 <a
-                  href="https://www.facebook.com/digiguvenlik/"
+                  href="https://www.facebook.com/novassistek/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Digi Güvenlik Facebook"
-                  title="Facebook (digiguvenlik)"
+                  aria-label="Novassistek Facebook"
+                  title="Facebook (novassistek)"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#1877F2] hover:bg-[#1877F2]/10 hover:text-[#1877F2]"
                 >
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
@@ -163,11 +160,11 @@ export default function Footer({ settings, categories }: FooterProps) {
                   </svg>
                 </a>
                 <a
-                  href="https://www.tiktok.com/@digiguvenlik"
+                  href="https://www.tiktok.com/@novassistek"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Digi Güvenlik TikTok"
-                  title="TikTok (@digiguvenlik)"
+                  aria-label="Novassistek TikTok"
+                  title="TikTok (@novassistek)"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#000000] hover:bg-black/5 hover:text-black"
                 >
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">
@@ -175,11 +172,11 @@ export default function Footer({ settings, categories }: FooterProps) {
                   </svg>
                 </a>
                 <a
-                  href="https://www.youtube.com/channel/UC1gllxZhl-nhveP3txDMHJg"
+                  href="https://www.youtube.com/@novassistek"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Digi Güvenlik YouTube"
-                  title="YouTube (Digi Güvenlik)"
+                  aria-label="Novassistek YouTube"
+                  title="YouTube (Novassistek)"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#484848] transition hover:border-[#FF0000] hover:bg-[#FF0000]/10 hover:text-[#FF0000]"
                 >
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current" aria-hidden="true">

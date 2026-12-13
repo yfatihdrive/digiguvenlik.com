@@ -1,0 +1,19 @@
+# Bu klasördeki JSON veritabanı ve log dosyalarına dışarıdan erişim yasaktır.
+# Yalnızca sipariş formundaki İl/İlçe listesine izin verilir.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+<Files "turkiye-il-ilce.json">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Files>

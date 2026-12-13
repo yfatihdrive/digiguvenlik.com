@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Digi Güvenlik — Standart 720x1280 Dikey Ürün Görseli Şablon Üreticisi.
+Novasis Teknoloji — Standart 720x1280 Dikey Ürün Görseli Şablon Üreticisi.
 Sitedeki tüm ürünlerin 5 slaytlık kurumsal WebP setini (1-ana-gorsel ... 5-kapida-odeme-guvence)
 tutarlı tipografi, renk paleti ve kart düzeniyle oluşturur.
 """
@@ -166,14 +166,14 @@ def build_slide_1_ana(
     title: str,
     out_path: Path,
 ) -> None:
-    """Slayt 1: Digi Güvenlik vitrin kart formatı (720x1280)."""
+    """Slayt 1: Novasis Teknoloji vitrin kart formatı (720x1280)."""
     canvas = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(canvas)
     _draw_rainbow_bar(d, 0, 12)
 
     # Üst krem rozet
     d.rounded_rectangle([36, 42, W - 36, 102], radius=30, fill=(255, 247, 237), outline=(253, 186, 116), width=2)
-    _center_text(d, W / 2, 57, "DİGİ GÜVENLİK  •  %100 ORİJİNAL  •  24 AY GARANTİLİ", _fb(20), (234, 88, 12))
+    _center_text(d, W / 2, 57, "NOVASİS TEKNOLOJİ  •  %100 ORİJİNAL  •  24 AY GARANTİLİ", _fb(20), (234, 88, 12))
 
     # Ürün fotoğrafı alanı (beyaz)
     _paste_contain(canvas, product_img, (28, 124, W - 28, 886), pad=10)
@@ -344,7 +344,7 @@ def build_slide_5_guvence(
     cards = [
         ("KAPIDA NAKİT VEYA KREDİ KARTI", "Siparişinizi kargo görevlisinden teslim alırken nakit veya kartla güvenle ödeyin.", (255, 96, 0)),
         ("HAVALE / EFT İLE %10 ANINDA İNDİRİM", "Havale veya EFT ödemelerinde sepette anında %10 ek indirim avantajı.", (34, 197, 94)),
-        ("%100 GÜVENLİ PAKETLEME GARANTİSİ", "Kargo paketi üzerinde ürün içeriğine dair hiçbir yazı veya logo yer almaz.", (56, 189, 248)),
+        ("ÖZENLİ & KORUNAKLI PAKETLEME", "Siparişleriniz darbelere karşı koruyucu orijinal ambalajında güvenle teslim edilir.", (56, 189, 248)),
         ("24 AY GARANTİ & TÜRKÇE KILAVUZ", "Adınıza faturalı, 2 yıl garantili ve adım adım Türkçe kullanım kılavuzlu.", (168, 85, 247)),
     ]
     y_slots = [(518, 662), (682, 826), (846, 990), (1010, 1154)]

@@ -62,7 +62,7 @@ def sanitize_html_text(html: str) -> str:
 
 def check_url_http_200(url: str) -> bool:
     """Dış linkin canlı HTTP 200 (veya yönlendirme sonrası 200) döndüğünü doğrular."""
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; DigiGuvenlikBot/1.0; +https://digiguvenlik.company)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; novasisteknolojiBot/1.0; +https://novasisteknoloji.com)"}
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(url, headers=headers, method=method)

@@ -55,7 +55,7 @@ def build_json_ld(article: Dict[str, Any], plan: Dict[str, Any], images: List[Di
                 "@type": "Organization",
                 "name": config.SITE_NAME,
                 "url": config.SITE_URL,
-                "logo": {"@type": "ImageObject", "url": f"{config.SITE_URL}/digi-guvenlik-logo.png"},
+                "logo": {"@type": "ImageObject", "url": f"{config.SITE_URL}/novasis-logo.png"},
             },
             "image": [
                 {

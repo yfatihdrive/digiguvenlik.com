@@ -1,6 +1,6 @@
-# Digi Güvenlik — Günlük Otomatik SEO/GEO Blog Sistemi Kurulum & Kullanım Rehberi
+# Novasis Teknoloji — Günlük Otomatik SEO/GEO Blog Sistemi Kurulum & Kullanım Rehberi
 
-Bu rehber, **Gemini API** (güncel `google-genai` SDK) ile her gün otomatik olarak özgün, SEO/GEO uyumlu blog makalesi ve WebP görselleri üreten, kalite kapısından geçirdikten sonra **GitHub Actions → Vercel** hattı üzerinden `https://digiguvenlik.company/blog` adresinde yayınlayan sistemin kurulum ve bakım adımlarını anlatır.
+Bu rehber, **Gemini API** (güncel `google-genai` SDK) ile her gün otomatik olarak özgün, SEO/GEO uyumlu blog makalesi ve WebP görselleri üreten, kalite kapısından geçirdikten sonra **GitHub Actions → Vercel** hattı üzerinden `https://novasisteknoloji.com/blog` adresinde yayınlayan sistemin kurulum ve bakım adımlarını anlatır.
 
 ---
 
@@ -58,15 +58,15 @@ src/
 Bilgisayarınız kapalıyken bile her gün saat **10:00 Türkiye Saati (07:00 UTC)** itibarıyla çalışması için:
 
 1. GitHub deponuzu açın: `Settings → Secrets and variables → Actions → New repository secret`.
-2. Zorunlu gizli anahtarı ekleyin:
+2. Zorunlu kompakt anahtarı ekleyin:
    - `GEMINI_API_KEY`: Google AI Studio Gemini API anahtarınız.
 3. *(İsteğe bağlı — Hata e-postası için)* Aynı bölüme şu 4 SMTP secret'ını ekleyin:
    - `SMTP_HOST` (ör. `smtp.gmail.com`)
    - `SMTP_PORT` (ör. `587`)
-   - `SMTP_USER` (ör. `siparis@digiguvenlik.company`)
+   - `SMTP_USER` (ör. `siparis@novasisteknoloji.com`)
    - `SMTP_PASS` (Gmail Uygulama Şifresi)
 4. İlk manuel testi GitHub üzerinden yapmak için **Actions → Günlük Otomatik SEO/GEO Blog Üretimi ve Yayını → Run workflow** butonunu kullanabilirsiniz (`dry_run: true` veya `false`).
-5. Workflow yeni makaleyi `main` dalına push ettiğinde **Vercel otomatik olarak canlıya (`https://digiguvenlik.company/blog`)** çıkarır ve `/sitemap.xml` + `/llms.txt` anında güncellenir.
+5. Workflow yeni makaleyi `main` dalına push ettiğinde **Vercel otomatik olarak canlıya (`https://novasisteknoloji.com/blog`)** çıkarır ve `/sitemap.xml` + `/llms.txt` anında güncellenir.
 
 ---
 

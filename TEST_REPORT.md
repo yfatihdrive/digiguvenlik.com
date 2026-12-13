@@ -1,4 +1,4 @@
-# TEST_REPORT.md — Digi Güvenlik Uçtan Uca Denetim ve Düzeltme Raporu
+# TEST_REPORT.md — Novasis Teknoloji Uçtan Uca Denetim ve Düzeltme Raporu
 
 ## 1. Yönetici Özeti
 1. **Güvenlik Sıkılaştırması (`24/24` API Testi Geçti):** İstemci kodundaki sabit yönetici şifreleri kaldırıldı, yetkisiz sipariş takibindeki PII/IDOR sızıntısı maskelendi, sunucu tarafı fiyat/stok doğrulama + atomik stok düşümü + 30 saniyelik çift sipariş (idempotency) koruması eklendi.
@@ -38,8 +38,8 @@ Rapor dosyaları: `reports/lighthouse-*.json`
 |---|---|---|---|---|---|---|---|---|
 | F-01 | 1 | High | `src/app/giris/page.tsx`, `src/components/AdminDashboardClient.tsx` | Admin şifresi (`admin123`) istemci JS kodunda ve formda ön-dolu görünüyordu | Geliştirme amaçlı hızlı giriş kutusu bırakılmış | Sabit şifreler ve demo butonları kaldırıldı | `tsc` 0 + kaynak taraması temiz | ✅ Kapandı |
 | F-02 | 1 | High | `package.json` (`nodemailer`) | `nodemailer <= 10.1.3` yüksek güvenlik açıkları (20+ GHSA) | Eski `nodemailer@6.10.0` sürümü | `nodemailer@latest` sürümüne yükseltildi | `npm audit` Nodemailer açığı `0` | ✅ Kapandı |
-| F-03 | 1 | Low | `api/orders`, `api/admin`, `siparis-takip` | Eski marka kodu `DTX-` sipariş/SKU öneki kalmıştı | Rebrand sonrası sabit string kalıntısı | Tüm `DTX-` önekleri `DGV-` yapıldı | Phase 2 API (`id=DGV-463929`) | ✅ Kapandı |
-| F-04 | 1 | Low | `src/context/ShopContext.tsx` | `localStorage` anahtarlarında boşluk ve Türkçe karakter (`digi güvenlik_cart`) | Toplu metin değişikliği yan etkisi | `digiguvenlik_cart_v1` / `digiguvenlik_favs_v1` (eski anahtar okuma desteğiyle) | Playwright #3 sepet kalıcılığı | ✅ Kapandı |
+| F-03 | 1 | Low | `api/orders`, `api/admin`, `siparis-takip` | Eski marka kodu `NVS-` sipariş/SKU öneki kalmıştı | Rebrand sonrası sabit string kalıntısı | Tüm `NVS-` önekleri `NVS-` yapıldı | Phase 2 API (`id=NVS-463929`) | ✅ Kapandı |
+| F-04 | 1 | Low | `src/context/ShopContext.tsx` | `localStorage` anahtarlarında boşluk ve Türkçe karakter (`Novasis Teknoloji_cart`) | Toplu metin değişikliği yan etkisi | `novasisteknoloji_cart_v1` / `novasisteknoloji_favs_v1` (eski anahtar okuma desteğiyle) | Playwright #3 sepet kalıcılığı | ✅ Kapandı |
 | F-05 | 2 | Critical | `src/app/api/orders/route.ts` | Yetkisiz `GET /api/orders?id=...` tam adres, telefon ve `mailPreviewHtml` döndürüyordu (IDOR/PII) | Takip sorgusunda alan filtrelemesi yoktu | Yetkisiz sorgularda `sanitizePublicOrder` ile PII maskelendi | `test_phase2_api.py` API-03 PASS | ✅ Kapandı |
 | F-06 | 2 | Critical | `src/app/api/orders/route.ts` | Bilinmeyen `productId` ile sahte fiyat (1 TL) kabul ediliyor, stok kontrolü/düşümü ve idempotency yoktu | İstemci `price` fallback ve stok/çift sipariş kontrolü eksikti | Sunucu fiyat zorunluluğu, `1..50` & stok kontrolü, atomik stok düşümü, 30sn idempotency | `test_phase2_api.py` API-04 (5/5 PASS) | ✅ Kapandı |
 | F-07 | 2 | High | `src/lib/auth.ts`, `src/app/api/auth/route.ts` | Tuzsuz SHA-256 hash, `sig !== expectedSig`, login rate-limit yok, `Secure` cookie bayrağı eksik | Basit başlangıç auth kodu | `scrypt` tuzlu hash, `timingSafeEqual`, 10 deneme/15dk `429` rate-limit, HTTPS-duyarlı `Secure` cookie | `test_phase2_api.py` API-05 (4/4 PASS) | ✅ Kapandı |
@@ -62,12 +62,12 @@ Rapor dosyaları: `reports/lighthouse-*.json`
 ---
 
 ## 4. PHASE 10 — Canlıya Geçiş Hazırlık Kontrol Listesi (Deploy Edilmedi)
-- [ ] **Üretim Ortam Değişkenleri:** `.env.example` baz alınarak sunucuda güçlü `AUTH_SECRET` (32+ bayt), gerçek `SMTP_*` ve `NEXT_PUBLIC_SITE_URL=https://digiguvenlik.company` tanımlanmalı.
+- [ ] **Üretim Ortam Değişkenleri:** `.env.example` baz alınarak sunucuda güçlü `AUTH_SECRET` (32+ bayt), gerçek `SMTP_*` ve `NEXT_PUBLIC_SITE_URL=https://novasisteknoloji.com` tanımlanmalı.
 - [ ] **HTTPS & Güvenlik:** SSL sertifikası + `http → https` 301 yönlendirmesi aktif olmalı (`Secure` cookie ve `HSTS` otomatik devreye girer).
-- [ ] **Varsayılan Şifreler:** `admin@digiguvenlik.company` şifresi değiştirilmeli, demo `musteri@digiguvenlik.company` hesabı silinmeli.
-- [ ] **E-posta DNS Kayıtları:** `digiguvenlik.company` için `SPF`, `DKIM` ve `DMARC` kayıtları eklenmeli.
+- [ ] **Varsayılan Şifreler:** `admin@novasisteknoloji.com` şifresi değiştirilmeli, demo `musteri@novasisteknoloji.com` hesabı silinmeli.
+- [ ] **E-posta DNS Kayıtları:** `novasisteknoloji.com` için `SPF`, `DKIM` ve `DMARC` kayıtları eklenmeli.
 - [ ] **Veritabanı Yedekleme:** `data/db.json` ve `data/mail-logs/` için günlük otomatik yedekleme (veya yüksek trafikte PostgreSQL/SQLite geçişi) planlanmalı.
-- [ ] **Hata & Uptime İzleme:** Sentry (runtime hata takibi) + UptimeRobot/BetterStack (`https://digiguvenlik.company/` 5dk kontrol) bağlanmalı.
+- [ ] **Hata & Uptime İzleme:** Sentry (runtime hata takibi) + UptimeRobot/BetterStack (`https://novasisteknoloji.com/` 5dk kontrol) bağlanmalı.
 - [ ] **Performans Son Adım:** Canlı Node/Vercel ortamında `sharp` kurulup `images: { unoptimized: false }` açılarak mobil Lighthouse Performance ≥ 90'a taşınmalı.
 - [ ] **Sanal POS (İsteniyorsa):** iyzico / PayTR sandbox testleri + webhook imza doğrulaması tamamlandıktan sonra canlı anahtarlara geçilmeli.
 - [ ] **Yasal Onay & ETBİS:** `NEEDED_FROM_ME.md` dosyasındaki VKN/MERSİS/KEP ve avukat onayları tamamlanıp `TASLAK` ibareleri kaldırılmalı.

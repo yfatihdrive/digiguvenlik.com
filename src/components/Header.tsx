@@ -133,25 +133,22 @@ export default function Header({ settings, categories }: HeaderProps) {
       {/* Main Header Row */}
       <div className="hb-container py-3">
         <div className="flex items-center justify-between gap-3 lg:gap-6">
-          {/* Digi Güvenlik Brand Logo */}
-          <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5" aria-label="Digi Güvenlik Ana Sayfa">
+          {/* Novassistek Brand Logo */}
+          <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5" aria-label="Novassistek Ana Sayfa">
             <img
-              src="/digi-guvenlik-icon.svg"
-              alt="Digi Güvenlik Logo"
+              src="/novasis-icon.svg"
+              alt="Novassistek Logo"
               className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
             />
             <div className="flex flex-col">
               <div className="flex items-center gap-1 sm:gap-1.5">
-                <span className="text-[18px] leading-none font-extrabold tracking-[-0.03em] sm:text-[28px]">
-                  <span className="text-[#FF6000]">Digi</span>
-                  <span className="text-[#212121]"> Güvenlik</span>
-                </span>
-                <span className="hidden rounded bg-[#FF6000] px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase sm:inline">
-                  PRO
+                <span className="text-[18px] leading-none font-extrabold tracking-[-0.03em] sm:text-[26px]">
+                  <span className="text-[#FF6000]">Novassis</span>
+                  <span className="text-[#1E293B]"> Teknoloji</span>
                 </span>
               </div>
               <span className="mt-0.5 text-[10.5px] font-medium tracking-tight text-[#666666] sm:text-[13px]">
-                Güvenlik &amp; Ses Teknolojileri
+                Akıllı Güvenlik &amp; Ses Teknolojileri
               </span>
             </div>
           </Link>
@@ -459,7 +456,7 @@ export default function Header({ settings, categories }: HeaderProps) {
           </Link>
         </div>
 
-        {/* Subcategories Dropdown for Parent Category (e.g. Takip Cihazları, Gizli Kameralar) */}
+        {/* Subcategories Dropdown for Parent Category (e.g. GPS Konum Cihazları, Güvenlik Kameraları) */}
         {activeParentDropdown && childrenByParent[activeParentDropdown]?.length > 0 && (
           <div
             className={`absolute top-full left-4 z-50 w-80 pt-1 ${
