@@ -142,6 +142,8 @@ export interface Order {
   trackingNumber: string;
   mailSent: boolean;
   mailPreviewHtml?: string;
+  whatsappSent?: boolean;
+  whatsappError?: string;
   createdAt: string;
 }
 
@@ -152,6 +154,16 @@ export interface SmtpSettings {
   user: string;
   pass: string;
   from: string;
+}
+
+export interface WhatsappSettings {
+  enabled: boolean;
+  apiUrl: string;
+  idInstance: string;
+  apiTokenInstance: string;
+  notifyCustomer: boolean;
+  notifyAdmin: boolean;
+  adminPhone: string;
 }
 
 export interface SiteSettings {
@@ -173,6 +185,7 @@ export interface SiteSettings {
   codBannerTitle: string;
   codBannerSub: string;
   smtp: SmtpSettings;
+  whatsappApi?: WhatsappSettings;
 }
 
 export interface DatabaseSchema {

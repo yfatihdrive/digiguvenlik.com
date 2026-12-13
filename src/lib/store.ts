@@ -96,7 +96,7 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
       `;
 
       const kvRows = (await sql`
-        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons')
+        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons', 'seeded_coupon_digi100')
       `) as { key: string }[];
       const seededKeys = new Set(kvRows.map((r) => r.key));
       const baseDb = readDb();
@@ -133,6 +133,25 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
         await sql`
           INSERT INTO app_kv (key, value)
           VALUES ('seeded_coupons', 'true'::jsonb)
+          ON CONFLICT (key) DO NOTHING
+        `;
+      }
+
+      if (!seededKeys.has("seeded_coupon_digi100")) {
+        const digi100 = baseDb.coupons.find(
+          (c) => c.code.trim().toUpperCase() === "DIGI100"
+        );
+        if (digi100) {
+          const code = digi100.code.trim().toUpperCase();
+          await sql`
+            INSERT INTO coupons (code, data)
+            VALUES (${code}, ${JSON.stringify({ ...digi100, code })}::jsonb)
+            ON CONFLICT (code) DO NOTHING
+          `;
+        }
+        await sql`
+          INSERT INTO app_kv (key, value)
+          VALUES ('seeded_coupon_digi100', 'true'::jsonb)
           ON CONFLICT (key) DO NOTHING
         `;
       }
@@ -373,6 +392,20 @@ export async function getSettingsAsync(): Promise<SiteSettings> {
       ...base.smtp,
       ...(stored.smtp || {}),
     },
+    whatsappApi:
+      base.whatsappApi || stored.whatsappApi
+        ? {
+            enabled: false,
+            apiUrl: "",
+            idInstance: "",
+            apiTokenInstance: "",
+            notifyCustomer: true,
+            notifyAdmin: true,
+            adminPhone: "",
+            ...(base.whatsappApi || {}),
+            ...(stored.whatsappApi || {}),
+          }
+        : undefined,
   };
 }
 

@@ -8,6 +8,7 @@ import {
   insertOrderAsync,
 } from "@/lib/store";
 import { sendOrderEmail } from "@/lib/mailer";
+import { sendOrderWhatsApp } from "@/lib/whatsapp";
 import { getCurrentUser } from "@/lib/auth";
 import { Order, OrderItem } from "@/lib/types";
 import { calculateSecondItemDiscount } from "@/lib/promo";
@@ -319,6 +320,10 @@ export async function POST(req: NextRequest) {
     const mailRes = await sendOrderEmail(newOrder, settings);
     newOrder.mailSent = mailRes.sent;
     newOrder.mailPreviewHtml = mailRes.html;
+
+    const waRes = await sendOrderWhatsApp(newOrder, settings);
+    newOrder.whatsappSent = waRes.sent;
+    newOrder.whatsappError = waRes.error || "";
 
     await Promise.all([
       insertOrderAsync(newOrder),

@@ -17,6 +17,8 @@ import {
 } from "@/lib/store";
 import { getCurrentUser } from "@/lib/auth";
 import { sendOrderEmail } from "@/lib/mailer";
+import { parseAdminPhones, sendGreenApiMessage } from "@/lib/whatsapp";
+import { SITE_CONFIG } from "@/config/site";
 import { Order, OrderStatus, Product } from "@/lib/types";
 
 export async function GET() {
@@ -222,8 +224,68 @@ export async function POST(req: NextRequest) {
           ...currentSettings.smtp,
           ...(body.settings?.smtp || {}),
         },
+        whatsappApi: {
+          ...(currentSettings.whatsappApi || {
+            enabled: false,
+            apiUrl: "",
+            idInstance: "",
+            apiTokenInstance: "",
+            notifyCustomer: true,
+            notifyAdmin: true,
+            adminPhone: "",
+          }),
+          ...(body.settings?.whatsappApi || {}),
+        },
       });
       return NextResponse.json({ success: true, settings: mergedSettings });
+    }
+
+    if (action === "test_whatsapp") {
+      const settings = await getSettingsAsync();
+      const wa = settings.whatsappApi;
+      if (!wa || !wa.apiUrl || !wa.idInstance || !wa.apiTokenInstance) {
+        return NextResponse.json(
+          { success: false, message: "Green-API bilgileri eksik." },
+          { status: 400 }
+        );
+      }
+      const targetPhones = parseAdminPhones(
+        String(body.phone || wa.adminPhone || settings.whatsapp || "")
+      );
+      if (targetPhones.length === 0) {
+        return NextResponse.json(
+          { success: false, message: "Geçerli bir yönetici telefon numarası girilmedi." },
+          { status: 400 }
+        );
+      }
+
+      const siteName = settings.siteName || SITE_CONFIG.name;
+      const nowStr = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
+      const testText = `✅ *${siteName} (${SITE_CONFIG.domain}) Test Mesajı*\n\nOtomatik WhatsApp sipariş bildirim sistemi başarıyla bağlandı! (${nowStr})`;
+
+      const results = await Promise.all(
+        targetPhones.map(async (phone) => ({
+          phone,
+          ...(await sendGreenApiMessage(
+            wa.apiUrl.trim(),
+            wa.idInstance.trim(),
+            wa.apiTokenInstance.trim(),
+            phone,
+            testText
+          )),
+        }))
+      );
+
+      const sentPhones = results.filter((r) => r.sent).map((r) => r.phone);
+      const firstError = results.find((r) => !r.sent)?.error;
+
+      return NextResponse.json({
+        success: sentPhones.length > 0,
+        message:
+          sentPhones.length > 0
+            ? `Test WhatsApp mesajı gönderildi: ${sentPhones.join(", ")}`
+            : firstError || "WhatsApp mesajı gönderilemedi (QR kod bağlantısını kontrol edin).",
+      });
     }
 
     if (action === "test_smtp") {

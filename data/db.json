@@ -24,6 +24,15 @@
       "user": "",
       "pass": "",
       "from": "Digi Güvenlik Sipariş Sistemi <siparis@digiguvenlik.company>"
+    },
+    "whatsappApi": {
+      "enabled": true,
+      "apiUrl": "http://192.9.172.199:3001",
+      "idInstance": "novasis",
+      "apiTokenInstance": "nvs_wa_2026_9f8e7d6c5b4a3210",
+      "notifyCustomer": true,
+      "notifyAdmin": true,
+      "adminPhone": "902168251087, 905439663730"
     }
   },
   "categories": [
@@ -68762,6 +68771,14 @@
     }
   ],
   "coupons": [
+    {
+      "code": "DIGI100",
+      "type": "fixed",
+      "value": 100,
+      "minOrder": 500,
+      "active": true,
+      "description": "Çark Hediyesi 100 TL İndirim"
+    },
     {
       "code": "4Q4CGNLR",
       "type": "fixed",

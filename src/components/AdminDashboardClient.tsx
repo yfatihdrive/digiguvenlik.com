@@ -276,6 +276,19 @@ export default function AdminDashboardClient() {
     showToast(data.message || "Test işlemi tamamlandı.", data.success ? "success" : "info");
   };
 
+  const handleTestWhatsApp = async () => {
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "test_whatsapp",
+        phone: settings?.whatsappApi?.adminPhone || settings?.whatsapp || "",
+      }),
+    });
+    const data = await res.json();
+    showToast(data.message || "WhatsApp testi tamamlandı.", data.success ? "success" : "info");
+  };
+
   const formatTL = (n: number) =>
     new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n));
 
@@ -539,6 +552,21 @@ export default function AdminDashboardClient() {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
+                          {ord.whatsappSent ? (
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>WA Gönderildi</span>
+                            </span>
+                          ) : ord.whatsappError ? (
+                            <span
+                              title={ord.whatsappError}
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-800"
+                            >
+                              <AlertTriangle className="h-3.5 w-3.5" />
+                              <span>WA Hata</span>
+                            </span>
+                          ) : null}
+
                           {ord.mailPreviewHtml && (
                             <button
                               type="button"
@@ -1190,6 +1218,213 @@ export default function AdminDashboardClient() {
                   >
                     <Send className="h-4 w-4" />
                     <span>Test Maili Gönder</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Automatic WhatsApp Notification Settings (Green-API) */}
+              <div className="space-y-4 rounded-3xl border-2 border-emerald-200 bg-white p-6 shadow-xs lg:col-span-12">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="flex items-center gap-2 text-base font-black text-gray-900">
+                      <MessageCircle className="h-5 w-5 text-[#25D366]" />
+                      <span>Otomatik WhatsApp Sipariş Bildirimi (Green-API)</span>
+                    </h2>
+                    <p className="mt-0.5 text-xs text-gray-500">
+                      Siz bilgisayar başında olmasanız bile müşteri sipariş verdiğinde 7/24 otomatik olarak müşteriye WhatsApp onay mesajı ve yöneticilere ürün linkleriyle yeni sipariş bildirimi gider.
+                    </p>
+                  </div>
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-emerald-800">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(settings.whatsappApi?.enabled)}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: e.target.checked,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Otomatik WhatsApp Aktif</span>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      Green-API URL
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.apiUrl || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: e.target.value,
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="https://7107.api.greenapi.com"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      Instance ID (idInstance)
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.idInstance || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: e.target.value,
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="novasis"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-bold text-gray-700">
+                      API Token (apiTokenInstance)
+                    </label>
+                    <input
+                      type="password"
+                      value={settings.whatsappApi?.apiTokenInstance || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: e.target.value,
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      placeholder="••••••••••••••••"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 font-bold text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={settings.whatsappApi?.notifyCustomer ?? true}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: e.target.checked,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Müşteriye otomatik onay mesajı gönder</span>
+                  </label>
+
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 font-bold text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={settings.whatsappApi?.notifyAdmin ?? true}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: e.target.checked,
+                            adminPhone: settings.whatsappApi?.adminPhone || settings.whatsapp || "",
+                          },
+                        })
+                      }
+                      className="h-4 w-4 accent-[#25D366]"
+                    />
+                    <span>Yöneticiye de yeni sipariş bildirimi gönder</span>
+                  </label>
+
+                  <div>
+                    <input
+                      type="text"
+                      value={settings.whatsappApi?.adminPhone || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          whatsappApi: {
+                            enabled: settings.whatsappApi?.enabled ?? true,
+                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            idInstance: settings.whatsappApi?.idInstance || "",
+                            apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
+                            notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+                            notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+                            adminPhone: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="902168251087, 905439663730"
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2.5 font-mono"
+                    />
+                    <p className="mt-1 text-[11px] text-gray-500">
+                      Birden fazla yönetici numarasını virgülle ayırarak girebilirsiniz.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#FF6000] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#e55500]"
+                  >
+                    <Save className="h-4 w-4" />
+                    <span>WhatsApp Ayarlarını Kaydet</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleTestWhatsApp}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1ebe5d]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Test WhatsApp Mesajı Gönder</span>
                   </button>
                 </div>
               </div>
