@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:00:05.277Z",
+  "updatedAt": "2026-12-14T12:33:14.521Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -183,6 +183,45 @@
       "shortsUrl": "https://www.youtube.com/shorts/vBl0s0v5foY",
       "publishedAt": "2026-12-06T11:17:12.174581+03:00",
       "source": "migrated"
+    },
+    {
+      "key": "product:cy05max-2000mah-deri-sarj-kutulu-ai-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "cy05max-2000mah-deri-sarj-kutulu-ai-akilli-gozluk-kamera",
+      "title": "CY05max 2000 mAh Deri Şarj Kutulu 1080P AI Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "Ux5565reCz0",
+      "shortsId9x16": "9t-ttd7RTmY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ux5565reCz0",
+      "shortsUrl": "https://www.youtube.com/shorts/9t-ttd7RTmY",
+      "publishedAt": "2026-12-14T12:33:14.520Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1229851146135228"
+        },
+        "instagram": {
+          "status": "failed",
+          "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
     }
   ]
 }
