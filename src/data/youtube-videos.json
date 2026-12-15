@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:33:14.521Z",
+  "updatedAt": "2026-12-15T12:21:18.701Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -200,6 +200,45 @@
         "facebook": {
           "status": "uploaded",
           "id": "1229851146135228"
+        },
+        "instagram": {
+          "status": "failed",
+          "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:inmo-go3-ar-altyazili-ceviri-degisen-bataryali-akilli-gozluk",
+      "type": "product",
+      "slug": "inmo-go3-ar-altyazili-ceviri-degisen-bataryali-akilli-gozluk",
+      "title": "INMO GO3 AR Altyazılı Çeviri & Değişen Bataryalı Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "VJf1393pemU",
+      "shortsId9x16": "EIdglV3iDqw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VJf1393pemU",
+      "shortsUrl": "https://www.youtube.com/shorts/EIdglV3iDqw",
+      "publishedAt": "2026-12-15T12:21:18.701Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1821938785750216"
         },
         "instagram": {
           "status": "failed",
