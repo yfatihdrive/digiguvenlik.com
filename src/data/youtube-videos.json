@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:21:18.701Z",
+  "updatedAt": "2026-12-16T11:38:01.875Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -243,6 +243,45 @@
         "instagram": {
           "status": "failed",
           "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:sony-8mp-32gb-outdoor-spor-vlog-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "sony-8mp-32gb-outdoor-spor-vlog-akilli-gozluk-kamera",
+      "title": "Sony 8MP 32GB Outdoor Spor & Vlog Eller Serbest Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "BakKGcJH-gU",
+      "shortsId9x16": "qAgZN5ukoFo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=BakKGcJH-gU",
+      "shortsUrl": "https://www.youtube.com/shorts/qAgZN5ukoFo",
+      "publishedAt": "2026-12-16T11:38:01.875Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1748877630311416"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18586932241074656"
         },
         "tiktok": {
           "status": "skipped",
