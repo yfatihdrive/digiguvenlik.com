@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { DatabaseSchema, Product, Category, Order, User, Coupon, SiteSettings } from "./types";
+import { DatabaseSchema, Product, Category, Order, User, Coupon, SiteSettings, PublicSiteSettings } from "./types";
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
@@ -64,8 +64,22 @@ export function writeDb(data: DatabaseSchema): void {
   lastMtimeMs = stat.mtimeMs;
 }
 
+/**
+ * @internal Server-only! Contains SMTP/WhatsApp secrets. Never pass to Client Components; use getPublicSettings() instead.
+ */
 export function getSettings(): SiteSettings {
   return readDb().settings;
+}
+
+export function toPublicSettings(settings: SiteSettings): PublicSiteSettings {
+  const { smtp: _smtp, whatsappApi: _whatsappApi, ...publicSettings } = settings;
+  void _smtp;
+  void _whatsappApi;
+  return publicSettings;
+}
+
+export function getPublicSettings(): PublicSiteSettings {
+  return toPublicSettings(getSettings());
 }
 
 export function getCategories(): Category[] {

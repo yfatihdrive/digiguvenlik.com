@@ -15,13 +15,13 @@ import {
   Sparkles,
   AlertCircle,
 } from "lucide-react";
-import { OrderItem, SiteSettings, Order } from "@/lib/types";
+import { OrderItem, PublicSiteSettings, Order } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 import { calculateSecondItemDiscount } from "@/lib/promo";
 
 interface QuickOrderFormProps {
   items: OrderItem[];
-  settings: SiteSettings;
+  settings: PublicSiteSettings;
   orderType?: "quick_order" | "cart_order";
   allowQuantityChange?: boolean;
   onSuccessOrder?: (order: Order) => void;
@@ -33,7 +33,7 @@ const formatTL = (n: number) =>
 
 interface OrderConfirmationCardProps {
   order: Order;
-  settings: SiteSettings;
+  settings: PublicSiteSettings;
   onNewOrder?: () => void;
   newOrderLabel?: string;
 }

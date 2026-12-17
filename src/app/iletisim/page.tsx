@@ -8,7 +8,7 @@ import {
   Clock,
   ShieldCheck,
 } from "lucide-react";
-import { getSettings } from "@/lib/db";
+import { getPublicSettings } from "@/lib/db";
 import ContactFormClient from "@/components/ContactFormClient";
 
 export const revalidate = 300;
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export default function IletisimPage() {
-  const settings = getSettings();
+  const settings = getPublicSettings();
 
   return (
     <div className="hb-container py-10">

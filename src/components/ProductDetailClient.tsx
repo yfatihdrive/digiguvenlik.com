@@ -13,13 +13,13 @@ import {
   Award,
   PackageCheck,
 } from "lucide-react";
-import { Product, SiteSettings } from "@/lib/types";
+import { Product, PublicSiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 import QuickOrderForm from "./QuickOrderForm";
 
 interface ProductDetailClientProps {
   product: Product;
-  settings: SiteSettings;
+  settings: PublicSiteSettings;
 }
 
 export default function ProductDetailClient({

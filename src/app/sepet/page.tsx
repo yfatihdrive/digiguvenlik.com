@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { getSettings } from "@/lib/db";
+import { getPublicSettings } from "@/lib/db";
 import CartClient from "@/components/CartClient";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function SepetPage() {
-  const settings = getSettings();
+  const settings = getPublicSettings();
   return <CartClient settings={settings} />;
 }

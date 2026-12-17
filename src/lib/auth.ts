@@ -4,7 +4,24 @@ import { findUserByIdAsync } from "./store";
 import { User } from "./types";
 
 const DEV_FALLBACK_SECRET = "digiguvenlik-local-dev-session-secret-change-in-prod";
-const SECRET = process.env.AUTH_SECRET || DEV_FALLBACK_SECRET;
+let warnedDevSecret = false;
+
+function getSessionSecret(): string {
+  const envSecret = (process.env.AUTH_SECRET || "").trim();
+  if (envSecret.length >= 32) return envSecret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "AUTH_SECRET ortam değişkeni production ortamında en az 32 karakter olarak tanımlanmalıdır."
+    );
+  }
+  if (!warnedDevSecret) {
+    warnedDevSecret = true;
+    console.warn(
+      "[auth] AUTH_SECRET tanımlı değil veya 32 karakterden kısa; yerel geliştirme anahtarı kullanılıyor."
+    );
+  }
+  return DEV_FALLBACK_SECRET;
+}
 
 export const COOKIE_NAME = "digiguvenlik_session";
 
@@ -51,7 +68,7 @@ export function createSessionToken(user: User): string {
   });
   const base64 = Buffer.from(payload, "utf-8").toString("base64url");
   const sig = crypto
-    .createHmac("sha256", SECRET)
+    .createHmac("sha256", getSessionSecret())
     .update(base64)
     .digest("base64url");
   return `${base64}.${sig}`;
@@ -70,7 +87,7 @@ export function verifySessionToken(token: string): {
     const [base64, sig] = parts;
     if (!base64 || !sig) return null;
     const expectedSig = crypto
-      .createHmac("sha256", SECRET)
+      .createHmac("sha256", getSessionSecret())
       .update(base64)
       .digest("base64url");
     const sigBuf = Buffer.from(sig, "utf-8");

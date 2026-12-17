@@ -127,12 +127,35 @@ export async function sendOrderWhatsApp(
   settings: SiteSettings
 ): Promise<{ sent: boolean; error?: string }> {
   const wa = settings.whatsappApi;
-  if (!wa || !wa.enabled) {
+  const envEnabledRaw = process.env.GREEN_API_ENABLED?.trim().toLowerCase();
+  const hasEnvEnabled =
+    envEnabledRaw === "true" ||
+    envEnabledRaw === "1" ||
+    envEnabledRaw === "false" ||
+    envEnabledRaw === "0";
+  const enabled = hasEnvEnabled
+    ? envEnabledRaw === "true" || envEnabledRaw === "1"
+    : Boolean(wa?.enabled);
+
+  if (!enabled) {
     return { sent: false, error: "Otomatik WhatsApp gönderimi pasif." };
   }
-  const apiUrl = (wa.apiUrl || "").trim();
-  const idInstance = (wa.idInstance || "").trim();
-  const apiTokenInstance = (wa.apiTokenInstance || "").trim();
+  const apiUrl = (process.env.GREEN_API_URL || wa?.apiUrl || "").trim();
+  const idInstance = (
+    process.env.GREEN_API_ID_INSTANCE ||
+    wa?.idInstance ||
+    ""
+  ).trim();
+  const apiTokenInstance = (
+    process.env.GREEN_API_TOKEN_INSTANCE ||
+    wa?.apiTokenInstance ||
+    ""
+  ).trim();
+  const adminPhoneRaw = (
+    process.env.GREEN_API_ADMIN_PHONE ||
+    wa?.adminPhone ||
+    ""
+  ).trim();
 
   if (!apiUrl || !idInstance || !apiTokenInstance) {
     return { sent: false, error: "Green-API bilgileri eksik." };
@@ -141,7 +164,7 @@ export async function sendOrderWhatsApp(
   let customerSent = false;
   let lastError: string | undefined;
 
-  if (wa.notifyCustomer !== false && order.customerPhone) {
+  if (wa?.notifyCustomer !== false && order.customerPhone) {
     const res = await sendGreenApiMessage(
       apiUrl,
       idInstance,
@@ -153,8 +176,8 @@ export async function sendOrderWhatsApp(
     if (!res.sent) lastError = res.error;
   }
 
-  if (wa.notifyAdmin && wa.adminPhone) {
-    const adminPhones = parseAdminPhones(wa.adminPhone);
+  if ((wa?.notifyAdmin ?? Boolean(adminPhoneRaw)) && adminPhoneRaw) {
+    const adminPhones = parseAdminPhones(adminPhoneRaw);
     const adminText = buildAdminOrderWhatsAppText(order, settings);
     await Promise.all(
       adminPhones.map((phone) =>

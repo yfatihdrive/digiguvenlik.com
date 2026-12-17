@@ -9,11 +9,11 @@ import {
   Award,
   PackageCheck,
 } from "lucide-react";
-import { Category, SiteSettings } from "@/lib/types";
+import { Category, PublicSiteSettings } from "@/lib/types";
 import CookieSettingsButton from "./CookieSettingsButton";
 
 interface FooterProps {
-  settings: SiteSettings;
+  settings: PublicSiteSettings;
   categories: Category[];
 }
 

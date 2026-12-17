@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSettings } from "@/lib/db";
+import { getPublicSettings } from "@/lib/db";
 import { formatMetaDescription, formatPageTitle } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -147,7 +147,7 @@ export default async function KurumsalPage({
   if (!page) {
     notFound();
   }
-  const settings = getSettings();
+  const settings = getPublicSettings();
 
   return (
     <div className="hb-container py-10">

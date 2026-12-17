@@ -29,14 +29,14 @@ import {
   Glasses,
   Star,
 } from "lucide-react";
-import { getCategories, getProducts, getSettings, formatPrice } from "@/lib/db";
+import { getCategories, getProducts, getPublicSettings, formatPrice } from "@/lib/db";
 import { slimProductForCard } from "@/lib/seo";
 import ProductCard from "@/components/ProductCard";
 
 export const revalidate = 300;
 
 export default function HomePage() {
-  const settings = getSettings();
+  const settings = getPublicSettings();
   const categories = getCategories();
   const allProducts = getProducts();
 

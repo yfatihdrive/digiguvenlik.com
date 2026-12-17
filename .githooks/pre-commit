@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "🔒 Güvenlik kontrolü çalıştırılıyor..."
+node scripts/security-check.mjs || {
+  echo "❌ Güvenlik kontrolü başarısız! Commit engellendi."
+  exit 1
+}

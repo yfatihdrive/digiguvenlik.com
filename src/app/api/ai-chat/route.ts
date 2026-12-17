@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProducts, getSettings, formatPrice } from "@/lib/db";
+import { getProducts, getPublicSettings, formatPrice } from "@/lib/db";
 import { Product } from "@/lib/types";
 
 interface ChatProductCard {
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     const products = getProducts();
-    const settings = getSettings();
+    const settings = getPublicSettings();
     const norm = normalizeTr(rawMsg);
 
     const currentProduct = currentSlug

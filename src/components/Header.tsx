@@ -15,11 +15,11 @@ import {
   Heart,
   LayoutDashboard,
 } from "lucide-react";
-import { Category, SiteSettings } from "@/lib/types";
+import { Category, PublicSiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 
 interface HeaderProps {
-  settings: SiteSettings;
+  settings: PublicSiteSettings;
   categories: Category[];
 }
 

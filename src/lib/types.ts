@@ -188,6 +188,8 @@ export interface SiteSettings {
   whatsappApi?: WhatsappSettings;
 }
 
+export type PublicSiteSettings = Omit<SiteSettings, "smtp" | "whatsappApi">;
+
 export interface DatabaseSchema {
   settings: SiteSettings;
   categories: Category[];

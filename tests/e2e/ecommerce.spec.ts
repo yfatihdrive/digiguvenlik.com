@@ -107,12 +107,15 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
   });
 
   test("5. Üye kayıt/giriş ve Admin giriş + ürün yönetimi akışı", async ({ page }) => {
+    const adminPassword = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!adminPassword, "E2E_ADMIN_PASSWORD tanımlı değil");
+
     await page.setViewportSize({ width: 1440, height: 900 });
 
     // Login as Admin via /admin
     await page.goto("/admin", { waitUntil: "networkidle" });
-    await page.locator('input[type="email"]').fill("admin@digiguvenlik.company");
-    await page.locator('input[type="password"]').fill("admin123");
+    await page.locator('input[type="email"]').fill(process.env.E2E_ADMIN_EMAIL || "admin@digiguvenlik.company");
+    await page.locator('input[type="password"]').fill(adminPassword!);
     await page.locator('main form button[type="submit"]').click();
 
     await expect(page.getByText(/Siparişler/i).first()).toBeVisible({ timeout: 10000 });

@@ -8,6 +8,7 @@ import type {
   Product,
   SiteSettings,
   User,
+  WhatsappSettings,
 } from "./types";
 
 function getConnectionString(): string {
@@ -96,7 +97,7 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
       `;
 
       const kvRows = (await sql`
-        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons', 'seeded_coupon_digi100')
+        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons', 'seeded_coupon_digi100', 'removed_demo_musteri')
       `) as { key: string }[];
       const seededKeys = new Set(kvRows.map((r) => r.key));
       const baseDb = readDb();
@@ -152,6 +153,17 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
         await sql`
           INSERT INTO app_kv (key, value)
           VALUES ('seeded_coupon_digi100', 'true'::jsonb)
+          ON CONFLICT (key) DO NOTHING
+        `;
+      }
+
+      if (!seededKeys.has("removed_demo_musteri")) {
+        await sql`
+          DELETE FROM users WHERE LOWER(email) = 'musteri@digiguvenlik.company'
+        `;
+        await sql`
+          INSERT INTO app_kv (key, value)
+          VALUES ('removed_demo_musteri', 'true'::jsonb)
           ON CONFLICT (key) DO NOTHING
         `;
       }
@@ -374,17 +386,69 @@ export async function deleteCouponAsync(code: string): Promise<Coupon[]> {
 
 // ---------------- Settings ----------------
 
+function overlayWhatsappEnv(wa?: WhatsappSettings): WhatsappSettings | undefined {
+  const envUrl = (process.env.GREEN_API_URL || "").trim();
+  const envInstance = (process.env.GREEN_API_ID_INSTANCE || "").trim();
+  const envToken = (process.env.GREEN_API_TOKEN_INSTANCE || "").trim();
+  const envAdminPhone = (process.env.GREEN_API_ADMIN_PHONE || "").trim();
+  const envEnabledRaw = process.env.GREEN_API_ENABLED?.trim().toLowerCase();
+  const hasEnvEnabled =
+    envEnabledRaw === "true" ||
+    envEnabledRaw === "1" ||
+    envEnabledRaw === "false" ||
+    envEnabledRaw === "0";
+  const hasAnyEnv = Boolean(
+    envUrl || envInstance || envToken || envAdminPhone || hasEnvEnabled
+  );
+
+  if (!wa && !hasAnyEnv) return undefined;
+
+  return {
+    enabled: hasEnvEnabled
+      ? envEnabledRaw === "true" || envEnabledRaw === "1"
+      : wa?.enabled ?? false,
+    apiUrl: envUrl || wa?.apiUrl || "",
+    idInstance: envInstance || wa?.idInstance || "",
+    apiTokenInstance: envToken || wa?.apiTokenInstance || "",
+    notifyCustomer: wa?.notifyCustomer ?? true,
+    notifyAdmin: wa?.notifyAdmin ?? true,
+    adminPhone: envAdminPhone || wa?.adminPhone || "",
+  };
+}
+
 export async function getSettingsAsync(): Promise<SiteSettings> {
   const base = readDb().settings;
   if (!isPostgresConfigured()) {
-    return base;
+    return {
+      ...base,
+      whatsappApi: overlayWhatsappEnv(base.whatsappApi),
+    };
   }
   const sql = await ensureTables();
   const rows = (await sql`
     SELECT value FROM app_kv WHERE key = 'settings' LIMIT 1
   `) as { value: unknown }[];
-  if (rows.length === 0) return base;
+  if (rows.length === 0) {
+    return {
+      ...base,
+      whatsappApi: overlayWhatsappEnv(base.whatsappApi),
+    };
+  }
   const stored = parseJsonb<Partial<SiteSettings>>(rows[0].value);
+  const mergedWhatsapp =
+    base.whatsappApi || stored.whatsappApi
+      ? {
+          enabled: false,
+          apiUrl: "",
+          idInstance: "",
+          apiTokenInstance: "",
+          notifyCustomer: true,
+          notifyAdmin: true,
+          adminPhone: "",
+          ...(base.whatsappApi || {}),
+          ...(stored.whatsappApi || {}),
+        }
+      : undefined;
   return {
     ...base,
     ...stored,
@@ -392,20 +456,7 @@ export async function getSettingsAsync(): Promise<SiteSettings> {
       ...base.smtp,
       ...(stored.smtp || {}),
     },
-    whatsappApi:
-      base.whatsappApi || stored.whatsappApi
-        ? {
-            enabled: false,
-            apiUrl: "",
-            idInstance: "",
-            apiTokenInstance: "",
-            notifyCustomer: true,
-            notifyAdmin: true,
-            adminPhone: "",
-            ...(base.whatsappApi || {}),
-            ...(stored.whatsappApi || {}),
-          }
-        : undefined,
+    whatsappApi: overlayWhatsappEnv(mergedWhatsapp),
   };
 }
 
@@ -414,7 +465,23 @@ export async function saveSettingsAsync(
 ): Promise<SiteSettings> {
   if (!isPostgresConfigured()) {
     const db = cloneDb();
-    db.settings = settings;
+    db.settings = {
+      ...settings,
+      smtp: {
+        ...settings.smtp,
+        user: "",
+        pass: "",
+      },
+      whatsappApi: {
+        enabled: false,
+        apiUrl: "",
+        idInstance: "",
+        apiTokenInstance: "",
+        notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
+        notifyAdmin: settings.whatsappApi?.notifyAdmin ?? true,
+        adminPhone: "",
+      },
+    };
     writeDb(db);
     return settings;
   }

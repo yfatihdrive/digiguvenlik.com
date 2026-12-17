@@ -8,7 +8,7 @@ import {
   ChevronRight,
   ShoppingBag,
 } from "lucide-react";
-import { SiteSettings } from "@/lib/types";
+import { PublicSiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 import QuickOrderForm from "./QuickOrderForm";
 import WhatsAppAiBot from "./WhatsAppAiBot";
@@ -16,7 +16,7 @@ import SpinWheelCoupon from "./SpinWheelCoupon";
 import CookieConsent from "./CookieConsent";
 import AnalyticsScripts from "./AnalyticsScripts";
 
-export default function GlobalWidgets({ settings }: { settings: SiteSettings }) {
+export default function GlobalWidgets({ settings }: { settings: PublicSiteSettings }) {
   const {
     quickOrderProduct,
     closeQuickOrder,

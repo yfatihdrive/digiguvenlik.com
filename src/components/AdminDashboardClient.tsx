@@ -1243,7 +1243,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: e.target.checked,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: settings.whatsappApi?.idInstance || "",
                             apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
                             notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
@@ -1296,7 +1296,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: settings.whatsappApi?.enabled ?? true,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: e.target.value,
                             apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
                             notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
@@ -1321,7 +1321,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: settings.whatsappApi?.enabled ?? true,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: settings.whatsappApi?.idInstance || "",
                             apiTokenInstance: e.target.value,
                             notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
@@ -1346,7 +1346,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: settings.whatsappApi?.enabled ?? true,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: settings.whatsappApi?.idInstance || "",
                             apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
                             notifyCustomer: e.target.checked,
@@ -1369,7 +1369,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: settings.whatsappApi?.enabled ?? true,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: settings.whatsappApi?.idInstance || "",
                             apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
                             notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,
@@ -1392,7 +1392,7 @@ export default function AdminDashboardClient() {
                           ...settings,
                           whatsappApi: {
                             enabled: settings.whatsappApi?.enabled ?? true,
-                            apiUrl: settings.whatsappApi?.apiUrl || "http://192.9.172.199:3001",
+                            apiUrl: settings.whatsappApi?.apiUrl || "",
                             idInstance: settings.whatsappApi?.idInstance || "",
                             apiTokenInstance: settings.whatsappApi?.apiTokenInstance || "",
                             notifyCustomer: settings.whatsappApi?.notifyCustomer ?? true,

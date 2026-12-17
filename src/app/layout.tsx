@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { getCategories, getSettings } from "@/lib/db";
+import { getCategories, getPublicSettings } from "@/lib/db";
 import { ShopProvider } from "@/context/ShopContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -107,7 +107,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = getSettings();
+  const settings = getPublicSettings();
   const categories = getCategories();
 
   const orgJsonLd = {

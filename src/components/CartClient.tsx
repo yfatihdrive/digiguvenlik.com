@@ -9,12 +9,12 @@ import {
   Truck,
   ShieldCheck,
 } from "lucide-react";
-import { Order, SiteSettings } from "@/lib/types";
+import { Order, PublicSiteSettings } from "@/lib/types";
 import { useShop } from "@/context/ShopContext";
 import QuickOrderForm, { OrderConfirmationCard } from "./QuickOrderForm";
 import { calculateSecondItemDiscount } from "@/lib/promo";
 
-export default function CartClient({ settings }: { settings: SiteSettings }) {
+export default function CartClient({ settings }: { settings: PublicSiteSettings }) {
   const { cart, updateQuantity, removeFromCart, clearCart } = useShop();
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 

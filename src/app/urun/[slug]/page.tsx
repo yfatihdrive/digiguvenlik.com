@@ -15,7 +15,7 @@ import {
 import {
   getProductBySlug,
   getProducts,
-  getSettings,
+  getPublicSettings,
 } from "@/lib/db";
 import { formatMetaDescription, formatPageTitle, slimProductForCard } from "@/lib/seo";
 import ProductDetailClient from "@/components/ProductDetailClient";
@@ -118,7 +118,7 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const settings = getSettings();
+  const settings = getPublicSettings();
   const allProducts = getProducts();
 
   // Related products in same category
