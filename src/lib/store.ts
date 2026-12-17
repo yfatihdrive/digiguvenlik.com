@@ -8,6 +8,7 @@ import type {
   Product,
   SiteSettings,
   User,
+  WhatsappBotSession,
   WhatsappSettings,
 } from "./types";
 
@@ -92,6 +93,13 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
         CREATE TABLE IF NOT EXISTS app_kv (
           key TEXT PRIMARY KEY,
           value JSONB NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS whatsapp_sessions (
+          chat_id TEXT PRIMARY KEY,
+          data JSONB NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
@@ -613,4 +621,48 @@ export async function deductProductStockAsync(
       await upsertProductAsync(updated);
     }
   }
+}
+
+// ---------------- WhatsApp AI Bot Sessions ----------------
+
+const localWhatsappSessions = new Map<string, WhatsappBotSession>();
+
+export async function getWhatsappSessionAsync(
+  chatId: string
+): Promise<WhatsappBotSession | null> {
+  if (!isPostgresConfigured()) {
+    return localWhatsappSessions.get(chatId) || null;
+  }
+  const sql = await ensureTables();
+  const rows = (await sql`
+    SELECT data FROM whatsapp_sessions WHERE chat_id = ${chatId} LIMIT 1
+  `) as { data: unknown }[];
+  if (rows.length === 0) return null;
+  return parseJsonb<WhatsappBotSession>(rows[0].data);
+}
+
+export async function saveWhatsappSessionAsync(
+  chatId: string,
+  session: WhatsappBotSession
+): Promise<void> {
+  if (!isPostgresConfigured()) {
+    localWhatsappSessions.set(chatId, session);
+    return;
+  }
+  const sql = await ensureTables();
+  await sql`
+    INSERT INTO whatsapp_sessions (chat_id, data, updated_at)
+    VALUES (${chatId}, ${JSON.stringify(session)}::jsonb, NOW())
+    ON CONFLICT (chat_id) DO UPDATE
+    SET data = EXCLUDED.data, updated_at = NOW()
+  `;
+}
+
+export async function deleteWhatsappSessionAsync(chatId: string): Promise<void> {
+  if (!isPostgresConfigured()) {
+    localWhatsappSessions.delete(chatId);
+    return;
+  }
+  const sql = await ensureTables();
+  await sql`DELETE FROM whatsapp_sessions WHERE chat_id = ${chatId}`;
 }

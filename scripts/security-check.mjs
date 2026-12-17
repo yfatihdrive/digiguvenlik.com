@@ -99,6 +99,7 @@ function checkPublicLeaks() {
     "src/app/api/admin/",
     "src/app/api/orders/",
     "src/app/api/contact/",
+    "src/app/api/whatsapp-webhook/",
   ];
 
   for (const rel of appFiles) {

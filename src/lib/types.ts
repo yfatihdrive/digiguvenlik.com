@@ -233,3 +233,38 @@ export interface BlogPost {
   youtubeVideoUrl?: string;
   youtube16x9Url?: string;
 }
+
+export interface WhatsappBotDraftItem {
+  productId: number;
+  name: string;
+  slug: string;
+  price: number;
+  quantity: number;
+  image: string;
+}
+
+export type WhatsappBotStage =
+  | "idle"
+  | "awaiting_name"
+  | "awaiting_city_district"
+  | "awaiting_address"
+  | "awaiting_payment"
+  | "awaiting_confirm"
+  | "handoff";
+
+export interface WhatsappBotSession {
+  chatId: string;
+  stage: WhatsappBotStage;
+  lastSuggestedProductIds: number[];
+  draftItems: WhatsappBotDraftItem[];
+  customerFirstName?: string;
+  customerLastName?: string;
+  customerCity?: string;
+  customerDistrict?: string;
+  customerAddress?: string;
+  paymentMethod?: Order["paymentMethod"];
+  history: { role: "user" | "assistant"; text: string }[];
+  processedMessageIds: string[];
+  handoffUntil?: number;
+  updatedAt: string;
+}
