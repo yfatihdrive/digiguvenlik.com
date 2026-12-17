@@ -30,7 +30,6 @@ const LEGAL_PAGES: Record<
       "Bu form, 6502 sayılı Tüketicinin Korunması Hakkında Kanun gereğince sipariş öncesinde alıcının ürün özellikleri, vergiler dâhil toplam satış fiyatı, kargo ve cayma hakkı konularında bilgilendirilmesi amacıyla düzenlenmiştir.",
       "Tüm ürün fiyatlarına KDV dâhildir ve Türkiye genelinde kargo tamamen ücretsizdir.",
       "Alıcı teslim tarihinden itibaren 14 gün içinde cayma hakkını kullanabilir. Cayma bildirimi destek hattımız veya e-posta adresimiz üzerinden iletilebilir.",
-      "Şirket Resmi Bilgileri [DOĞRULANACAK]: Vergi Dairesi, Vergi Kimlik No, MERSİS No ve KEP adresi hukuki onay sonrası güncellenecektir.",
     ],
   },
   "kvkk-veri-koruma": {

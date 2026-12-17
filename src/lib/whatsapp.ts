@@ -92,17 +92,29 @@ export function buildAdminOrderWhatsAppText(order: Order): string {
   );
 }
 
+export function resolveWhatsAppConfig(settings: SiteSettings) {
+  const wa = settings.whatsappApi;
+  return {
+    enabled: Boolean(wa?.enabled),
+    apiUrl: process.env.WHATSAPP_API_URL?.trim() || wa?.apiUrl?.trim() || "",
+    idInstance: process.env.WHATSAPP_API_ID_INSTANCE?.trim() || wa?.idInstance?.trim() || "",
+    apiTokenInstance:
+      process.env.WHATSAPP_API_TOKEN_INSTANCE?.trim() || wa?.apiTokenInstance?.trim() || "",
+    notifyCustomer: wa?.notifyCustomer !== false,
+    notifyAdmin: wa?.notifyAdmin !== false,
+    adminPhone: (wa?.adminPhone || settings.whatsapp || "").trim(),
+  };
+}
+
 export async function sendOrderWhatsApp(
   order: Order,
   settings: SiteSettings
 ): Promise<{ sent: boolean; error?: string }> {
-  const wa = settings.whatsappApi;
-  if (!wa || !wa.enabled) {
+  const wa = resolveWhatsAppConfig(settings);
+  if (!wa.enabled) {
     return { sent: false, error: "Otomatik WhatsApp gönderimi pasif." };
   }
-  const apiUrl = (wa.apiUrl || "").trim();
-  const idInstance = (wa.idInstance || "").trim();
-  const apiTokenInstance = (wa.apiTokenInstance || "").trim();
+  const { apiUrl, idInstance, apiTokenInstance } = wa;
 
   if (!apiUrl || !idInstance || !apiTokenInstance) {
     return { sent: false, error: "Green-API bilgileri eksik." };
@@ -111,7 +123,7 @@ export async function sendOrderWhatsApp(
   let customerSent = false;
   let lastError: string | undefined;
 
-  if (wa.notifyCustomer !== false && order.customerPhone) {
+  if (wa.notifyCustomer && order.customerPhone) {
     const res = await sendGreenApiMessage(
       apiUrl,
       idInstance,

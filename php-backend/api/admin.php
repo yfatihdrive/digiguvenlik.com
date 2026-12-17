@@ -33,6 +33,16 @@ function novasis_read_contact_messages(): array {
     return $items;
 }
 
+function novasis_mask_admin_settings(array $settings): array {
+    if (isset($settings['smtp']) && is_array($settings['smtp'])) {
+        $settings['smtp']['pass'] = '';
+    }
+    if (isset($settings['whatsappApi']) && is_array($settings['whatsappApi'])) {
+        $settings['whatsappApi']['apiTokenInstance'] = '';
+    }
+    return $settings;
+}
+
 if ($method === 'GET') {
     $safeUsers = array_map('novasis_safe_user', $db['users']);
     $ordersWithPreview = array_map(function ($o) use ($db) {
@@ -45,7 +55,7 @@ if ($method === 'GET') {
         return $o;
     }, $db['orders']);
     novasis_json_response([
-        'settings' => $db['settings'],
+        'settings' => novasis_mask_admin_settings($db['settings']),
         'orders' => $ordersWithPreview,
         'contactMessages' => novasis_read_contact_messages(),
         'products' => $db['products'],
@@ -219,23 +229,29 @@ if ($method === 'POST') {
         $newSmtp = is_array($newSettings['smtp'] ?? null) ? $newSettings['smtp'] : [];
         $newWa = is_array($newSettings['whatsappApi'] ?? null) ? $newSettings['whatsappApi'] : [];
         unset($newSettings['smtp'], $newSettings['whatsappApi']);
+        if (!isset($newSmtp['pass']) || trim((string) $newSmtp['pass']) === '') {
+            unset($newSmtp['pass']);
+        }
+        if (!isset($newWa['apiTokenInstance']) || trim((string) $newWa['apiTokenInstance']) === '') {
+            unset($newWa['apiTokenInstance']);
+        }
         $db['settings'] = array_merge($db['settings'], $newSettings);
         $db['settings']['smtp'] = array_merge($db['settings']['smtp'] ?? [], $newSmtp);
         $db['settings']['whatsappApi'] = array_merge($db['settings']['whatsappApi'] ?? [], $newWa);
         novasis_write_db($db);
-        novasis_json_response(['success' => true, 'settings' => $db['settings']]);
+        novasis_json_response(['success' => true, 'settings' => novasis_mask_admin_settings($db['settings'])]);
     }
 
     if ($action === 'test_whatsapp') {
-        $wa = is_array($db['settings']['whatsappApi'] ?? null) ? $db['settings']['whatsappApi'] : [];
+        $wa = novasis_resolve_whatsapp_config($db['settings']);
         $targetPhone = trim((string) ($body['phone'] ?? $wa['adminPhone'] ?? $db['settings']['whatsapp'] ?? ''));
-        if (empty($wa['apiUrl']) || empty($wa['idInstance']) || empty($wa['apiTokenInstance'])) {
+        if ($wa['apiUrl'] === '' || $wa['idInstance'] === '' || $wa['apiTokenInstance'] === '') {
             novasis_json_response(['success' => false, 'message' => 'Green-API bilgileri eksik.'], 400);
         }
         $res = novasis_send_green_api_message(
-            (string) $wa['apiUrl'],
-            (string) $wa['idInstance'],
-            (string) $wa['apiTokenInstance'],
+            $wa['apiUrl'],
+            $wa['idInstance'],
+            $wa['apiTokenInstance'],
             $targetPhone,
             "✅ *Novassistek Test Mesajı*\n\nOtomatik WhatsApp sipariş bildirim sistemi başarıyla bağlandı! (" . date('d.m.Y H:i') . ")"
         );

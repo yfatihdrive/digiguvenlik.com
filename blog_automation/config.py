@@ -41,9 +41,9 @@ TEXT_MODEL_FALLBACKS = [
 IMAGE_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-nano-banana-2.1").strip()
 
 # Site ve Yayın Ayarları
-SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://novasisteknoloji.com").rstrip("/")
-SITE_NAME = "Novasis Teknoloji"
-AUTHOR_NAME = os.environ.get("BLOG_AUTHOR_NAME", "Novasis Teknoloji Teknik Ekibi").strip()
+SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://novassistek.com.tr").rstrip("/")
+SITE_NAME = "Novassistek"
+AUTHOR_NAME = os.environ.get("BLOG_AUTHOR_NAME", "Novassistek Teknik Ekibi").strip()
 PUBLISH_HOUR_TR = int(os.environ.get("BLOG_PUBLISH_HOUR_TR", "10"))
 
 # Dosya Yolları
@@ -56,7 +56,7 @@ DRY_RUN_DIR = BASE_DIR / "dry_run_previews"
 LOGS_DIR = BASE_DIR / "logs"
 
 # E-posta & Bildirim Ayarları
-NOTIFY_EMAIL = os.environ.get("BLOG_NOTIFY_EMAIL", "siparis@novasisteknoloji.com").strip()
+NOTIFY_EMAIL = os.environ.get("BLOG_NOTIFY_EMAIL", "siparis@novassistek.com.tr").strip()
 SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587") or "587")
 SMTP_USER = os.environ.get("SMTP_USER", "").strip()

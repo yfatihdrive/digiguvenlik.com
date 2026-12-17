@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   name: "Novassistek",
-  legalName: "Novassistek",
+  legalName: "Novassis Teknoloji A.Ş.",
   domain: "novassistek.com.tr",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://novassistek.com.tr",
   slogan: "Akıllı Güvenlik Kameraları, Dijital Ses Kayıt ve GPS Takip Çözümleri",
@@ -21,15 +21,6 @@ export const SITE_CONFIG = {
     full: "Sultan Orhan, İlyasbey Cd. No:21/C, 41400 Gebze / Kocaeli",
   },
   workingHours: "Pazartesi - Cumartesi 09:00 - 19:00 (WhatsApp 7/24)",
-  legal: {
-    taxOffice: "[DOĞRULANACAK: Vergi Dairesi]",
-    taxNumber: "[DOĞRULANACAK: Vergi Kimlik Numarası]",
-    mersisNo: "[DOĞRULANACAK: MERSİS Numarası]",
-    tradeRegistryNo: "[DOĞRULANACAK: Ticaret Sicil Numarası]",
-    kepAddress: "[DOĞRULANACAK: KEP Adresi]",
-    etbisNo: "[DOĞRULANACAK: ETBİS Kayıt No]",
-    etbisUrl: "[DOĞRULANACAK: ETBİS Doğrulama Linki]",
-  },
   analytics: {
     googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || "HDCYOJYBFZPcO11fkN-aiSCqyZmZT6uamxLnNTP_A1o",
     bingSiteVerification: process.env.BING_SITE_VERIFICATION || "",

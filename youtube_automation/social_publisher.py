@@ -72,7 +72,7 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
             from google import genai
 
             prompt = (
-                f"Sen Novasis Teknoloji markasının sosyal medya içerik üreticisisin.\n"
+                f"Sen Novassistek markasının sosyal medya içerik üreticisisin.\n"
                 f"Aşağıdaki ürün için Instagram Reels, Facebook Video ve TikTok için 3 farklı, %100 ÖZGÜN Türkçe paylaşım metni yaz.\n"
                 f"KURALLAR:\n"
                 f"1. Sitedeki cümleleri ASLA birebir kopyalama; tamamen yeni ifadeler kullan.\n"
@@ -115,14 +115,14 @@ def build_social_captions(product: Dict[str, Any]) -> Dict[str, str]:
 
     ig_fb = (
         f"{name} ile {cat.lower()} alanında kompakt, pratik ve net çözüm! "
-        f"24 ay resmi garanti, kompakt kargo ve kapıda ödeme kolaylığıyla Novasis Teknoloji'te."
+        f"24 ay resmi garanti, kompakt kargo ve kapıda ödeme kolaylığıyla Novassistek'te."
     )
     fb_fb = (
         f"{name} modelinin günlük kullanımdaki avantajlarını ve öne çıkan teknik detaylarını 60 saniyede keşfedin. "
         f"Türkiye'nin her yerine ücretsiz kompakt kargo ve kapıda ödeme ayrıcalığıyla gönderilir.\n"
         f"WhatsApp Destek: {config.WHATSAPP_URL} ({config.WHATSAPP_NUMBER})"
     )
-    tt_fb = f"60 saniyede incelemesi! kompakt kargo & 24 ay garanti ile novasisteknoloji.com'de."
+    tt_fb = f"60 saniyede incelemesi! kompakt kargo & 24 ay garanti ile novassistek.com.tr'de."
     return _finalize(ig_fb, fb_fb, tt_fb)
 
 
@@ -210,7 +210,7 @@ def publish_facebook_videos(
         print("  [FACEBOOK ATLANDI] FACEBOOK_PAGE_ID veya FACEBOOK_PAGE_ACCESS_TOKEN tanımlı değil.")
         return out
 
-    upper_title = f"{video_builder._tr_upper(title)} | Novasis Teknoloji"
+    upper_title = f"{video_builder._tr_upper(title)} | Novassistek"
 
     # 1) 16:9 yatay sayfa videosu + özel kapak görseli
     try:

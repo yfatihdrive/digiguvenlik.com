@@ -26,8 +26,8 @@ def _load_env_file(path: Path) -> None:
 _load_env_file(REPO_ROOT / ".env.local")
 _load_env_file(REPO_ROOT / ".env")
 
-SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://novasisteknoloji.com").rstrip("/")
-SITE_NAME = "Novasis Teknoloji"
+SITE_URL = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://novassistek.com.tr").rstrip("/")
+SITE_NAME = "Novassistek"
 WHATSAPP_TEXT = "0 216 825 10 87"
 WHATSAPP_NUMBER = "0 216 825 10 87"
 WHATSAPP_URL = "https://wa.me/902168251087"

@@ -13,7 +13,11 @@ export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
   const modeParam = req.nextUrl.searchParams.get("mode");
   const mode = modeParam === "safe" ? "merchant-safe" : "organic";
-  const products = getInStockFeedProducts();
+  const includeAll = req.nextUrl.searchParams.get("includeAll") === "1";
+  const allProducts = getInStockFeedProducts();
+  const products = includeAll
+    ? allProducts
+    : allProducts.filter((p) => Boolean(p.googleAdsEligible));
 
   const itemsXml = products
     .map((p) => {
@@ -38,7 +42,7 @@ export async function GET(req: NextRequest) {
       const salePriceTag = hasDiscount
         ? `\n      <g:sale_price>${Number(p.price).toFixed(2)} TRY</g:sale_price>`
         : "";
-      const mpn = p.sku || `DIGI-${p.id}`;
+      const mpn = p.sku || `NVS-${p.id}`;
       const gCategory = getGoogleProductCategory(p.categorySlug || "");
 
       return `    <item>

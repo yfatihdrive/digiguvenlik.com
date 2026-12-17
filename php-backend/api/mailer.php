@@ -275,6 +275,33 @@ function novasis_smtp_send(array $smtp, string $to, string $subject, string $htm
 }
 
 /**
+ * Ortam değişkenlerini önceliklendirerek SMTP ayarlarını çözümler.
+ */
+function novasis_resolve_smtp_config(array $settings): array {
+    $smtp = is_array($settings['smtp'] ?? null) ? $settings['smtp'] : [];
+    $envHost = getenv('SMTP_HOST');
+    $envPort = getenv('SMTP_PORT');
+    $envUser = getenv('SMTP_USER');
+    $envPass = getenv('SMTP_PASS');
+
+    $host = (is_string($envHost) && trim($envHost) !== '') ? trim($envHost) : trim((string) ($smtp['host'] ?? ''));
+    $port = (is_string($envPort) && trim($envPort) !== '') ? (int) trim($envPort) : (int) ($smtp['port'] ?? 587);
+    $user = (is_string($envUser) && trim($envUser) !== '') ? trim($envUser) : trim((string) ($smtp['user'] ?? ''));
+    $pass = (is_string($envPass) && trim($envPass) !== '') ? trim($envPass) : (string) ($smtp['pass'] ?? '');
+    $secure = ($port === 465) || !empty($smtp['secure']);
+    $from = !empty($smtp['from']) ? (string) $smtp['from'] : (($settings['siteName'] ?? 'Novassistek') . ' Sipariş <' . ($user !== '' ? $user : ($settings['email'] ?? 'siparis@novassistek.com.tr')) . '>');
+
+    return [
+        'host' => $host,
+        'port' => $port,
+        'user' => $user,
+        'pass' => $pass,
+        'secure' => $secure,
+        'from' => $from,
+    ];
+}
+
+/**
  * Sipariş e-postasını gönderir: SMTP tanımlıysa SMTP, yoksa Linux PHP mail() kullanır.
  * Ayrıca data/mail-logs/ içine HTML yedeğini kaydeder.
  */
@@ -288,13 +315,14 @@ function novasis_send_order_email(array $order, array $settings): array {
     }
     @file_put_contents($logDir . DIRECTORY_SEPARATOR . ($order['id'] ?? 'order') . '.html', $html);
 
-    $to = trim((string) ($settings['notificationEmail'] ?? $settings['email'] ?? ''));
+    $envNotify = getenv('ORDER_NOTIFICATION_EMAIL');
+    $to = trim((string) ((is_string($envNotify) && trim($envNotify) !== '') ? $envNotify : ($settings['notificationEmail'] ?? $settings['email'] ?? '')));
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return ['sent' => false, 'html' => $html, 'error' => 'Bildirim e-posta adresi tanımlı değil.'];
     }
 
     $subject = 'Yeni Sipariş #' . ($order['id'] ?? '') . ' - ' . ($order['customerFirstName'] ?? '') . ' ' . ($order['customerLastName'] ?? '') . ' (' . novasis_format_price($order['totalAmount'] ?? 0) . ' TL)';
-    $smtp = is_array($settings['smtp'] ?? null) ? $settings['smtp'] : [];
+    $smtp = novasis_resolve_smtp_config($settings);
 
     // 1) Try SMTP if configured
     if (!empty($smtp['host']) && !empty($smtp['user']) && !empty($smtp['pass'])) {
@@ -391,13 +419,14 @@ function novasis_send_contact_email(array $msg, array $settings): array {
     }
     @file_put_contents($logDir . DIRECTORY_SEPARATOR . ($msg['id'] ?? 'msg') . '.html', $html);
 
-    $to = trim((string) ($settings['notificationEmail'] ?? $settings['email'] ?? 'siparis@novassistek.com.tr'));
+    $envNotify = getenv('ORDER_NOTIFICATION_EMAIL');
+    $to = trim((string) ((is_string($envNotify) && trim($envNotify) !== '') ? $envNotify : ($settings['notificationEmail'] ?? $settings['email'] ?? 'siparis@novassistek.com.tr')));
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return ['sent' => false, 'html' => $html, 'to' => $to, 'error' => 'Bildirim e-posta adresi tanımlı değil.'];
     }
 
     $subject = 'Yeni İletişim Mesajı #' . ($msg['id'] ?? '') . ' - ' . ($msg['name'] ?? '');
-    $smtp = is_array($settings['smtp'] ?? null) ? $settings['smtp'] : [];
+    $smtp = novasis_resolve_smtp_config($settings);
 
     if (!empty($smtp['host']) && !empty($smtp['user']) && !empty($smtp['pass'])) {
         $res = novasis_smtp_send($smtp, $to, $subject, $html);

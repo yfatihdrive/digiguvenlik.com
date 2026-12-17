@@ -70,7 +70,7 @@ def _build_fallback_voice_script(product: Dict[str, Any]) -> List[str]:
     specs = [s for s in product.get("specs", []) if s.get("label") and s.get("value")]
 
     sentences = [
-        f"Novasis Teknoloji incelemesine hoş geldiniz; bugün {name} modelini tüm detaylarıyla ele alıyoruz.",
+        f"Novassistek incelemesine hoş geldiniz; bugün {name} modelini tüm detaylarıyla ele alıyoruz.",
         f"{cat} alanında pratik kullanım ve yüksek güvenilirlik arayanlar için özel olarak hazırlanmıştır.",
     ]
     for s in specs[:5]:
@@ -85,7 +85,7 @@ def _build_fallback_voice_script(product: Dict[str, Any]) -> List[str]:
         "Türkçe yönlendirme kılavuzuyla kurulum süreci birkaç dakika içinde kolayca tamamlanır.",
         "Ev, ofis ve saha kullanımlarında kesintisiz takip avantajı elde etmenize yardımcı olur.",
         "Yirmi dört ay resmi garanti, özenli ve korunaklı paketleme ve ücretsiz kargo güvencesiyle güvenle sipariş verebilirsiniz.",
-        "Kapıda ödeme kolaylığı ve kurulum desteği için hemen novasisteknoloji nokta company üzerinden inceleyebilirsiniz.",
+        "Kapıda ödeme kolaylığı ve kurulum desteği için hemen novassistek.com.tr üzerinden inceleyebilirsiniz.",
     ])
     return [_clean_spoken_sentence(s) for s in sentences[:12]]
 
@@ -103,14 +103,14 @@ def build_voice_script(product: Dict[str, Any]) -> List[str]:
             from google import genai
 
             prompt = (
-                f"Sen Novasis Teknoloji markasının YouTube video metni yazarısın.\n"
+                f"Sen Novassistek markasının YouTube video metni yazarısın.\n"
                 f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
                 f"ÇOK ÖNEMLİ KURALLAR:\n"
                 f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
                 f"2. ASLA ürün fiyatı, TL tutarı, rakamla ücret veya indirim tutarı söyleme; yalnızca teknik özelliklere, kullanım kolaylığına ve güven unsurlarına odaklan.\n"
                 f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret; toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
                 f"4. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
-                f"5. Son cümlede 24 ay garanti, ücretsiz kompakt kargo ve kapıda ödeme imkanıyla Novasis Teknoloji sitemizden sipariş verilebileceğini vurgula.\n\n"
+                f"5. Son cümlede 24 ay garanti, ücretsiz kompakt kargo ve kapıda ödeme imkanıyla Novassistek sitemizden sipariş verilebileceğini vurgula.\n\n"
                 f"Ürün: {name}\n"
                 f"Kategori: {cat}\n"
                 f"Teknik Veriler: {specs_txt}\n"
@@ -334,7 +334,7 @@ def build_cover_image(
         # Sağ üst güven rozeti
         rx, rw = 640, 596
         trust_font = ImageFont.truetype(FONT_BOLD, 18)
-        trust_txt = "Novasis Teknoloji  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
+        trust_txt = "Novassistek  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
         tb = d.textbbox((0, 0), trust_txt, font=trust_font)
         d.rounded_rectangle([rx, 56, rx + rw, 102], radius=23, fill=(255, 248, 238), outline=(232, 198, 150), width=2)
         d.text((rx + (rw - (tb[2] - tb[0])) / 2 - tb[0], 79 - (tb[3] - tb[1]) / 2 - tb[1]), trust_txt, font=trust_font, fill=(175, 82, 0))
@@ -384,7 +384,7 @@ def build_cover_image(
 
         # Üst güven rozeti
         trust_font = ImageFont.truetype(FONT_BOLD, 20)
-        trust_txt = "Novasis Teknoloji  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
+        trust_txt = "Novassistek  •  %100 ORİJİNAL  •  24 AY GARANTİLİ"
         tb = d.textbbox((0, 0), trust_txt, font=trust_font)
         pw = w - 64
         d.rounded_rectangle([32, 34, 32 + pw, 86], radius=26, fill=(255, 248, 238), outline=(232, 198, 150), width=2)
@@ -438,7 +438,7 @@ def _build_studio_backdrop(product: Dict[str, Any]) -> Tuple[Image.Image, Tuple[
     d = ImageDraw.Draw(overlay)
 
     pill_font = ImageFont.truetype(FONT_BOLD, 20)
-    pill_txt = "Novasis Teknoloji • ÜRÜN İNCELEME"
+    pill_txt = "Novassistek • ÜRÜN İNCELEME"
     pb = d.textbbox((0, 0), pill_txt, font=pill_font)
     pw = pb[2] - pb[0] + 38
     px0 = (config.VIDEO_W - pw) // 2
@@ -501,7 +501,7 @@ def _build_studio_backdrop_16x9(product: Dict[str, Any]) -> Tuple[Image.Image, T
     rw = 1232 - rx
 
     pill_font = ImageFont.truetype(FONT_BOLD, 19)
-    pill_txt = "Novasis Teknoloji • ÜRÜN İNCELEME"
+    pill_txt = "Novassistek • ÜRÜN İNCELEME"
     pb = d.textbbox((0, 0), pill_txt, font=pill_font)
     pw = pb[2] - pb[0] + 34
     d.rounded_rectangle(
@@ -549,7 +549,7 @@ def _build_studio_backdrop_16x9(product: Dict[str, Any]) -> Tuple[Image.Image, T
         by += (ib[3] - ib[1]) + 10
 
     site_font = ImageFont.truetype(FONT_BOLD, 21)
-    d.text((rx, by + 10), "novasisteknoloji.com  •  0 216 825 10 57", font=site_font, fill=(accent[0], accent[1], accent[2], 245))
+    d.text((rx, by + 10), "novassistek.com.tr  •  0 216 825 10 57", font=site_font, fill=(accent[0], accent[1], accent[2], 245))
 
     return Image.alpha_composite(rgba, overlay).convert("RGB"), accent
 
@@ -803,7 +803,7 @@ def _build_product_hashtags(
     name = product["name"].split("—")[0].strip()
     cat_name = product.get("category", "Güvenlik").strip()
     end_tag = "Shorts" if format_type == "9:16" else "Ürünİnceleme"
-    candidates = [name] + raw_kws[:6] + [cat_name, "Novasis Teknoloji", end_tag]
+    candidates = [name] + raw_kws[:6] + [cat_name, "Novassistek", end_tag]
     tags: List[str] = []
     seen = set()
     for c in candidates:
@@ -836,7 +836,7 @@ def _build_long_tail_tags(
         *filtered_kws,
         f"{cat_l} modelleri",
         f"kapıda ödeme {cat_l}",
-        "Novasis Teknoloji",
+        "Novassistek",
         end_kw,
     ]
     tags: List[str] = []
@@ -893,7 +893,7 @@ def _generate_unique_yt_copy_with_gemini(
     fmt_note = "dikey YouTube Shorts" if format_type == "9:16" else "geniş ekran 16:9 detaylı inceleme"
 
     prompt = (
-        f"Sen Novasis Teknoloji markasının YouTube SEO & GEO içerik yazarısın.\n"
+        f"Sen Novassistek markasının YouTube SEO & GEO içerik yazarısın.\n"
         f"Aşağıdaki ürünün özelliklerinden SADECE İLHAM ALARAK, {fmt_note} video açıklaması için %100 ÖZGÜN Türkçe metin yaz.\n"
         f"ÖNEMLİ KURALLAR:\n"
         f"1. Sitedeki cümleleri ASLA kelimesi kelimesine kopyalama; tamamen yeni kelimelerle ve video izleyicisine hitap eden özgün cümlelerle yaz.\n"
@@ -986,7 +986,7 @@ def build_youtube_metadata(product: Dict[str, Any], format_type: str = "9:16") -
     suffix = "#Shorts" if format_type == "9:16" else "Detaylı İnceleme"
     raw_title = f"{name_upper} | {cat_name} {suffix}" if format_type == "9:16" else f"{name_upper} | {suffix}"
     if len(raw_title) > 95:
-        end_part = " | Novasis Teknoloji #Shorts" if format_type == "9:16" else " | Novasis Teknoloji"
+        end_part = " | Novassistek #Shorts" if format_type == "9:16" else " | Novassistek"
         max_name = 95 - len(end_part)
         raw_title = f"{name_upper[:max_name].rstrip()}{end_part}"
 

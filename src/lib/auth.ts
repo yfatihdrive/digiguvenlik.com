@@ -4,25 +4,51 @@ import { readDb } from "./db";
 import { User } from "./types";
 
 const DEV_FALLBACK_SECRET = "novasis-teknoloji-local-dev-session-secret-change-in-prod";
-const SECRET = process.env.AUTH_SECRET || DEV_FALLBACK_SECRET;
+
+function getAuthSecret(): string {
+  const envSecret = process.env.AUTH_SECRET?.trim();
+  if (envSecret && envSecret.length >= 32) {
+    return envSecret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET must be set (at least 32 characters) in production.");
+  }
+  return DEV_FALLBACK_SECRET;
+}
 
 export const COOKIE_NAME = "novasis_session";
 
 /**
- * Yeni şifreleri rastgele salt + scrypt ile hash'ler.
+ * Yeni şifreleri rastgele salt + PBKDF2-HMAC-SHA256 (Node & PHP ortak format) ile hash'ler.
  */
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.scryptSync(password, salt, 32).toString("hex");
-  return `scrypt:${salt}:${derived}`;
+  const derived = crypto.pbkdf2Sync(password, salt, 210000, 32, "sha256").toString("hex");
+  return `pbkdf2_sha256:210000:${salt}:${derived}`;
 }
 
 /**
- * Hem yeni scrypt hash'lerini hem de mevcut seed SHA-256 hash'lerini
+ * PBKDF2-HMAC-SHA256, scrypt ve mevcut seed SHA-256 hash'lerini
  * zamanlama saldırısına (timing attack) dayanıklı biçimde doğrular.
  */
 export function verifyPassword(password: string, storedHash: string): boolean {
   if (!password || !storedHash) return false;
+  if (storedHash.startsWith("pbkdf2_sha256:")) {
+    const parts = storedHash.split(":");
+    if (parts.length !== 4) return false;
+    const [, iterStr, salt, hexHash] = parts;
+    const iter = Number.parseInt(iterStr, 10);
+    if (!Number.isInteger(iter) || iter < 100000 || iter > 2000000 || !salt || !hexHash) {
+      return false;
+    }
+    if (!/^[0-9a-f]+$/i.test(hexHash) || hexHash.length % 2 !== 0) {
+      return false;
+    }
+    const expected = Buffer.from(hexHash, "hex");
+    const derived = crypto.pbkdf2Sync(password, salt, iter, expected.length, "sha256");
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  }
   if (storedHash.startsWith("scrypt:")) {
     const parts = storedHash.split(":");
     if (parts.length !== 3) return false;
@@ -51,7 +77,7 @@ export function createSessionToken(user: User): string {
   });
   const base64 = Buffer.from(payload, "utf-8").toString("base64url");
   const sig = crypto
-    .createHmac("sha256", SECRET)
+    .createHmac("sha256", getAuthSecret())
     .update(base64)
     .digest("base64url");
   return `${base64}.${sig}`;
@@ -70,7 +96,7 @@ export function verifySessionToken(token: string): {
     const [base64, sig] = parts;
     if (!base64 || !sig) return null;
     const expectedSig = crypto
-      .createHmac("sha256", SECRET)
+      .createHmac("sha256", getAuthSecret())
       .update(base64)
       .digest("base64url");
     const sigBuf = Buffer.from(sig, "utf-8");

@@ -34,7 +34,7 @@ function novasis_google_cat(string $slug): string {
 
 $db = novasis_read_db();
 $siteName = (string) ($db['settings']['siteName'] ?? 'Novassistek');
-$legalName = (string) ($db['settings']['companyName'] ?? 'Novassistek');
+$legalName = (string) ($db['settings']['companyName'] ?? 'Novassis Teknoloji A.Ş.');
 $slogan = (string) ($db['settings']['siteSlogan'] ?? '');
 
 $products = array_values(array_filter(
@@ -53,7 +53,7 @@ if ($feed === 'akakce' || $feed === 'akakce.xml') {
         $price = number_format((float) $p['price'], 2, '.', '');
         $eft = number_format((float) round(((float) $p['price']) * 0.9), 2, '.', '');
         echo "  <product>\n"
-            . "    <sku>" . novasis_xml_esc($p['sku'] ?? ('DIGI-' . $p['id'])) . "</sku>\n"
+            . "    <sku>" . novasis_xml_esc($p['sku'] ?? ('NVS-' . $p['id'])) . "</sku>\n"
             . "    <name>" . novasis_xml_esc(novasis_feed_text((string) $p['name'])) . "</name>\n"
             . "    <url>" . novasis_xml_esc($link) . "</url>\n"
             . "    <imgUrl>" . novasis_xml_esc(novasis_abs_img((string) ($p['image'] ?? ''))) . "</imgUrl>\n"
@@ -86,7 +86,7 @@ if ($feed === 'cimri' || $feed === 'cimri.xml') {
             . "    <merchantItemCategoryId>" . novasis_xml_esc($p['categorySlug'] ?? '') . "</merchantItemCategoryId>\n"
             . "    <merchantItemCategoryName>" . novasis_xml_esc($p['category'] ?? '') . "</merchantItemCategoryName>\n"
             . "    <brand>" . novasis_xml_esc($siteName) . "</brand>\n"
-            . "    <model>" . novasis_xml_esc($p['sku'] ?? ('DIGI-' . $p['id'])) . "</model>\n"
+            . "    <model>" . novasis_xml_esc($p['sku'] ?? ('NVS-' . $p['id'])) . "</model>\n"
             . "    <itemTitle>" . novasis_xml_esc(novasis_feed_text((string) $p['name'])) . "</itemTitle>\n"
             . "    <description>" . novasis_xml_esc($desc) . "</description>\n"
             . "    <itemUrl>" . novasis_xml_esc($link) . "</itemUrl>\n"
@@ -161,7 +161,7 @@ if ($feed === 'google-merchant' || $feed === 'google-merchant.xml') {
             . "      <g:availability>in_stock</g:availability>\n"
             . "      <g:price>{$basePrice} TRY</g:price>{$saleTag}\n"
             . "      <g:brand>" . novasis_xml_esc($siteName) . "</g:brand>\n"
-            . "      <g:mpn>" . novasis_xml_esc($p['sku'] ?? ('DIGI-' . $p['id'])) . "</g:mpn>\n"
+            . "      <g:mpn>" . novasis_xml_esc($p['sku'] ?? ('NVS-' . $p['id'])) . "</g:mpn>\n"
             . "      <g:identifier_exists>no</g:identifier_exists>\n"
             . "      <g:condition>new</g:condition>\n"
             . "      <g:google_product_category>" . novasis_xml_esc(novasis_google_cat((string) ($p['categorySlug'] ?? ''))) . "</g:google_product_category>\n"

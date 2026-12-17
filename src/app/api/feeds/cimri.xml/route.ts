@@ -22,7 +22,7 @@ export async function GET() {
     <merchantItemCategoryId>${escapeXml(p.categorySlug)}</merchantItemCategoryId>
     <merchantItemCategoryName>${escapeXml(p.category)}</merchantItemCategoryName>
     <brand>${escapeXml(SITE_CONFIG.name)}</brand>
-    <model>${escapeXml(p.sku || `DIGI-${p.id}`)}</model>
+    <model>${escapeXml(p.sku || `NVS-${p.id}`)}</model>
     <itemTitle>${escapeXml(sanitizeFeedText(p.name))}</itemTitle>
     <description>${escapeXml(desc)}</description>
     <itemUrl>${escapeXml(link)}</itemUrl>

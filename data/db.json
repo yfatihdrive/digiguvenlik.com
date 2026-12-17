@@ -9,9 +9,9 @@
     "email": "siparis@novassistek.com.tr",
     "notificationEmail": "siparis@novassistek.com.tr",
     "address": "Sultan Orhan, İlyasbey Cd. No:21/C, 41400 Gebze / Kocaeli",
-    "companyName": "Novassistek",
+    "companyName": "Novassis Teknoloji A.Ş.",
     "havaleDiscountRate": 10,
-    "bankAccountHolder": "LIFE TEKNOLOJİ TURİZM İNŞAAT REKLAM DIŞ TİC LTD ŞTİ.",
+    "bankAccountHolder": "Novassis Teknoloji A.Ş.",
     "bankIban": "TR43 0011 1000 0000 0089 5849 57",
     "bankName": "QNB Finansbank",
     "freeShippingText": "TÜM ÜRÜNLERDE ÜCRETSİZ KARGO",
@@ -22,14 +22,14 @@
       "port": 465,
       "secure": true,
       "user": "siparis@novassistek.com.tr",
-      "pass": "2004Aa2004",
+      "pass": "",
       "from": "Novassistek Sipariş <siparis@novassistek.com.tr>"
     },
     "whatsappApi": {
       "enabled": true,
-      "apiUrl": "http://192.9.172.199:3001",
-      "idInstance": "novasis",
-      "apiTokenInstance": "nvs_wa_2026_9f8e7d6c5b4a3210",
+      "apiUrl": "",
+      "idInstance": "",
+      "apiTokenInstance": "",
       "notifyCustomer": true,
       "notifyAdmin": true,
       "adminPhone": "902168251087"
@@ -394,7 +394,9 @@
           "comment": "32 GB Tak-Çalıştır Mini Ses Kayıt Cihazı (USB-C & Lightning) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 479,
@@ -492,7 +494,9 @@
           "comment": "10 Gün Profesyonel Mini Ses Kayıt Cihazı (32 GB • Kulaklıklı) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 480,
@@ -590,7 +594,9 @@
           "comment": "16 GB Sensörlü USB Ders ve Röportaj Ses Kayıt Cihazı kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "ŞÜPHELİ"
     },
     {
       "id": 481,
@@ -692,7 +698,9 @@
           "comment": "Tek Şarjla 30 Gün Sese Duyarlı USB Ses Kayıt Cihazı (64 GB Destekli) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "ŞÜPHELİ"
     },
     {
       "id": 482,
@@ -790,7 +798,9 @@
           "comment": "32 GB Ultra Mini 5 Gün Kesintisiz Ses Sensörlü Kayıt Cihazı kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "ŞÜPHELİ"
     },
     {
       "id": 483,
@@ -892,7 +902,9 @@
           "comment": "Ultra İnce 32 GB Mini Ses Kayıt Cihazı (4 Gün • Kulaklıklı & Type-C) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 484,
@@ -990,7 +1002,9 @@
           "comment": "KB-60 Dijital Ekranlı 32 GB Ses Kayıt Cihazı (24 Saat) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 485,
@@ -1088,7 +1102,9 @@
           "comment": "32 GB Mıknatıslı 15 Gün Dijital Ses Kayıt Cihazı kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 486,
@@ -1191,7 +1207,9 @@
           "comment": "X22 SIM Kartlı Canlı Ses ve Anlık Harita GPS Takip Cihazı (IP65) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "UYGUN DEĞİL"
     },
     {
       "id": 487,
@@ -1289,7 +1307,9 @@
           "comment": "32 GB Otomatik 4 Gün Mini Ses Kayıt Cihazı (Kulaklıklı & USB) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 488,
@@ -1387,7 +1407,9 @@
           "comment": "HS-32 Renkli LCD Ekranlı 32 GB Ses Kayıt Cihazı (Hoparlörlü) kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 489,
@@ -1485,7 +1507,9 @@
           "comment": "KB50 Profesyonel 32 GB Çift Mikrofonlu Ses Kayıt Cihazı & MP3 Çalar kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 490,
@@ -1587,7 +1611,9 @@
           "comment": "S-X1 SIM Kartlı Uzaktan Akıllı Ses, Kayıt ve Konum Takip Cihazı kargosu 1 günde elime ulaştı, ses kalitesi ve kullanım pratikliği beklentimin üzerinde. Türkçe kılavuzla kolayca kurdum.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "UYGUN DEĞİL"
     },
     {
       "id": 472,
@@ -1717,7 +1743,9 @@
           "comment": "Şirket araçlarımız için 3'lü paketten aldık. IP67 kasası ve mıknatısı çok sağlam, canlı konum ve ses kalitesi sorunsuz.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "UYGUN DEĞİL"
     },
     {
       "id": 473,
@@ -1839,7 +1867,9 @@
           "comment": "3 mikrofon farkı gerçekten hissediliyor, geniş ofis alanında bile ses netliği çok iyi. Mıknatısı güçlü.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": false,
+      "googlePolicyStatus": "UYGUN DEĞİL"
     },
     {
       "id": 474,
@@ -1963,7 +1993,9 @@
           "comment": "3'lü paketi cüzdan, anahtarlık ve çocuğun okul çantası için aldık. 4 mm inceliği sayesinde cüzdanda hiç belli olmuyor.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 475,
@@ -2082,7 +2114,9 @@
           "comment": "90 dB sesi gerçekten çok güçlü, evin öbür ucundan bile duyuluyor. 3 yıl pil ömrü harika.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 476,
@@ -2201,7 +2235,9 @@
           "comment": "Golden retriever köpeğimizin tasmasına L-XXL seçeneği tam oturdu, sallanmıyor ve düşme riski yok.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 477,
@@ -2310,7 +2346,9 @@
           "comment": "Kapaklı olması harika, yağmurda çantaya asılıyken cihazın içine su veya toz girmiyor.",
           "verified": true
         }
-      ]
+      ],
+      "googleAdsEligible": true,
+      "googlePolicyStatus": "UYGUN"
     },
     {
       "id": 471,
@@ -62062,7 +62100,7 @@
       "lastName": "Yönetici",
       "email": "admin@novassistek.com.tr",
       "phone": "0216 825 10 87",
-      "passwordHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "passwordHash": "pbkdf2_sha256:210000:9a56c9fbd9848d83390f563dd2322ca3:2892b7a4e45d9573e532e94123fe829ad7f32285fb6283b24d072c3ead066d11",
       "role": "admin",
       "city": "Kocaeli",
       "district": "Gebze",
@@ -62070,25 +62108,12 @@
       "createdAt": "2026-11-01T10:00:00.000Z"
     },
     {
-      "id": "usr-member-1",
-      "firstName": "Ahmet",
-      "lastName": "Yılmaz",
-      "email": "musteri@novassistek.com.tr",
-      "phone": "0532 111 22 33",
-      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-      "role": "member",
-      "city": "İstanbul",
-      "district": "Kadıköy",
-      "address": "Caferağa Mah. Moda Cad. No:45 D:3",
-      "createdAt": "2026-11-10T14:30:00.000Z"
-    },
-    {
       "id": "usr-admin-siparis",
       "firstName": "Novassistek",
       "lastName": "Sipariş",
       "email": "siparis@novassistek.com.tr",
       "phone": "0 216 825 10 57",
-      "passwordHash": "18a96643fb04d4554a9290ef728180f6be963bd128ff08fa26417708414f7be3",
+      "passwordHash": "pbkdf2_sha256:210000:4779c0bb23bb26fcf8877768637fc399:93f8962240e2ecf95bde4acda55858b32b3519ad5e5e26ca68a7cd74440b49cc",
       "role": "admin",
       "city": "Kocaeli",
       "district": "Gebze",

@@ -149,16 +149,16 @@ export function buildOrderEmailHtml(order: Order, settings: SiteSettings): strin
 }
 
 function resolveSmtpConfig(settings: SiteSettings) {
-  const host = (settings.smtp?.host || process.env.SMTP_HOST || "").trim();
-  const port = Number(settings.smtp?.port || process.env.SMTP_PORT || 587);
-  const user = (settings.smtp?.user || process.env.SMTP_USER || "").trim();
-  const pass = (settings.smtp?.pass || process.env.SMTP_PASS || "").trim();
+  const host = (process.env.SMTP_HOST?.trim() || settings.smtp?.host || "").trim();
+  const port = Number(process.env.SMTP_PORT?.trim() || settings.smtp?.port || 587);
+  const user = (process.env.SMTP_USER?.trim() || settings.smtp?.user || "").trim();
+  const pass = (process.env.SMTP_PASS?.trim() || settings.smtp?.pass || "").trim();
   const secure =
     port === 465 ||
     (settings.smtp?.secure !== undefined ? Boolean(settings.smtp.secure) : false);
   const targetEmail = (
+    process.env.ORDER_NOTIFICATION_EMAIL?.trim() ||
     settings.notificationEmail ||
-    process.env.ORDER_NOTIFICATION_EMAIL ||
     settings.email ||
     "siparis@novassistek.com.tr"
   ).trim();

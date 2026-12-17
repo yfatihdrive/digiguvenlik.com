@@ -4,8 +4,26 @@ import path from "path";
 import { readDb, writeDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { buildOrderEmailHtml, sendOrderEmail } from "@/lib/mailer";
-import { sendGreenApiMessage } from "@/lib/whatsapp";
-import { ContactMessage, OrderStatus, Product } from "@/lib/types";
+import { sendGreenApiMessage, resolveWhatsAppConfig } from "@/lib/whatsapp";
+import { ContactMessage, OrderStatus, Product, SiteSettings } from "@/lib/types";
+
+function maskAdminSettings(settings: SiteSettings): SiteSettings {
+  return {
+    ...settings,
+    smtp: {
+      ...settings.smtp,
+      pass: "",
+    },
+    ...(settings.whatsappApi
+      ? {
+          whatsappApi: {
+            ...settings.whatsappApi,
+            apiTokenInstance: "",
+          },
+        }
+      : {}),
+  };
+}
 
 function readContactMessages(): ContactMessage[] {
   try {
@@ -49,7 +67,7 @@ export async function GET() {
   }));
   const contactMessages = readContactMessages();
   return NextResponse.json({
-    settings: db.settings,
+    settings: maskAdminSettings(db.settings),
     orders: ordersWithPreview,
     contactMessages,
     products: db.products,
@@ -230,33 +248,45 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "save_settings") {
+      const incomingSmtp = body.settings?.smtp || {};
+      const incomingWa = body.settings?.whatsappApi || {};
+      const nextSmtpPass =
+        typeof incomingSmtp.pass === "string" && incomingSmtp.pass.trim() !== ""
+          ? incomingSmtp.pass
+          : db.settings.smtp?.pass ?? "";
+      const nextWaToken =
+        typeof incomingWa.apiTokenInstance === "string" && incomingWa.apiTokenInstance.trim() !== ""
+          ? incomingWa.apiTokenInstance
+          : db.settings.whatsappApi?.apiTokenInstance ?? "";
+
       db.settings = {
         ...db.settings,
         ...body.settings,
         smtp: {
           ...db.settings.smtp,
-          ...(body.settings?.smtp || {}),
+          ...incomingSmtp,
+          pass: nextSmtpPass,
         },
         whatsappApi: {
           enabled: false,
           apiUrl: "https://7107.api.greenapi.com",
           idInstance: "",
-          apiTokenInstance: "",
           notifyCustomer: true,
           notifyAdmin: true,
           adminPhone: db.settings.whatsapp || "902168251087",
           ...(db.settings.whatsappApi || {}),
-          ...(body.settings?.whatsappApi || {}),
+          ...incomingWa,
+          apiTokenInstance: nextWaToken,
         },
       };
       writeDb(db);
-      return NextResponse.json({ success: true, settings: db.settings });
+      return NextResponse.json({ success: true, settings: maskAdminSettings(db.settings) });
     }
 
     if (action === "test_whatsapp") {
-      const wa = db.settings.whatsappApi;
-      const targetPhone = String(body.phone || wa?.adminPhone || db.settings.whatsapp || "").trim();
-      if (!wa?.apiUrl || !wa?.idInstance || !wa?.apiTokenInstance) {
+      const wa = resolveWhatsAppConfig(db.settings);
+      const targetPhone = String(body.phone || wa.adminPhone || db.settings.whatsapp || "").trim();
+      if (!wa.apiUrl || !wa.idInstance || !wa.apiTokenInstance) {
         return NextResponse.json(
           { success: false, message: "Green-API bilgileri eksik." },
           { status: 400 }

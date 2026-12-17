@@ -18,6 +18,58 @@ if (!defined('NOVASIS_DB_PATH')) {
 if (!defined('NOVASIS_COOKIE_NAME')) {
     define('NOVASIS_COOKIE_NAME', 'novasis_session');
 }
+
+/**
+ * Sıfır bağımlılıklı .env yükleyici (sunucu env değişkenlerini ezmez).
+ */
+function novasis_load_env(): void {
+    static $loaded = false;
+    if ($loaded) {
+        return;
+    }
+    $loaded = true;
+    $candidates = [
+        NOVASIS_DATA_DIR . DIRECTORY_SEPARATOR . '.env',
+        NOVASIS_ROOT . DIRECTORY_SEPARATOR . '.env.local',
+        NOVASIS_ROOT . DIRECTORY_SEPARATOR . '.env',
+    ];
+    foreach ($candidates as $file) {
+        if (!is_file($file) || !is_readable($file)) {
+            continue;
+        }
+        $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!is_array($lines)) {
+            continue;
+        }
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '' || $trimmed[0] === '#') {
+                continue;
+            }
+            $eqPos = strpos($trimmed, '=');
+            if ($eqPos === false || $eqPos < 1) {
+                continue;
+            }
+            $key = trim(substr($trimmed, 0, $eqPos));
+            if ($key === '' || !preg_match('/^[A-Z0-9_]+$/i', $key)) {
+                continue;
+            }
+            $val = trim(substr($trimmed, $eqPos + 1));
+            $len = strlen($val);
+            if ($len >= 2 && (($val[0] === '"' && $val[$len - 1] === '"') || ($val[0] === "'" && $val[$len - 1] === "'"))) {
+                $val = substr($val, 1, -1);
+            }
+            $existing = getenv($key);
+            if ($existing === false || $existing === '') {
+                @putenv($key . '=' . $val);
+                $_ENV[$key] = $val;
+            }
+        }
+    }
+}
+
+novasis_load_env();
+
 if (!defined('NOVASIS_SITE_URL')) {
     $envUrl = getenv('NEXT_PUBLIC_SITE_URL');
     define('NOVASIS_SITE_URL', $envUrl ? rtrim($envUrl, '/') : 'https://novassistek.com.tr');
@@ -63,7 +115,7 @@ function novasis_auth_secret(): string {
     try {
         $generated = bin2hex(random_bytes(32));
     } catch (Throwable $e) {
-        $generated = hash('sha256', __FILE__ . php_uname() . microtime(true));
+        throw new RuntimeException('Kriptografik oturum anahtarı üretilemedi.', 0, $e);
     }
     @file_put_contents($secretFile, $generated, LOCK_EX);
     return $generated;
@@ -125,9 +177,9 @@ function novasis_default_db(): array {
             'email' => 'siparis@novassistek.com.tr',
             'notificationEmail' => 'siparis@novassistek.com.tr',
             'address' => 'Sultan Orhan, İlyasbey Cd. No:21/C, 41400 Gebze / Kocaeli',
-            'companyName' => 'Novassistek',
+            'companyName' => 'Novassis Teknoloji A.Ş.',
             'havaleDiscountRate' => 10,
-            'bankAccountHolder' => 'LIFE TEKNOLOJİ TURİZM İNŞAAT REKLAM DIŞ TİC LTD ŞTİ.',
+            'bankAccountHolder' => 'Novassis Teknoloji A.Ş.',
             'bankIban' => 'TR43 0011 1000 0000 0089 5849 57',
             'bankName' => 'QNB Finansbank',
             'freeShippingText' => 'TÜM ÜRÜNLERDE ÜCRETSİZ KARGO',
@@ -286,12 +338,31 @@ function novasis_base64url_decode(string $data): string {
 }
 
 function novasis_hash_password(string $password): string {
-    return password_hash($password, PASSWORD_BCRYPT);
+    $salt = bin2hex(random_bytes(16));
+    $derived = hash_pbkdf2('sha256', $password, $salt, 210000, 64, false);
+    return "pbkdf2_sha256:210000:{$salt}:{$derived}";
 }
 
 function novasis_verify_password(string $password, string $storedHash): bool {
     if ($password === '' || $storedHash === '') {
         return false;
+    }
+    // PBKDF2-HMAC-SHA256 (Node & PHP ortak format)
+    if (str_starts_with($storedHash, 'pbkdf2_sha256:')) {
+        $parts = explode(':', $storedHash);
+        if (count($parts) !== 4) {
+            return false;
+        }
+        [, $iterStr, $salt, $hexHash] = $parts;
+        if (!ctype_digit($iterStr) || $salt === '' || $hexHash === '') {
+            return false;
+        }
+        $iter = (int) $iterStr;
+        if ($iter < 100000 || $iter > 2000000) {
+            return false;
+        }
+        $derived = hash_pbkdf2('sha256', $password, $salt, $iter, strlen($hexHash), false);
+        return hash_equals(strtolower($hexHash), strtolower($derived));
     }
     // Bcrypt / Argon2 (PHP password_hash)
     if (str_starts_with($storedHash, '$2y$') || str_starts_with($storedHash, '$2a$') || str_starts_with($storedHash, '$argon2')) {

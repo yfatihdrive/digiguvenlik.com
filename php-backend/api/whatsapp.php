@@ -117,14 +117,31 @@ function novasis_build_admin_wa_text(array $order): string {
         . "💰 *Toplam:* " . novasis_format_price($order['totalAmount'] ?? 0) . " TL" . $notesLine;
 }
 
-function novasis_send_order_whatsapp(array $order, array $settings): array {
+function novasis_resolve_whatsapp_config(array $settings): array {
     $wa = is_array($settings['whatsappApi'] ?? null) ? $settings['whatsappApi'] : [];
+    $envUrl = getenv('WHATSAPP_API_URL');
+    $envId = getenv('WHATSAPP_API_ID_INSTANCE');
+    $envToken = getenv('WHATSAPP_API_TOKEN_INSTANCE');
+
+    return [
+        'enabled' => !empty($wa['enabled']),
+        'apiUrl' => (is_string($envUrl) && trim($envUrl) !== '') ? trim($envUrl) : trim((string) ($wa['apiUrl'] ?? '')),
+        'idInstance' => (is_string($envId) && trim($envId) !== '') ? trim($envId) : trim((string) ($wa['idInstance'] ?? '')),
+        'apiTokenInstance' => (is_string($envToken) && trim($envToken) !== '') ? trim($envToken) : trim((string) ($wa['apiTokenInstance'] ?? '')),
+        'notifyCustomer' => !array_key_exists('notifyCustomer', $wa) || !empty($wa['notifyCustomer']),
+        'notifyAdmin' => !empty($wa['notifyAdmin']),
+        'adminPhone' => trim((string) ($wa['adminPhone'] ?? $settings['whatsapp'] ?? '')),
+    ];
+}
+
+function novasis_send_order_whatsapp(array $order, array $settings): array {
+    $wa = novasis_resolve_whatsapp_config($settings);
     if (empty($wa['enabled'])) {
         return ['sent' => false, 'error' => 'Otomatik WhatsApp gönderimi pasif.'];
     }
-    $apiUrl = trim((string) ($wa['apiUrl'] ?? ''));
-    $idInstance = trim((string) ($wa['idInstance'] ?? ''));
-    $apiToken = trim((string) ($wa['apiTokenInstance'] ?? ''));
+    $apiUrl = $wa['apiUrl'];
+    $idInstance = $wa['idInstance'];
+    $apiToken = $wa['apiTokenInstance'];
 
     if ($apiUrl === '' || $idInstance === '' || $apiToken === '') {
         return ['sent' => false, 'error' => 'Green-API bilgileri eksik.'];
@@ -133,7 +150,7 @@ function novasis_send_order_whatsapp(array $order, array $settings): array {
     $customerSent = false;
     $lastError = null;
 
-    if (!array_key_exists('notifyCustomer', $wa) || !empty($wa['notifyCustomer'])) {
+    if ($wa['notifyCustomer']) {
         $phone = (string) ($order['customerPhone'] ?? '');
         if ($phone !== '') {
             $res = novasis_send_green_api_message(
@@ -150,12 +167,12 @@ function novasis_send_order_whatsapp(array $order, array $settings): array {
         }
     }
 
-    if (!empty($wa['notifyAdmin']) && !empty($wa['adminPhone'])) {
+    if ($wa['notifyAdmin'] && $wa['adminPhone'] !== '') {
         novasis_send_green_api_message(
             $apiUrl,
             $idInstance,
             $apiToken,
-            (string) $wa['adminPhone'],
+            $wa['adminPhone'],
             novasis_build_admin_wa_text($order)
         );
     }

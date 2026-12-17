@@ -18,7 +18,7 @@ export async function GET() {
       const imageLink = getAbsoluteImageUrl(p.image);
       const desc = sanitizeFeedText(p.shortDescription || p.seoDescription || p.name).slice(0, 2000);
       return `  <product>
-    <sku>${escapeXml(p.sku || `DIGI-${p.id}`)}</sku>
+    <sku>${escapeXml(p.sku || `NVS-${p.id}`)}</sku>
     <name>${escapeXml(sanitizeFeedText(p.name))}</name>
     <url>${escapeXml(link)}</url>
     <imgUrl>${escapeXml(imageLink)}</imgUrl>
