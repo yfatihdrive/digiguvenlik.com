@@ -181,25 +181,25 @@ export default function WhatsAppAiBot() {
   )}`;
 
   return (
-    <div className="fixed right-3 bottom-3 z-50 flex flex-col items-end sm:right-5 sm:bottom-5">
+    <div className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-end sm:left-auto sm:right-5 sm:bottom-5">
       {/* Authentic WhatsApp AI Chat Window */}
       {open && (
-        <div className="mb-3 flex h-[80dvh] max-h-[640px] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-[#EFEAE2] shadow-2xl">
+        <div className="pointer-events-auto mb-3 flex h-[min(78dvh,640px)] max-h-[calc(100dvh-5.5rem)] w-full max-w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-[#EFEAE2] shadow-2xl sm:w-[400px]">
           {/* WhatsApp Header (#075E54) */}
-          <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
-            <div className="flex items-center gap-3">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
+          <div className="flex items-center justify-between gap-2 bg-[#075E54] px-3 py-3 text-white sm:px-4">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
                 <MessageCircle className="h-6 w-6 fill-white text-[#25D366]" />
                 <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-[#075E54] bg-emerald-400" />
               </div>
-              <div className="leading-tight">
+              <div className="min-w-0 flex-1 leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[15px] font-bold">
+                  <span className="truncate text-[14px] font-bold sm:text-[15px]">
                     Digi Güvenlik WhatsApp AI
                   </span>
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                 </div>
-                <p className="text-[12px] text-emerald-100">
+                <p className="truncate text-[12px] text-emerald-100">
                   {typing
                     ? "yazıyor..."
                     : `Çevrimiçi • ${BOT_WA_DISPLAY}`}
@@ -207,7 +207,7 @@ export default function WhatsAppAiBot() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5">
               <a
                 href={directWaUrl}
                 target="_blank"
@@ -233,10 +233,10 @@ export default function WhatsAppAiBot() {
             href={directWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between bg-[#128C7E] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-[#0e7468]"
+            className="flex items-center justify-between gap-2 bg-[#128C7E] px-3 py-2 text-[12px] font-bold text-white transition hover:bg-[#0e7468] sm:px-4 sm:text-[13px]"
           >
-            <span className="flex items-center gap-1.5">
-              <Headphones className="h-4 w-4" />
+            <span className="flex min-w-0 items-center gap-1.5 truncate">
+              <Headphones className="h-4 w-4 shrink-0" />
               Canlı Temsilci / WhatsApp Sipariş: {BOT_WA_DISPLAY}
             </span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -348,14 +348,14 @@ export default function WhatsAppAiBot() {
               e.preventDefault();
               sendMessage();
             }}
-            className="flex items-center gap-2 bg-[#F0F2F5] px-3 py-2.5"
+            className="flex items-center gap-2 bg-[#F0F2F5] px-2.5 py-2.5 sm:px-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ürün veya sipariş sorunuzu yazın..."
-              className="flex-1 rounded-full border border-gray-300 bg-white px-4 py-2.5 text-[14px] text-gray-900 placeholder:text-gray-400 focus:border-[#25D366] focus:outline-none"
+              className="min-w-0 flex-1 rounded-full border border-gray-300 bg-white px-3.5 py-2.5 text-[16px] text-gray-900 placeholder:text-gray-400 focus:border-[#25D366] focus:outline-none sm:px-4"
             />
             <button
               type="submit"
@@ -370,7 +370,7 @@ export default function WhatsAppAiBot() {
       )}
 
       {/* Compact 3D Luminous & Animated Floating WhatsApp AI Icon */}
-      <div className="relative inline-flex items-center justify-center">
+      <div className="pointer-events-auto relative inline-flex items-center justify-center">
         {/* Expanding Luminous Neon Emerald Pulse Waves */}
         <span
           aria-hidden="true"

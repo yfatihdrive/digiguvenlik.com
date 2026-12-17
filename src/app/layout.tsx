@@ -18,6 +18,7 @@ export const viewport: Viewport = {
   themeColor: "#FF6000",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const isStagingNoindex =
