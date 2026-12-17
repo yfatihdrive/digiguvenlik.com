@@ -1,11 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { readDb, writeDb } from "@/lib/db";
+import { getCategories } from "@/lib/db";
+import {
+  deleteContactMessageAsync,
+  deleteCouponAsync,
+  deleteOrderAsync,
+  deleteProductAsync,
+  getContactMessagesAsync,
+  getCouponsAsync,
+  getOrdersAsync,
+  getProductsAsync,
+  getSettingsAsync,
+  getStorageStatus,
+  getUsersAsync,
+  saveSettingsAsync,
+  updateOrderAsync,
+  upsertCouponAsync,
+  upsertProductAsync,
+} from "@/lib/store";
 import { getCurrentUser } from "@/lib/auth";
 import { buildOrderEmailHtml, sendOrderEmail } from "@/lib/mailer";
 import { sendGreenApiMessage, resolveWhatsAppConfig } from "@/lib/whatsapp";
-import { ContactMessage, OrderStatus, Product, SiteSettings } from "@/lib/types";
+import { Order, OrderStatus, Product, SiteSettings } from "@/lib/types";
 
 function maskAdminSettings(settings: SiteSettings): SiteSettings {
   return {
@@ -25,55 +40,40 @@ function maskAdminSettings(settings: SiteSettings): SiteSettings {
   };
 }
 
-function readContactMessages(): ContactMessage[] {
-  try {
-    const dir = path.join(process.cwd(), "data", "contact-logs");
-    if (!fs.existsSync(dir)) return [];
-    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
-    const items: ContactMessage[] = [];
-    for (const file of files) {
-      try {
-        const raw = fs.readFileSync(path.join(dir, file), "utf-8");
-        const parsed = JSON.parse(raw) as ContactMessage;
-        if (parsed && parsed.id) {
-          items.push(parsed);
-        }
-      } catch {
-        // skip corrupted file
-      }
-    }
-    return items.sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-  } catch {
-    return [];
-  }
-}
-
 export async function GET() {
   const user = await getCurrentUser();
   if (!user || user.role !== "admin") {
     return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 403 });
   }
-  const db = readDb();
-  const safeUsers = db.users.map(({ passwordHash: _, ...u }) => {
+  const [settings, orders, products, coupons, users, contactMessages] = await Promise.all([
+    getSettingsAsync(),
+    getOrdersAsync(),
+    getProductsAsync(),
+    getCouponsAsync(),
+    getUsersAsync(),
+    getContactMessagesAsync(),
+  ]);
+  const categories = getCategories();
+  const storage = getStorageStatus();
+  const safeUsers = users.map(({ passwordHash: _, ...u }) => {
     void _;
     return u;
   });
-  const ordersWithPreview = db.orders.map((o) => ({
+  const ordersWithPreview = orders.map((o) => ({
     ...o,
-    mailTo: o.mailTo || db.settings.notificationEmail || db.settings.email,
-    mailPreviewHtml: o.mailPreviewHtml || buildOrderEmailHtml(o, db.settings),
+    mailTo: o.mailTo || settings.notificationEmail || settings.email,
+    mailPreviewHtml: o.mailPreviewHtml || buildOrderEmailHtml(o, settings),
   }));
-  const contactMessages = readContactMessages();
   return NextResponse.json({
-    settings: maskAdminSettings(db.settings),
+    settings: maskAdminSettings(settings),
     orders: ordersWithPreview,
     contactMessages,
-    products: db.products,
-    categories: db.categories,
-    coupons: db.coupons,
+    products,
+    categories,
+    coupons,
     users: safeUsers,
+    storageMode: storage.mode,
+    storageWarning: storage.warning,
   });
 }
 
@@ -86,24 +86,22 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const action = body.action;
-    const db = readDb();
 
     if (action === "update_order_status") {
       const { orderId, status, trackingNumber } = body;
-      const idx = db.orders.findIndex((o) => o.id === orderId);
-      if (idx === -1) {
+      const updatedOrder = await updateOrderAsync(orderId, {
+        status: status ? (status as OrderStatus) : undefined,
+        trackingNumber,
+      });
+      if (!updatedOrder) {
         return NextResponse.json({ error: "Sipariş bulunamadı." }, { status: 404 });
       }
-      if (status) db.orders[idx].status = status as OrderStatus;
-      if (trackingNumber !== undefined) db.orders[idx].trackingNumber = trackingNumber;
-      writeDb(db);
-      return NextResponse.json({ success: true, order: db.orders[idx] });
+      return NextResponse.json({ success: true, order: updatedOrder });
     }
 
     if (action === "delete_order") {
       const { orderId } = body;
-      db.orders = db.orders.filter((o) => o.id !== orderId);
-      writeDb(db);
+      await deleteOrderAsync(orderId);
       return NextResponse.json({ success: true });
     }
 
@@ -112,6 +110,7 @@ export async function POST(req: NextRequest) {
       if (!prod || !prod.name) {
         return NextResponse.json({ error: "Ürün adı zorunludur." }, { status: 400 });
       }
+      const products = await getProductsAsync();
       const price = Number(prod.price) || 0;
       const oldPrice = Number(prod.oldPrice) || price + 1500;
       const discountPercent = Math.max(
@@ -120,28 +119,28 @@ export async function POST(req: NextRequest) {
       );
 
       if (prod.id) {
-        const idx = db.products.findIndex((p) => p.id === Number(prod.id));
-        if (idx !== -1) {
-          db.products[idx] = {
-            ...db.products[idx],
+        const existing = products.find((p) => p.id === Number(prod.id));
+        if (existing) {
+          const updatedProduct: Product = {
+            ...existing,
             name: prod.name,
             price,
             oldPrice,
             discountPercent,
-            stock: Number(prod.stock ?? db.products[idx].stock),
-            category: prod.category || db.products[idx].category,
-            categorySlug: prod.categorySlug || db.products[idx].categorySlug,
-            image: prod.image || db.products[idx].image,
-            shortDescription: prod.shortDescription || db.products[idx].shortDescription,
+            stock: Number(prod.stock ?? existing.stock),
+            category: prod.category || existing.category,
+            categorySlug: prod.categorySlug || existing.categorySlug,
+            image: prod.image || existing.image,
+            shortDescription: prod.shortDescription || existing.shortDescription,
             isBestseller: Boolean(prod.isBestseller),
             isSuperDeal: Boolean(prod.isSuperDeal),
           };
-          writeDb(db);
-          return NextResponse.json({ success: true, product: db.products[idx] });
+          await upsertProductAsync(updatedProduct);
+          return NextResponse.json({ success: true, product: updatedProduct });
         }
       }
 
-      const maxId = db.products.reduce((m, p) => Math.max(m, p.id), 0);
+      const maxId = products.reduce((m, p) => Math.max(m, p.id), 0);
       const newId = maxId + 1;
       const slug =
         prod.slug ||
@@ -209,15 +208,13 @@ export async function POST(req: NextRequest) {
         reviews: [],
       };
 
-      db.products.unshift(newProduct);
-      writeDb(db);
+      await upsertProductAsync(newProduct);
       return NextResponse.json({ success: true, product: newProduct });
     }
 
     if (action === "delete_product") {
       const { productId } = body;
-      db.products = db.products.filter((p) => p.id !== Number(productId));
-      writeDb(db);
+      await deleteProductAsync(Number(productId));
       return NextResponse.json({ success: true });
     }
 
@@ -227,8 +224,7 @@ export async function POST(req: NextRequest) {
       if (!cleanCode) {
         return NextResponse.json({ error: "Kupon kodu gerekli." }, { status: 400 });
       }
-      db.coupons = db.coupons.filter((c) => c.code.toUpperCase() !== cleanCode);
-      db.coupons.unshift({
+      const coupons = await upsertCouponAsync({
         code: cleanCode,
         type: type === "percent" ? "percent" : "fixed",
         value: Number(value) || 100,
@@ -236,34 +232,33 @@ export async function POST(req: NextRequest) {
         active: true,
         description: description || `${value} İndirim Kuponu`,
       });
-      writeDb(db);
-      return NextResponse.json({ success: true, coupons: db.coupons });
+      return NextResponse.json({ success: true, coupons });
     }
 
     if (action === "delete_coupon") {
       const { code } = body;
-      db.coupons = db.coupons.filter((c) => c.code !== code);
-      writeDb(db);
-      return NextResponse.json({ success: true, coupons: db.coupons });
+      const coupons = await deleteCouponAsync(code);
+      return NextResponse.json({ success: true, coupons });
     }
 
     if (action === "save_settings") {
+      const currentSettings = await getSettingsAsync();
       const incomingSmtp = body.settings?.smtp || {};
       const incomingWa = body.settings?.whatsappApi || {};
       const nextSmtpPass =
         typeof incomingSmtp.pass === "string" && incomingSmtp.pass.trim() !== ""
           ? incomingSmtp.pass
-          : db.settings.smtp?.pass ?? "";
+          : currentSettings.smtp?.pass ?? "";
       const nextWaToken =
         typeof incomingWa.apiTokenInstance === "string" && incomingWa.apiTokenInstance.trim() !== ""
           ? incomingWa.apiTokenInstance
-          : db.settings.whatsappApi?.apiTokenInstance ?? "";
+          : currentSettings.whatsappApi?.apiTokenInstance ?? "";
 
-      db.settings = {
-        ...db.settings,
+      const mergedSettings = await saveSettingsAsync({
+        ...currentSettings,
         ...body.settings,
         smtp: {
-          ...db.settings.smtp,
+          ...currentSettings.smtp,
           ...incomingSmtp,
           pass: nextSmtpPass,
         },
@@ -273,19 +268,21 @@ export async function POST(req: NextRequest) {
           idInstance: "",
           notifyCustomer: true,
           notifyAdmin: true,
-          adminPhone: db.settings.whatsapp || "902168251087",
-          ...(db.settings.whatsappApi || {}),
+          adminPhone: currentSettings.whatsapp || "902168251087",
+          ...(currentSettings.whatsappApi || {}),
           ...incomingWa,
           apiTokenInstance: nextWaToken,
         },
-      };
-      writeDb(db);
-      return NextResponse.json({ success: true, settings: maskAdminSettings(db.settings) });
+      });
+      return NextResponse.json({ success: true, settings: maskAdminSettings(mergedSettings) });
     }
 
     if (action === "test_whatsapp") {
-      const wa = resolveWhatsAppConfig(db.settings);
-      const targetPhone = String(body.phone || wa.adminPhone || db.settings.whatsapp || "").trim();
+      const currentSettings = await getSettingsAsync();
+      const wa = resolveWhatsAppConfig(currentSettings);
+      const targetPhone = String(
+        body.phone || wa.adminPhone || currentSettings.whatsapp || ""
+      ).trim();
       if (!wa.apiUrl || !wa.idInstance || !wa.apiTokenInstance) {
         return NextResponse.json(
           { success: false, message: "Green-API bilgileri eksik." },
@@ -309,19 +306,25 @@ export async function POST(req: NextRequest) {
 
     if (action === "resend_order_email") {
       const { orderId } = body;
-      const idx = db.orders.findIndex((o) => o.id === orderId);
-      if (idx === -1) {
+      const [orders, currentSettings] = await Promise.all([
+        getOrdersAsync(),
+        getSettingsAsync(),
+      ]);
+      const order = orders.find((o) => o.id === orderId);
+      if (!order) {
         return NextResponse.json({ error: "Sipariş bulunamadı." }, { status: 404 });
       }
-      const res = await sendOrderEmail(db.orders[idx], db.settings);
-      db.orders[idx].mailSent = res.sent;
-      db.orders[idx].mailTo = res.to;
-      db.orders[idx].mailError = res.error || "";
-      db.orders[idx].mailPreviewHtml = res.html;
-      writeDb(db);
+      const res = await sendOrderEmail(order, currentSettings);
+      order.mailSent = res.sent;
+      order.mailTo = res.to;
+      order.mailError = res.error || "";
+      order.mailPreviewHtml = res.html;
+      // Persist updated mail status
+      const { insertOrderAsync } = await import("@/lib/store");
+      await insertOrderAsync(order);
       return NextResponse.json({
         success: res.sent,
-        order: db.orders[idx],
+        order,
         message: res.sent
           ? `Sipariş #${orderId} maili ${res.to} adresine gönderildi!`
           : res.error || "E-posta gönderilemedi.",
@@ -333,19 +336,49 @@ export async function POST(req: NextRequest) {
       if (!/^MSG-\d+$/.test(id)) {
         return NextResponse.json({ error: "Geçersiz mesaj ID." }, { status: 400 });
       }
-      const filePath = path.join(process.cwd(), "data", "contact-logs", `${id}.json`);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+      await deleteContactMessageAsync(id);
       return NextResponse.json({ success: true });
     }
 
     if (action === "test_smtp") {
-      const dummyOrder = db.orders[0];
-      if (!dummyOrder) {
-        return NextResponse.json({ error: "Örnek sipariş bulunamadı." }, { status: 400 });
-      }
-      const res = await sendOrderEmail(dummyOrder, db.settings);
+      const [orders, settings] = await Promise.all([
+        getOrdersAsync(),
+        getSettingsAsync(),
+      ]);
+      const sampleOrder: Order = orders[0] || {
+        id: "NVS-TEST-001",
+        orderType: "quick_order",
+        userId: null,
+        customerFirstName: "Test",
+        customerLastName: "Müşteri",
+        customerPhone: "0500 000 00 00",
+        customerEmail: settings.notificationEmail,
+        customerCity: "Kocaeli",
+        customerDistrict: "Gebze",
+        customerAddress: "SMTP Bağlantı Test Adresi",
+        items: [
+          {
+            productId: 1,
+            name: "SMTP Test Ürünü",
+            slug: "smtp-test",
+            price: 1000,
+            quantity: 1,
+            image: "",
+          },
+        ],
+        subtotal: 1000,
+        couponCode: "",
+        couponDiscount: 0,
+        havaleDiscount: 0,
+        totalAmount: 1000,
+        paymentMethod: "Kapıda Nakit",
+        notes: "Admin panelinden gönderilen SMTP test e-postasıdır.",
+        status: "Yeni Sipariş",
+        trackingNumber: "",
+        mailSent: false,
+        createdAt: new Date().toISOString(),
+      };
+      const res = await sendOrderEmail(sampleOrder, settings);
       return NextResponse.json({
         success: res.sent,
         message: res.sent

@@ -26,6 +26,7 @@ import {
   MapPin,
   RefreshCw,
   AlertCircle,
+  AlertTriangle,
 } from "lucide-react";
 import {
   Category,
@@ -75,6 +76,7 @@ export default function AdminDashboardClient() {
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [users, setUsers] = useState<SafeUser[]>([]);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
 
   // Admin Login Form if not logged in
   const [adminEmail, setAdminEmail] = useState("");
@@ -116,6 +118,7 @@ export default function AdminDashboardClient() {
         setCoupons(data.coupons || []);
         setUsers(data.users || []);
         setSettings(data.settings || null);
+        setStorageWarning(data.storageWarning || null);
       }
     } catch {
       // ignore
@@ -482,6 +485,19 @@ export default function AdminDashboardClient() {
 
   return (
     <div className="hb-container py-6">
+      {storageWarning && (
+        <div
+          role="alert"
+          className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 shadow-sm"
+        >
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+          <div>
+            <p className="font-extrabold">Kalıcı Veritabanı Bağlı Değil</p>
+            <p className="mt-0.5 text-xs text-amber-900">{storageWarning}</p>
+          </div>
+        </div>
+      )}
+
       {/* Top Admin Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gray-900 p-5 text-white shadow-lg">
         <div className="flex items-center gap-3">

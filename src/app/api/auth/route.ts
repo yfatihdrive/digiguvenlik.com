@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import {
+  findUserByEmailAsync,
+  findUserByIdAsync,
+  insertUserAsync,
+  updateUserAsync,
+} from "@/lib/store";
 import {
   COOKIE_NAME,
   createSessionToken,
@@ -66,7 +71,6 @@ export async function POST(req: NextRequest) {
       req.url.startsWith("https://");
     const body = await req.json();
     const action = typeof body?.action === "string" ? body.action : "";
-    const db = readDb();
 
     if (action === "logout") {
       const res = NextResponse.json({ success: true });
@@ -98,9 +102,11 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const user = db.users.find(
-        (u) => u.email.toLowerCase() === email && verifyPassword(password, u.passwordHash)
-      );
+      const foundUser = await findUserByEmailAsync(email);
+      const user =
+        foundUser && verifyPassword(password, foundUser.passwordHash)
+          ? foundUser
+          : null;
       if (!user) {
         recordFailedAttempt(rateKey);
         return NextResponse.json(
@@ -149,7 +155,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      if (db.users.some((u) => u.email.toLowerCase() === email)) {
+      if (await findUserByEmailAsync(email)) {
         return NextResponse.json(
           { error: "Bu e-posta adresi ile kayıtlı bir üyelik zaten mevcut." },
           { status: 409 }
@@ -170,8 +176,7 @@ export async function POST(req: NextRequest) {
         createdAt: new Date().toISOString(),
       };
 
-      db.users.push(newUser);
-      writeDb(db);
+      await insertUserAsync(newUser);
 
       const token = createSessionToken(newUser);
       const { passwordHash: _, ...safeUser } = newUser;
@@ -186,36 +191,36 @@ export async function POST(req: NextRequest) {
       if (!current) {
         return NextResponse.json({ error: "Oturum açmanız gerekiyor." }, { status: 401 });
       }
-      const idx = db.users.findIndex((u) => u.id === current.id);
-      if (idx === -1) {
+      const existingUser = await findUserByIdAsync(current.id);
+      if (!existingUser) {
         return NextResponse.json({ error: "Kullanıcı bulunamadı." }, { status: 404 });
       }
-      db.users[idx] = {
-        ...db.users[idx],
+      const updatedUser: User = {
+        ...existingUser,
         firstName:
           typeof body.firstName === "string" && body.firstName.trim()
             ? body.firstName.trim().slice(0, 80)
-            : db.users[idx].firstName,
+            : existingUser.firstName,
         lastName:
           typeof body.lastName === "string" && body.lastName.trim()
             ? body.lastName.trim().slice(0, 80)
-            : db.users[idx].lastName,
+            : existingUser.lastName,
         phone:
           typeof body.phone === "string"
             ? body.phone.trim().slice(0, 30)
-            : db.users[idx].phone,
+            : existingUser.phone,
         city:
           typeof body.city === "string"
             ? body.city.trim().slice(0, 60)
-            : db.users[idx].city,
+            : existingUser.city,
         district:
           typeof body.district === "string"
             ? body.district.trim().slice(0, 60)
-            : db.users[idx].district,
+            : existingUser.district,
         address:
           typeof body.address === "string"
             ? body.address.trim().slice(0, 400)
-            : db.users[idx].address,
+            : existingUser.address,
       };
       if (typeof body.newPassword === "string" && body.newPassword.length > 0) {
         if (body.newPassword.length < 6 || body.newPassword.length > 128) {
@@ -224,10 +229,10 @@ export async function POST(req: NextRequest) {
             { status: 400 }
           );
         }
-        db.users[idx].passwordHash = hashPassword(body.newPassword);
+        updatedUser.passwordHash = hashPassword(body.newPassword);
       }
-      writeDb(db);
-      const { passwordHash: _, ...safeUser } = db.users[idx];
+      await updateUserAsync(updatedUser);
+      const { passwordHash: _, ...safeUser } = updatedUser;
       void _;
       return NextResponse.json({ success: true, user: safeUser });
     }

@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import {
+  deductProductStockAsync,
+  getCouponsAsync,
+  getOrdersAsync,
+  getProductsAsync,
+  getSettingsAsync,
+  insertOrderAsync,
+} from "@/lib/store";
 import { sendOrderEmail } from "@/lib/mailer";
 import { sendOrderWhatsApp } from "@/lib/whatsapp";
 import { getCurrentUser } from "@/lib/auth";
@@ -52,11 +59,10 @@ export async function GET(req: NextRequest) {
   const orderId = searchParams.get("id")?.trim();
   const phone = searchParams.get("phone")?.replace(/\D/g, "");
 
-  const db = readDb();
-  const user = await getCurrentUser();
+  const [orders, user] = await Promise.all([getOrdersAsync(), getCurrentUser()]);
 
   if (orderId || phone) {
-    const matches = db.orders.filter((o) => {
+    const matches = orders.filter((o) => {
       if (orderId && o.id.toLowerCase() === orderId.toLowerCase()) return true;
       if (
         phone &&
@@ -85,10 +91,10 @@ export async function GET(req: NextRequest) {
   }
 
   if (user.role === "admin") {
-    return NextResponse.json({ orders: db.orders });
+    return NextResponse.json({ orders });
   }
 
-  const myOrders = db.orders
+  const myOrders = orders
     .filter((o) => o.userId === user.id || o.customerEmail === user.email)
     .map(({ mailPreviewHtml: _, ...rest }) => {
       void _;
@@ -116,8 +122,13 @@ export async function POST(req: NextRequest) {
       orderIpWindow.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
     }
     const body = await req.json();
-    const db = readDb();
-    const user = await getCurrentUser();
+    const [products, coupons, settings, existingOrders, user] = await Promise.all([
+      getProductsAsync(),
+      getCouponsAsync(),
+      getSettingsAsync(),
+      getOrdersAsync(),
+      getCurrentUser(),
+    ]);
 
     const firstName = String(body.customerFirstName || "").trim().slice(0, 80);
     const lastName = String(body.customerLastName || "").trim().slice(0, 80);
@@ -169,17 +180,16 @@ export async function POST(req: NextRequest) {
     // 100% Server-Side Price & Stock Validation (Client price is NEVER trusted)
     let subtotal = 0;
     const validatedItems: OrderItem[] = [];
-    const stockDeductions: { productIndex: number; qty: number }[] = [];
+    const stockDeductions: { productId: number; qty: number }[] = [];
 
     for (const it of rawItems) {
-      const prodIdx = db.products.findIndex((p) => p.id === Number(it.productId));
-      if (prodIdx === -1) {
+      const dbProd = products.find((p) => p.id === Number(it.productId));
+      if (!dbProd) {
         return NextResponse.json(
           { error: `Geçersiz ürün seçimi (ID: ${String(it.productId)}).` },
           { status: 400 }
         );
       }
-      const dbProd = db.products[prodIdx];
       const qty = Math.floor(Number(it.quantity));
       if (!Number.isFinite(qty) || qty < 1 || qty > 50) {
         return NextResponse.json(
@@ -208,14 +218,14 @@ export async function POST(req: NextRequest) {
         quantity: qty,
         image: dbProd.image,
       });
-      stockDeductions.push({ productIndex: prodIdx, qty });
+      stockDeductions.push({ productId: dbProd.id, qty });
     }
 
     // Check coupon (server-side)
     let couponDiscount = 0;
     let appliedCoupon = "";
     if (couponCode) {
-      const foundCoupon = db.coupons.find(
+      const foundCoupon = coupons.find(
         (c) => c.active && c.code.toUpperCase() === couponCode
       );
       if (foundCoupon && subtotal >= foundCoupon.minOrder) {
@@ -231,7 +241,7 @@ export async function POST(req: NextRequest) {
     const secondItemDiscount = calculateSecondItemDiscount(validatedItems);
     const totalPromoAndCoupon = Math.min(subtotal, couponDiscount + secondItemDiscount);
     const afterCoupon = Math.max(0, subtotal - totalPromoAndCoupon);
-    const havaleRate = Number(db.settings.havaleDiscountRate || 10);
+    const havaleRate = Number(settings.havaleDiscountRate || 10);
     const havaleDiscount =
       paymentMethod === "Havale - EFT"
         ? Math.round((afterCoupon * havaleRate) / 100)
@@ -245,7 +255,7 @@ export async function POST(req: NextRequest) {
       .sort()
       .join(",");
     const nowMs = Date.now();
-    const recentDuplicate = db.orders.find((o) => {
+    const recentDuplicate = existingOrders.find((o) => {
       const age = nowMs - new Date(o.createdAt).getTime();
       if (age < 0 || age > 30000) return false;
       const oSig = o.items
@@ -268,14 +278,6 @@ export async function POST(req: NextRequest) {
           mailSent: recentDuplicate.mailSent,
         },
         { status: 200 }
-      );
-    }
-
-    // Atomic stock deduction
-    for (const d of stockDeductions) {
-      db.products[d.productIndex].stock = Math.max(
-        0,
-        db.products[d.productIndex].stock - d.qty
       );
     }
 
@@ -312,18 +314,20 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    const mailRes = await sendOrderEmail(newOrder, db.settings);
+    const mailRes = await sendOrderEmail(newOrder, settings);
     newOrder.mailSent = mailRes.sent;
     newOrder.mailTo = mailRes.to;
     newOrder.mailError = mailRes.error || "";
     newOrder.mailPreviewHtml = mailRes.html;
 
-    const waRes = await sendOrderWhatsApp(newOrder, db.settings);
+    const waRes = await sendOrderWhatsApp(newOrder, settings);
     newOrder.whatsappSent = waRes.sent;
     newOrder.whatsappError = waRes.error || "";
 
-    db.orders.unshift(newOrder);
-    writeDb(db);
+    await Promise.all([
+      insertOrderAsync(newOrder),
+      deductProductStockAsync(stockDeductions),
+    ]);
 
     return NextResponse.json(
       {

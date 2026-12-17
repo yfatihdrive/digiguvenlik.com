@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { readDb } from "@/lib/db";
+import { getSettingsAsync, insertContactMessageAsync } from "@/lib/store";
 import { sendContactEmail } from "@/lib/mailer";
 import { ContactMessage } from "@/lib/types";
 
@@ -52,8 +50,6 @@ export async function POST(req: NextRequest) {
       rec.count += 1;
     }
 
-    const logDir = path.join(process.cwd(), "data", "contact-logs");
-    fs.mkdirSync(logDir, { recursive: true });
     const entry: ContactMessage = {
       id: `MSG-${Date.now()}`,
       name,
@@ -64,8 +60,8 @@ export async function POST(req: NextRequest) {
     };
 
     try {
-      const db = readDb();
-      const mailRes = await sendContactEmail(entry, db.settings);
+      const settings = await getSettingsAsync();
+      const mailRes = await sendContactEmail(entry, settings);
       entry.mailSent = mailRes.sent;
       entry.mailTo = mailRes.to;
       entry.mailError = mailRes.error || "";
@@ -74,11 +70,7 @@ export async function POST(req: NextRequest) {
       console.error("Contact mail error:", e);
     }
 
-    fs.writeFileSync(
-      path.join(logDir, `${entry.id}.json`),
-      JSON.stringify(entry, null, 2),
-      "utf-8"
-    );
+    await insertContactMessageAsync(entry);
 
     return NextResponse.json(
       {

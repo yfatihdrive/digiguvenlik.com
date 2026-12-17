@@ -1,0 +1,13 @@
+.next
+out
+ftp_yukle
+ftp_yukle.zip
+output
+php-backend
+test-results
+playwright-report
+youtube_automation
+blog_automation
+scripts
+.env*.local
+*.zip
