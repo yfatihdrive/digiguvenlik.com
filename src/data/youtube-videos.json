@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:52:00.000Z",
+  "updatedAt": "2026-12-25T17:32:57.745Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -321,6 +321,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "18028647806712910"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:m12-ar-optik-dalga-kilavuzlu-100-dil-ceviri-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "m12-ar-optik-dalga-kilavuzlu-100-dil-ceviri-akilli-gozluk-kamera",
+      "title": "M12 AR Optik Ekranlı 100 Dil Çeviri & 8MP Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "uROFzO-Y6Ks",
+      "shortsId9x16": "-Ewtyd4CV5c",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uROFzO-Y6Ks",
+      "shortsUrl": "https://www.youtube.com/shorts/-Ewtyd4CV5c",
+      "publishedAt": "2026-12-25T17:32:57.745Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "2368666633711049"
+        },
+        "instagram": {
+          "status": "failed",
+          "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
         },
         "tiktok": {
           "status": "skipped",
