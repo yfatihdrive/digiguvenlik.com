@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { Order, SiteSettings } from "./types";
 import { formatPrice } from "./db";
@@ -154,9 +155,11 @@ export async function sendOrderEmail(
 ): Promise<{ sent: boolean; html: string; error?: string }> {
   const html = buildOrderEmailHtml(order, settings);
 
-  // Always save a copy to data/mail-logs so admin can inspect every order email even without live SMTP
+  // Always save a copy to mail logs so admin can inspect every order email even without live SMTP
   try {
-    const logDir = path.join(process.cwd(), "data", "mail-logs");
+    const logDir = process.env.VERCEL
+      ? path.join(os.tmpdir(), "digiguvenlik-mail-logs")
+      : path.join(process.cwd(), "data", "mail-logs");
     fs.mkdirSync(logDir, { recursive: true });
     fs.writeFileSync(path.join(logDir, `${order.id}.html`), html, "utf-8");
   } catch (e) {

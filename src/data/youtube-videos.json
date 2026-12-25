@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:38:01.875Z",
+  "updatedAt": "2026-12-25T07:52:00.000Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -282,6 +282,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "18586932241074656"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:rokid-12mp-2k-qualcomm-ai-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "rokid-12mp-2k-qualcomm-ai-akilli-gozluk-kamera",
+      "title": "Rokid 12MP 2K Qualcomm İşlemcili AI Teleprompter Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": null,
+      "shortsId9x16": null,
+      "youtubeUrl": null,
+      "shortsUrl": null,
+      "publishedAt": "2026-12-24T17:35:46.000Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1181220274794540"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18028647806712910"
         },
         "tiktok": {
           "status": "skipped",

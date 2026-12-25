@@ -32,11 +32,20 @@ function resolveSiteUrl(record: YoutubeVideoRecord): string {
 
 export async function GET() {
   const feedUrl = `${BASE_URL}/videos/rss.xml`;
-  const videos = [...getYoutubeVideos()].sort((a, b) => {
-    const tA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-    const tB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-    return tB - tA;
-  });
+  const videos = getYoutubeVideos()
+    .filter((v) =>
+      Boolean(
+        v.videoId16x9 ||
+          extractYoutubeId(v.youtubeUrl) ||
+          v.shortsId9x16 ||
+          extractYoutubeId(v.shortsUrl)
+      )
+    )
+    .sort((a, b) => {
+      const tA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
+      const tB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
+      return tB - tA;
+    });
 
   const latestDate =
     videos.length > 0 && videos[0].publishedAt

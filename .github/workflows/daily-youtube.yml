@@ -92,7 +92,7 @@ jobs:
           node scripts/daily-youtube-upload.mjs $ARGS
 
       - name: YouTube ID kayıtlarını (src/data/youtube-videos.json) main dalına işle
-        if: github.event.inputs.dry_run != 'true'
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "Digi Guvenlik Video Bot"
           git config user.email "digiguvenlik@gmail.com"

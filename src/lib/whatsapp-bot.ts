@@ -177,32 +177,48 @@ async function generateAiAnswer(
 
   try {
     if (openRouterKey) {
-      const model =
-        (process.env.WHATSAPP_AI_MODEL || "").trim() || "google/gemini-2.5-flash";
+      const configured = (process.env.WHATSAPP_AI_MODEL || "").trim();
+      const candidates = Array.from(
+        new Set(
+          [
+            configured,
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash",
+          ].filter(Boolean)
+        )
+      );
       const messages = [
         { role: "system", content: systemPrompt },
         ...recentHistory.map((h) => ({ role: h.role, content: h.text })),
         { role: "user", content: userText },
       ];
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openRouterKey}`,
-        },
-        body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 450 }),
-        signal: controller.signal,
-      });
-      if (!res.ok) return null;
-      const data = (await res.json()) as {
-        choices?: { message?: { content?: string } }[];
-      };
-      const text = data.choices?.[0]?.message?.content?.trim();
-      return text || null;
+      for (const model of candidates) {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${openRouterKey}`,
+            "HTTP-Referer": siteUrl,
+            "X-Title": "Digi Guvenlik",
+          },
+          body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 450 }),
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          console.error(`WhatsApp AI OpenRouter error (${model}): HTTP ${res.status}`);
+          continue;
+        }
+        const data = (await res.json()) as {
+          choices?: { message?: { content?: string } }[];
+        };
+        const text = data.choices?.[0]?.message?.content?.trim();
+        if (text) return text;
+      }
+      return null;
     }
 
     const rawModel =
-      (process.env.WHATSAPP_AI_MODEL || "").trim() || "gemini-2.5-flash";
+      (process.env.WHATSAPP_AI_MODEL || "").trim() || "gemini-3.5-flash-lite";
     const model = rawModel.replace(/^google\//, "");
     const contents = [
       ...recentHistory.map((h) => ({

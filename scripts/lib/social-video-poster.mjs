@@ -110,7 +110,8 @@ async function getYoutubeAccessToken() {
     body: body.toString(),
   });
   if (!res.ok) {
-    throw new Error(`YouTube token refresh failed: ${res.status}`);
+    const errBody = (await res.text().catch(() => "")).slice(0, 300);
+    throw new Error(`YouTube token refresh failed (${res.status}): ${errBody}`);
   }
   const data = await res.json();
   return data.access_token;
@@ -774,10 +775,17 @@ export async function publishToAllPlatforms({ spec, meta, video16x9Path, video9x
   };
 
   // 1) YouTube (16:9 + thumbnail + 9:16 Shorts)
+  let ytToken = null;
   try {
-    const ytToken = await getYoutubeAccessToken();
-    if (ytToken) {
-      const privacyStatus = (process.env.YOUTUBE_PRIVACY_STATUS || "public").trim() || "public";
+    ytToken = await getYoutubeAccessToken();
+  } catch (err) {
+    results.youtube16x9 = { status: "failed", error: err.message };
+    results.youtubeShorts = { status: "failed", error: err.message };
+  }
+
+  if (ytToken) {
+    const privacyStatus = (process.env.YOUTUBE_PRIVACY_STATUS || "public").trim() || "public";
+    try {
       const up16 = await uploadYoutubeVideo({
         accessToken: ytToken,
         videoPath: video16x9Path,
@@ -792,7 +800,11 @@ export async function publishToAllPlatforms({ spec, meta, video16x9Path, video9x
         id: up16.id,
         url: `https://www.youtube.com/watch?v=${up16.id}`,
       };
+    } catch (err) {
+      results.youtube16x9 = { status: "failed", error: err.message };
+    }
 
+    try {
       const up9 = await uploadYoutubeVideo({
         accessToken: ytToken,
         videoPath: video9x16Path,
@@ -806,9 +818,9 @@ export async function publishToAllPlatforms({ spec, meta, video16x9Path, video9x
         id: up9.id,
         url: `https://www.youtube.com/shorts/${up9.id}`,
       };
+    } catch (err) {
+      results.youtubeShorts = { status: "failed", error: err.message };
     }
-  } catch (err) {
-    results.youtube16x9 = { status: "failed", error: err.message };
   }
 
   // 2) Facebook Page Video (16:9)

@@ -96,6 +96,8 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   const store = loadYoutubeVideosStore();
+  let hasYoutubeFailure = false;
+  let hasAnyUploadAcrossRun = false;
 
   for (const spec of items) {
     console.log(`\n>>> İşleniyor: [${spec.type}] ${spec.slug} — ${spec.title}`);
@@ -149,10 +151,45 @@ async function main() {
           thumbPath: outThumbPath,
         });
 
+        console.log("[PAYLAŞIM ÖZETİ]");
+        for (const platform of [
+          "youtube16x9",
+          "youtubeShorts",
+          "facebook",
+          "instagram",
+          "tiktok",
+          "pinterest",
+          "x",
+          "linkedin",
+        ]) {
+          const res = publishResults[platform] || { status: "unknown" };
+          const detail = res.id
+            ? `id=${res.id}`
+            : res.error
+              ? `error=${res.error}`
+              : res.reason
+                ? `reason=${res.reason}`
+                : "";
+          console.log(`  - ${platform}: ${res.status}${detail ? ` (${detail})` : ""}`);
+        }
+
         const yt16Id = publishResults.youtube16x9?.id || null;
         const yt9Id = publishResults.youtubeShorts?.id || null;
+        const anySocialUploaded = [
+          "facebook",
+          "instagram",
+          "tiktok",
+          "pinterest",
+          "x",
+          "linkedin",
+        ].some((p) => publishResults[p]?.status === "uploaded");
+        const anyUploaded = Boolean(yt16Id || yt9Id || anySocialUploaded);
+        const ytFailed =
+          publishResults.youtube16x9?.status === "failed" ||
+          publishResults.youtubeShorts?.status === "failed";
 
-        if (yt16Id || yt9Id) {
+        if (anyUploaded) {
+          hasAnyUploadAcrossRun = true;
           const existingIdx = store.items.findIndex((i) => i.key === spec.key);
           const record = {
             key: spec.key,
@@ -182,6 +219,15 @@ async function main() {
           }
           saveYoutubeVideosStore(store);
           syncLegacyJsonRecord(spec, yt16Id, yt9Id);
+        }
+
+        if (ytFailed) {
+          hasYoutubeFailure = true;
+          console.error(
+            `[YOUTUBE HATA] ${spec.slug} yüklemesi başarısız! ` +
+              `16:9=${publishResults.youtube16x9?.status}${publishResults.youtube16x9?.error ? ` (${publishResults.youtube16x9.error})` : ""} | ` +
+              `9:16=${publishResults.youtubeShorts?.status}${publishResults.youtubeShorts?.error ? ` (${publishResults.youtubeShorts.error})` : ""}`
+          );
         }
       }
 
@@ -241,6 +287,14 @@ async function main() {
       fs.rmSync(outDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 500 });
     } catch {
       // Ignore transient Windows file lock on temp dir
+    }
+
+    if (hasYoutubeFailure || !hasAnyUploadAcrossRun) {
+      console.error(
+        `[BAŞARISIZ ÖZET] Video otomasyonu tamamlanamadı (hasYoutubeFailure=${hasYoutubeFailure}, hasAnyUpload=${hasAnyUploadAcrossRun}). ` +
+          `Paylaşım yapılan sosyal kayıtlar tekrar spamlanmaması için kaydedildi; YouTube kimlik bilgilerini/loglarını kontrol edin.`
+      );
+      process.exitCode = 1;
     }
   }
 }
