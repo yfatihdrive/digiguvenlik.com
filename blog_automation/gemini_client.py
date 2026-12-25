@@ -13,6 +13,25 @@ from typing import Any, Dict, List, Optional
 from PIL import Image, ImageDraw, ImageFont
 from google import genai
 import config
+import local_writer
+
+_GEMINI_QUOTA_EXHAUSTED = False
+
+
+def _is_quota_or_billing_error(exc: Exception) -> bool:
+    txt = str(exc).lower()
+    return (
+        "402" in txt
+        or "resource_exhausted" in txt
+        or "prepayment credits" in txt
+        or "credits are depleted" in txt
+        or "insufficient" in txt
+        or "api_key_invalid" in txt
+    )
+
+
+def _should_use_local() -> bool:
+    return config.FORCE_LOCAL or (not config.GEMINI_API_KEY) or _GEMINI_QUOTA_EXHAUSTED
 
 ARTICLE_JSON_SCHEMA = {
     "type": "object",
@@ -66,6 +85,7 @@ def _get_client() -> genai.Client:
     return genai.Client(api_key=config.GEMINI_API_KEY)
 
 def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45):
+    global _GEMINI_QUOTA_EXHAUSTED
     delay = 2.0
     last_err = None
     for attempt in range(1, max_attempts + 1):
@@ -92,13 +112,23 @@ def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45)
             err_msg = str(exc)
             safe_msg = re.sub(r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+", "[REDACTED]", err_msg)
             print(f"  [Gemini Retry {attempt}/{max_attempts}] {label}: {err_name} - {safe_msg[:180]}")
+            if _is_quota_or_billing_error(exc):
+                _GEMINI_QUOTA_EXHAUSTED = True
+                print("  [ÜCRETSİZ YEREL MOD] Gemini kredisi/kotası kapalı; $0 yerel Türkçe içerik motoruna geçiliyor.")
+                raise RuntimeError(f"{label} quota/billing exhausted: {err_name}") from exc
             if attempt < max_attempts:
                 time.sleep(delay)
                 delay *= 2
     raise RuntimeError(f"{label} {max_attempts} denemede başarısız: {type(last_err).__name__}")
 
-def generate_article_json(prompt_text: str) -> Dict[str, Any]:
-    """Gemini metin modeli üzerinden (yoğunlukta otomatik fallback model ile) yapılandırılmış JSON üretir."""
+def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Gemini metin modeli üzerinden (kredi/anahtar yoksa $0 yerel Türkçe motorla) yapılandırılmış JSON üretir."""
+    if _should_use_local():
+        if plan is None:
+            raise RuntimeError("GEMINI_API_KEY kullanılamıyor ve yerel fallback için plan verilmedi.")
+        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Türkçe SEO/GEO makale üretiliyor...")
+        return local_writer.generate_local_article_json(plan)
+
     client = _get_client()
     models = config.TEXT_MODEL_FALLBACKS
 
@@ -117,7 +147,12 @@ def generate_article_json(prompt_text: str) -> Dict[str, Any]:
         raw = interaction.output_text or ""
         return json.loads(raw)
 
-    return _with_retry(_call, "Metin Üretimi", max_attempts=max(3, len(models)), call_timeout_s=90)
+    try:
+        return _with_retry(_call, "Metin Üretimi", max_attempts=max(3, len(models)), call_timeout_s=90)
+    except Exception:
+        if plan is not None and _should_use_local():
+            return local_writer.generate_local_article_json(plan)
+        raise
 
 def refine_article_json(
     article: Dict[str, Any],
@@ -126,6 +161,9 @@ def refine_article_json(
     current_word_count: int,
 ) -> Dict[str, Any]:
     """Kalite kapısını geçemeyen taslağı sıfırdan üretmek yerine tespit edilen hatalara göre revize eder."""
+    if _should_use_local():
+        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Taslak kalite kapısına göre revize ediliyor...")
+        return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
     client = _get_client()
     models = config.TEXT_MODEL_FALLBACKS
 
@@ -303,9 +341,9 @@ def generate_article_images(
     - Ürün görselleriyle dengeler (ve Gemini görsel API kotası/hatası durumunda gerçek ürün görseli kompozisyonuyla kesintisiz devam eder).
     """
     tpl = (config.PROMPTS_DIR / "image_prompt.txt").read_text(encoding="utf-8")
-    client = _get_client()
+    client = None if _should_use_local() else _get_client()
     results: List[Dict[str, Any]] = []
-    image_api_timed_out = False
+    image_api_timed_out = _should_use_local()
 
     for idx, spec in enumerate(image_specs[:3]):
         base = re.sub(r"[^a-z0-9\-]+", "-", (spec.get("filename_base") or f"{slug}-{idx+1}").lower()).strip("-")

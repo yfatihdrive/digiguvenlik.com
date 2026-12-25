@@ -27,6 +27,7 @@ _load_env_file(REPO_ROOT / ".env")
 
 # Gemini API Ayarları (Model adları buradan veya .env üzerinden değiştirilebilir)
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+FORCE_LOCAL = os.environ.get("BLOG_FORCE_LOCAL", "false").strip().lower() in ("1", "true", "yes")
 TEXT_MODEL = os.environ.get("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite").strip()
 TEXT_MODEL_FALLBACKS = [
     m for m in dict.fromkeys([
