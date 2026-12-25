@@ -25,8 +25,22 @@ def _load_env_file(path: Path) -> None:
 _load_env_file(REPO_ROOT / ".env.local")
 _load_env_file(REPO_ROOT / ".env")
 
-# Gemini / OpenRouter API Ayarları (Model adları buradan veya .env üzerinden değiştirilebilir)
+# Ücretsiz LLM (Groq / OpenRouter :free) ve Gemini API Ayarları
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+FORCE_LOCAL = os.environ.get("BLOG_FORCE_LOCAL", "false").strip().lower() in ("1", "true", "yes")
+
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+USE_GROQ = bool(GROQ_API_KEY)
+GROQ_TEXT_MODELS = [
+    m for m in dict.fromkeys([
+        os.environ.get("GROQ_TEXT_MODEL", "llama-3.3-70b-versatile").strip(),
+        "llama-3.3-70b-versatile",
+        "qwen/qwen3-32b",
+        "llama-3.1-8b-instant",
+    ]) if m
+]
+
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
 OPENROUTER_BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
 ACTIVE_OPENROUTER_KEY = OPENROUTER_API_KEY or (GEMINI_API_KEY if GEMINI_API_KEY.startswith("sk-or-") else "")
@@ -34,21 +48,15 @@ USE_OPENROUTER = bool(ACTIVE_OPENROUTER_KEY)
 
 OPENROUTER_TEXT_MODELS = [
     m for m in dict.fromkeys([
-        os.environ.get("OPENROUTER_TEXT_MODEL", "google/gemini-3.5-flash-lite").strip(),
-        "google/gemini-3.5-flash-lite",
-        "google/gemini-3.5-flash",
-        "google/gemini-3.1-flash-lite",
-        "google/gemini-4-argon",
+        os.environ.get("OPENROUTER_TEXT_MODEL", "openrouter/free").strip(),
+        "openrouter/free",
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "google/gemma-3-27b-it:free",
+        "mistralai/mistral-small-3.1-24b-instruct:free",
     ]) if m
 ]
-OPENROUTER_IMAGE_MODELS = [
-    m for m in dict.fromkeys([
-        os.environ.get("OPENROUTER_IMAGE_MODEL", "google/gemini-nano-banana-2.1").strip(),
-        "google/gemini-nano-banana-2.1",
-        "google/gemini-nano-banana-3",
-        "google/gemini-3.1-flash-lite-image",
-    ]) if m
-]
+_or_img_model = os.environ.get("OPENROUTER_IMAGE_MODEL", "").strip()
+OPENROUTER_IMAGE_MODELS = [_or_img_model] if _or_img_model else []
 
 TEXT_MODEL = os.environ.get("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite").strip()
 TEXT_MODEL_FALLBACKS = [

@@ -18,9 +18,21 @@ on:
         description: "Üretilecek makale sayısı"
         required: false
         default: "1"
+      force_local:
+        description: "Doğrudan $0 yerel Türkçe motoru kullan (true / false)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
+
+concurrency:
+  group: digiguvenlik-daily-blog
+  cancel-in-progress: false
 
 jobs:
   generate-and-publish-blog:
@@ -39,14 +51,17 @@ jobs:
       - name: Bağımlılıkları yükle
         run: pip install -r blog_automation/requirements.txt
 
-      - name: Günlük makale üret ve kalite kontrolünden geçir
+      - name: Günlük makale üret ($0 ücretsiz LLM / yerel otomatik yedek motorlu) ve kalite kontrolünden geçir
         env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'llama-3.3-70b-versatile' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_TEXT_MODEL: ${{ vars.OPENROUTER_TEXT_MODEL || 'google/gemini-3.5-flash-lite' }}
-          OPENROUTER_IMAGE_MODEL: ${{ vars.OPENROUTER_IMAGE_MODEL || 'google/gemini-nano-banana-2.1' }}
+          OPENROUTER_TEXT_MODEL: ${{ vars.OPENROUTER_TEXT_MODEL || 'openrouter/free' }}
+          OPENROUTER_IMAGE_MODEL: ${{ vars.OPENROUTER_IMAGE_MODEL || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-2.1' }}
+          BLOG_FORCE_LOCAL: ${{ github.event.inputs.force_local || 'false' }}
           BLOG_AUTHOR_NAME: "Digi Güvenlik Teknik Ekibi"
           BLOG_NOTIFY_EMAIL: "siparis@digiguvenlik.company"
           SMTP_HOST: ${{ secrets.SMTP_HOST }}

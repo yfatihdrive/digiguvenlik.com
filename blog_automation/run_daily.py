@@ -148,9 +148,9 @@ def process_one_article(dry_run: bool, exclude_slugs: set, exclude_cats: set) ->
 
     for attempt in range(1, config.MAX_RETRIES + 1):
         if attempt == 1 or last_article is None:
-            print(f"  [Deneme {attempt}/{config.MAX_RETRIES}] Gemini metin üretimi çağrılıyor...")
+            print(f"  [Deneme {attempt}/{config.MAX_RETRIES}] Metin üretimi çağrılıyor...")
             prompt = _format_prompt(plan)
-            article = gemini_client.generate_article_json(prompt)
+            article = gemini_client.generate_article_json(prompt, plan=plan)
         else:
             print(f"  [Deneme {attempt}/{config.MAX_RETRIES}] Mevcut taslak kalite hatalarına göre revize ediliyor...")
             article = gemini_client.refine_article_json(
