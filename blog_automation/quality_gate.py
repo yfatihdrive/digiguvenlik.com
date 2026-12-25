@@ -60,6 +60,11 @@ def sanitize_html_text(html: str) -> str:
             cleaned_parts.append(p)
     return "".join(cleaned_parts).strip()
 
+def _tr_lower(text: str) -> str:
+    """Türkçe büyük/küçük harf dönüşümünü (İ->i, I->ı) doğru uygular."""
+    return (text or "").replace("İ", "i").replace("I", "ı").lower()
+
+
 def check_url_http_200(url: str) -> bool:
     """Dış linkin canlı HTTP 200 (veya yönlendirme sonrası 200) döndüğünü doğrular."""
     headers = {"User-Agent": "Mozilla/5.0 (compatible; NovassistekBot/1.0; +https://novassistek.com.tr)"}
@@ -202,16 +207,16 @@ def validate_and_prepare(
         issues.append(f"meta_description uzunluğu {len(md)} (140–160 karakter olmalı)")
 
     # 6. Ana anahtar kelime kontrolü (title, meta_title, ilk paragraf, en az 1 H2)
-    kw = plan["primary_keyword"].lower().strip()
+    kw = _tr_lower(plan["primary_keyword"]).strip()
     first_p_m = re.search(r"<p[^>]*>(.*?)</p>", html, flags=re.S | re.I)
-    first_100 = " ".join(plain.split()[:100]).lower()
-    if kw not in (article.get("title") or "").lower():
+    first_100 = _tr_lower(" ".join(plain.split()[:100]))
+    if kw not in _tr_lower(article.get("title") or ""):
         issues.append("Ana anahtar kelime H1 başlıkta (title) geçmiyor")
-    if kw not in mt.lower():
+    if kw not in _tr_lower(mt):
         issues.append("Ana anahtar kelime meta_title içinde geçmiyor")
     if kw not in first_100:
         issues.append("Ana anahtar kelime ilk 100 kelimede geçmiyor")
-    if not any(kw in h.lower() for h in h2_texts):
+    if not any(kw in _tr_lower(h) for h in h2_texts):
         issues.append("Ana anahtar kelime en az bir H2 başlıkta geçmiyor")
 
     # 7. Geçerli HTML & geçerli JSON-LD

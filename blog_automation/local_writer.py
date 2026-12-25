@@ -13,6 +13,34 @@ from typing import Any, Dict, List, Tuple
 import config
 
 
+_CLICHE_REPLACEMENTS = [
+    ("bu makalede", "bu rehberde"),
+    ("sonuç olarak", "özetle"),
+    ("günümüz dünyasında", "güncel kullanımlarda"),
+    ("buraya tıklayın", "ürün sayfasını inceleyin"),
+    ("burada bulabilirsiniz", "ürün detaylarında görebilirsiniz"),
+]
+
+
+def sanitize_forbidden_cliches(text: str) -> str:
+    """Yasaklı AI klişelerini doğal Türkçe karşılıklarla değiştirir veya temizler."""
+    if not text:
+        return text
+    s = str(text)
+    for src, dst in _CLICHE_REPLACEMENTS:
+        def _repl(m: re.Match, _dst: str = dst) -> str:
+            orig = m.group(0)
+            if orig and orig[0].isupper():
+                first = _dst[0]
+                up = "İ" if first == "i" else "I" if first == "ı" else first.upper()
+                return up + _dst[1:]
+            return _dst
+        s = re.sub(re.escape(src), _repl, s, flags=re.I)
+    for cliche in config.FORBIDDEN_CLICHES:
+        s = re.sub(re.escape(cliche), "", s, flags=re.I)
+    return re.sub(r" {2,}", " ", s)
+
+
 def _tr_clean(text: str) -> str:
     s = re.sub(r"\s+", " ", str(text or "")).strip()
     s = re.sub(r"\bkompakt kargo\b", "hızlı ve ücretsiz kargo", s, flags=re.I)
@@ -550,7 +578,42 @@ def refine_local_article_json(
     cat_name = _tr_clean(plan["category"]["name"])
     html = updated.get("content_html", "")
     faqs = list(updated.get("faqs") or [])
+    issue_texts = [str(x) for x in (issues or [])]
 
+    # Eksik anahtar kelime yerleşimlerini deterministik düzelt
+    if any("H1 başlıkta" in x for x in issue_texts):
+        updated["title"] = _build_title(kw, cat_name, str(plan.get("topic_type") or "kategori_rehberi"), kw)
+    if any("meta_title içinde" in x for x in issue_texts):
+        updated["meta_title"] = _build_meta_title(kw, kw)
+    if any("ilk 100 kelimede" in x for x in issue_texts):
+        html = f"<p><strong>{html_lib.escape(_title_case_tr(kw))}</strong> için teknik karşılaştırma ve seçim kriterleri:</p>\n" + html
+    if any("H2 başlıkta" in x for x in issue_texts):
+        new_h2 = f"<h2>{html_lib.escape(_title_case_tr(kw))} Teknik Değerlendirmesi</h2>"
+        if re.search(r"<h2[^>]*>.*?</h2>", html, flags=re.S | re.I):
+            html = re.sub(r"<h2[^>]*>.*?</h2>", new_h2, html, count=1, flags=re.S | re.I)
+        else:
+            html = new_h2 + "\n" + html
+
+    # Eksik doğrulanmış otoriter dış link varsa (ör. .gov.tr WAF bloklandıysa) Vikipedi öncelikli tamamla
+    if any("dış link" in x.lower() for x in issue_texts):
+        missing_anchors = []
+        for src in _pick_unique_sources(plan):
+            s_url = (src.get("url") or "").strip()
+            if s_url and s_url not in html:
+                s_title = html_lib.escape(src.get("title") or s_url)
+                missing_anchors.append(
+                    f'<a href="{html_lib.escape(s_url)}" target="_blank" rel="noopener noreferrer">{s_title}</a>'
+                )
+            if len(missing_anchors) >= 3:
+                break
+        if missing_anchors:
+            html += (
+                "\n<p>Teknik standartlar ve mevzuat detayları için ilgili kaynaklar: "
+                + ", ".join(missing_anchors)
+                + ".</p>"
+            )
+
+    current_word_count = _word_count(updated.get("tldr_summary", ""), html, faqs)
     if current_word_count < config.MIN_WORDS + 15:
         deficit_blocks = _build_extra_elaboration(list(plan.get("products") or []), cat_name, kw, kw + "refine")
         pos = html.rfind("<h2>")
@@ -578,6 +641,16 @@ def refine_local_article_json(
 
             html = re.sub(r"<p>(.*?)</p>", _trim_p, html, flags=re.S)
 
+    html = sanitize_forbidden_cliches(html)
     updated["content_html"] = html
-    updated["faqs"] = faqs
+    updated["tldr_summary"] = sanitize_forbidden_cliches(str(updated.get("tldr_summary") or ""))
+    updated["faqs"] = [
+        {
+            "question": sanitize_forbidden_cliches(str(f.get("question") or "")),
+            "answer": sanitize_forbidden_cliches(str(f.get("answer") or "")),
+        }
+        if isinstance(f, dict)
+        else f
+        for f in faqs
+    ]
     return updated
