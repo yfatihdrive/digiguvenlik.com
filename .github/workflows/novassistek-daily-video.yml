@@ -1,4 +1,4 @@
-name: Novassistek Günlük V2 Ürün Video Otomasyonu (YouTube -> Vercel)
+name: Novassistek Günlük V3 Ürün Video Otomasyonu (10 Video/Gün -> YouTube -> Vercel)
 
 on:
   schedule:
@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "Günlük üretilip YouTube Shorts'a yüklenecek ürün sayısı (kota dostu öneri: 5)"
+        description: "Günlük üretilip YouTube Shorts'a yüklenecek ürün sayısı (varsayılan: 10)"
         required: false
-        default: "5"
+        default: "10"
       slug:
         description: "Belirli bir ürün slug'ı (boş bırakılırsa sıradaki bekleyen ürün)"
         required: false
@@ -41,7 +41,7 @@ concurrency:
 jobs:
   generate-and-publish-novassistek-videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: seo-icerik-yenileme dalını çek
         uses: actions/checkout@v4
@@ -64,6 +64,8 @@ jobs:
       - name: Günlük V2 Full HD (1080x1920) Shorts videolarını üret ve YouTube'a yükle
         env:
           NEXT_PUBLIC_SITE_URL: "https://novassistek.com.tr"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'openai/gpt-oss-120b' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CHANNEL_ID: "UCByzxinZ2XhhHdl5M7cNRkQ"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -80,7 +82,7 @@ jobs:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: |
-          COUNT="${{ github.event.inputs.count || '5' }}"
+          COUNT="${{ github.event.inputs.count || '10' }}"
           FLAGS="--count $COUNT"
           if [ "${{ github.event.inputs.shorts_only }}" != "false" ]; then
             FLAGS="$FLAGS --shorts-only"
@@ -102,6 +104,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Yeni YouTube video kaydı yok."
           else
-            git commit -m "chore(video): daily Novassistek V2 YouTube Shorts + site embed"
+            git commit -m "chore(video): daily Novassistek V3 YouTube Shorts + site embed"
             git push origin HEAD:seo-icerik-yenileme
           fi
