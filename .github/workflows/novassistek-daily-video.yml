@@ -65,7 +65,7 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: "https://novassistek.com.tr"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          YOUTUBE_CHANNEL_ID: "UC1gllxZhl-nhveP3txDMHJg"
+          YOUTUBE_CHANNEL_ID: "UCByzxinZ2XhhHdl5M7cNRkQ"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
