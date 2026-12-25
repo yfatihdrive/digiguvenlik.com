@@ -124,10 +124,11 @@ def _build_title(kw: str, cat_name: str, topic_type: str, seed: str) -> str:
 
 def _build_meta_title(kw: str, seed: str) -> str:
     kw_tc = _title_case_tr(kw)
+    brand = config.SITE_NAME
     candidates = [
-        f"{kw_tc} Rehberi | Novassistek",
-        f"{kw_tc} İncelemesi | Novassistek",
-        f"{kw_tc} | Novassistek",
+        f"{kw_tc} Rehberi | {brand}",
+        f"{kw_tc} İncelemesi | {brand}",
+        f"{kw_tc} | {brand}",
         kw_tc,
     ]
     for c in candidates:
@@ -228,7 +229,7 @@ def _build_faqs(kw: str, cat_name: str, products: List[Dict[str, Any]], seed: st
         {
             "question": f"{cat_name} ürünleri Türkçe kurulum desteği ve garantiyle mi gelir?",
             "answer": (
-                "Novassistek kataloğundaki tüm ürünler faturalı, 24 ay resmi garantili ve Türkçe yönlendirme kılavuzludur. "
+                f"{config.SITE_NAME} kataloğundaki tüm ürünler faturalı, 24 ay resmi garantili ve Türkçe yönlendirme kılavuzludur. "
                 "Kurulum sırasında ihtiyaç duyulduğunda WhatsApp veya telefon hattından teknik destek sağlanır."
             ),
         },
@@ -460,7 +461,7 @@ def generate_local_article_json(plan: Dict[str, Any]) -> Dict[str, Any]:
     ]
     usage_outros = [
         f"Tüm {html_lib.escape(cat_name)} siparişleri hızlı ve ücretsiz kargo ile ulaştırılır; kapıda nakit/kartla ödeme, 14 gün iade ve 24 ay resmi garanti geçerlidir.",
-        f"{html_lib.escape(kw_tc)} alımlarında ücretsiz teslimat, kapıda ödeme imkânı, resmi fatura ve 24 aylık Novassistek güvencesi birlikte sunulur.",
+        f"{html_lib.escape(kw_tc)} alımlarında ücretsiz teslimat, kapıda ödeme imkânı, resmi fatura ve 24 aylık {html_lib.escape(config.SITE_NAME)} güvencesi birlikte sunulur.",
         f"Türkiye genelinde korumalı paketleme ve hızlı kargo avantajının yanında satış sonrası WhatsApp destek hattından kurulum yardımı alınabilir.",
     ]
     usage_html = (

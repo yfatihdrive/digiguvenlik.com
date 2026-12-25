@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gemini API (google-genai Interactions API) istemcisi — retry, backoff ve WebP dönüşümü."""
+"""Birleşik ücretsiz LLM (Groq / OpenRouter :free) + Gemini + $0 yerel Türkçe motor istemcisi."""
 
 import base64
 import io
@@ -8,30 +8,99 @@ import queue
 import re
 import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from PIL import Image, ImageDraw, ImageFont
-from google import genai
+from PIL import Image, ImageDraw
 import config
 import local_writer
 
+_GROQ_EXHAUSTED = False
+_OPENROUTER_EXHAUSTED = False
 _GEMINI_QUOTA_EXHAUSTED = False
+
+_SECRET_PATTERN = re.compile(
+    r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+|sk-or-v1-[0-9A-Za-z\-_]+|gsk_[0-9A-Za-z\-_]+"
+)
+
+_TR_ASCII_MAP = str.maketrans({
+    "ü": "u",
+    "Ü": "U",
+    "ğ": "g",
+    "Ğ": "G",
+    "ş": "s",
+    "Ş": "S",
+    "ı": "i",
+    "İ": "I",
+    "ö": "o",
+    "Ö": "O",
+    "ç": "c",
+    "Ç": "C",
+})
+
+
+def _ascii_header(val: str) -> str:
+    return (val or "").translate(_TR_ASCII_MAP).encode("ascii", "ignore").decode("ascii").strip() or "BlogBot"
+
+
+def _sanitize(msg: str) -> str:
+    return _SECRET_PATTERN.sub("[REDACTED]", str(msg or ""))
 
 
 def _is_quota_or_billing_error(exc: Exception) -> bool:
     txt = str(exc).lower()
     return (
-        "402" in txt
+        "401" in txt
+        or "402" in txt
+        or "403" in txt
+        or "429" in txt
         or "resource_exhausted" in txt
         or "prepayment credits" in txt
         or "credits are depleted" in txt
         or "insufficient" in txt
         or "api_key_invalid" in txt
+        or "invalid api key" in txt
+        or "quota" in txt
+        or "rate limit" in txt
+        or "unauthorized" in txt
     )
 
 
-def _should_use_local() -> bool:
-    return config.FORCE_LOCAL or (not config.GEMINI_API_KEY) or _GEMINI_QUOTA_EXHAUSTED
+def _has_active_gemini_key() -> bool:
+    return bool(config.GEMINI_API_KEY) and not config.GEMINI_API_KEY.startswith("sk-or-")
+
+
+def _is_valid_article_dict(obj: Any) -> bool:
+    if not isinstance(obj, dict):
+        return False
+    return (
+        bool(str(obj.get("title") or "").strip())
+        and bool(str(obj.get("content_html") or "").strip())
+        and isinstance(obj.get("faqs"), list)
+        and len(obj.get("faqs")) > 0
+    )
+
+
+def _extract_json_obj(raw: str) -> Dict[str, Any]:
+    txt = (raw or "").strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.I)
+        txt = re.sub(r"\s*```$", "", txt)
+    try:
+        obj = json.loads(txt)
+        if isinstance(obj, dict):
+            return obj
+    except Exception:
+        pass
+    start = txt.find("{")
+    end = txt.rfind("}")
+    if start != -1 and end > start:
+        obj = json.loads(txt[start : end + 1])
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError("Geçerli JSON nesnesi ayrıştırılamadı.")
+
 
 ARTICLE_JSON_SCHEMA = {
     "type": "object",
@@ -79,13 +148,136 @@ ARTICLE_JSON_SCHEMA = {
     ],
 }
 
-def _get_client() -> genai.Client:
-    if not config.GEMINI_API_KEY:
+
+def _get_client():
+    from google import genai
+    if not _has_active_gemini_key():
         raise RuntimeError("GEMINI_API_KEY ortam değişkeni tanımlı değil.")
     return genai.Client(api_key=config.GEMINI_API_KEY)
 
-def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45):
-    global _GEMINI_QUOTA_EXHAUSTED
+
+def _openai_compat_json_call(
+    base_url: str,
+    api_key: str,
+    prompt_text: str,
+    model_name: str,
+    required_keys: Optional[List[str]] = None,
+    extra_headers: Optional[Dict[str, str]] = None,
+    timeout_s: int = 85,
+) -> Dict[str, Any]:
+    if not api_key:
+        raise RuntimeError("API anahtarı tanımlı değil.")
+    schema_hint = ""
+    if required_keys:
+        schema_hint = (
+            f"\n\nYALNIZCA geçerli JSON nesnesi döndür; şu anahtarlar zorunludur: {', '.join(required_keys)}."
+        )
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    if extra_headers:
+        for hk, hv in extra_headers.items():
+            headers[hk] = _ascii_header(hv) if hk.lower() == "x-title" else hv
+
+    def _send(use_json_format: bool) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "model": model_name,
+            "messages": [{"role": "user", "content": prompt_text + schema_hint}],
+            "temperature": 0.4,
+        }
+        if use_json_format:
+            payload["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(
+            f"{base_url.rstrip('/')}/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = data["choices"][0]["message"]["content"]
+        if isinstance(content, list):
+            content = "".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in content
+            )
+        return _extract_json_obj(str(content))
+
+    try:
+        return _send(use_json_format=True)
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        if exc.code == 400:
+            try:
+                return _send(use_json_format=False)
+            except urllib.error.HTTPError as exc2:
+                body2 = ""
+                try:
+                    body2 = exc2.read().decode("utf-8", errors="ignore")[:300]
+                except Exception:
+                    pass
+                raise RuntimeError(f"HTTP {exc2.code}: {_sanitize(body2)}") from exc2
+        raise RuntimeError(f"HTTP {exc.code}: {_sanitize(body)}") from exc
+
+
+def _openrouter_image_call(prompt_text: str, model_name: str, timeout_s: int = 45) -> Image.Image:
+    if not config.ACTIVE_OPENROUTER_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY tanımlı değil.")
+    payload = {
+        "model": model_name,
+        "messages": [{"role": "user", "content": prompt_text}],
+        "modalities": ["image", "text"],
+    }
+    req = urllib.request.Request(
+        f"{config.OPENROUTER_BASE_URL}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {config.ACTIVE_OPENROUTER_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": config.SITE_URL,
+            "X-Title": _ascii_header(config.SITE_NAME),
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        raise RuntimeError(f"HTTP {exc.code}: {_sanitize(body)}") from exc
+
+    msg = data["choices"][0]["message"]
+    imgs = msg.get("images") or []
+    if not imgs:
+        raise RuntimeError("OpenRouter görsel çıktısı boş döndü.")
+    first = imgs[0]
+    url = first.get("image_url", {}).get("url", "") if isinstance(first, dict) else str(first)
+    if url.startswith("data:image") and "," in url:
+        b64_part = url.split(",", 1)[1]
+        raw_bytes = base64.b64decode(b64_part)
+        return Image.open(io.BytesIO(raw_bytes))
+    if url.startswith("http"):
+        with urllib.request.urlopen(url, timeout=20) as ir:
+            return Image.open(io.BytesIO(ir.read()))
+    raise RuntimeError("OpenRouter görsel URL biçimi tanınamadı.")
+
+
+def _with_retry(
+    fn,
+    label: str,
+    max_attempts: int = 3,
+    call_timeout_s: int = 45,
+    on_quota_error=None,
+):
     delay = 2.0
     last_err = None
     for attempt in range(1, max_attempts + 1):
@@ -109,50 +301,166 @@ def _with_retry(fn, label: str, max_attempts: int = 3, call_timeout_s: int = 45)
                 exc = TimeoutError(f"{call_timeout_s}s zaman aşımı")
             last_err = exc
             err_name = type(exc).__name__
-            err_msg = str(exc)
-            safe_msg = re.sub(r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+", "[REDACTED]", err_msg)
-            print(f"  [Gemini Retry {attempt}/{max_attempts}] {label}: {err_name} - {safe_msg[:180]}")
+            safe_msg = _sanitize(str(exc))
+            print(f"  [API Retry {attempt}/{max_attempts}] {label}: {err_name} - {safe_msg[:180]}")
             if _is_quota_or_billing_error(exc):
-                _GEMINI_QUOTA_EXHAUSTED = True
-                print("  [ÜCRETSİZ YEREL MOD] Gemini kredisi/kotası kapalı; $0 yerel Türkçe içerik motoruna geçiliyor.")
-                raise RuntimeError(f"{label} quota/billing exhausted: {err_name}") from exc
+                if on_quota_error is not None:
+                    on_quota_error()
+                raise RuntimeError(f"{label} quota/auth/billing exhausted: {err_name}") from exc
             if attempt < max_attempts:
                 time.sleep(delay)
                 delay *= 2
     raise RuntimeError(f"{label} {max_attempts} denemede başarısız: {type(last_err).__name__}")
 
-def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Gemini metin modeli üzerinden (kredi/anahtar yoksa $0 yerel Türkçe motorla) yapılandırılmış JSON üretir."""
-    if _should_use_local():
-        if plan is None:
-            raise RuntimeError("GEMINI_API_KEY kullanılamıyor ve yerel fallback için plan verilmedi.")
-        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Türkçe SEO/GEO makale üretiliyor...")
-        return local_writer.generate_local_article_json(plan)
 
-    client = _get_client()
-    models = config.TEXT_MODEL_FALLBACKS
+def _mark_groq_exhausted() -> None:
+    global _GROQ_EXHAUSTED
+    _GROQ_EXHAUSTED = True
+    print("  [SAĞLAYICI GEÇİŞİ] Groq kotası/anahtarı kullanılamıyor; sonraki ücretsiz katmana geçiliyor.")
+
+
+def _mark_openrouter_exhausted() -> None:
+    global _OPENROUTER_EXHAUSTED
+    _OPENROUTER_EXHAUSTED = True
+    print("  [SAĞLAYICI GEÇİŞİ] OpenRouter kotası/anahtarı kullanılamıyor; sonraki ücretsiz katmana geçiliyor.")
+
+
+def _mark_gemini_exhausted() -> None:
+    global _GEMINI_QUOTA_EXHAUSTED
+    _GEMINI_QUOTA_EXHAUSTED = True
+    print("  [SAĞLAYICI GEÇİŞİ] Gemini kredisi/kotası kapalı; $0 yerel Türkçe içerik motoruna geçiliyor.")
+
+
+def _try_groq_json(prompt_text: str, required_keys: Optional[List[str]], label: str, timeout_s: int = 85) -> Dict[str, Any]:
+    global _GROQ_EXHAUSTED
+    models = config.GROQ_TEXT_MODELS
 
     def _call(attempt: int):
         model_name = models[(attempt - 1) % len(models)]
-        print(f"    -> Kullanılan metin modeli: {model_name}")
-        interaction = client.interactions.create(
-            model=model_name,
-            input=prompt_text,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": ARTICLE_JSON_SCHEMA,
-            },
+        print(f"    -> Kullanılan Groq ücretsiz model: {model_name}")
+        return _openai_compat_json_call(
+            base_url=config.GROQ_BASE_URL,
+            api_key=config.GROQ_API_KEY,
+            prompt_text=prompt_text,
+            model_name=model_name,
+            required_keys=required_keys,
+            extra_headers={"X-Title": config.SITE_NAME},
+            timeout_s=timeout_s,
         )
-        raw = interaction.output_text or ""
-        return json.loads(raw)
 
     try:
-        return _with_retry(_call, "Metin Üretimi", max_attempts=max(3, len(models)), call_timeout_s=90)
+        return _with_retry(
+            _call,
+            label,
+            max_attempts=max(2, len(models)),
+            call_timeout_s=timeout_s + 5,
+            on_quota_error=_mark_groq_exhausted,
+        )
     except Exception:
-        if plan is not None and _should_use_local():
-            return local_writer.generate_local_article_json(plan)
+        _GROQ_EXHAUSTED = True
         raise
+
+
+def _try_openrouter_json(prompt_text: str, required_keys: Optional[List[str]], label: str, timeout_s: int = 85) -> Dict[str, Any]:
+    global _OPENROUTER_EXHAUSTED
+    models = config.OPENROUTER_TEXT_MODELS
+
+    def _call(attempt: int):
+        model_name = models[(attempt - 1) % len(models)]
+        print(f"    -> Kullanılan OpenRouter ücretsiz model: {model_name}")
+        return _openai_compat_json_call(
+            base_url=config.OPENROUTER_BASE_URL,
+            api_key=config.ACTIVE_OPENROUTER_KEY,
+            prompt_text=prompt_text,
+            model_name=model_name,
+            required_keys=required_keys,
+            extra_headers={"HTTP-Referer": config.SITE_URL, "X-Title": config.SITE_NAME},
+            timeout_s=timeout_s,
+        )
+
+    try:
+        return _with_retry(
+            _call,
+            label,
+            max_attempts=max(2, len(models)),
+            call_timeout_s=timeout_s + 5,
+            on_quota_error=_mark_openrouter_exhausted,
+        )
+    except Exception:
+        _OPENROUTER_EXHAUSTED = True
+        raise
+
+
+def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """
+    Ücretsiz öncelikli 3 katmanlı metin üretimi:
+    1. Groq Free API (GROQ_API_KEY)
+    2. OpenRouter :free API (OPENROUTER_API_KEY)
+    3. Gemini API (GEMINI_API_KEY)
+    4. $0 Yerel Türkçe SEO/GEO motoru (local_writer.py)
+    """
+    if config.FORCE_LOCAL:
+        if plan is None:
+            raise RuntimeError("BLOG_FORCE_LOCAL açık ancak yerel fallback için plan verilmedi.")
+        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] BLOG_FORCE_LOCAL ile Türkçe SEO/GEO makale üretiliyor...")
+        return local_writer.generate_local_article_json(plan)
+
+    if config.USE_GROQ and not _GROQ_EXHAUSTED:
+        try:
+            data = _try_groq_json(prompt_text, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Üretimi")
+            if _is_valid_article_dict(data):
+                return data
+            raise ValueError("Groq çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
+        except Exception as exc:
+            print(f"  [Groq Fallback] {_sanitize(str(exc))[:180]}")
+
+    if config.USE_OPENROUTER and not _OPENROUTER_EXHAUSTED:
+        try:
+            data = _try_openrouter_json(prompt_text, ARTICLE_JSON_SCHEMA["required"], "OpenRouter Metin Üretimi")
+            if _is_valid_article_dict(data):
+                return data
+            raise ValueError("OpenRouter çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
+        except Exception as exc:
+            print(f"  [OpenRouter Fallback] {_sanitize(str(exc))[:180]}")
+
+    if _has_active_gemini_key() and not _GEMINI_QUOTA_EXHAUSTED:
+        try:
+            client = _get_client()
+            models = config.TEXT_MODEL_FALLBACKS
+
+            def _call(attempt: int):
+                model_name = models[(attempt - 1) % len(models)]
+                print(f"    -> Kullanılan Gemini metin modeli: {model_name}")
+                interaction = client.interactions.create(
+                    model=model_name,
+                    input=prompt_text,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": ARTICLE_JSON_SCHEMA,
+                    },
+                )
+                raw = interaction.output_text or ""
+                return json.loads(raw)
+
+            data = _with_retry(
+                _call,
+                "Gemini Metin Üretimi",
+                max_attempts=max(3, len(models)),
+                call_timeout_s=90,
+                on_quota_error=_mark_gemini_exhausted,
+            )
+            if _is_valid_article_dict(data):
+                return data
+            raise ValueError("Gemini çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
+        except Exception as exc:
+            print(f"  [Gemini Fallback] {_sanitize(str(exc))[:180]}")
+
+    if plan is not None:
+        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Türkçe SEO/GEO makale üretiliyor...")
+        return local_writer.generate_local_article_json(plan)
+    raise RuntimeError("Hiçbir LLM sağlayıcısı yanıt vermedi ve yerel fallback için plan verilmedi.")
+
 
 def refine_article_json(
     article: Dict[str, Any],
@@ -160,15 +468,13 @@ def refine_article_json(
     issues: List[str],
     current_word_count: int,
 ) -> Dict[str, Any]:
-    """Kalite kapısını geçemeyen taslağı sıfırdan üretmek yerine tespit edilen hatalara göre revize eder."""
-    if _should_use_local():
+    """Kalite kapısını geçemeyen taslağı Groq -> OpenRouter -> Gemini -> yerel motor sırasıyla revize eder."""
+    if config.FORCE_LOCAL:
         print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Taslak kalite kapısına göre revize ediliyor...")
         return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
-    client = _get_client()
-    models = config.TEXT_MODEL_FALLBACKS
 
     only_word_shortage = (
-        current_word_count < 950
+        current_word_count < config.MIN_WORDS
         and len(issues) == 1
         and "Kelime sayısı" in issues[0]
     )
@@ -201,34 +507,66 @@ KURALLAR:
 4. "Sonuç olarak", "Günümüz dünyasında", "Bu makalede", "Buraya tıklayın" gibi yasaklı AI kalıplarını ASLA kullanma.
 5. JSON içinde yalnızca {{"extra_html": "..."}} döndür."""
 
-        def _add_call(attempt: int):
-            model_name = models[(attempt - 1) % len(models)]
-            print(f"    -> Eklemeli genişletme modeli ({deficit}-{upper} kelime): {model_name}")
-            interaction = client.interactions.create(
-                model=model_name,
-                input=add_prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": {
-                        "type": "object",
-                        "properties": {"extra_html": {"type": "string"}},
-                        "required": ["extra_html"],
-                    },
-                },
-            )
-            data = json.loads(interaction.output_text or "{}")
-            return data.get("extra_html", "")
+        extra_html = ""
+        if config.USE_GROQ and not _GROQ_EXHAUSTED:
+            try:
+                data = _try_groq_json(add_prompt, ["extra_html"], "Groq Eklemeli Genişletme", timeout_s=55)
+                extra_html = str(data.get("extra_html") or "").strip()
+            except Exception as exc:
+                print(f"  [Groq Revizyon Fallback] {_sanitize(str(exc))[:180]}")
 
-        extra_html = _with_retry(_add_call, "Eklemeli Kelime Genişletme", max_attempts=3, call_timeout_s=60)
-        merged = dict(article)
-        orig_html = merged.get("content_html", "")
-        last_h2 = orig_html.rfind("<h2")
-        if last_h2 > 0:
-            merged["content_html"] = orig_html[:last_h2] + "\n" + extra_html + "\n" + orig_html[last_h2:]
-        else:
-            merged["content_html"] = orig_html + "\n" + extra_html
-        return merged
+        if not extra_html and config.USE_OPENROUTER and not _OPENROUTER_EXHAUSTED:
+            try:
+                data = _try_openrouter_json(add_prompt, ["extra_html"], "OpenRouter Eklemeli Genişletme", timeout_s=55)
+                extra_html = str(data.get("extra_html") or "").strip()
+            except Exception as exc:
+                print(f"  [OpenRouter Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+
+        if not extra_html and _has_active_gemini_key() and not _GEMINI_QUOTA_EXHAUSTED:
+            try:
+                client = _get_client()
+                models = config.TEXT_MODEL_FALLBACKS
+
+                def _add_call(attempt: int):
+                    model_name = models[(attempt - 1) % len(models)]
+                    print(f"    -> Eklemeli genişletme modeli ({deficit}-{upper} kelime): {model_name}")
+                    interaction = client.interactions.create(
+                        model=model_name,
+                        input=add_prompt,
+                        response_format={
+                            "type": "text",
+                            "mime_type": "application/json",
+                            "schema": {
+                                "type": "object",
+                                "properties": {"extra_html": {"type": "string"}},
+                                "required": ["extra_html"],
+                            },
+                        },
+                    )
+                    data = json.loads(interaction.output_text or "{}")
+                    return str(data.get("extra_html") or "").strip()
+
+                extra_html = _with_retry(
+                    _add_call,
+                    "Gemini Eklemeli Kelime Genişletme",
+                    max_attempts=3,
+                    call_timeout_s=60,
+                    on_quota_error=_mark_gemini_exhausted,
+                )
+            except Exception as exc:
+                print(f"  [Gemini Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+
+        if extra_html:
+            merged = dict(article)
+            orig_html = merged.get("content_html", "")
+            last_h2 = orig_html.rfind("<h2")
+            if last_h2 > 0:
+                merged["content_html"] = orig_html[:last_h2] + "\n" + extra_html + "\n" + orig_html[last_h2:]
+            else:
+                merged["content_html"] = orig_html + "\n" + extra_html
+            return merged
+        print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Kelime eksikliği yerel olarak tamamlanıyor...")
+        return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
 
     prod_links = [
         {"name": p["name"], "url": f"{config.SITE_URL}/urun/{p['slug']}", "price_tl": int(p["price"])}
@@ -239,7 +577,7 @@ KURALLAR:
     word_instruction = (
         f"Mevcut kelime sayısı {current_word_count}. Hedef: KESİNLİKLE 980–1060 kelime! "
         f"Eksik kalan yaklaşık {max(80, word_delta)} kelimeyi mevcut <h2> bölümlerinin altındaki paragraflara ve yeni somut teknik uygulama alt başlıklarına (<h3> + <ul>) ekle."
-        if current_word_count < 950
+        if current_word_count < config.MIN_WORDS
         else f"Mevcut kelime sayısı {current_word_count}. Hedef: 980–1060 kelime aralığına sığdır."
     )
 
@@ -264,22 +602,57 @@ DÜZELTİLECEK MEVCUT JSON:
 
 Çıktıyı şemaya uygun tam JSON olarak döndür."""
 
-    def _call(attempt: int):
-        model_name = models[(attempt - 1) % len(models)]
-        print(f"    -> Revizyon modeli: {model_name}")
-        interaction = client.interactions.create(
-            model=model_name,
-            input=rev_prompt,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": ARTICLE_JSON_SCHEMA,
-            },
-        )
-        raw = interaction.output_text or ""
-        return json.loads(raw)
+    if config.USE_GROQ and not _GROQ_EXHAUSTED:
+        try:
+            data = _try_groq_json(rev_prompt, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Revizyonu")
+            if _is_valid_article_dict(data):
+                return data
+        except Exception as exc:
+            print(f"  [Groq Revizyon Fallback] {_sanitize(str(exc))[:180]}")
 
-    return _with_retry(_call, "Metin Revizyonu", max_attempts=3, call_timeout_s=90)
+    if config.USE_OPENROUTER and not _OPENROUTER_EXHAUSTED:
+        try:
+            data = _try_openrouter_json(rev_prompt, ARTICLE_JSON_SCHEMA["required"], "OpenRouter Metin Revizyonu")
+            if _is_valid_article_dict(data):
+                return data
+        except Exception as exc:
+            print(f"  [OpenRouter Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+
+    if _has_active_gemini_key() and not _GEMINI_QUOTA_EXHAUSTED:
+        try:
+            client = _get_client()
+            models = config.TEXT_MODEL_FALLBACKS
+
+            def _call(attempt: int):
+                model_name = models[(attempt - 1) % len(models)]
+                print(f"    -> Gemini revizyon modeli: {model_name}")
+                interaction = client.interactions.create(
+                    model=model_name,
+                    input=rev_prompt,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": ARTICLE_JSON_SCHEMA,
+                    },
+                )
+                raw = interaction.output_text or ""
+                return json.loads(raw)
+
+            data = _with_retry(
+                _call,
+                "Gemini Metin Revizyonu",
+                max_attempts=3,
+                call_timeout_s=90,
+                on_quota_error=_mark_gemini_exhausted,
+            )
+            if _is_valid_article_dict(data):
+                return data
+        except Exception as exc:
+            print(f"  [Gemini Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+
+    print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Taslak kalite kapısına göre revize ediliyor...")
+    return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
+
 
 def _compress_to_webp_under_limit(im: Image.Image, out_path: Path, max_kb: int = config.MAX_IMAGE_KB) -> Dict[str, Any]:
     """Görseli 1200x675 (16:9) boyutuna getirir ve <= max_kb altında WebP olarak kaydeder."""
@@ -308,6 +681,7 @@ def _compress_to_webp_under_limit(im: Image.Image, out_path: Path, max_kb: int =
             return {"width": target_w, "height": target_h, "size_kb": round(size_kb, 1)}
     return {"width": target_w, "height": target_h, "size_kb": 0.0}
 
+
 def _build_product_composite_webp(prod_image_rel: str, out_path: Path, accent_idx: int = 0) -> Dict[str, Any]:
     """Ürün gerçek görselinden telifsiz, temiz 1200x675 WebP blog görseli üretir (hibrit veya fallback)."""
     src_path = config.REPO_ROOT / "public" / prod_image_rel.lstrip("/")
@@ -329,6 +703,7 @@ def _build_product_composite_webp(prod_image_rel: str, out_path: Path, accent_id
 
     return _compress_to_webp_under_limit(bg, out_path)
 
+
 def generate_article_images(
     slug: str,
     image_specs: List[Dict[str, str]],
@@ -336,14 +711,27 @@ def generate_article_images(
     out_dir: Path,
 ) -> List[Dict[str, Any]]:
     """
-    Her makale için en az 3 WebP (<150 KB) görsel hazırlar:
-    - İlk görselleri Gemini IMAGE_MODEL ile üretmeyi dener,
-    - Ürün görselleriyle dengeler (ve Gemini görsel API kotası/hatası durumunda gerçek ürün görseli kompozisyonuyla kesintisiz devam eder).
+    Her makale için en az 3 WebP (<150 KB) görsel hazırlar.
+    Yalnızca açık OpenRouter görsel modeli veya aktif Gemini kotası varsa uzak API dener;
+    aksi halde doğrudan $0 gerçek ürün stüdyo kompozisyonlarını üretir.
     """
     tpl = (config.PROMPTS_DIR / "image_prompt.txt").read_text(encoding="utf-8")
-    client = None if _should_use_local() else _get_client()
+    can_try_openrouter_img = bool(
+        not config.FORCE_LOCAL
+        and config.USE_OPENROUTER
+        and not _OPENROUTER_EXHAUSTED
+        and config.OPENROUTER_IMAGE_MODELS
+    )
+    can_try_gemini_img = bool(
+        not config.FORCE_LOCAL
+        and _has_active_gemini_key()
+        and not _GEMINI_QUOTA_EXHAUSTED
+    )
+    use_remote_images = can_try_openrouter_img or can_try_gemini_img
+    client = _get_client() if (use_remote_images and can_try_gemini_img and not can_try_openrouter_img) else None
+
     results: List[Dict[str, Any]] = []
-    image_api_timed_out = _should_use_local()
+    image_api_disabled = not use_remote_images
 
     for idx, spec in enumerate(image_specs[:3]):
         base = re.sub(r"[^a-z0-9\-]+", "-", (spec.get("filename_base") or f"{slug}-{idx+1}").lower()).strip("-")
@@ -353,11 +741,14 @@ def generate_article_images(
         out_path = out_dir / fname
 
         meta_dim = None
-        # İlk ve 3. görseli Gemini görsel modeliyle üret; 2. görseli gerçek ürün stüdyo fotoğrafından üret (a+b hibrit)
-        if idx != 1 and not image_api_timed_out:
+        if idx != 1 and not image_api_disabled:
             full_prompt = tpl.replace("{IMAGE_PROMPT}", spec["prompt_en"])
             try:
                 def _img_call(attempt_i: int):
+                    if can_try_openrouter_img:
+                        or_m = config.OPENROUTER_IMAGE_MODELS[(attempt_i - 1) % len(config.OPENROUTER_IMAGE_MODELS)]
+                        print(f"    -> OpenRouter görsel modeli: {or_m}")
+                        return _openrouter_image_call(full_prompt, or_m)
                     img_models = [config.IMAGE_MODEL, "gemini-3.1-flash-lite-image"]
                     img_m = img_models[(attempt_i - 1) % len(img_models)]
                     interaction = client.interactions.create(
@@ -369,18 +760,23 @@ def generate_article_images(
                     if out_img and getattr(out_img, "data", None):
                         raw_bytes = out_img.data if isinstance(out_img.data, bytes) else base64.b64decode(out_img.data)
                         return Image.open(io.BytesIO(raw_bytes))
-                    # Bazı yanıtlarda step çıktısından base64 yakala
                     for out in getattr(interaction, "outputs", []) or []:
                         if getattr(out, "type", "") == "image" and getattr(out, "data", None):
                             raw_bytes = out.data if isinstance(out.data, bytes) else base64.b64decode(out.data)
                             return Image.open(io.BytesIO(raw_bytes))
                     raise RuntimeError("Görsel çıktısı boş döndü.")
 
-                pil_img = _with_retry(_img_call, f"Görsel Üretimi (#{idx+1})", max_attempts=2, call_timeout_s=25)
+                pil_img = _with_retry(
+                    _img_call,
+                    f"Görsel Üretimi (#{idx+1})",
+                    max_attempts=2,
+                    call_timeout_s=25,
+                    on_quota_error=_mark_openrouter_exhausted if can_try_openrouter_img else _mark_gemini_exhausted,
+                )
                 meta_dim = _compress_to_webp_under_limit(pil_img, out_path)
-                source_type = "gemini_image"
+                source_type = "openrouter_image" if can_try_openrouter_img else "gemini_image"
             except Exception as exc:
-                image_api_timed_out = True
+                image_api_disabled = True
                 print(f"  [Görsel Fallback #{idx+1}] Gerçek ürün görseline geçiliyor ({type(exc).__name__})")
                 prod_img_rel = products[idx % len(products)]["image"]
                 meta_dim = _build_product_composite_webp(prod_img_rel, out_path, idx)

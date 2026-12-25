@@ -54,9 +54,13 @@ jobs:
       - name: Python bağımlılıklarını yükle
         run: pip install -r blog_automation/requirements.txt
 
-      - name: Günlük makale üret ($0 yerel otomatik yedek motorlu) ve kalite kontrolünden geçir
+      - name: Günlük makale üret ($0 ücretsiz LLM / yerel otomatik yedek motorlu) ve kalite kontrolünden geçir
         env:
           NEXT_PUBLIC_SITE_URL: "https://novassistek.com.tr"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'llama-3.3-70b-versatile' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_TEXT_MODEL: ${{ vars.OPENROUTER_TEXT_MODEL || 'openrouter/free' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-2.1' }}
