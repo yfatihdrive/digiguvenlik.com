@@ -54,7 +54,7 @@ jobs:
       - name: Günlük makale üret ($0 ücretsiz LLM / yerel otomatik yedek motorlu) ve kalite kontrolünden geçir
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'llama-3.3-70b-versatile' }}
+          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'openai/gpt-oss-120b' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_TEXT_MODEL: ${{ vars.OPENROUTER_TEXT_MODEL || 'openrouter/free' }}
           OPENROUTER_IMAGE_MODEL: ${{ vars.OPENROUTER_IMAGE_MODEL || '' }}

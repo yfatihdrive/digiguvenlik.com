@@ -34,10 +34,10 @@ GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1"
 USE_GROQ = bool(GROQ_API_KEY)
 GROQ_TEXT_MODELS = [
     m for m in dict.fromkeys([
-        os.environ.get("GROQ_TEXT_MODEL", "llama-3.3-70b-versatile").strip(),
-        "llama-3.3-70b-versatile",
-        "qwen/qwen3-32b",
-        "llama-3.1-8b-instant",
+        os.environ.get("GROQ_TEXT_MODEL", "openai/gpt-oss-120b").strip(),
+        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
     ]) if m
 ]
 

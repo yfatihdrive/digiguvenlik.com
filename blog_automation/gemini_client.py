@@ -19,6 +19,7 @@ import local_writer
 _GROQ_EXHAUSTED = False
 _OPENROUTER_EXHAUSTED = False
 _GEMINI_QUOTA_EXHAUSTED = False
+_LAST_TEXT_PROVIDER = ""
 
 _SECRET_PATTERN = re.compile(
     r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+|sk-or-v1-[0-9A-Za-z\-_]+|gsk_[0-9A-Za-z\-_]+"
@@ -82,8 +83,67 @@ def _is_valid_article_dict(obj: Any) -> bool:
     )
 
 
+def _normalize_article_payload(data: Dict[str, Any], plan: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    out = dict(data)
+    for k in ("meta_title", "meta_description", "slug", "tldr_summary"):
+        out[k] = str(out.get(k) or "").strip()
+    out["tldr_summary"] = local_writer.sanitize_forbidden_cliches(out["tldr_summary"])
+    if out.get("content_html"):
+        out["content_html"] = local_writer.sanitize_forbidden_cliches(str(out["content_html"]))
+    if isinstance(out.get("faqs"), list):
+        out["faqs"] = [
+            {
+                "question": local_writer.sanitize_forbidden_cliches(str(f.get("question") or "")),
+                "answer": local_writer.sanitize_forbidden_cliches(str(f.get("answer") or "")),
+            }
+            if isinstance(f, dict)
+            else f
+            for f in out["faqs"]
+        ]
+
+    fallback_specs: List[Dict[str, str]] = []
+    slug_val = out.get("slug") or (plan.get("suggested_slug") if plan else "blog-gorsel") or "blog-gorsel"
+    if plan is not None:
+        fallback_specs = local_writer._build_image_prompts(
+            str(plan.get("primary_keyword") or slug_val),
+            slug_val,
+            list(plan.get("products") or []),
+        )
+    while len(fallback_specs) < 3:
+        idx = len(fallback_specs) + 1
+        fallback_specs.append(
+            {
+                "prompt_en": f"Clean studio product overview for {slug_val} #{idx}",
+                "alt_tr": f"{slug_val} görsel {idx}",
+                "caption_tr": "",
+                "filename_base": f"{slug_val}-{idx}",
+            }
+        )
+
+    raw_specs = out.get("image_prompts")
+    normalized_specs: List[Dict[str, str]] = []
+    for i in range(3):
+        fb = fallback_specs[i]
+        cand = raw_specs[i] if isinstance(raw_specs, list) and i < len(raw_specs) and isinstance(raw_specs[i], dict) else {}
+        prompt_en = str(cand.get("prompt_en") or cand.get("prompt") or fb["prompt_en"]).strip()
+        alt_tr = str(cand.get("alt_tr") or cand.get("alt") or fb["alt_tr"]).strip()
+        caption_tr = str(cand.get("caption_tr") or cand.get("caption") or fb["caption_tr"]).strip()
+        filename_base = str(cand.get("filename_base") or fb["filename_base"]).strip()
+        normalized_specs.append(
+            {
+                "prompt_en": prompt_en,
+                "alt_tr": alt_tr,
+                "caption_tr": caption_tr,
+                "filename_base": filename_base,
+            }
+        )
+    out["image_prompts"] = normalized_specs
+    return out
+
+
 def _extract_json_obj(raw: str) -> Dict[str, Any]:
     txt = (raw or "").strip()
+    txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.S | re.I).strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.I)
         txt = re.sub(r"\s*```$", "", txt)
@@ -175,19 +235,30 @@ def _openai_compat_json_call(
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     }
     if extra_headers:
         for hk, hv in extra_headers.items():
             headers[hk] = _ascii_header(hv) if hk.lower() == "x-title" else hv
 
-    def _send(use_json_format: bool) -> Dict[str, Any]:
+    def _send(use_json_format: bool, use_reasoning_effort: bool) -> Dict[str, Any]:
+        full_prompt = prompt_text + schema_hint
+        if base_url.rstrip("/") == config.GROQ_BASE_URL:
+            est_prompt_tokens = max(500, int(len(full_prompt) / 2.4))
+            max_tokens = max(2000, min(3800, 7400 - est_prompt_tokens))
+        else:
+            max_tokens = 3400
         payload: Dict[str, Any] = {
             "model": model_name,
-            "messages": [{"role": "user", "content": prompt_text + schema_hint}],
+            "messages": [{"role": "user", "content": full_prompt}],
             "temperature": 0.4,
+            "max_tokens": max_tokens,
         }
         if use_json_format:
             payload["response_format"] = {"type": "json_object"}
+        if use_reasoning_effort and "gpt-oss" in model_name.lower():
+            payload["reasoning_effort"] = "low"
         req = urllib.request.Request(
             f"{base_url.rstrip('/')}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
@@ -205,7 +276,7 @@ def _openai_compat_json_call(
         return _extract_json_obj(str(content))
 
     try:
-        return _send(use_json_format=True)
+        return _send(use_json_format=True, use_reasoning_effort=True)
     except urllib.error.HTTPError as exc:
         body = ""
         try:
@@ -214,7 +285,7 @@ def _openai_compat_json_call(
             pass
         if exc.code == 400:
             try:
-                return _send(use_json_format=False)
+                return _send(use_json_format=False, use_reasoning_effort=False)
             except urllib.error.HTTPError as exc2:
                 body2 = ""
                 try:
@@ -239,6 +310,8 @@ def _openrouter_image_call(prompt_text: str, model_name: str, timeout_s: int = 4
         headers={
             "Authorization": f"Bearer {config.ACTIVE_OPENROUTER_KEY}",
             "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "HTTP-Referer": config.SITE_URL,
             "X-Title": _ascii_header(config.SITE_NAME),
         },
@@ -331,34 +404,47 @@ def _mark_gemini_exhausted() -> None:
     print("  [SAĞLAYICI GEÇİŞİ] Gemini kredisi/kotası kapalı; $0 yerel Türkçe içerik motoruna geçiliyor.")
 
 
+def _is_auth_or_billing_error(exc: Exception) -> bool:
+    txt = str(exc).lower()
+    return (
+        "401" in txt
+        or "402" in txt
+        or "403" in txt
+        or "resource_exhausted" in txt
+        or "prepayment credits" in txt
+        or "credits are depleted" in txt
+        or "insufficient" in txt
+        or "api_key_invalid" in txt
+        or "invalid api key" in txt
+        or "unauthorized" in txt
+    )
+
+
 def _try_groq_json(prompt_text: str, required_keys: Optional[List[str]], label: str, timeout_s: int = 85) -> Dict[str, Any]:
     global _GROQ_EXHAUSTED
     models = config.GROQ_TEXT_MODELS
-
-    def _call(attempt: int):
-        model_name = models[(attempt - 1) % len(models)]
-        print(f"    -> Kullanılan Groq ücretsiz model: {model_name}")
-        return _openai_compat_json_call(
-            base_url=config.GROQ_BASE_URL,
-            api_key=config.GROQ_API_KEY,
-            prompt_text=prompt_text,
-            model_name=model_name,
-            required_keys=required_keys,
-            extra_headers={"X-Title": config.SITE_NAME},
-            timeout_s=timeout_s,
-        )
-
-    try:
-        return _with_retry(
-            _call,
-            label,
-            max_attempts=max(2, len(models)),
-            call_timeout_s=timeout_s + 5,
-            on_quota_error=_mark_groq_exhausted,
-        )
-    except Exception:
-        _GROQ_EXHAUSTED = True
-        raise
+    last_err = None
+    for model_name in models:
+        try:
+            print(f"    -> Kullanılan Groq ücretsiz model: {model_name}")
+            return _openai_compat_json_call(
+                base_url=config.GROQ_BASE_URL,
+                api_key=config.GROQ_API_KEY,
+                prompt_text=prompt_text,
+                model_name=model_name,
+                required_keys=required_keys,
+                extra_headers={"X-Title": config.SITE_NAME},
+                timeout_s=timeout_s,
+            )
+        except Exception as exc:
+            last_err = exc
+            safe_msg = _sanitize(str(exc))
+            print(f"  [Groq Model Geçişi] {model_name}: {type(exc).__name__} - {safe_msg[:180]}")
+            if _is_auth_or_billing_error(exc):
+                _mark_groq_exhausted()
+                raise
+    _GROQ_EXHAUSTED = True
+    raise RuntimeError(f"{label} tüm Groq modellerinde başarısız: {type(last_err).__name__}")
 
 
 def _try_openrouter_json(prompt_text: str, required_keys: Optional[List[str]], label: str, timeout_s: int = 85) -> Dict[str, Any]:
@@ -391,6 +477,61 @@ def _try_openrouter_json(prompt_text: str, required_keys: Optional[List[str]], l
         raise
 
 
+def _build_compact_groq_prompt(plan: Dict[str, Any]) -> str:
+    """Groq 8.000 TPM limitine rahatça sığan, tüm SEO/GEO kalite kurallarını içeren kısa Türkçe istem."""
+    cat = plan["category"]
+    cat_name = str(cat["name"]).strip()
+    cat_url = f"{config.SITE_URL}/kategori/{cat['slug']}"
+    prods: List[Dict[str, Any]] = []
+    for p in list(plan.get("products") or [])[:4]:
+        hl_raw = local_writer._safe_json_list(p.get("highlights_json"))
+        sp_raw = local_writer._safe_json_list(p.get("specs_json"))
+        highlights = [str(h).strip()[:70] for h in hl_raw[:2] if str(h).strip()]
+        specs = []
+        for s in sp_raw[:3]:
+            if isinstance(s, dict) and s.get("label") and s.get("value"):
+                specs.append(f"{s['label']}: {s['value']}"[:60])
+        prods.append(
+            {
+                "name": str(p.get("name") or "").strip()[:90],
+                "url": f"{config.SITE_URL}/urun/{p['slug']}",
+                "price_tl": int(round(float(p.get("price") or 0))),
+                "hl": highlights,
+                "specs": specs,
+            }
+        )
+    ext_unique = [
+        {"title": s["title"], "url": s["url"]}
+        for s in local_writer._pick_unique_sources(plan)
+    ]
+    forbidden_titles = [str(t)[:70] for t in list(plan.get("forbidden_titles") or [])[-8:]]
+    sec_kws = ", ".join(str(k) for k in list(plan.get("secondary_keywords") or [])[:4])
+    kw = str(plan["primary_keyword"]).strip()
+
+    return (
+        f"Sen {config.SITE_NAME} ({config.SITE_URL}) için kıdemli Türkçe SEO/GEO teknik yazarısın.\n"
+        f"Konu türü: {plan.get('topic_type', 'kategori_rehberi')}\n"
+        f"Kategori: {cat_name} ({cat_url})\n"
+        f"Ana anahtar kelime (BİREBİR kullan): {kw}\n"
+        f"İkincil kelimeler: {sec_kws}\n"
+        f"Önerilen slug: {plan['suggested_slug']}\n"
+        f"ÜRÜNLER (yalnızca bu gerçek fiyat/özellikleri kullan, asla uydurma):\n"
+        f"{json.dumps(prods, ensure_ascii=False)}\n"
+        f"DIŞ KAYNAKLAR:\n{json.dumps(ext_unique, ensure_ascii=False)}\n"
+        f"KULLANILMIŞ BAŞLIKLAR (tekrar etme): {json.dumps(forbidden_titles, ensure_ascii=False)}\n\n"
+        f"ZORUNLU KURALLAR:\n"
+        f"1. Toplam kelime sayısı (tldr_summary + content_html düz metin + faqs) KESİNLİKLE 980–1060 kelime (her <h2> altında en az 2 detaylı <p> paragraf; 950 kelimenin altında kesinlikle kalma!).\n"
+        f"2. '{kw}' ifadesini BİREBİR: title, meta_title, ilk <p> (ilk 100 kelime) ve en az bir <h2> içinde geçir.\n"
+        f"3. meta_title <= 58 karakter, meta_description 145–156 karakter.\n"
+        f"4. content_html: 4–5 <h2>, <h3>, <p>, <ul><li>, 1 karşılaştırma <table>, [[INLINE_IMAGE:1]], [[INLINE_IMAGE:2]]. <h1> kullanma.\n"
+        f"5. Linkler: en az 3 farklı ürün <a href=\"URL\"> linki, kategori <a href=\"{cat_url}\">{cat_name}</a> linki ve DIŞ KAYNAKLAR listesinden en az 3 adet <a href=\"URL\" target=\"_blank\" rel=\"noopener noreferrer\"> linki.\n"
+        f"6. KVKK ve yasal kullanım sınırı notu ekle. Fiyatları gerçek değerle yaz.\n"
+        f"7. Yasaklı AI klişeleri: Sonuç olarak, Günümüz dünyasında, Bu makalede, Buraya tıklayın, gelin yakından bakalım, merak edilen tüm detaylar.\n"
+        f"8. Yalnızca geçerli JSON döndür: title, meta_title, meta_description, slug, tldr_summary, content_html, "
+        f"faqs (3–4 adet {{question, answer}}), image_prompts (3 adet {{prompt_en, alt_tr, caption_tr, filename_base}})."
+    )
+
+
 def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     Ücretsiz öncelikli 3 katmanlı metin üretimi:
@@ -399,17 +540,25 @@ def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = Non
     3. Gemini API (GEMINI_API_KEY)
     4. $0 Yerel Türkçe SEO/GEO motoru (local_writer.py)
     """
+    global _LAST_TEXT_PROVIDER
     if config.FORCE_LOCAL:
         if plan is None:
             raise RuntimeError("BLOG_FORCE_LOCAL açık ancak yerel fallback için plan verilmedi.")
         print("    -> [$0 ÜCRETSİZ YEREL MOTOR] BLOG_FORCE_LOCAL ile Türkçe SEO/GEO makale üretiliyor...")
-        return local_writer.generate_local_article_json(plan)
+        _LAST_TEXT_PROVIDER = "local"
+        return _normalize_article_payload(local_writer.generate_local_article_json(plan), plan)
 
     if config.USE_GROQ and not _GROQ_EXHAUSTED:
         try:
-            data = _try_groq_json(prompt_text, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Üretimi")
+            groq_prompt = (
+                _build_compact_groq_prompt(plan)
+                if (plan is not None and len(prompt_text) > 7000)
+                else prompt_text
+            )
+            data = _try_groq_json(groq_prompt, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Üretimi")
             if _is_valid_article_dict(data):
-                return data
+                _LAST_TEXT_PROVIDER = "groq"
+                return _normalize_article_payload(data, plan)
             raise ValueError("Groq çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
         except Exception as exc:
             print(f"  [Groq Fallback] {_sanitize(str(exc))[:180]}")
@@ -418,7 +567,8 @@ def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = Non
         try:
             data = _try_openrouter_json(prompt_text, ARTICLE_JSON_SCHEMA["required"], "OpenRouter Metin Üretimi")
             if _is_valid_article_dict(data):
-                return data
+                _LAST_TEXT_PROVIDER = "openrouter"
+                return _normalize_article_payload(data, plan)
             raise ValueError("OpenRouter çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
         except Exception as exc:
             print(f"  [OpenRouter Fallback] {_sanitize(str(exc))[:180]}")
@@ -451,14 +601,16 @@ def generate_article_json(prompt_text: str, plan: Optional[Dict[str, Any]] = Non
                 on_quota_error=_mark_gemini_exhausted,
             )
             if _is_valid_article_dict(data):
-                return data
+                _LAST_TEXT_PROVIDER = "gemini"
+                return _normalize_article_payload(data, plan)
             raise ValueError("Gemini çıktısında zorunlu alanlar (title/content_html/faqs) eksik.")
         except Exception as exc:
             print(f"  [Gemini Fallback] {_sanitize(str(exc))[:180]}")
 
     if plan is not None:
         print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Türkçe SEO/GEO makale üretiliyor...")
-        return local_writer.generate_local_article_json(plan)
+        _LAST_TEXT_PROVIDER = "local"
+        return _normalize_article_payload(local_writer.generate_local_article_json(plan), plan)
     raise RuntimeError("Hiçbir LLM sağlayıcısı yanıt vermedi ve yerel fallback için plan verilmedi.")
 
 
@@ -564,9 +716,16 @@ KURALLAR:
                 merged["content_html"] = orig_html[:last_h2] + "\n" + extra_html + "\n" + orig_html[last_h2:]
             else:
                 merged["content_html"] = orig_html + "\n" + extra_html
-            return merged
+            merged_wc = local_writer._word_count(
+                merged.get("tldr_summary", ""),
+                merged.get("content_html", ""),
+                list(merged.get("faqs") or []),
+            )
+            if merged_wc < config.MIN_WORDS or merged_wc > config.MAX_WORDS:
+                merged = local_writer.refine_local_article_json(merged, plan, issues, merged_wc)
+            return _normalize_article_payload(merged, plan)
         print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Kelime eksikliği yerel olarak tamamlanıyor...")
-        return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
+        return _normalize_article_payload(local_writer.refine_local_article_json(article, plan, issues, current_word_count), plan)
 
     prod_links = [
         {"name": p["name"], "url": f"{config.SITE_URL}/urun/{p['slug']}", "price_tl": int(p["price"])}
@@ -602,19 +761,41 @@ DÜZELTİLECEK MEVCUT JSON:
 
 Çıktıyı şemaya uygun tam JSON olarak döndür."""
 
+    def _finalize_revised(data: Dict[str, Any]) -> Dict[str, Any]:
+        wc = local_writer._word_count(
+            data.get("tldr_summary", ""),
+            data.get("content_html", ""),
+            list(data.get("faqs") or []),
+        )
+        if wc < config.MIN_WORDS or wc > config.MAX_WORDS:
+            data = local_writer.refine_local_article_json(data, plan, issues, wc)
+        return _normalize_article_payload(data, plan)
+
     if config.USE_GROQ and not _GROQ_EXHAUSTED:
-        try:
-            data = _try_groq_json(rev_prompt, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Revizyonu")
-            if _is_valid_article_dict(data):
-                return data
-        except Exception as exc:
-            print(f"  [Groq Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+        compact_art = {k: v for k, v in article.items() if k != "image_prompts"}
+        groq_rev_prompt = rev_prompt.replace(
+            json.dumps(article, ensure_ascii=False),
+            json.dumps(compact_art, ensure_ascii=False),
+        )
+        if len(groq_rev_prompt) <= 11000:
+            try:
+                data = _try_groq_json(groq_rev_prompt, ARTICLE_JSON_SCHEMA["required"], "Groq Metin Revizyonu")
+                if _is_valid_article_dict(data):
+                    return _finalize_revised(data)
+            except Exception as exc:
+                print(f"  [Groq Revizyon Fallback] {_sanitize(str(exc))[:180]}")
+        else:
+            print("  [Groq Revizyon] Taslak revizyon istemi 11k karakteri aştı; yerel cerrahi düzeltme uygulanıyor.")
+            return _normalize_article_payload(
+                local_writer.refine_local_article_json(article, plan, issues, current_word_count),
+                plan,
+            )
 
     if config.USE_OPENROUTER and not _OPENROUTER_EXHAUSTED:
         try:
             data = _try_openrouter_json(rev_prompt, ARTICLE_JSON_SCHEMA["required"], "OpenRouter Metin Revizyonu")
             if _is_valid_article_dict(data):
-                return data
+                return _finalize_revised(data)
         except Exception as exc:
             print(f"  [OpenRouter Revizyon Fallback] {_sanitize(str(exc))[:180]}")
 
@@ -646,12 +827,12 @@ DÜZELTİLECEK MEVCUT JSON:
                 on_quota_error=_mark_gemini_exhausted,
             )
             if _is_valid_article_dict(data):
-                return data
+                return _finalize_revised(data)
         except Exception as exc:
             print(f"  [Gemini Revizyon Fallback] {_sanitize(str(exc))[:180]}")
 
     print("    -> [$0 ÜCRETSİZ YEREL MOTOR] Taslak kalite kapısına göre revize ediliyor...")
-    return local_writer.refine_local_article_json(article, plan, issues, current_word_count)
+    return _normalize_article_payload(local_writer.refine_local_article_json(article, plan, issues, current_word_count), plan)
 
 
 def _compress_to_webp_under_limit(im: Image.Image, out_path: Path, max_kb: int = config.MAX_IMAGE_KB) -> Dict[str, Any]:
@@ -724,16 +905,30 @@ def generate_article_images(
     )
     can_try_gemini_img = bool(
         not config.FORCE_LOCAL
+        and _LAST_TEXT_PROVIDER not in ("groq", "local")
         and _has_active_gemini_key()
         and not _GEMINI_QUOTA_EXHAUSTED
     )
     use_remote_images = can_try_openrouter_img or can_try_gemini_img
     client = _get_client() if (use_remote_images and can_try_gemini_img and not can_try_openrouter_img) else None
 
+    padded_specs: List[Dict[str, str]] = [s for s in (image_specs or []) if isinstance(s, dict)][:3]
+    while len(padded_specs) < 3:
+        idx_p = len(padded_specs)
+        p_name = str(products[idx_p % len(products)]["name"]) if products else slug
+        padded_specs.append(
+            {
+                "prompt_en": f"Clean studio product overview for {p_name}",
+                "alt_tr": f"{p_name} stüdyo görünümü",
+                "caption_tr": "",
+                "filename_base": f"{slug}-{idx_p+1}",
+            }
+        )
+
     results: List[Dict[str, Any]] = []
     image_api_disabled = not use_remote_images
 
-    for idx, spec in enumerate(image_specs[:3]):
+    for idx, spec in enumerate(padded_specs[:3]):
         base = re.sub(r"[^a-z0-9\-]+", "-", (spec.get("filename_base") or f"{slug}-{idx+1}").lower()).strip("-")
         if not base:
             base = f"{slug}-gorsel-{idx+1}"
@@ -742,7 +937,13 @@ def generate_article_images(
 
         meta_dim = None
         if idx != 1 and not image_api_disabled:
-            full_prompt = tpl.replace("{IMAGE_PROMPT}", spec["prompt_en"])
+            prompt_en = str(
+                spec.get("prompt_en")
+                or spec.get("prompt")
+                or spec.get("alt_tr")
+                or f"Studio product image for {slug}"
+            ).strip()
+            full_prompt = tpl.replace("{IMAGE_PROMPT}", prompt_en)
             try:
                 def _img_call(attempt_i: int):
                     if can_try_openrouter_img:
