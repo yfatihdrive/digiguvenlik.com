@@ -54,15 +54,16 @@ TIKTOK_ACCESS_TOKEN = os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
 TIKTOK_REFRESH_TOKEN = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
 
 TTS_VOICE = os.environ.get("YOUTUBE_TTS_VOICE", "tr-TR-AhmetNeural").strip()
-TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+16%").strip()
+TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+12%").strip()
+BGM_ENABLED = os.environ.get("YOUTUBE_BGM_ENABLED", "true").strip().lower() not in ("0", "false", "no")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_TEXT_MODELS = [
     m for m in dict.fromkeys([
-        os.environ.get("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite").strip(),
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite",
+        os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash").strip(),
         "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.5-flash-lite",
     ]) if m
 ]
 
@@ -78,9 +79,9 @@ FFMPEG_BIN = (
     or (WINDOWS_FFMPEG if Path(WINDOWS_FFMPEG).exists() else "ffmpeg")
 )
 
-VIDEO_W = 720
-VIDEO_H = 1280
-VIDEO_16X9_W = 1280
-VIDEO_16X9_H = 720
+VIDEO_W = 1080
+VIDEO_H = 1920
+VIDEO_16X9_W = 1920
+VIDEO_16X9_H = 1080
 VIDEO_FPS = 30
-TARGET_DURATION_SEC = 60.0
+TARGET_DURATION_SEC = 55.0

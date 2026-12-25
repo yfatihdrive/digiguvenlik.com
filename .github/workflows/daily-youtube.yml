@@ -9,7 +9,7 @@ on:
       count:
         description: "Üretilip yüklenecek günlük video sayısı"
         required: false
-        default: "3"
+        default: "5"
 
 permissions:
   contents: write
@@ -51,8 +51,8 @@ jobs:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: |
-          COUNT="${{ github.event.inputs.count || '3' }}"
-          python youtube_automation/run_daily.py --count "$COUNT"
+          COUNT="${{ github.event.inputs.count || '5' }}"
+          python youtube_automation/run_daily.py --count "$COUNT" --shorts-only
 
       - name: Yüklenen video kaydını (youtube.db ve data/db.json) main dalına işle
         run: |

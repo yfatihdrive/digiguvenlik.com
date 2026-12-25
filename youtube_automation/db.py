@@ -62,11 +62,57 @@ def get_uploaded_slugs() -> set:
     return {r["slug"] for r in rows}
 
 
+PRIORITY_CATEGORIES = [
+    "akilli-ses-sistemleri",
+    "ses-kayit-cihazlari",
+    "gps-konum-cihazlari",
+    "guvenlik-kameralari",
+]
+
+
+def _is_youtube_url(url: str) -> bool:
+    u = (url or "").lower()
+    return "youtube.com" in u or "youtu.be" in u
+
+
+def get_progress_stats(products: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Katalogdaki ürünlerin YouTube/yerel/eksik video durumunu özetler."""
+    uploaded = get_uploaded_slugs()
+    total = len(products)
+    youtube_embedded = 0
+    local_only = 0
+    no_video = 0
+    pending = 0
+    for p in products:
+        vid_url = (p.get("videoUrl") or "").strip()
+        if _is_youtube_url(vid_url):
+            youtube_embedded += 1
+        elif vid_url:
+            local_only += 1
+        else:
+            no_video += 1
+        if (
+            not _is_youtube_url(vid_url)
+            and int(p.get("stock", 0)) > 0
+            and p.get("slug") not in uploaded
+            and p.get("images")
+        ):
+            pending += 1
+    return {
+        "total": total,
+        "youtube_embedded": youtube_embedded,
+        "local_only": local_only,
+        "no_video": no_video,
+        "pending": pending,
+    }
+
+
 def get_next_pending_product(
     products: List[Dict[str, Any]],
     target_slug: Optional[str] = None,
+    exclude_slugs: Optional[set] = None,
 ) -> Dict[str, Any]:
-    """Hedef ürün verilmişse onu, yoksa henüz YouTube'a yüklenmemiş ilk stoklu ürünü seçer."""
+    """Hedef ürün verilmişse onu, yoksa öncelikli kategorilerde videosuz -> yerel MP4 sırasıyla ilk uygun ürünü seçer."""
     if target_slug:
         for p in products:
             if p.get("slug") == target_slug:
@@ -74,13 +120,26 @@ def get_next_pending_product(
         raise ValueError(f"Ürün bulunamadı: {target_slug}")
 
     uploaded = get_uploaded_slugs()
-    for p in products:
-        vid_url = (p.get("videoUrl") or "").lower()
-        if "youtube.com" in vid_url or "youtu.be" in vid_url:
+    excluded = exclude_slugs or set()
+    candidates: List[tuple] = []
+    for idx, p in enumerate(products):
+        slug = p.get("slug")
+        vid_url = (p.get("videoUrl") or "").strip()
+        if _is_youtube_url(vid_url):
             continue
-        if int(p.get("stock", 0)) > 0 and p.get("slug") not in uploaded and p.get("images"):
-            return p
-    raise RuntimeError("Yüklenecek yeni stoklu ürün kalmadı.")
+        if slug in uploaded or slug in excluded:
+            continue
+        if int(p.get("stock", 0)) <= 0 or not p.get("images"):
+            continue
+        tier = 0 if not vid_url else 1
+        cat_slug = p.get("categorySlug", "")
+        cat_prio = PRIORITY_CATEGORIES.index(cat_slug) if cat_slug in PRIORITY_CATEGORIES else 99
+        candidates.append((tier, cat_prio, idx, p))
+
+    if not candidates:
+        raise RuntimeError("Yüklenecek yeni stoklu ürün kalmadı.")
+    candidates.sort(key=lambda item: (item[0], item[1], item[2]))
+    return candidates[0][3]
 
 
 def record_video(
