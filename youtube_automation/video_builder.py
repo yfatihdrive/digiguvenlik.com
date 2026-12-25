@@ -314,7 +314,7 @@ def build_voice_chapters(product: Dict[str, Any]) -> List[Dict[str, Any]]:
     )
 
     prompt = (
-        f"Sen Novassistek için kısa, anlaşılır, profesyonel Türkçe ürün tanıtım videosu seslendirme metni yazıyorsun.\n"
+        f"Novassistek için doğal, akıcı ve anlaşılır bir Türkçe ürün tanıtım videosu seslendirme metni yaz.\n"
         f"İzleyiciye bu ürünün NEDİR, NE İŞE YARAR ve NASIL KULLANILIR olduğunu net, samimi ve akıcı bir konuşma diliyle anlat.\n\n"
         f"TAM 4 BÖLÜM ('chapters') DÖNDÜR:\n"
         f"1. badge: '01 • NEDİR?' — Dikkat çekici kısa açılış ve cihazın sade tanımı (2 kısa cümle).\n"
@@ -323,6 +323,7 @@ def build_voice_chapters(product: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"4. badge: '04 • GÜVENCE & SİPARİŞ' — 24 ay resmi garanti, Türkçe kılavuz/WhatsApp desteği, ücretsiz hızlı kargo, kapıda ödeme ve novassistek.com.tr çağrısı (2 kısa cümle).\n\n"
         f"KESİN KURALLAR:\n"
         f"- Toplam 8–10 kısa cümle, TOPLAM 95–118 KELİME (44–56 saniyelik seslendirme!). Her cümle 9–15 kelime arası olsun.\n"
+        f"- Cümlelere asla 'Sen ...' diye başlama; devrik veya yapay ifadeler yerine doğal, düzgün Türkçe konuşma cümleleri kur.\n"
         f"- Sitedeki metinleri kelimesi kelimesine KOPYALAMA; bilgileri tamamen kendi özgün Türkçe cümlelerinle yeniden anlat.\n"
         f"- ASLA fiyat, TL, lira, indirim veya ürün kodu (ör. NVS-...) söyleme.\n"
         f"- 'Model özelliği ... seviyesinde' gibi robotik kalıplar, parantez içi açıklamalar veya emoji KULLANMA.\n"

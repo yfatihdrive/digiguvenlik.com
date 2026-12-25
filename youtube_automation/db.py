@@ -133,13 +133,14 @@ def get_next_pending_product(
             continue
         tier = 0 if not vid_url else 1
         cat_slug = p.get("categorySlug", "")
+        is_primary_cat = 0 if cat_slug == PRIORITY_CATEGORIES[0] else 1
         cat_prio = PRIORITY_CATEGORIES.index(cat_slug) if cat_slug in PRIORITY_CATEGORIES else 99
-        candidates.append((tier, cat_prio, idx, p))
+        candidates.append((is_primary_cat, tier, cat_prio, idx, p))
 
     if not candidates:
         raise RuntimeError("Yüklenecek yeni stoklu ürün kalmadı.")
-    candidates.sort(key=lambda item: (item[0], item[1], item[2]))
-    return candidates[0][3]
+    candidates.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+    return candidates[0][4]
 
 
 def record_video(
