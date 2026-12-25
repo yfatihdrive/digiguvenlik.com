@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { getCategories, getSettings } from "@/lib/db";
 import { SITE_CONFIG } from "@/config/site";
@@ -7,13 +6,6 @@ import { ShopProvider } from "@/context/ShopContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GlobalWidgets from "@/components/GlobalWidgets";
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 export const viewport: Viewport = {
   themeColor: "#FF6000",
@@ -155,8 +147,22 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="tr" className={inter.variable}>
+    <html lang="tr">
       <head>
+        <link
+          rel="preload"
+          href="/fonts/inter-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/inter-latin-ext.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
@@ -184,7 +190,7 @@ gtag('config', 'AW-18418933350');`,
         />
       </head>
       <body
-        className={`${inter.className} flex min-h-screen flex-col bg-[#F5F5F5] text-[16px] leading-[1.45] font-normal text-[#484848] antialiased`}
+        className="flex min-h-screen flex-col bg-[#F5F5F5] text-[16px] leading-[1.45] font-normal text-[#484848] antialiased"
       >
         <script
           type="application/ld+json"
