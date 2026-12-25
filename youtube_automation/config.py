@@ -54,8 +54,19 @@ TIKTOK_ACCESS_TOKEN = os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
 TIKTOK_REFRESH_TOKEN = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
 
 TTS_VOICE = os.environ.get("YOUTUBE_TTS_VOICE", "tr-TR-AhmetNeural").strip()
-TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+12%").strip()
+TTS_RATE = os.environ.get("YOUTUBE_TTS_RATE", "+6%").strip()
 BGM_ENABLED = os.environ.get("YOUTUBE_BGM_ENABLED", "true").strip().lower() not in ("0", "false", "no")
+
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+GROQ_TEXT_MODELS = [
+    m for m in dict.fromkeys([
+        os.environ.get("GROQ_TEXT_MODEL", "openai/gpt-oss-120b").strip(),
+        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
+    ]) if m
+]
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_TEXT_MODELS = [

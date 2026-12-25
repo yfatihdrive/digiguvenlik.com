@@ -10,6 +10,8 @@ import json
 import math
 import re
 import subprocess
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 from PIL import Image, ImageDraw, ImageFont
@@ -38,6 +40,130 @@ YT_VOICE_SCHEMA = {
     "required": ["sentences"],
 }
 
+YT_CHAPTERS_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "chapters": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "badge": {"type": "string"},
+                    "sentences": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["badge", "sentences"],
+            },
+        },
+    },
+    "required": ["chapters"],
+}
+
+EXPLAINER_BADGES = [
+    "01 • NEDİR?",
+    "02 • NE İŞE YARAR?",
+    "03 • NASIL KULLANILIR?",
+    "04 • GÜVENCE & SİPARİŞ",
+]
+
+_SECRET_MASK_RE = re.compile(
+    r"AIza[0-9A-Za-z\-_]+|AQ\.[0-9A-Za-z\-_]+|sk-or-v1-[0-9A-Za-z\-_]+|gsk_[0-9A-Za-z\-_]+"
+)
+
+
+def _mask_secrets(msg: str) -> str:
+    return _SECRET_MASK_RE.sub("[REDACTED]", str(msg or ""))
+
+
+def _extract_json_obj(raw: str) -> Dict[str, Any]:
+    txt = (raw or "").strip()
+    txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.S | re.I).strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.I)
+        txt = re.sub(r"\s*```$", "", txt)
+    try:
+        obj = json.loads(txt)
+        if isinstance(obj, dict):
+            return obj
+    except Exception:
+        pass
+    start = txt.find("{")
+    end = txt.rfind("}")
+    if start != -1 and end > start:
+        obj = json.loads(txt[start : end + 1])
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError("Geçerli JSON nesnesi ayrıştırılamadı.")
+
+
+def _groq_json_call(
+    prompt_text: str,
+    required_keys: List[str],
+    timeout_s: int = 45,
+) -> Dict[str, Any] | None:
+    """Saf stdlib ile Groq ücretsiz modellerini sırayla deneyerek yapılandırılmış JSON döndürür."""
+    if not config.GROQ_API_KEY:
+        return None
+    schema_hint = (
+        f"\n\nYALNIZCA geçerli JSON nesnesi döndür; zorunlu anahtarlar: {', '.join(required_keys)}."
+    )
+    full_prompt = prompt_text + schema_hint
+    headers = {
+        "Authorization": f"Bearer {config.GROQ_API_KEY}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "X-Title": "Novassistek",
+    }
+    est_prompt_tokens = max(400, int(len(full_prompt) / 2.4))
+    max_tokens = max(900, min(2600, 7400 - est_prompt_tokens))
+
+    for model_name in config.GROQ_TEXT_MODELS:
+        for use_fmt, use_effort in ((True, True), (False, False)):
+            payload: Dict[str, Any] = {
+                "model": model_name,
+                "messages": [{"role": "user", "content": full_prompt}],
+                "temperature": 0.45,
+                "max_tokens": max_tokens,
+            }
+            if use_fmt:
+                payload["response_format"] = {"type": "json_object"}
+            if use_effort and "gpt-oss" in model_name.lower():
+                payload["reasoning_effort"] = "low"
+            req = urllib.request.Request(
+                f"{config.GROQ_BASE_URL}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                content = data["choices"][0]["message"].get("content", "")
+                if isinstance(content, list):
+                    content = "".join(
+                        part.get("text", "") if isinstance(part, dict) else str(part)
+                        for part in content
+                    )
+                parsed = _extract_json_obj(str(content))
+                if all(k in parsed for k in required_keys):
+                    print(f"  [Groq OK] Kullanılan model: {model_name}")
+                    return parsed
+                break
+            except urllib.error.HTTPError as exc:
+                body = ""
+                try:
+                    body = exc.read().decode("utf-8", errors="ignore")[:220]
+                except Exception:
+                    pass
+                if exc.code == 400 and use_fmt:
+                    continue
+                print(f"  [Groq uyarısı - {model_name}] HTTP {exc.code}: {_mask_secrets(body)}")
+                break
+            except Exception as exc:
+                print(f"  [Groq uyarısı - {model_name}] {type(exc).__name__}: {_mask_secrets(str(exc))[:160]}")
+                break
+    return None
+
 
 def _find_bold_font() -> str:
     candidates = [
@@ -57,66 +183,173 @@ FONT_BOLD = _find_bold_font()
 
 
 def _clean_spoken_sentence(text: str) -> str:
-    clean = re.sub(r"\s+", " ", (text or "")).strip()
+    clean = re.sub(r"\([^)]*\)", "", (text or ""))
+    clean = re.sub(r"\s+", " ", clean).strip()
     if clean and clean[-1] not in ".!?":
         clean += "."
     return clean
 
 
-def _build_fallback_voice_script(product: Dict[str, Any]) -> List[str]:
-    """Gemini erişilemezse sitedeki cümleleri kopyalamadan ~55-58 sn'lik fiyatsız özgün 11 cümle üretir."""
+def _build_fallback_voice_chapters(product: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """LLM erişilemezse seoSections, highlights, faqs ve teknik specs verilerinden 4 bölümlü akıllı Türkçe anlatım kurar."""
     name = product["name"].split("—")[0].strip()
-    cat = product.get("category", "Güvenlik Çözümleri").strip()
-    specs = [s for s in product.get("specs", []) if s.get("label") and s.get("value")]
-
-    sentences = [
-        f"Novassistek incelemesine hoş geldiniz; bugün {name} modelini tüm detaylarıyla ele alıyoruz.",
-        f"{cat} alanında pratik kullanım ve yüksek güvenilirlik arayanlar için özel olarak hazırlanmıştır.",
+    cat = product.get("category", "Akıllı Güvenlik Çözümleri").strip()
+    seo_sections = [s for s in product.get("seoSections", []) if s.get("content")]
+    skip_labels = {"model", "garanti & kargo", "garanti", "kargo", "sku", "kod"}
+    tech_specs = [
+        s for s in product.get("specs", [])
+        if s.get("label") and s.get("value") and s["label"].strip().lower() not in skip_labels
     ]
-    for s in specs[:5]:
-        lbl = s["label"].strip()
-        val = s["value"].strip()
-        sentences.append(f"Teknik donanım tarafında {lbl} özelliği {val} seviyesinde kararlı performans sunar.")
+    highlights = []
+    for h in product.get("highlights", []):
+        txt = re.sub(r"^[^:—–-]+[:—–-]\s*", "", str(h or "")).strip()
+        if txt and "garanti" not in txt.lower() and "kapıda ödeme" not in txt.lower():
+            highlights.append(txt)
 
-    while len(sentences) < 7:
-        sentences.append("Kompakt yapısı sayesinde günlük ortamlara zahmetsizce uyum sağlar ve dikkat çekmez.")
+    ch1 = [
+        f"{name} nedir ve kimler için tasarlandı, hemen kısaca bakalım.",
+        f"{cat} grubundaki bu cihaz, Wi-Fi gerektirmeden uzak mekanları güvenle kontrol etmenizi sağlar.",
+    ]
+    if seo_sections:
+        first_sent = re.split(r"(?<=[.!?])\s+", seo_sections[0]["content"].strip())[0]
+        if 6 <= len(first_sent.split()) <= 20:
+            ch1[1] = first_sent
 
-    sentences.extend([
-        "Türkçe yönlendirme kılavuzuyla kurulum süreci birkaç dakika içinde kolayca tamamlanır.",
-        "Ev, ofis ve saha kullanımlarında kesintisiz takip avantajı elde etmenize yardımcı olur.",
-        "Yirmi dört ay resmi garanti, özenli ve korunaklı paketleme ve ücretsiz kargo güvencesiyle güvenle sipariş verebilirsiniz.",
-        "Kapıda ödeme kolaylığı ve kurulum desteği için hemen novassistek.com.tr üzerinden inceleyebilirsiniz.",
-    ])
-    return [_clean_spoken_sentence(s) for s in sentences[:12]]
+    ch2: List[str] = []
+    for h in highlights[:2]:
+        ch2.append(h)
+    for sp in tech_specs[:2]:
+        if len(ch2) >= 2:
+            break
+        ch2.append(f"{sp['label'].strip()} yapısıyla {sp['value'].strip()} performansı sunar.")
+    if len(ch2) < 2:
+        ch2.append("Ev, ofis, yazlık ve depo gibi farklı ortamlarda net ve kesintisiz sonuç verir.")
+        ch2.append("Ses algılama özelliği sayesinde yalnızca ihtiyaç duyulan anlarda size bilgi ulaştırır.")
+
+    ch3 = [
+        "Kullanımı son derece pratiktir; PIN kilidi kaldırılmış bir SIM kart takmanız yeterlidir.",
+        "Telefon aramasıyla ortamı canlı dinleyebilir, SMS komutlarıyla sensör ve kayıt ayarlarını yönetebilirsiniz.",
+        "Kendi mülk ve güvenlik ihtiyaçlarınız için yasal çerçeveye uygun şekilde güvenle kullanılabilir.",
+    ]
+    if len(seo_sections) >= 2:
+        how_sent = re.split(r"(?<=[.!?])\s+", seo_sections[1]["content"].strip())[0]
+        if 6 <= len(how_sent.split()) <= 20:
+            ch3[0] = how_sent
+
+    ch4 = [
+        "Yirmi dört ay resmi garanti, Türkçe kurulum kılavuzu ve canlı WhatsApp desteğiyle birlikte gelir.",
+        "Ücretsiz hızlı kargo ve kapıda ödeme kolaylığıyla hemen novassistek.com.tr üzerinden inceleyebilirsiniz.",
+    ]
+
+    raw_chapters = [
+        {"badge": EXPLAINER_BADGES[0], "sentences": ch1[:2]},
+        {"badge": EXPLAINER_BADGES[1], "sentences": ch2[:3]},
+        {"badge": EXPLAINER_BADGES[2], "sentences": ch3[:3]},
+        {"badge": EXPLAINER_BADGES[3], "sentences": ch4[:2]},
+    ]
+    return [
+        {
+            "badge": c["badge"],
+            "sentences": [_clean_spoken_sentence(s) for s in c["sentences"] if str(s).strip()],
+        }
+        for c in raw_chapters
+    ]
 
 
-def build_voice_script(product: Dict[str, Any]) -> List[str]:
-    """Gemini ile siteden kopya çekmeden ve fiyat belirtmeden ~55-59 sn'lik 10-12 cümlelik Türkçe seslendirme üretir."""
+def _validate_and_normalize_chapters(
+    raw_chapters: Any,
+    product: Dict[str, Any],
+) -> List[Dict[str, Any]] | None:
+    if not isinstance(raw_chapters, list) or len(raw_chapters) != 4:
+        return None
+    normalized: List[Dict[str, Any]] = []
+    all_sents: List[str] = []
+    for idx, ch in enumerate(raw_chapters):
+        if not isinstance(ch, dict):
+            return None
+        sents = [
+            _clean_spoken_sentence(str(s))
+            for s in (ch.get("sentences") or [])
+            if str(s).strip()
+        ]
+        if not (1 <= len(sents) <= 3):
+            return None
+        normalized.append({"badge": EXPLAINER_BADGES[idx], "sentences": sents})
+        all_sents.extend(sents)
+
+    if not (7 <= len(all_sents) <= 11):
+        return None
+    joined = " ".join(all_sents)
+    word_count = len(joined.split())
+    if not (65 <= word_count <= 145):
+        return None
+    if re.search(r"\b(?:tl|lira)\b", joined, re.I):
+        return None
+    if re.search(r"\b\d{3,5}\s*(?:tl|₺)", joined, re.I):
+        return None
+    if _has_copied_sentences(joined, product):
+        return None
+    return normalized
+
+
+def build_voice_chapters(product: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Groq -> Gemini -> Akıllı Yerel Fallback zinciriyle 4 bölümlü (44-56 sn) Türkçe tanıtım senaryosu üretir."""
     name = product["name"].split("—")[0].strip()
     cat = product.get("category", "Güvenlik Çözümleri").strip()
-    specs_txt = "; ".join(f"{s.get('label')}: {s.get('value')}" for s in product.get("specs", [])[:8])
-    ref_notes = "; ".join(product.get("highlights", [])[:5])
-    faq_topics = "; ".join(f.get("question", "") for f in product.get("faqs", [])[:2])
+    short_desc = (product.get("shortDescription") or "").strip()[:320]
+    skip_labels = {"model", "garanti & kargo", "garanti", "kargo", "sku"}
+    specs_txt = "; ".join(
+        f"{s.get('label')}: {s.get('value')}"
+        for s in product.get("specs", [])[:6]
+        if str(s.get("label", "")).strip().lower() not in skip_labels
+    )
+    highlights_txt = "; ".join(str(h)[:120] for h in product.get("highlights", [])[:4])
+    sections_txt = " | ".join(
+        f"{sec.get('title','')}: {str(sec.get('content',''))[:180]}"
+        for sec in product.get("seoSections", [])[:2]
+    )
+    faq_txt = " | ".join(
+        f"S: {f.get('question','')} C: {str(f.get('answer',''))[:120]}"
+        for f in product.get("faqs", [])[:2]
+    )
 
-    if config.GEMINI_API_KEY:
+    prompt = (
+        f"Sen Novassistek için kısa, anlaşılır, profesyonel Türkçe ürün tanıtım videosu seslendirme metni yazıyorsun.\n"
+        f"İzleyiciye bu ürünün NEDİR, NE İŞE YARAR ve NASIL KULLANILIR olduğunu net, samimi ve akıcı bir konuşma diliyle anlat.\n\n"
+        f"TAM 4 BÖLÜM ('chapters') DÖNDÜR:\n"
+        f"1. badge: '01 • NEDİR?' — Dikkat çekici kısa açılış ve cihazın sade tanımı (2 kısa cümle).\n"
+        f"2. badge: '02 • NE İŞE YARAR?' — Gerçek teknik avantajlar ve hangi ortamlarda işe yaradığı (2–3 kısa cümle).\n"
+        f"3. badge: '03 • NASIL KULLANILIR?' — Adım adım kolay kurulum/kullanım (SIM kart, arama/SMS, Wi-Fi gerektirmemesi, yasal kendi mülk güvenliği çerçevesi) (2–3 kısa cümle).\n"
+        f"4. badge: '04 • GÜVENCE & SİPARİŞ' — 24 ay resmi garanti, Türkçe kılavuz/WhatsApp desteği, ücretsiz hızlı kargo, kapıda ödeme ve novassistek.com.tr çağrısı (2 kısa cümle).\n\n"
+        f"KESİN KURALLAR:\n"
+        f"- Toplam 8–10 kısa cümle, TOPLAM 95–118 KELİME (44–56 saniyelik seslendirme!). Her cümle 9–15 kelime arası olsun.\n"
+        f"- Sitedeki metinleri kelimesi kelimesine KOPYALAMA; bilgileri tamamen kendi özgün Türkçe cümlelerinle yeniden anlat.\n"
+        f"- ASLA fiyat, TL, lira, indirim veya ürün kodu (ör. NVS-...) söyleme.\n"
+        f"- 'Model özelliği ... seviyesinde' gibi robotik kalıplar, parantez içi açıklamalar veya emoji KULLANMA.\n"
+        f"- Çıktı JSON formatı: {{\"chapters\": [{{\"badge\": \"01 • NEDİR?\", \"sentences\": [\"...\", \"...\"]}}, ...]}}\n\n"
+        f"Ürün: {name}\n"
+        f"Kategori: {cat}\n"
+        f"Özet Bilgi: {short_desc}\n"
+        f"Teknik Noktalar: {specs_txt}\n"
+        f"Öne Çıkanlar: {highlights_txt}\n"
+        f"Ek Açıklamalar: {sections_txt}\n"
+        f"SSS: {faq_txt}\n"
+    )
+
+    chapters: List[Dict[str, Any]] | None = None
+
+    # 1. Groq ücretsiz API (openai/gpt-oss-120b -> qwen3.8-27b -> gpt-oss-20b)
+    groq_data = _groq_json_call(prompt, ["chapters"], timeout_s=45)
+    if groq_data:
+        chapters = _validate_and_normalize_chapters(groq_data.get("chapters"), product)
+        if not chapters:
+            print("  [Groq Senaryo Uyarısı] Çıktı doğrulama ölçütlerine uymadı; sonraki katmana geçiliyor.")
+
+    # 2. Gemini (anahtar aktifse)
+    if chapters is None and config.GEMINI_API_KEY:
         try:
             from google import genai
 
-            prompt = (
-                f"Sen Novassistek markasının YouTube video metni yazarısın.\n"
-                f"Aşağıdaki ürünü 55 ile 59 saniye arasında akıcı Türkçe ile tanıtan, izleyicide merak uyandıran ve güven veren bir seslendirme metni yaz.\n"
-                f"ÇOK ÖNEMLİ KURALLAR:\n"
-                f"1. Sitedeki açıklama veya maddeleri ASLA kelimesi kelimesine kopyalama; sadece teknik verilerden ve konulardan ilham alarak %100 ÖZGÜN yeni cümleler kur.\n"
-                f"2. ASLA ürün fiyatı, TL tutarı, rakamla ücret veya indirim tutarı söyleme; yalnızca teknik özelliklere, kullanım kolaylığına ve güven unsurlarına odaklan.\n"
-                f"3. Tam olarak 10 veya 11 cümleden oluşan JSON dizi üret; toplam kelime sayısı yaklaşık 115 ile 135 kelime aralığında olsun.\n"
-                f"4. Hiçbir yabancı marka adı, emoji veya parantez içi teknik kısaltma karmaşası koyma; seslendirmeye uygun doğal Türkçe konuşma dili kullan.\n"
-                f"5. Son cümlede 24 ay garanti, ücretsiz ve hızlı kargo ve kapıda ödeme imkanıyla Novassistek sitemizden sipariş verilebileceğini vurgula.\n\n"
-                f"Ürün: {name}\n"
-                f"Kategori: {cat}\n"
-                f"Teknik Veriler: {specs_txt}\n"
-                f"İlham Alınacak Noktalar (kopyalama, özgün anlat): {ref_notes}\n"
-                f"Müşteri Sorusu Başlıkları: {faq_topics}\n"
-            )
             client = genai.Client(api_key=config.GEMINI_API_KEY)
             for model_name in config.GEMINI_TEXT_MODELS:
                 try:
@@ -126,25 +359,40 @@ def build_voice_script(product: Dict[str, Any]) -> List[str]:
                         response_format={
                             "type": "text",
                             "mime_type": "application/json",
-                            "schema": YT_VOICE_SCHEMA,
+                            "schema": YT_CHAPTERS_SCHEMA,
                         },
                     )
                     data = json.loads(inter.output_text or "{}")
-                    raw_sents = [
-                        _clean_spoken_sentence(str(s))
-                        for s in data.get("sentences", [])
-                        if str(s).strip()
-                    ]
-                    if 8 <= len(raw_sents) <= 14:
-                        joined = " ".join(raw_sents)
-                        if not _has_copied_sentences(joined, product) and not re.search(r"\b(?:tl|lira)\b", joined, re.I):
-                            return raw_sents[:12]
+                    cand = _validate_and_normalize_chapters(data.get("chapters"), product)
+                    if cand:
+                        chapters = cand
+                        print(f"  [Gemini OK] Kullanılan model: {model_name}")
+                        break
                 except Exception as exc:
                     print(f"  [Gemini Ses Metni uyarısı - {model_name}]: {type(exc).__name__}")
         except Exception:
             pass
 
-    return _build_fallback_voice_script(product)
+    # 3. $0 Akıllı 4 Bölümlü Yerel Fallback
+    if chapters is None:
+        print("  [$0 Yerel Senaryo] 4 bölümlü akıllı Türkçe tanıtım metni kullanılıyor.")
+        chapters = _build_fallback_voice_chapters(product)
+
+    print("  [V3 SESLENDİRME SENARYOSU]")
+    total_words = 0
+    for ch in chapters:
+        print(f"    {ch['badge']}")
+        for s in ch["sentences"]:
+            total_words += len(s.split())
+            print(f"      - {s}")
+    print(f"  [V3 TOPLAM KELİME]: {total_words}")
+    return chapters
+
+
+def build_voice_script(product: Dict[str, Any]) -> List[str]:
+    """Geriye dönük uyumluluk için 4 bölümlü senaryoyu düz cümle listesi olarak döndürür."""
+    chapters = build_voice_chapters(product)
+    return [s for ch in chapters for s in ch["sentences"]]
 
 
 def _probe_audio_duration(mp3_path: Path) -> float:
@@ -175,17 +423,17 @@ def synthesize_voice_and_subtitles(
 ) -> Tuple[Path, List[Tuple[float, float, str]], float]:
     """Her cümleyi seslendirir, birleştirir ve YouTube Shorts (<60 sn) süresine oturtur."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    base_rate = config.TTS_RATE or "+12%"
+    base_rate = config.TTS_RATE or "+6%"
     parts = asyncio.run(_synth_parts_async(sentences, work_dir, base_rate))
     durations = [_probe_audio_duration(p) for p in parts]
     raw_total = sum(durations)
 
-    if raw_total < 44.0:
+    if raw_total < 38.0:
         parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+0%"))
         durations = [_probe_audio_duration(p) for p in parts]
         raw_total = sum(durations)
-    elif raw_total > 58.5:
-        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+20%"))
+    elif raw_total > 58.2:
+        parts = asyncio.run(_synth_parts_async(sentences, work_dir, "+16%"))
         durations = [_probe_audio_duration(p) for p in parts]
         raw_total = sum(durations)
 
@@ -212,7 +460,7 @@ def synthesize_voice_and_subtitles(
         timings.append((cursor, cursor + dur, txt))
         cursor += dur
 
-    total_dur = min(59.8, max(35.0, cursor + 0.6))
+    total_dur = min(59.5, max(30.0, cursor + 0.6))
     timings[-1] = (timings[-1][0], total_dur, timings[-1][2])
     return merged_audio, timings, total_dur
 
@@ -848,8 +1096,9 @@ def _render_video_from_audio(
     out_mp4: Path,
     format_type: str = "9:16",
     work_dir: Path | None = None,
+    sentence_badges: List[str] | None = None,
 ) -> float:
-    """Hazır ses + altyazı zamanlamasından Full HD 9:16 veya 16:9 V2 stüdyo MP4 üretir."""
+    """Hazır ses + altyazı zamanlamasından Full HD 9:16 veya 16:9 V3 stüdyo MP4 üretir."""
     is_16x9 = format_type == "16:9"
     if is_16x9:
         vid_w, vid_h = config.VIDEO_16X9_W, config.VIDEO_16X9_H
@@ -888,8 +1137,25 @@ def _render_video_from_audio(
 
     sub_font = ImageFont.truetype(FONT_BOLD, sub_font_size)
     pill_font = ImageFont.truetype(FONT_BOLD, pill_font_size)
-    scene_badges = _build_scene_badges(product)
-    pill_imgs = [_render_scene_pill(txt, pill_font, accent, pill_max_w) for txt in scene_badges]
+    has_synced_badges = bool(sentence_badges and len(sentence_badges) == len(timings))
+    if has_synced_badges and sentence_badges:
+        unique_badges = list(dict.fromkeys(sentence_badges))
+        pill_map = {txt: _render_scene_pill(txt, pill_font, accent, pill_max_w) for txt in unique_badges}
+        pill_imgs = [pill_map[txt] for txt in unique_badges]
+        # Her bölümün zaman aralığını hesapla -> ürün görsellerini bölümlere doğal eşleştir
+        chapter_ranges: List[Tuple[str, float, float]] = []
+        for idx_t, (t0, t1, _txt) in enumerate(timings):
+            b = sentence_badges[idx_t]
+            if chapter_ranges and chapter_ranges[-1][0] == b:
+                chapter_ranges[-1] = (b, chapter_ranges[-1][1], t1)
+            else:
+                chapter_ranges.append((b, t0, t1))
+    else:
+        scene_badges = _build_scene_badges(product)
+        pill_imgs = [_render_scene_pill(txt, pill_font, accent, pill_max_w) for txt in scene_badges]
+        pill_map = {}
+        chapter_ranges = []
+
     sub_cache: Dict[Tuple[str, int], Tuple[Image.Image, int]] = {}
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -923,46 +1189,90 @@ def _render_video_from_audio(
         t_sec = fi / config.VIDEO_FPS
         scene_fi = max(0, fi - cover_frames)
         sc_idx = min(n_scenes - 1, int(scene_fi / frames_per_scene))
-        s_idx = sc_idx % len(slides)
         local_f = scene_fi - sc_idx * frames_per_scene
         local_prog = min(1.0, max(0.0, local_f / max(1.0, frames_per_scene)))
 
-        zoom_curve = 0.5 - 0.5 * math.cos(math.pi * local_prog)
-        if sc_idx % 2 == 0:
-            zoom = 1.0 + 0.075 * zoom_curve
-            pan = -0.35 + 0.7 * local_prog
-        else:
-            zoom = 1.075 - 0.075 * zoom_curve
-            pan = 0.35 - 0.7 * local_prog
+        # Aktif konuşulan cümle indeksini ve karaoke ilerlemesini belirle
+        active_idx = len(timings) - 1
+        active_sub = timings[-1][2]
+        active_frac = 1.0
+        for idx_t, (t0, t1, txt) in enumerate(timings):
+            if t0 <= t_sec <= t1:
+                active_idx = idx_t
+                active_sub = txt
+                active_frac = (t_sec - t0) / max(0.05, t1 - t0)
+                break
 
-        card_img = _ken_burns_crop(slides[s_idx], zoom, pan)
-        if sc_idx + 1 < n_scenes and local_f >= frames_per_scene - fade_frames:
-            alpha = min(1.0, max(0.0, (local_f - (frames_per_scene - fade_frames)) / fade_frames))
-            nxt_idx = (sc_idx + 1) % len(slides)
-            nxt_zoom = 1.0 if (sc_idx + 1) % 2 == 0 else 1.075
-            nxt_pan = -0.35 if (sc_idx + 1) % 2 == 0 else 0.35
-            nxt_card = _ken_burns_crop(slides[nxt_idx], nxt_zoom, nxt_pan)
-            card_img = Image.blend(card_img, nxt_card, alpha)
+        # Senkronize bölüm varsa slaytları doğal şekilde bölümlere eşle
+        if has_synced_badges and chapter_ranges and len(slides) >= 2:
+            active_badge = sentence_badges[active_idx]  # type: ignore[index]
+            ch_idx = next((ci for ci, (cb, _, _) in enumerate(chapter_ranges) if cb == active_badge), 0)
+            _, ct0, ct1 = chapter_ranges[ch_idx]
+            ch_prog = min(1.0, max(0.0, (t_sec - ct0) / max(0.1, ct1 - ct0)))
+            if len(slides) == 5 and len(chapter_ranges) == 4:
+                if ch_idx == 0:
+                    s_idx = 0
+                elif ch_idx == 1:
+                    s_idx = 1 if ch_prog < 0.5 else 2
+                elif ch_idx == 2:
+                    s_idx = 3
+                else:
+                    s_idx = 4
+            else:
+                s_idx = min(len(slides) - 1, int((ch_idx / max(1, len(chapter_ranges))) * len(slides)))
+            # Bölüm/slayt değişiminde yumuşak geçiş için progress
+            zoom_curve = 0.5 - 0.5 * math.cos(math.pi * ch_prog)
+            if s_idx % 2 == 0:
+                zoom = 1.0 + 0.065 * zoom_curve
+                pan = -0.3 + 0.6 * ch_prog
+            else:
+                zoom = 1.065 - 0.065 * zoom_curve
+                pan = 0.3 - 0.6 * ch_prog
+            card_img = _ken_burns_crop(slides[s_idx], zoom, pan)
+            # Bölüm içi geçişte (ör. slide 1 -> slide 2) veya bölüm sonunda kısa crossfade
+            if ch_idx == 1 and len(slides) == 5 and len(chapter_ranges) == 4 and 0.45 <= ch_prog <= 0.55:
+                f_alpha = (ch_prog - 0.45) / 0.10
+                card_img = Image.blend(
+                    _ken_burns_crop(slides[1], 1.065, 0.3),
+                    _ken_burns_crop(slides[2], 1.0, -0.3),
+                    min(1.0, max(0.0, f_alpha)),
+                )
+            elif ch_idx + 1 < len(chapter_ranges) and (ct1 - t_sec) <= 0.35:
+                nxt_slide = 1 if (len(slides) == 5 and len(chapter_ranges) == 4 and ch_idx == 0) else (
+                    3 if (len(slides) == 5 and len(chapter_ranges) == 4 and ch_idx == 1) else (
+                        4 if (len(slides) == 5 and len(chapter_ranges) == 4 and ch_idx == 2) else min(len(slides) - 1, s_idx + 1)
+                    )
+                )
+                f_alpha = min(1.0, max(0.0, (0.35 - (ct1 - t_sec)) / 0.35))
+                card_img = Image.blend(card_img, _ken_burns_crop(slides[nxt_slide], 1.0, -0.3), f_alpha)
+        else:
+            s_idx = sc_idx % len(slides)
+            zoom_curve = 0.5 - 0.5 * math.cos(math.pi * local_prog)
+            if sc_idx % 2 == 0:
+                zoom = 1.0 + 0.075 * zoom_curve
+                pan = -0.35 + 0.7 * local_prog
+            else:
+                zoom = 1.075 - 0.075 * zoom_curve
+                pan = 0.35 - 0.7 * local_prog
+            card_img = _ken_burns_crop(slides[s_idx], zoom, pan)
+            if sc_idx + 1 < n_scenes and local_f >= frames_per_scene - fade_frames:
+                alpha = min(1.0, max(0.0, (local_f - (frames_per_scene - fade_frames)) / fade_frames))
+                nxt_idx = (sc_idx + 1) % len(slides)
+                nxt_zoom = 1.0 if (sc_idx + 1) % 2 == 0 else 1.075
+                nxt_pan = -0.35 if (sc_idx + 1) % 2 == 0 else 0.35
+                nxt_card = _ken_burns_crop(slides[nxt_idx], nxt_zoom, nxt_pan)
+                card_img = Image.blend(card_img, nxt_card, alpha)
 
         frame = backdrop.copy()
         frame.paste(card_img, (box_x, box_y), card_mask)
 
-        # Dinamik sahne özellik rozeti
-        pill_img = pill_imgs[sc_idx % len(pill_imgs)]
+        # Dinamik senkronize bölüm rozeti
+        if has_synced_badges and sentence_badges:
+            pill_img = pill_map[sentence_badges[active_idx]]
+        else:
+            pill_img = pill_imgs[sc_idx % len(pill_imgs)]
         pill_x = pill_center_x - pill_img.width // 2
         frame.paste(pill_img, (pill_x, pill_y), pill_img)
-
-        # Aktif konuşulan cümle ve karaoke kelime vurgusu
-        active_sub = ""
-        active_frac = 0.0
-        for t0, t1, txt in timings:
-            if t0 <= t_sec <= t1:
-                active_sub = txt
-                active_frac = (t_sec - t0) / max(0.05, t1 - t0)
-                break
-        if not active_sub:
-            active_sub = timings[-1][2]
-            active_frac = 1.0
 
         if active_sub:
             words = active_sub.split()
@@ -1003,11 +1313,17 @@ def build_product_videos(
     out_16x9: Path,
     work_dir: Path,
 ) -> float:
-    """Tek seslendirme ile hem 9:16 dikey hem 16:9 yatay Full HD V2 MP4 video çiftini üretir."""
-    sentences = build_voice_script(product)
+    """Tek seslendirme ile hem 9:16 dikey hem 16:9 yatay Full HD V3 MP4 video çiftini üretir."""
+    chapters = build_voice_chapters(product)
+    sentences = [s for ch in chapters for s in ch["sentences"]]
+    sentence_badges = [ch["badge"] for ch in chapters for _ in ch["sentences"]]
     audio_path, timings, total_dur = synthesize_voice_and_subtitles(sentences, work_dir)
-    _render_video_from_audio(product, audio_path, timings, total_dur, out_9x16, format_type="9:16", work_dir=work_dir)
-    _render_video_from_audio(product, audio_path, timings, total_dur, out_16x9, format_type="16:9", work_dir=work_dir)
+    _render_video_from_audio(
+        product, audio_path, timings, total_dur, out_9x16, format_type="9:16", work_dir=work_dir, sentence_badges=sentence_badges
+    )
+    _render_video_from_audio(
+        product, audio_path, timings, total_dur, out_16x9, format_type="16:9", work_dir=work_dir, sentence_badges=sentence_badges
+    )
     return round(total_dur, 2)
 
 
@@ -1016,10 +1332,14 @@ def build_product_video(
     out_mp4: Path,
     work_dir: Path,
 ) -> float:
-    """Tekli Full HD 9:16 V2 MP4 üretici sarmalayıcı."""
-    sentences = build_voice_script(product)
+    """Tekli Full HD 9:16 V3 tanıtım MP4 üretici sarmalayıcı."""
+    chapters = build_voice_chapters(product)
+    sentences = [s for ch in chapters for s in ch["sentences"]]
+    sentence_badges = [ch["badge"] for ch in chapters for _ in ch["sentences"]]
     audio_path, timings, total_dur = synthesize_voice_and_subtitles(sentences, work_dir)
-    return _render_video_from_audio(product, audio_path, timings, total_dur, out_mp4, format_type="9:16", work_dir=work_dir)
+    return _render_video_from_audio(
+        product, audio_path, timings, total_dur, out_mp4, format_type="9:16", work_dir=work_dir, sentence_badges=sentence_badges
+    )
 
 
 YT_META_SCHEMA = {
@@ -1135,13 +1455,6 @@ def _generate_unique_yt_copy_with_gemini(
     product: Dict[str, Any],
     format_type: str = "9:16",
 ) -> Dict[str, Any] | None:
-    if not config.GEMINI_API_KEY:
-        return None
-    try:
-        from google import genai
-    except Exception:
-        return None
-
     name = product["name"].split("—")[0].strip()
     cat = product.get("category", "")
     specs_txt = "; ".join(f"{s.get('label')}: {s.get('value')}" for s in product.get("specs", [])[:8])
@@ -1167,6 +1480,29 @@ def _generate_unique_yt_copy_with_gemini(
         f"- specs_note: Teknik donanımı özetleyen 1 akıcı cümle.\n"
         f"- faqs: Videoyu izleyen müşterinin aklına gelebilecek 2 kısa ve özgün Soru-Cevap çifti (fiyat sorusu olmadan)."
     )
+
+    # 1. Öncelik: Groq ücretsiz API ($0)
+    groq_data = _groq_json_call(prompt, ["summary", "bullets", "specs_note", "faqs"], timeout_s=45)
+    if groq_data and groq_data.get("summary") and isinstance(groq_data.get("bullets"), list):
+        joined_check = " ".join([
+            str(groq_data.get("summary", "")),
+            " ".join(str(b) for b in groq_data.get("bullets", [])),
+            str(groq_data.get("specs_note", "")),
+            " ".join(
+                f"{f.get('question','')} {f.get('answer','')}"
+                for f in (groq_data.get("faqs") or []) if isinstance(f, dict)
+            ),
+        ])
+        if not _has_copied_sentences(joined_check, product) and not re.search(r"\b(?:tl|lira)\b", joined_check, re.I):
+            return groq_data
+
+    # 2. Yedek: Gemini
+    if not config.GEMINI_API_KEY:
+        return None
+    try:
+        from google import genai
+    except Exception:
+        return None
 
     client = genai.Client(api_key=config.GEMINI_API_KEY)
     for model_name in config.GEMINI_TEXT_MODELS:

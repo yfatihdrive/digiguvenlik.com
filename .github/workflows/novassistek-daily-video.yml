@@ -64,6 +64,8 @@ jobs:
       - name: Günlük V2 Full HD (1080x1920) Shorts videolarını üret ve YouTube'a yükle
         env:
           NEXT_PUBLIC_SITE_URL: "https://novassistek.com.tr"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_TEXT_MODEL: ${{ vars.GROQ_TEXT_MODEL || 'openai/gpt-oss-120b' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CHANNEL_ID: "UCByzxinZ2XhhHdl5M7cNRkQ"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
