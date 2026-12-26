@@ -11,7 +11,7 @@ interface JetDeliveryBannerProps {
 
 const DEFAULT_DURATION = 16;
 const WAVE_DELAYS = ["0ms", "140ms", "260ms", "90ms"];
-const JINGLE_VOLUME = 0.35;
+const JINGLE_VOLUME = 0.55;
 
 function IsoBox({
   variant = "white",
@@ -89,6 +89,9 @@ export default function JetDeliveryBanner({
     const audio = jingleRef.current;
     if (!audio) return;
     try {
+      if (audio.ended || (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.1)) {
+        audio.currentTime = 0;
+      }
       audio.volume = JINGLE_VOLUME;
       audio.muted = false;
       await audio.play();
@@ -255,14 +258,17 @@ export default function JetDeliveryBanner({
       className="w-full px-0 sm:px-4 lg:px-6 2xl:px-10"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-[#FF5E00] sm:rounded-2xl sm:border sm:border-orange-300/60 sm:shadow-lg sm:shadow-orange-500/15">
-        {/* Background Novassis brand jingle (starts softly when the video ends) */}
+        {/* Background Novassis female broadcast voiceover jingle (plays once when video ends, then stops) */}
         <audio
           ref={jingleRef}
-          src="/uploads/banners/novassis-jingle.mp3?v=1"
-          loop
+          src="/uploads/banners/novassis-jingle.mp3?v=2"
           preload="auto"
           onPlay={() => setIsJinglePlaying(true)}
           onPause={() => setIsJinglePlaying(false)}
+          onEnded={() => {
+            setIsJinglePlaying(false);
+            userMutedRef.current = true;
+          }}
         />
 
         {/* Full-width real animated MP4 video with embedded female Turkish voiceover */}
