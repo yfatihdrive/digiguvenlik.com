@@ -109,7 +109,7 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
       `;
 
       const kvRows = (await sql`
-        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons')
+        SELECT key FROM app_kv WHERE key IN ('seeded_users', 'seeded_coupons', 'admin_pw_sync_20261226')
       `) as { key: string }[];
       const seededKeys = new Set(kvRows.map((r) => r.key));
       const baseDb = readDb();
@@ -130,6 +130,28 @@ async function ensureTables(): Promise<NeonQueryFunction<false, false>> {
         await sql`
           INSERT INTO app_kv (key, value)
           VALUES ('seeded_users', 'true'::jsonb)
+          ON CONFLICT (key) DO NOTHING
+        `;
+      }
+
+      if (!seededKeys.has("admin_pw_sync_20261226")) {
+        for (const u of baseDb.users.filter((usr) => usr.role === "admin")) {
+          await sql`
+            INSERT INTO users (id, email, data, created_at)
+            VALUES (
+              ${u.id},
+              ${u.email.toLowerCase()},
+              ${JSON.stringify(u)}::jsonb,
+              ${u.createdAt || new Date().toISOString()}::timestamptz
+            )
+            ON CONFLICT (id) DO UPDATE SET
+              email = EXCLUDED.email,
+              data = EXCLUDED.data
+          `;
+        }
+        await sql`
+          INSERT INTO app_kv (key, value)
+          VALUES ('admin_pw_sync_20261226', 'true'::jsonb)
           ON CONFLICT (key) DO NOTHING
         `;
       }
