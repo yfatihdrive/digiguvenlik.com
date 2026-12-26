@@ -351,10 +351,164 @@
   animation: jetPulseRing 2s ease-out infinite;
 }
 
+/* Post-video Guarantee Banner ("Güvenle Alışveriş Yapın") GPU-composited animations */
+@keyframes nvFloatBoxA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0) rotate(2deg);
+  }
+}
+
+@keyframes nvFloatBoxB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-7px, 10px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes nvFloatBoxC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(-5px, -14px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes nvFloatBoxD {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(8px, 9px, 0) rotate(3deg);
+  }
+}
+
+@keyframes nvShieldFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.022);
+  }
+}
+
+@keyframes nvSealFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(4px, -7px, 0) rotate(3deg);
+  }
+}
+
+@keyframes nvDocFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-4px, -11px, 0) rotate(0deg);
+  }
+}
+
+@keyframes nvArrowSlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+@keyframes nvRaysPulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes nvFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nv-float-box-a {
+  animation: nvFloatBoxA 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-float-box-b {
+  animation: nvFloatBoxB 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-float-box-c {
+  animation: nvFloatBoxC 5.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-float-box-d {
+  animation: nvFloatBoxD 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-shield-float {
+  animation: nvShieldFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-seal-float {
+  animation: nvSealFloat 4.1s ease-in-out infinite 0.4s;
+  will-change: transform;
+}
+
+.nv-doc-float {
+  animation: nvDocFloat 5.2s ease-in-out infinite 0.2s;
+  will-change: transform;
+}
+
+.nv-arrow-slide {
+  animation: nvArrowSlide 1.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nv-rays-pulse {
+  animation: nvRaysPulse 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.nv-fade-up {
+  animation: nvFadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jet-banner-kenburns,
   .jet-banner-sheen,
-  .jet-pulse-ring {
+  .jet-pulse-ring,
+  .nv-float-box-a,
+  .nv-float-box-b,
+  .nv-float-box-c,
+  .nv-float-box-d,
+  .nv-shield-float,
+  .nv-seal-float,
+  .nv-doc-float,
+  .nv-arrow-slide,
+  .nv-rays-pulse,
+  .nv-fade-up {
     animation: none !important;
   }
 
