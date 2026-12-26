@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { getCategories, getProducts, getSettings, formatPrice } from "@/lib/db";
 import ProductCard from "@/components/ProductCard";
+import JetDeliveryBanner from "@/components/JetDeliveryBanner";
 
 
 export default function HomePage() {
@@ -81,28 +82,28 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-7 pb-12">
       {/* Hero Section (Hepsiburada Campaign Style) */}
-      <section className="bg-gradient-to-b from-orange-100/70 via-orange-50/30 to-transparent pt-5">
+      <section className="bg-gradient-to-b from-orange-100/70 via-orange-50/30 to-transparent pt-3.5">
         <div className="hb-container">
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Main Campaign Banner */}
-            <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#FF6000] via-[#f25600] to-[#c93b00] p-6 text-white shadow-lg sm:p-8 lg:col-span-8 xl:col-span-9">
-              <div className="relative z-10 space-y-3.5">
+            <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#FF6000] via-[#f25600] to-[#c93b00] p-5 text-white shadow-lg sm:p-6 lg:col-span-8 xl:col-span-9">
+              <div className="relative z-10 space-y-2.5">
                 <div className="inline-flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white px-3.5 py-1 text-[13px] font-extrabold tracking-wide text-[#FF6000] uppercase shadow-2xs sm:text-[14px]">
+                  <span className="rounded-full bg-white px-3 py-1 text-[12.5px] font-extrabold tracking-wide text-[#FF6000] uppercase shadow-2xs sm:text-[13.5px]">
                     KAPIDA NAKİT VEYA KARTLA GÜVENLİ ÖDEME
                   </span>
-                  <span className="rounded-full bg-black/25 px-3 py-1 text-[13px] font-semibold text-white backdrop-blur-xs sm:text-[14px]">
+                  <span className="rounded-full bg-black/25 px-3 py-1 text-[12.5px] font-semibold text-white backdrop-blur-xs sm:text-[13.5px]">
                     Türkiye Geneli Ücretsiz Kargo
                   </span>
                 </div>
 
-                <h1 className="max-w-3xl text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px]">
+                <h1 className="max-w-3xl text-[23px] font-bold leading-[1.18] tracking-[-0.02em] text-white sm:text-[32px] lg:text-[36px]">
                   Novassistek Akıllı Güvenlik Kameraları, Ses Kayıt ve GPS Sistemleri
                 </h1>
 
-                <p className="max-w-3xl text-[16px] leading-[1.55] font-normal text-orange-50">
+                <p className="max-w-3xl text-[15px] leading-[1.5] font-normal text-orange-50">
                   Eviniz, iş yeriniz, aracınız ve sevdikleriniz için kablosuz Wi-Fi kameralar, uzun pil ömürlü dijital ses kayıt cihazları ve 4G konum takip çözümleri.{" "}
                   <strong className="font-semibold underline decoration-amber-300 decoration-2">
                     Ürününüzü teslim alırken kapıda nakit veya kartla ödeyebilirsiniz.
@@ -110,47 +111,47 @@ export default function HomePage() {
                 </p>
 
                 {/* Desktop & Tablet Trust Feature Strip inside Hero */}
-                <div className="hidden grid-cols-2 gap-3 pt-2 sm:grid lg:grid-cols-4">
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                <div className="hidden grid-cols-2 gap-2.5 pt-1 sm:grid lg:grid-cols-4">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3 py-2 backdrop-blur-xs">
                     <ShieldCheck className="h-5 w-5 shrink-0 text-amber-300" />
                     <div className="leading-tight">
-                      <p className="text-[14px] font-bold text-white">Kapıda Ödeme</p>
-                      <p className="text-[12px] text-orange-100">Nakit veya Kart</p>
+                      <p className="text-[13.5px] font-bold text-white">Kapıda Ödeme</p>
+                      <p className="text-[11.5px] text-orange-100">Nakit veya Kart</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3 py-2 backdrop-blur-xs">
                     <Truck className="h-5 w-5 shrink-0 text-amber-300" />
                     <div className="leading-tight">
-                      <p className="text-[14px] font-bold text-white">Aynı Gün Kargo</p>
-                      <p className="text-[12px] text-orange-100">81 İle Ücretsiz</p>
+                      <p className="text-[13.5px] font-bold text-white">Aynı Gün Kargo</p>
+                      <p className="text-[11.5px] text-orange-100">81 İle Ücretsiz</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3 py-2 backdrop-blur-xs">
                     <Award className="h-5 w-5 shrink-0 text-amber-300" />
                     <div className="leading-tight">
-                      <p className="text-[14px] font-bold text-white">24 Ay Garanti</p>
-                      <p className="text-[12px] text-orange-100">Resmi Faturalı</p>
+                      <p className="text-[13.5px] font-bold text-white">24 Ay Garanti</p>
+                      <p className="text-[11.5px] text-orange-100">Resmi Faturalı</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/12 px-3 py-2 backdrop-blur-xs">
                     <PackageCheck className="h-5 w-5 shrink-0 text-amber-300" />
                     <div className="leading-tight">
-                      <p className="text-[14px] font-bold text-white">Özenli Paket</p>
-                      <p className="text-[12px] text-orange-100">Darbe Korumalı</p>
+                      <p className="text-[13.5px] font-bold text-white">Özenli Paket</p>
+                      <p className="text-[11.5px] text-orange-100">Darbe Korumalı</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Desktop Featured Top-3 Showcase Cards (Eliminates Empty Space!) */}
-              <div className="relative z-10 hidden grid-cols-3 gap-3.5 lg:grid">
+              {/* Desktop Featured Top-3 Showcase Cards */}
+              <div className="relative z-10 hidden grid-cols-3 gap-3 lg:grid">
                 {bestsellers.slice(0, 3).map((item) => (
                   <Link
                     key={item.id}
                     href={`/urun/${item.slug}`}
-                    className="group flex items-center gap-3 rounded-2xl border border-white/25 bg-white p-3 text-[#212121] shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
+                    className="group flex items-center gap-2.5 rounded-xl border border-white/25 bg-white p-2.5 text-[#212121] shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
                   >
-                    <div className="h-24 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-0.5">
+                    <div className="h-20 w-14 shrink-0 overflow-hidden rounded-lg bg-white p-0.5">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -161,10 +162,10 @@ export default function HomePage() {
                       <span className="inline-block rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-extrabold text-[#FF6000]">
                         %{item.discountPercent} İndirim
                       </span>
-                      <p className="mt-1 line-clamp-2 text-[14px] leading-snug font-bold text-[#212121] group-hover:text-[#FF6000]">
+                      <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-snug font-bold text-[#212121] group-hover:text-[#FF6000]">
                         {item.name}
                       </p>
-                      <p className="mt-1 text-[16px] font-black text-[#FF6000]">
+                      <p className="mt-0.5 text-[15px] font-black text-[#FF6000]">
                         {formatPrice(item.price)} TL
                       </p>
                     </div>
@@ -175,20 +176,20 @@ export default function HomePage() {
 
             {/* Right Spotlight Card: Günün Süper Teklifi */}
             {heroDeal && (
-              <div className="flex flex-col justify-between rounded-2xl border border-orange-200/90 bg-white p-5 shadow-md ring-1 ring-orange-100/70 lg:col-span-4 xl:col-span-3">
+              <div className="flex flex-col justify-between rounded-2xl border border-orange-200/90 bg-white p-4 shadow-md ring-1 ring-orange-100/70 lg:col-span-4 xl:col-span-3">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[#FF6000] px-2.5 py-1 text-[13px] font-bold text-white shadow-2xs">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#FF6000] px-2.5 py-0.5 text-[12.5px] font-bold text-white shadow-2xs">
                       <Sparkles className="h-3.5 w-3.5" /> Süper Fiyat, Süper Teklif
                     </span>
-                    <span className="rounded-md bg-[#FA0000]/10 px-2 py-0.5 text-[13px] font-extrabold text-[#FA0000]">
+                    <span className="rounded-md bg-[#FA0000]/10 px-2 py-0.5 text-[12.5px] font-extrabold text-[#FA0000]">
                       %{heroDeal.discountPercent} İndirim
                     </span>
                   </div>
 
                   <Link
                     href={`/urun/${heroDeal.slug}`}
-                    className="group relative my-3 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-gradient-to-b from-white via-[#FAFAFA] to-orange-50/35 p-3"
+                    className="group relative my-2 flex h-[145px] w-full items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-gradient-to-b from-white via-[#FAFAFA] to-orange-50/35 p-2 sm:h-[155px]"
                   >
                     <img
                       src={
@@ -200,66 +201,66 @@ export default function HomePage() {
                       alt={heroDeal.name}
                       className="h-full w-full object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
                     />
-                    <span className="pointer-events-none absolute bottom-2 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 shadow-2xs backdrop-blur-xs">
+                    <span className="pointer-events-none absolute bottom-1.5 left-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white/95 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 shadow-2xs backdrop-blur-xs">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       Stokta • Aynı Gün Kargo
                     </span>
                   </Link>
 
                   <Link href={`/urun/${heroDeal.slug}`}>
-                    <h2 className="text-[17px] leading-[23px] font-bold text-[#212121] transition hover:text-[#FF6000]">
+                    <h2 className="line-clamp-1 text-[16px] leading-snug font-bold text-[#212121] transition hover:text-[#FF6000]">
                       {heroDeal.name}
                     </h2>
                   </Link>
 
                   {/* Social Proof Row */}
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12px]">
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px]">
                     <div className="flex items-center text-[#F59F28]">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-[#F59F28] text-[#F59F28]" />
+                        <Star key={i} className="h-3 w-3 fill-[#F59F28] text-[#F59F28]" />
                       ))}
                     </div>
                     <span className="font-bold text-[#212121]">{heroDeal.rating.toFixed(1)}</span>
-                    <span className="text-[#7B7B7B]">({heroDeal.reviewCount} Değerlendirme)</span>
-                    <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-bold text-[#FF6000]">
+                    <span className="text-[#7B7B7B]">({heroDeal.reviewCount})</span>
+                    <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10.5px] font-bold text-[#FF6000]">
                       En Çok Satan
                     </span>
                   </div>
 
-                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-[20px] text-[#666666]">
+                  <p className="mt-1 line-clamp-1 text-[13px] leading-snug text-[#666666]">
                     {heroDeal.shortDescription}
                   </p>
                 </div>
 
-                <div className="mt-3.5 space-y-2.5">
+                <div className="mt-2.5 space-y-2">
                   {/* Compact 3-Item Trust Strip */}
-                  <div className="flex items-center justify-between gap-1.5 rounded-lg border border-gray-100 bg-[#FAFAFA] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#484848]">
+                  <div className="flex items-center justify-between gap-1 rounded-lg border border-gray-100 bg-[#FAFAFA] px-2 py-1 text-[11px] font-semibold text-[#484848]">
                     <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> Kapıda Ödeme
+                      <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" /> Kapıda Ödeme
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> 24 Ay Garanti
+                      <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" /> 24 Ay Garanti
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" /> Korunaklı Paket
+                      <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" /> Korunaklı Paket
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl border border-orange-100 bg-orange-50/40 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between rounded-xl border border-orange-100 bg-orange-50/40 px-3 py-2">
                     <div>
-                      <span className="block text-[14px] text-[#9B9B9B] line-through">
+                      <span className="block text-[13px] text-[#9B9B9B] line-through">
                         {formatPrice(heroDeal.oldPrice)} TL
                       </span>
-                      <span className="text-[25px] leading-tight font-extrabold text-[#212121]">
+                      <span className="text-[22px] leading-tight font-extrabold text-[#212121]">
                         {formatPrice(heroDeal.price)}{" "}
-                        <span className="text-[16px] font-bold">TL</span>
+                        <span className="text-[14px] font-bold">TL</span>
                       </span>
                     </div>
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="rounded bg-[#EBF7E5] px-2 py-0.5 text-[12px] font-bold text-[#2E7D32]">
+                    <div className="flex flex-col items-end gap-0.5">
+                      <span className="rounded bg-[#EBF7E5] px-2 py-0.5 text-[11.5px] font-bold text-[#2E7D32]">
                         Ücretsiz Kargo
                       </span>
-                      <span className="rounded bg-orange-100 px-2 py-0.5 text-[11.5px] font-bold text-[#e55500]">
+                      <span className="rounded bg-orange-100 px-2 py-0.5 text-[11px] font-bold text-[#e55500]">
                         {formatPrice(heroDeal.oldPrice - heroDeal.price)} TL Kazanç
                       </span>
                     </div>
@@ -267,13 +268,13 @@ export default function HomePage() {
 
                   <Link
                     href={`/urun/${heroDeal.slug}#hizli-siparis`}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6000] py-2.5 text-[16px] font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-[#e55500]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6000] py-2 text-[15px] font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-[#e55500]"
                   >
                     <span>Hemen Sipariş Ver</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
 
-                  <p className="text-center text-[11.5px] font-medium text-[#7B7B7B]">
+                  <p className="text-center text-[11px] font-medium text-[#7B7B7B]">
                     Önce teslim al, kapıda nakit veya kartla öde
                   </p>
                 </div>
@@ -282,6 +283,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Animated & Turkish-Voiced Jet Delivery Banner */}
+      <JetDeliveryBanner variant="home" />
 
       {/* 4 Trust Badges Strip */}
       <section className="hb-container">

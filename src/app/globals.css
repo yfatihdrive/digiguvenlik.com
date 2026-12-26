@@ -275,7 +275,89 @@
 }
 
 
+/* Jet Delivery Animated & Voiced Banner */
+@keyframes jetBannerKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes jetBannerSheen {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  42% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes jetWaveBar {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes jetPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.jet-banner-kenburns {
+  transform-origin: center center;
+  animation: jetBannerKenBurns 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.jet-banner-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: jetBannerSheen 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.jet-wave-bar {
+  transform-origin: center bottom;
+  animation: jetWaveBar 0.85s ease-in-out infinite;
+  will-change: transform;
+}
+
+.jet-pulse-ring {
+  animation: jetPulseRing 2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .jet-banner-kenburns,
+  .jet-banner-sheen,
+  .jet-pulse-ring {
+    animation: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

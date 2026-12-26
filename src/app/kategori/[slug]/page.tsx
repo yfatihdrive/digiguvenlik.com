@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCategories, getCategoryBySlug, getProducts } from "@/lib/db";
 import { getCategoryArticle } from "@/lib/category-articles";
 import CatalogBrowser from "@/components/CatalogBrowser";
+import JetDeliveryBanner from "@/components/JetDeliveryBanner";
 import CategorySeoArticle from "@/components/CategorySeoArticle";
 import CategoryKnowledgeGrid from "@/components/CategoryKnowledgeGrid";
 import CategoryReviewsSection, {
@@ -204,6 +205,9 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd).replace(/</g, "\\u003c") }}
       />
+      <div className="pt-5">
+        <JetDeliveryBanner variant="category" categoryName={category.name} />
+      </div>
       <CatalogBrowser
         products={products}
         categories={categories}
