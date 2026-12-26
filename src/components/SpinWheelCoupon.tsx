@@ -381,7 +381,7 @@ export default function SpinWheelCoupon() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-3 left-3 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-amber-300/70 bg-gradient-to-r from-[#FF6000] via-[#ff7b1c] to-[#e04800] px-3 py-2 text-white shadow-[0_6px_20px_rgba(255,96,0,0.45)] transition hover:scale-105 sm:bottom-5 sm:left-5 sm:px-3.5 sm:py-2.5"
+        className="fixed bottom-3 left-3 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-amber-300/70 bg-gradient-to-r from-[#D44B00] via-[#ff7b1c] to-[#e04800] px-3 py-2 text-white shadow-[0_6px_20px_rgba(255,96,0,0.45)] transition hover:scale-105 sm:bottom-5 sm:left-5 sm:px-3.5 sm:py-2.5"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
           <Gift className="h-4 w-4 animate-bounce text-amber-200" />
@@ -420,7 +420,7 @@ export default function SpinWheelCoupon() {
             {/* Header Bar */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FF6000] text-white shadow-md">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D44B00] text-white shadow-md">
                   <Gift className="h-4 w-4" />
                 </span>
                 <div>
@@ -472,7 +472,7 @@ export default function SpinWheelCoupon() {
                 </div>
                 <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF6000] to-amber-300 transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[#D44B00] to-amber-300 transition-all duration-300"
                     style={{ width: `${stageProgressPct}%` }}
                   />
                 </div>
@@ -485,7 +485,7 @@ export default function SpinWheelCoupon() {
                         key={tier}
                         className={`rounded-lg py-1 text-center text-[11px] font-extrabold transition ${
                           isCurrentBest
-                            ? "border border-amber-300 bg-[#FF6000] text-white shadow-sm"
+                            ? "border border-amber-300 bg-[#D44B00] text-white shadow-sm"
                             : unlocked
                               ? "border border-emerald-400/50 bg-emerald-500/20 text-emerald-300"
                               : "border border-white/10 bg-white/5 text-gray-400"
@@ -622,7 +622,7 @@ export default function SpinWheelCoupon() {
                     type="button"
                     onClick={handleSpin}
                     disabled={spinning}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF6000] to-[#ff8524] py-3 text-[15px] font-black text-white shadow-lg shadow-orange-600/35 transition hover:brightness-110 disabled:opacity-60"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D44B00] to-[#ff8524] py-3 text-[15px] font-black text-white shadow-lg shadow-orange-600/35 transition hover:brightness-110 disabled:opacity-60"
                   >
                     {bestSlice ? (
                       <RotateCw className={`h-4.5 w-4.5 ${spinning ? "animate-spin" : ""}`} />

@@ -12,7 +12,7 @@ export default function GlobalRootError({
     <html lang="tr">
       <body className="flex min-h-screen items-center justify-center bg-[#F5F5F5] p-6 font-sans text-[#212121]">
         <div className="max-w-md rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-lg">
-          <p className="text-sm font-extrabold tracking-widest text-[#FF6000] uppercase">
+          <p className="text-sm font-extrabold tracking-widest text-[#D44B00] uppercase">
             DİGİ GÜVENLİK
           </p>
           <h1 className="mt-2 text-2xl font-bold">Beklenmeyen Bir Hata Oluştu</h1>
@@ -23,7 +23,7 @@ export default function GlobalRootError({
             <button
               type="button"
               onClick={() => reset()}
-              className="cursor-pointer rounded-xl bg-[#FF6000] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#e55500]"
+              className="cursor-pointer rounded-xl bg-[#D44B00] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#B84000]"
             >
               Sayfayı Yenile
             </button>

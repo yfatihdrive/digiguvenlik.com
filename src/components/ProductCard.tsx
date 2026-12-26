@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ShoppingCart,
   Zap,
@@ -32,7 +33,7 @@ export default function ProductCard({
       <div className="relative">
         <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
           {product.isBestseller && (
-            <span className="inline-flex items-center gap-1 rounded bg-[#FF6000] px-2 py-0.5 text-[13px] font-bold tracking-normal text-white uppercase shadow-2xs">
+            <span className="inline-flex items-center gap-1 rounded bg-[#D44B00] px-2 py-0.5 text-[13px] font-bold tracking-normal text-white uppercase shadow-2xs">
               <Flame className="h-3 w-3 fill-white" /> En Çok Satan
             </span>
           )}
@@ -51,7 +52,7 @@ export default function ProductCard({
           className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border bg-white/95 shadow-2xs transition ${
             isFav
               ? "border-rose-200 text-rose-600"
-              : "border-gray-200 text-[#9B9B9B] hover:text-[#FF6000]"
+              : "border-gray-200 text-[#9B9B9B] hover:text-[#D44B00]"
           }`}
         >
           <Heart className={`h-4 w-4 ${isFav ? "fill-rose-600" : ""}`} />
@@ -62,16 +63,14 @@ export default function ProductCard({
           href={`/urun/${product.slug}`}
           className="relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-white"
         >
-          <img
+          <Image
             src={product.image}
             alt={product.imageAlts?.[0] || `${product.name} — Orijinal Ürün Görseli`}
             title={product.name}
-            width={360}
-            height={640}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
-            decoding="async"
-            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            priority={priority}
+            className="object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
       </div>
@@ -81,7 +80,7 @@ export default function ProductCard({
         <div>
           <Link
             href={`/kategori/${product.categorySlug}`}
-            className="text-[14px] font-semibold text-[#7B7B7B] hover:text-[#FF6000]"
+            className="text-[14px] font-semibold text-[#7B7B7B] hover:text-[#D44B00]"
           >
             {product.category}
           </Link>
@@ -148,7 +147,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={() => addToCart(product, 1)}
-              className="flex cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#FF6000] px-2 py-2 text-[14px] font-bold text-white transition hover:bg-[#e55500]"
+              className="flex cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#D44B00] px-2 py-2 text-[14px] font-bold text-white transition hover:bg-[#B84000]"
             >
               <ShoppingCart className="h-3 w-3" />
               <span>Sepete Ekle</span>

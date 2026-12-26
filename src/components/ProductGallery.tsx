@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Flame,
   ChevronLeft,
@@ -197,14 +198,13 @@ export default function ProductGallery({
                 className="group/yt relative flex h-full w-full cursor-pointer items-center justify-center bg-black"
               >
                 {validImages[0] && (
-                  <img
-                    width={720}
-                    height={1280}
-                    fetchPriority="high"
-                    loading="eager"
+                  <Image
                     src={validImages[0]}
                     alt={`${name} — YouTube Video Kapağı`}
-                    className="h-full w-full object-contain opacity-90 transition duration-300 group-hover/yt:scale-[1.02] group-hover/yt:opacity-75"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority
+                    className="object-contain opacity-90 transition duration-300 group-hover/yt:scale-[1.02] group-hover/yt:opacity-75"
                   />
                 )}
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-black/25 transition group-hover/yt:bg-black/35">
@@ -234,15 +234,14 @@ export default function ProductGallery({
             />
           )
         ) : (
-          <img
-            width={720}
-            height={1280}
-            fetchPriority="high"
-            loading="eager"
+          <Image
             src={currentSrc}
             alt={currentAlt}
             title={currentAlt}
-            className="h-full w-full object-contain transition-all duration-200 group-hover:scale-[1.02]"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            priority={safeImageIndex === 0}
+            className="object-contain transition-all duration-200 group-hover:scale-[1.02]"
           />
         )}
       </div>
@@ -267,13 +266,12 @@ export default function ProductGallery({
               }`}
             >
               {validImages[0] && (
-                <img
+                <Image
                   src={validImages[0]}
                   alt={`${name} — Video Kapak`}
-                  width={135}
-                  height={240}
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-55"
+                  fill
+                  sizes="80px"
+                  className="object-cover opacity-55"
                 />
               )}
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30">
@@ -306,14 +304,13 @@ export default function ProductGallery({
                     : "border-[#E5E5E5] opacity-80 hover:border-gray-400 hover:opacity-100"
                 }`}
               >
-                <img
+                <Image
                   src={imgSrc}
                   alt={thumbAlt}
                   title={thumbAlt}
-                  width={135}
-                  height={240}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="80px"
+                  className="object-cover"
                 />
               </button>
             );

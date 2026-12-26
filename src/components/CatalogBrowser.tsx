@@ -187,7 +187,7 @@ export default function CatalogBrowser({
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <nav className="mb-1.5 flex items-center gap-1.5 text-[15px] font-medium text-[#7B7B7B]">
-              <Link href="/" className="hover:text-[#FF6000]">
+              <Link href="/" className="hover:text-[#D44B00]">
                 Ana Sayfa
               </Link>
               <span>/</span>
@@ -209,7 +209,7 @@ export default function CatalogBrowser({
             <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF7E5] px-3 py-1.5 text-[#2E7D32]">
               <Truck className="h-3.5 w-3.5" /> Ücretsiz Kargo
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-3 py-1.5 text-[#FF6000]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-3 py-1.5 text-[#D44B00]">
               <ShieldCheck className="h-3.5 w-3.5" /> Kapıda Ödeme
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1.5 text-blue-700">
@@ -237,8 +237,8 @@ export default function CatalogBrowser({
                   href="/urunler"
                   className={`rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${
                     activeCategorySlug === "all"
-                      ? "bg-[#FF6000] text-white shadow-2xs"
-                      : "bg-[#F5F5F5] text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
+                      ? "bg-[#D44B00] text-white shadow-2xs"
+                      : "bg-[#F5F5F5] text-[#484848] hover:bg-orange-50 hover:text-[#D44B00]"
                   }`}
                 >
                   Tümü ({totalCatalogCount ?? products.length})
@@ -253,8 +253,8 @@ export default function CatalogBrowser({
                       href={`/kategori/${cat.slug}`}
                       className={`rounded-lg px-3.5 py-2 text-[15px] font-semibold transition ${
                         isActive
-                          ? "bg-[#FF6000] text-white shadow-2xs"
-                          : "bg-[#F5F5F5] text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
+                          ? "bg-[#D44B00] text-white shadow-2xs"
+                          : "bg-[#F5F5F5] text-[#484848] hover:bg-orange-50 hover:text-[#D44B00]"
                       }`}
                     >
                       {cat.name}{" "}
@@ -268,15 +268,15 @@ export default function CatalogBrowser({
 
               {subCats.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-dashed border-orange-200 bg-orange-50/40 px-3 py-2.5 rounded-xl">
-                  <span className="mr-1 text-[13px] font-extrabold tracking-wide text-[#FF6000] uppercase">
+                  <span className="mr-1 text-[13px] font-extrabold tracking-wide text-[#D44B00] uppercase">
                     Alt Kategoriler:
                   </span>
                   <Link
                     href={`/kategori/${activeParentSlug}`}
                     className={`rounded-lg px-3 py-1.5 text-[14px] font-semibold transition ${
                       activeCategorySlug === activeParentSlug
-                        ? "bg-[#FF6000] text-white shadow-2xs"
-                        : "bg-white text-[#484848] border border-orange-200 hover:bg-orange-50 hover:text-[#FF6000]"
+                        ? "bg-[#D44B00] text-white shadow-2xs"
+                        : "bg-white text-[#484848] border border-orange-200 hover:bg-orange-50 hover:text-[#D44B00]"
                     }`}
                   >
                     Tümü
@@ -289,8 +289,8 @@ export default function CatalogBrowser({
                         href={`/kategori/${sub.slug}`}
                         className={`rounded-lg px-3 py-1.5 text-[14px] font-semibold transition ${
                           isSubActive
-                            ? "bg-[#FF6000] text-white shadow-2xs"
-                            : "bg-white text-[#484848] border border-gray-200 hover:border-[#FF6000] hover:text-[#FF6000]"
+                            ? "bg-[#D44B00] text-white shadow-2xs"
+                            : "bg-white text-[#484848] border border-gray-200 hover:border-[#FF6000] hover:text-[#D44B00]"
                         }`}
                       >
                         {sub.name}{" "}
@@ -325,7 +325,7 @@ export default function CatalogBrowser({
 
           {/* Price Filter */}
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <select
               aria-label="Fiyat Aralığı"
               value={priceRange}
@@ -344,7 +344,7 @@ export default function CatalogBrowser({
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <ArrowUpDown className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <select
               aria-label="Sıralama"
               value={sortBy}
@@ -377,7 +377,7 @@ export default function CatalogBrowser({
               setPriceRange("all");
               setSortBy("recommended");
             }}
-            className="mt-4 rounded-xl bg-[#FF6000] px-5 py-2.5 text-xs font-extrabold text-white"
+            className="mt-4 rounded-xl bg-[#D44B00] px-5 py-2.5 text-xs font-extrabold text-white"
           >
             Filtreleri Temizle
           </button>
@@ -397,7 +397,7 @@ export default function CatalogBrowser({
               <button
                 type="button"
                 onClick={loadMore}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-orange-200 bg-orange-50/70 px-5 py-2 text-[14px] font-semibold text-[#FF6000] transition hover:bg-[#FF6000] hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-orange-200 bg-orange-50/70 px-5 py-2 text-[14px] font-semibold text-[#D44B00] transition hover:bg-[#D44B00] hover:text-white"
               >
                 <Loader2 className="h-4 w-4 animate-spin" />
                 <span>

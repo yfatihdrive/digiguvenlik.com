@@ -34,14 +34,14 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#FF6000] px-6 py-3 text-[16px] font-bold text-white shadow-sm transition hover:bg-[#e55500]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#D44B00] px-6 py-3 text-[16px] font-bold text-white shadow-sm transition hover:bg-[#B84000]"
           >
             <RotateCcw className="h-5 w-5" />
             <span>Tekrar Dene</span>
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3 text-[16px] font-bold text-[#212121] transition hover:border-[#FF6000] hover:text-[#FF6000]"
+            className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3 text-[16px] font-bold text-[#212121] transition hover:border-[#FF6000] hover:text-[#D44B00]"
           >
             <Home className="h-5 w-5" />
             <span>Ana Sayfaya Dön</span>

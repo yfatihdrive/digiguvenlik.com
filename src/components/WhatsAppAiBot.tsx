@@ -161,7 +161,7 @@ export default function WhatsAppAiBot() {
               return (
                 <code
                   key={idx}
-                  className="rounded bg-orange-100 px-1.5 py-0.5 font-mono font-bold text-[#FF6000]"
+                  className="rounded bg-orange-100 px-1.5 py-0.5 font-mono font-bold text-[#D44B00]"
                 >
                   {part.slice(1, -1)}
                 </code>
@@ -286,7 +286,7 @@ export default function WhatsAppAiBot() {
                               <span className="text-[12px] text-gray-400 line-through">
                                 {formatTL(c.oldPrice)} ₺
                               </span>
-                              <span className="text-[14px] font-black text-[#FF6000]">
+                              <span className="text-[14px] font-black text-[#D44B00]">
                                 {formatTL(c.price)} TL
                               </span>
                             </div>
@@ -402,7 +402,7 @@ export default function WhatsAppAiBot() {
 
           {/* Unread Notification Badge */}
           {unread > 0 && !open && (
-            <span className="absolute -top-1 -right-1 z-20 flex h-4.5 w-4.5 animate-bounce items-center justify-center rounded-full border-[1.5px] border-white bg-[#FF6000] text-[10px] font-extrabold text-white shadow-md">
+            <span className="absolute -top-1 -right-1 z-20 flex h-4.5 w-4.5 animate-bounce items-center justify-center rounded-full border-[1.5px] border-white bg-[#D44B00] text-[10px] font-extrabold text-white shadow-md">
               {unread}
             </span>
           )}

@@ -145,10 +145,10 @@ export default function Header({ settings, categories }: HeaderProps) {
             <div className="flex flex-col">
               <div className="flex items-center gap-1 sm:gap-1.5">
                 <span className="text-[18px] leading-none font-extrabold tracking-[-0.03em] sm:text-[28px]">
-                  <span className="text-[#FF6000]">Digi</span>
+                  <span className="text-[#D44B00]">Digi</span>
                   <span className="text-[#212121]"> Güvenlik</span>
                 </span>
-                <span className="hidden rounded bg-[#FF6000] px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase sm:inline">
+                <span className="hidden rounded bg-[#D44B00] px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase sm:inline">
                   PRO
                 </span>
               </div>
@@ -177,7 +177,7 @@ export default function Header({ settings, categories }: HeaderProps) {
               />
               <button
                 type="submit"
-                className="cursor-pointer bg-[#FF6000] px-6 py-2.5 text-[16px] font-bold text-white transition hover:bg-[#e55500]"
+                className="cursor-pointer bg-[#D44B00] px-6 py-2.5 text-[16px] font-bold text-white transition hover:bg-[#B84000]"
               >
                 ARA
               </button>
@@ -214,7 +214,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                         <p className="text-[14px] text-[#9B9B9B] line-through">
                           {formatTL(hit.oldPrice)} TL
                         </p>
-                        <p className="text-[16px] font-bold text-[#FF6000]">
+                        <p className="text-[16px] font-bold text-[#D44B00]">
                           {formatTL(hit.price)} TL
                         </p>
                       </div>
@@ -224,7 +224,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                 <Link
                   href={`/urunler?q=${encodeURIComponent(query)}`}
                   onClick={() => setShowDropdown(false)}
-                  className="block bg-orange-50 py-2.5 text-center text-[15px] font-bold text-[#FF6000] hover:bg-orange-100"
+                  className="block bg-orange-50 py-2.5 text-center text-[15px] font-bold text-[#D44B00] hover:bg-orange-100"
                 >
                   Tüm Sonuçları Gör →
                 </Link>
@@ -236,10 +236,10 @@ export default function Header({ settings, categories }: HeaderProps) {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {/* Location / Free Shipping Widget */}
             <div className="hidden items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 xl:flex">
-              <MapPin className="h-4 w-4 text-[#FF6000]" />
+              <MapPin className="h-4 w-4 text-[#D44B00]" />
               <div className="leading-tight">
                 <p className="text-[14px] font-normal text-[#7B7B7B]">Konum</p>
-                <p className="text-[15px] font-bold text-[#FF6000]">81 İl Hızlı Kargo</p>
+                <p className="text-[15px] font-bold text-[#D44B00]">81 İl Hızlı Kargo</p>
               </div>
             </div>
 
@@ -278,11 +278,11 @@ export default function Header({ settings, categories }: HeaderProps) {
               href="/hesabim?tab=favorites"
               prefetch={false}
               aria-label="Favorilerim"
-              className="relative hidden h-11 w-11 items-center justify-center rounded-lg border border-gray-300 text-[#484848] hover:border-[#FF6000] hover:text-[#FF6000] sm:flex"
+              className="relative hidden h-11 w-11 items-center justify-center rounded-lg border border-gray-300 text-[#484848] hover:border-[#FF6000] hover:text-[#D44B00] sm:flex"
             >
               <Heart className="h-5 w-5" />
               {favorites.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#FF6000] text-[13px] font-bold text-white">
+                <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#D44B00] text-[13px] font-bold text-white">
                   {favorites.length}
                 </span>
               )}
@@ -296,7 +296,7 @@ export default function Header({ settings, categories }: HeaderProps) {
             >
               <ShoppingCart className="h-5 w-5 text-white" />
               <span className="hidden text-[16px] font-bold sm:inline">Sepetim</span>
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF6000] px-1.5 text-[14px] font-bold text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D44B00] px-1.5 text-[14px] font-bold text-white">
                 {cartCount}
               </span>
             </Link>
@@ -325,7 +325,7 @@ export default function Header({ settings, categories }: HeaderProps) {
             />
             <button
               type="submit"
-              className="bg-[#FF6000] px-4 py-2 text-xs font-extrabold text-white"
+              className="bg-[#D44B00] px-4 py-2 text-xs font-extrabold text-white"
             >
               ARA
             </button>
@@ -335,7 +335,7 @@ export default function Header({ settings, categories }: HeaderProps) {
 
       {/* Signature Hepsiburada 5-Color Rainbow Strip */}
       <div className="grid h-1.5 w-full grid-cols-5">
-        <div className="bg-[#FF6000]" />
+        <div className="bg-[#D44B00]" />
         <div className="bg-[#49C7ED]" />
         <div className="bg-[#7723DB]" />
         <div className="bg-[#57B900]" />
@@ -358,7 +358,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                 setActiveParentDropdown(null);
               }}
               aria-expanded={catDropdownOpen}
-              className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#FF6000] px-3.5 py-2 text-[16px] font-bold text-white shadow-2xs transition hover:bg-[#e55500]"
+              className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#D44B00] px-3.5 py-2 text-[16px] font-bold text-white shadow-2xs transition hover:bg-[#B84000]"
             >
               <Menu className="h-4 w-4" />
               <span>Tüm Kategoriler</span>
@@ -375,8 +375,8 @@ export default function Header({ settings, categories }: HeaderProps) {
             aria-current={pathname === "/urunler" ? "page" : undefined}
             className={`shrink-0 rounded-lg px-3 py-2 text-[16px] font-semibold transition ${
               pathname === "/urunler"
-                ? "bg-orange-50 text-[#FF6000]"
-                : "text-[#212121] hover:bg-orange-50 hover:text-[#FF6000]"
+                ? "bg-orange-50 text-[#D44B00]"
+                : "text-[#212121] hover:bg-orange-50 hover:text-[#D44B00]"
             }`}
           >
             Tüm Ürünler
@@ -403,8 +403,8 @@ export default function Header({ settings, categories }: HeaderProps) {
                     aria-current={isCurrent ? "page" : undefined}
                     className={`rounded-l-lg py-2 pr-1.5 pl-3 text-[16px] font-semibold transition ${
                       isCurrent
-                        ? "bg-orange-50 text-[#FF6000]"
-                        : "text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
+                        ? "bg-orange-50 text-[#D44B00]"
+                        : "text-[#484848] hover:bg-orange-50 hover:text-[#D44B00]"
                     }`}
                   >
                     {cat.name}
@@ -418,8 +418,8 @@ export default function Header({ settings, categories }: HeaderProps) {
                     }
                     className={`cursor-pointer rounded-r-lg py-2.5 pr-2.5 pl-1 transition ${
                       isCurrent || isOpen
-                        ? "bg-orange-50 text-[#FF6000]"
-                        : "text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
+                        ? "bg-orange-50 text-[#D44B00]"
+                        : "text-[#484848] hover:bg-orange-50 hover:text-[#D44B00]"
                     }`}
                   >
                     <ChevronDown
@@ -440,8 +440,8 @@ export default function Header({ settings, categories }: HeaderProps) {
                 onMouseEnter={() => setActiveParentDropdown(null)}
                 className={`shrink-0 rounded-lg px-3 py-2 text-[16px] font-semibold transition ${
                   isCurrent
-                    ? "bg-orange-50 text-[#FF6000]"
-                    : "text-[#484848] hover:bg-orange-50 hover:text-[#FF6000]"
+                    ? "bg-orange-50 text-[#D44B00]"
+                    : "text-[#484848] hover:bg-orange-50 hover:text-[#D44B00]"
                 }`}
               >
                 {cat.name}
@@ -455,8 +455,8 @@ export default function Header({ settings, categories }: HeaderProps) {
             onMouseEnter={() => setActiveParentDropdown(null)}
             className={`shrink-0 rounded-lg px-3 py-2 text-[16px] font-bold transition ${
               pathname.startsWith("/blog")
-                ? "bg-orange-50 text-[#FF6000]"
-                : "text-[#212121] hover:bg-orange-50 hover:text-[#FF6000]"
+                ? "bg-orange-50 text-[#D44B00]"
+                : "text-[#212121] hover:bg-orange-50 hover:text-[#D44B00]"
             }`}
           >
             Blog
@@ -476,12 +476,12 @@ export default function Header({ settings, categories }: HeaderProps) {
               <Link
                 href={`/kategori/${activeParentDropdown}`}
                 onClick={() => setActiveParentDropdown(null)}
-                className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-[15px] font-bold text-[#FF6000] hover:bg-orange-50"
+                className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-[15px] font-bold text-[#D44B00] hover:bg-orange-50"
               >
                 <span>
                   {topLevelCategories.find((c) => c.slug === activeParentDropdown)?.name} (Tümü)
                 </span>
-                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[13px] font-bold text-[#FF6000]">
+                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[13px] font-bold text-[#D44B00]">
                   {topLevelCategories.find((c) => c.slug === activeParentDropdown)?.count}
                 </span>
               </Link>
@@ -490,9 +490,9 @@ export default function Header({ settings, categories }: HeaderProps) {
                   key={sub.slug}
                   href={`/kategori/${sub.slug}`}
                   onClick={() => setActiveParentDropdown(null)}
-                  className={`flex items-center justify-between px-4 py-2 text-[15px] font-medium transition hover:bg-orange-50 hover:font-semibold hover:text-[#FF6000] ${
+                  className={`flex items-center justify-between px-4 py-2 text-[15px] font-medium transition hover:bg-orange-50 hover:font-semibold hover:text-[#D44B00] ${
                     pathname === `/kategori/${sub.slug}`
-                      ? "bg-orange-50 font-semibold text-[#FF6000]"
+                      ? "bg-orange-50 font-semibold text-[#D44B00]"
                       : "text-[#484848]"
                   }`}
                 >
@@ -513,10 +513,10 @@ export default function Header({ settings, categories }: HeaderProps) {
               <Link
                 href="/urunler"
                 onClick={() => setCatDropdownOpen(false)}
-                className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-[16px] font-bold text-[#FF6000] hover:bg-orange-50"
+                className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 text-[16px] font-bold text-[#D44B00] hover:bg-orange-50"
               >
                 <span>Tüm Ürünleri Gör</span>
-                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[13px] font-bold text-[#FF6000]">
+                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[13px] font-bold text-[#D44B00]">
                   Tümü
                 </span>
               </Link>
@@ -529,7 +529,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                       <Link
                         href={`/kategori/${cat.slug}`}
                         onClick={() => setCatDropdownOpen(false)}
-                        className="flex flex-1 items-center justify-between py-2.5 pl-4 text-[16px] font-medium text-[#484848] hover:font-semibold hover:text-[#FF6000]"
+                        className="flex flex-1 items-center justify-between py-2.5 pl-4 text-[16px] font-medium text-[#484848] hover:font-semibold hover:text-[#D44B00]"
                       >
                         <span>{cat.name}</span>
                         <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[14px] font-semibold text-[#7B7B7B]">
@@ -541,11 +541,11 @@ export default function Header({ settings, categories }: HeaderProps) {
                           type="button"
                           aria-label={`${cat.name} alt kategorilerini aç/kapat`}
                           onClick={() => toggleParentExpand(cat.slug)}
-                          className="ml-1 cursor-pointer rounded-md p-1.5 text-[#7B7B7B] hover:bg-orange-100 hover:text-[#FF6000]"
+                          className="ml-1 cursor-pointer rounded-md p-1.5 text-[#7B7B7B] hover:bg-orange-100 hover:text-[#D44B00]"
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform duration-200 ${
-                              isExpanded ? "rotate-180 text-[#FF6000]" : ""
+                              isExpanded ? "rotate-180 text-[#D44B00]" : ""
                             }`}
                           />
                         </button>
@@ -558,9 +558,9 @@ export default function Header({ settings, categories }: HeaderProps) {
                             key={sub.slug}
                             href={`/kategori/${sub.slug}`}
                             onClick={() => setCatDropdownOpen(false)}
-                            className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[14px] font-medium hover:bg-orange-50 hover:text-[#FF6000] ${
+                            className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[14px] font-medium hover:bg-orange-50 hover:text-[#D44B00] ${
                               pathname === `/kategori/${sub.slug}`
-                                ? "bg-orange-50 font-bold text-[#FF6000]"
+                                ? "bg-orange-50 font-bold text-[#D44B00]"
                                 : "text-[#555555]"
                             }`}
                           >
@@ -587,7 +587,7 @@ export default function Header({ settings, categories }: HeaderProps) {
             <Link
               href={user ? "/hesabim" : "/giris"}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between rounded-xl bg-orange-50 p-3 text-sm font-extrabold text-[#FF6000]"
+              className="flex items-center justify-between rounded-xl bg-orange-50 p-3 text-sm font-extrabold text-[#D44B00]"
             >
               <span>
                 {user
@@ -632,7 +632,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                       >
                         <ChevronDown
                           className={`h-4 w-4 transition-transform ${
-                            isExpanded ? "rotate-180 text-[#FF6000]" : ""
+                            isExpanded ? "rotate-180 text-[#D44B00]" : ""
                           }`}
                         />
                       </button>
@@ -645,7 +645,7 @@ export default function Header({ settings, categories }: HeaderProps) {
                           key={sub.slug}
                           href={`/kategori/${sub.slug}`}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between py-1.5 text-[13px] font-semibold text-gray-600 hover:text-[#FF6000]"
+                          className="flex items-center justify-between py-1.5 text-[13px] font-semibold text-gray-600 hover:text-[#D44B00]"
                         >
                           <span>{sub.name}</span>
                           <span className="text-xs text-gray-400">{sub.count}</span>

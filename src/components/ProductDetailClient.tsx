@@ -158,7 +158,7 @@ export default function ProductDetailClient({
               Model / Batarya Seçimi:
             </span>
             {activeVariant && (
-              <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[13px] font-bold text-[#FF6000]">
+              <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[13px] font-bold text-[#D44B00]">
                 {activeVariant.label}
               </span>
             )}
@@ -182,7 +182,7 @@ export default function ProductDetailClient({
                       {v.label}
                     </span>
                     {v.badge && (
-                      <span className="rounded bg-[#FF6000] px-1.5 py-0.5 text-[11px] font-bold text-white">
+                      <span className="rounded bg-[#D44B00] px-1.5 py-0.5 text-[11px] font-bold text-white">
                         {v.badge}
                       </span>
                     )}
@@ -192,7 +192,7 @@ export default function ProductDetailClient({
                       {v.subtitle}
                     </span>
                   )}
-                  <span className="mt-1 text-[15px] font-extrabold text-[#FF6000]">
+                  <span className="mt-1 text-[15px] font-extrabold text-[#D44B00]">
                     {formatTL(v.price)} TL
                   </span>
                 </button>
@@ -237,7 +237,7 @@ export default function ProductDetailClient({
         <button
           type="button"
           onClick={() => addToCart(cartProduct, qty)}
-          className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF6000] px-5 py-3.5 text-[17px] font-bold text-white shadow-sm transition hover:bg-[#e55500]"
+          className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#D44B00] px-5 py-3.5 text-[17px] font-bold text-white shadow-sm transition hover:bg-[#B84000]"
         >
           <ShoppingCart className="h-5 w-5" />
           <span>Sepete Ekle</span>
@@ -259,7 +259,7 @@ export default function ProductDetailClient({
           className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border transition ${
             isFav
               ? "border-rose-500 bg-rose-50 text-rose-600"
-              : "border-gray-300 bg-white text-[#7B7B7B] hover:border-[#FF6000] hover:text-[#FF6000]"
+              : "border-gray-300 bg-white text-[#7B7B7B] hover:border-[#FF6000] hover:text-[#D44B00]"
           }`}
         >
           <Heart className={`h-5 w-5 ${isFav ? "fill-rose-600" : ""}`} />
@@ -274,7 +274,7 @@ export default function ProductDetailClient({
         </svg>
         <div className="relative z-10 flex flex-col justify-between gap-3 rounded-[13px] bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-4 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-block animate-pulse rounded-full bg-gradient-to-r from-[#FF6000] to-[#ff8c00] px-3 py-0.5 text-[12px] font-extrabold text-white uppercase shadow-sm">
+            <span className="inline-block animate-pulse rounded-full bg-gradient-to-r from-[#D44B00] to-[#ff8c00] px-3 py-0.5 text-[12px] font-extrabold text-white uppercase shadow-sm">
               🔥 2. ÜRÜNDE %20 İNDİRİM FIRSATI
             </span>
             <p className="mt-1.5 text-[15px] font-bold text-[#212121]">
@@ -294,7 +294,7 @@ export default function ProductDetailClient({
               setQty(2);
               addToCart(cartProduct, 2);
             }}
-            className="shrink-0 cursor-pointer rounded-xl bg-[#212121] px-4 py-2.5 text-[14px] font-extrabold text-white shadow-md transition hover:scale-105 hover:bg-[#FF6000]"
+            className="shrink-0 cursor-pointer rounded-xl bg-[#212121] px-4 py-2.5 text-[14px] font-extrabold text-white shadow-md transition hover:scale-105 hover:bg-[#D44B00]"
           >
             2 Adet Ekle (%20 İndirimli)
           </button>
@@ -305,19 +305,19 @@ export default function ProductDetailClient({
       <div className="space-y-3 rounded-2xl border border-[#E5E5E5] bg-white p-4">
         <div className="grid grid-cols-2 gap-2 text-[15px] font-semibold text-[#484848] sm:grid-cols-4">
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
-            <Truck className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <Truck className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <span>Hızlı Teslimat</span>
           </div>
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
-            <Award className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <Award className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <span>Garanti Belgesi</span>
           </div>
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
-            <PackageCheck className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <PackageCheck className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <span>Gizli Paketleme</span>
           </div>
           <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F5] p-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#FF6000]" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#D44B00]" />
             <span>Kapıda Ödeme</span>
           </div>
         </div>
@@ -326,7 +326,7 @@ export default function ProductDetailClient({
           <button
             type="button"
             onClick={scrollToQuickOrder}
-            className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF6000] px-3 py-2.5 text-[16px] font-bold text-white transition hover:bg-[#e55500]"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#D44B00] px-3 py-2.5 text-[16px] font-bold text-white transition hover:bg-[#B84000]"
           >
             <Zap className="h-4 w-4 fill-white" />
             <span>Hızlı Sipariş Ver</span>
@@ -346,7 +346,7 @@ export default function ProductDetailClient({
             href={`tel:${settings.phone.replace(/\s+/g, "")}`}
             className="flex items-center justify-center gap-2 rounded-lg bg-[#212121] px-3 py-2.5 text-[16px] font-bold text-white transition hover:bg-black"
           >
-            <Phone className="h-4 w-4 text-[#FF6000]" />
+            <Phone className="h-4 w-4 text-[#D44B00]" />
             <span>Destek: {settings.phone}</span>
           </a>
         </div>

@@ -105,7 +105,7 @@ export function OrderConfirmationCard({
       </h3>
       <p className="mt-1 text-sm text-gray-600">
         Sipariş numaranız:{" "}
-        <strong className="rounded bg-white px-2 py-0.5 font-mono text-base font-extrabold text-[#FF6000] shadow-xs">
+        <strong className="rounded bg-white px-2 py-0.5 font-mono text-base font-extrabold text-[#D44B00] shadow-xs">
           #{order.id}
         </strong>
       </p>
@@ -125,7 +125,7 @@ export function OrderConfirmationCard({
         </div>
         <div className="flex justify-between border-b border-gray-100 py-1.5">
           <span className="text-gray-500">Ödeme Yöntemi:</span>
-          <span className="font-bold text-[#FF6000]">{order.paymentMethod}</span>
+          <span className="font-bold text-[#D44B00]">{order.paymentMethod}</span>
         </div>
         <div className="flex justify-between pt-2 text-base">
           <span className="font-bold text-gray-800">Ödenecek Tutar:</span>
@@ -365,7 +365,7 @@ export default function QuickOrderForm({
       className="scroll-mt-28 sm:scroll-mt-36 overflow-hidden rounded-2xl border-2 border-[#FF6000] bg-white shadow-lg"
     >
       {/* Top Header Banner */}
-      <div className="bg-gradient-to-r from-[#FF6000] to-[#ff7a29] px-5 py-3.5 text-white">
+      <div className="bg-gradient-to-r from-[#D44B00] to-[#ff7a29] px-5 py-3.5 text-white">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Truck className="h-5 w-5 shrink-0" />
@@ -427,7 +427,7 @@ export default function QuickOrderForm({
         {/* Customer Name & Surname */}
         <div>
           <label className="mb-1.5 block text-[15px] font-bold text-[#212121]">
-            Adınız Soyadınız <span className="text-[#FF6000]">*</span>
+            Adınız Soyadınız <span className="text-[#D44B00]">*</span>
           </label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input
@@ -452,7 +452,7 @@ export default function QuickOrderForm({
         {/* Phone Number */}
         <div>
           <label className="mb-1.5 block text-[15px] font-bold text-[#212121]">
-            Telefon Numaranız <span className="text-[#FF6000]">*</span>
+            Telefon Numaranız <span className="text-[#D44B00]">*</span>
           </label>
           <input
             type="tel"
@@ -467,7 +467,7 @@ export default function QuickOrderForm({
         {/* Province & District & Street Address */}
         <div className="space-y-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
           <div className="text-[15px] font-bold text-[#212121]">
-            Sipariş Teslimat Adresiniz <span className="text-[#FF6000]">*</span>
+            Sipariş Teslimat Adresiniz <span className="text-[#D44B00]">*</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
@@ -537,7 +537,7 @@ export default function QuickOrderForm({
               className="relative z-10 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[13px] bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 px-3.5 py-2.5 text-left transition hover:brightness-98"
             >
               <div>
-                <p className="text-[14px] font-extrabold text-[#FF6000]">
+                <p className="text-[14px] font-extrabold text-[#D44B00]">
                   🔥 2. Üründe %20 İndirim Fırsatı!
                 </p>
                 <p className="text-[13px] font-medium text-[#484848]">
@@ -548,7 +548,7 @@ export default function QuickOrderForm({
                   anında indirim kazanın!
                 </p>
               </div>
-              <span className="shrink-0 rounded-lg bg-[#FF6000] px-3 py-1.5 text-[13px] font-extrabold text-white shadow-sm">
+              <span className="shrink-0 rounded-lg bg-[#D44B00] px-3 py-1.5 text-[13px] font-extrabold text-white shadow-sm">
                 +1 Ekle
               </span>
             </button>
@@ -578,7 +578,7 @@ export default function QuickOrderForm({
         {/* Payment Method Selection */}
         <div>
           <label className="mb-2 block text-[15px] font-bold text-[#212121]">
-            Ödeme Yöntemi Seçin <span className="text-[#FF6000]">*</span>
+            Ödeme Yöntemi Seçin <span className="text-[#D44B00]">*</span>
           </label>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {/* Kapıda Nakit */}
@@ -598,7 +598,7 @@ export default function QuickOrderForm({
                   onChange={() => setPaymentMethod("Kapıda Nakit")}
                   className="accent-[#FF6000]"
                 />
-                <Banknote className="h-5 w-5 text-[#FF6000]" />
+                <Banknote className="h-5 w-5 text-[#D44B00]" />
                 <span className="text-[15px] font-bold text-[#212121]">
                   Kapıda Nakit Ödeme
                 </span>
@@ -625,7 +625,7 @@ export default function QuickOrderForm({
                   onChange={() => setPaymentMethod("Kapıda Kredi Kartı")}
                   className="accent-[#FF6000]"
                 />
-                <CreditCard className="h-5 w-5 text-[#FF6000]" />
+                <CreditCard className="h-5 w-5 text-[#D44B00]" />
                 <span className="text-[15px] font-bold text-[#212121]">
                   Kapıda Kredi Kartı
                 </span>
@@ -731,7 +731,7 @@ export default function QuickOrderForm({
           </div>
           <div className="flex items-center justify-between border-t border-gray-700 pt-2.5 text-[17px]">
             <span className="font-semibold">Ödenecek Tutar:</span>
-            <span className="text-[22px] font-bold text-[#FF6000]">
+            <span className="text-[22px] font-bold text-[#D44B00]">
               {formatTL(totalPayable)} TL
             </span>
           </div>
@@ -765,7 +765,7 @@ export default function QuickOrderForm({
               href="/kurumsal/on-bilgilendirme"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#FF6000] underline"
+              className="font-bold text-[#D44B00] underline"
             >
               Ön Bilgilendirme Formu
             </a>
@@ -774,7 +774,7 @@ export default function QuickOrderForm({
               href="/kurumsal/mesafeli-satis"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#FF6000] underline"
+              className="font-bold text-[#D44B00] underline"
             >
               Mesafeli Satış Sözleşmesi
             </a>
@@ -783,11 +783,11 @@ export default function QuickOrderForm({
               href="/kurumsal/kvkk-veri-koruma"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#FF6000] underline"
+              className="font-bold text-[#D44B00] underline"
             >
               KVKK Aydınlatma Metni
             </a>
-            &apos;ni okudum, onaylıyorum. <span className="text-[#FF6000]">*</span>
+            &apos;ni okudum, onaylıyorum. <span className="text-[#D44B00]">*</span>
           </span>
         </label>
 
@@ -795,7 +795,7 @@ export default function QuickOrderForm({
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF6000] px-6 py-3.5 text-[17px] font-bold text-white shadow-md transition hover:bg-[#e55500] disabled:opacity-60"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#D44B00] px-6 py-3.5 text-[17px] font-bold text-white shadow-md transition hover:bg-[#B84000] disabled:opacity-60"
         >
           <ShieldCheck className="h-5 w-5" />
           {submitting

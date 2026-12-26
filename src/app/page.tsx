@@ -91,10 +91,10 @@ export default function HomePage() {
         <div className="hb-container">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Main Campaign Banner */}
-            <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#FF6000] via-[#f25600] to-[#c93b00] p-6 text-white shadow-lg sm:p-8 lg:col-span-8 xl:col-span-9">
+            <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#D44B00] via-[#f25600] to-[#c93b00] p-6 text-white shadow-lg sm:p-8 lg:col-span-8 xl:col-span-9">
               <div className="relative z-10 space-y-3.5">
                 <div className="inline-flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white px-3.5 py-1 text-[13px] font-extrabold tracking-wide text-[#FF6000] uppercase shadow-2xs sm:text-[14px]">
+                  <span className="rounded-full bg-white px-3.5 py-1 text-[13px] font-extrabold tracking-wide text-[#D44B00] uppercase shadow-2xs sm:text-[14px]">
                     ÖNCE TESLİM AL SONRA ÖDEME YAP KAPIDA ÖDEME KOLAYLIĞI
                   </span>
                   <span className="rounded-full bg-black/25 px-3 py-1 text-[13px] font-semibold text-white backdrop-blur-xs sm:text-[14px]">
@@ -164,13 +164,13 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-extrabold text-[#FF6000]">
+                      <span className="inline-block rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-extrabold text-[#D44B00]">
                         %{item.discountPercent} İndirim
                       </span>
-                      <p className="mt-1 line-clamp-2 text-[14px] leading-snug font-bold text-[#212121] group-hover:text-[#FF6000]">
+                      <p className="mt-1 line-clamp-2 text-[14px] leading-snug font-bold text-[#212121] group-hover:text-[#D44B00]">
                         {item.name}
                       </p>
-                      <p className="mt-1 text-[16px] font-black text-[#FF6000]">
+                      <p className="mt-1 text-[16px] font-black text-[#D44B00]">
                         {formatPrice(item.price)} TL
                       </p>
                     </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
               <div className="flex flex-col justify-between rounded-2xl border border-orange-200/90 bg-white p-5 shadow-md ring-1 ring-orange-100/70 lg:col-span-4 xl:col-span-3">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[#FF6000] px-2.5 py-1 text-[13px] font-bold text-white shadow-2xs">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#D44B00] px-2.5 py-1 text-[13px] font-bold text-white shadow-2xs">
                       <Sparkles className="h-3.5 w-3.5" /> Süper Fiyat, Süper Teklif
                     </span>
                     <span className="rounded-md bg-[#FA0000]/10 px-2 py-0.5 text-[13px] font-extrabold text-[#FA0000]">
@@ -214,7 +214,7 @@ export default function HomePage() {
                   </Link>
 
                   <Link href={`/urun/${heroDeal.slug}`}>
-                    <h2 className="text-[17px] leading-[23px] font-bold text-[#212121] transition hover:text-[#FF6000]">
+                    <h2 className="text-[17px] leading-[23px] font-bold text-[#212121] transition hover:text-[#D44B00]">
                       {heroDeal.name}
                     </h2>
                   </Link>
@@ -228,7 +228,7 @@ export default function HomePage() {
                     </div>
                     <span className="font-bold text-[#212121]">{heroDeal.rating.toFixed(1)}</span>
                     <span className="text-[#7B7B7B]">({heroDeal.reviewCount} Değerlendirme)</span>
-                    <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-bold text-[#FF6000]">
+                    <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-bold text-[#D44B00]">
                       En Çok Satan
                     </span>
                   </div>
@@ -274,7 +274,7 @@ export default function HomePage() {
 
                   <Link
                     href={`/urun/${heroDeal.slug}#hizli-siparis`}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6000] py-2.5 text-[16px] font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-[#e55500]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D44B00] py-2.5 text-[16px] font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-[#B84000]"
                   >
                     <span>Hemen Sipariş Ver</span>
                     <ArrowRight className="h-4 w-4" />
@@ -294,7 +294,7 @@ export default function HomePage() {
       <section className="hb-container">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="flex items-center gap-3 rounded-xl border border-[#E5E5E5] bg-white p-3.5 shadow-2xs">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#FF6000]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-[#D44B00]">
               <Truck className="h-5 w-5" />
             </div>
             <div>
@@ -364,7 +364,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/urunler"
-            className="text-[16px] font-bold text-[#FF6000] hover:underline"
+            className="text-[16px] font-bold text-[#D44B00] hover:underline"
           >
             Tümünü Gör →
           </Link>
@@ -379,10 +379,10 @@ export default function HomePage() {
                 href={`/kategori/${cat.slug}`}
                 className="group flex flex-col items-center justify-center rounded-xl border border-[#E5E5E5] bg-white p-4 text-center shadow-2xs transition hover:border-[#FF6000] hover:shadow-sm"
               >
-                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-[#FF6000] transition group-hover:bg-[#FF6000] group-hover:text-white">
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-[#D44B00] transition group-hover:bg-[#D44B00] group-hover:text-white">
                   {getCategoryIcon(cat.slug)}
                 </div>
-                <span className="line-clamp-1 text-[16px] font-semibold text-[#212121] group-hover:text-[#FF6000]">
+                <span className="line-clamp-1 text-[16px] font-semibold text-[#212121] group-hover:text-[#D44B00]">
                   {cat.name}
                 </span>
                 <span className="mt-0.5 text-[14px] font-normal text-[#9B9B9B]">
@@ -397,7 +397,7 @@ export default function HomePage() {
       <section className="hb-container">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF6000] text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D44B00] text-white">
               <Flame className="h-4 w-4 fill-white" />
             </span>
             <div>
@@ -411,7 +411,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/urunler"
-            className="text-[16px] font-bold text-[#FF6000] hover:underline"
+            className="text-[16px] font-bold text-[#D44B00] hover:underline"
           >
             Tümünü Gör ({allProducts.length}) →
           </Link>
@@ -429,7 +429,7 @@ export default function HomePage() {
         <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF6000] text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D44B00] text-white">
                 <Sparkles className="h-4 w-4" />
               </span>
               <div>
@@ -443,7 +443,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/kategori/ses-kayit-cihazlari"
-              className="inline-flex items-center gap-1 text-[16px] font-bold text-[#FF6000] hover:underline"
+              className="inline-flex items-center gap-1 text-[16px] font-bold text-[#D44B00] hover:underline"
             >
               <span>Tümü</span>
               <ArrowRight className="h-4 w-4" />
@@ -471,7 +471,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/kategori/wifi-gizli-kameralar"
-            className="text-[16px] font-bold text-[#FF6000] hover:underline"
+            className="text-[16px] font-bold text-[#D44B00] hover:underline"
           >
             Tüm Wi-Fi Gizli Kameraları Gör →
           </Link>
@@ -486,7 +486,7 @@ export default function HomePage() {
         <div className="mt-8 text-center">
           <Link
             href="/urunler"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#FF6000] px-7 py-3.5 text-[16px] font-bold text-white shadow-md transition hover:bg-[#e55500]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#D44B00] px-7 py-3.5 text-[16px] font-bold text-white shadow-md transition hover:bg-[#B84000]"
           >
             <span>Tüm {allProducts.length} Ürünü Listele ve Karşılaştır</span>
             <ArrowRight className="h-4 w-4" />
@@ -526,7 +526,7 @@ export default function HomePage() {
               href={`tel:${settings.phone.replace(/\s+/g, "")}`}
               className="flex items-center justify-center gap-2 rounded-lg border border-gray-700 bg-gray-800 px-5 py-3 text-[16px] font-bold text-white transition hover:bg-gray-700"
             >
-              <Phone className="h-4 w-4 text-[#FF6000]" />
+              <Phone className="h-4 w-4 text-[#D44B00]" />
               <span>Hemen Ara: {settings.phone}</span>
             </a>
           </div>
@@ -536,7 +536,7 @@ export default function HomePage() {
       {/* %100 Original SEO Guide & Knowledge Base */}
       <section className="hb-container">
         <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
-          <span className="text-[14px] font-bold tracking-wider text-[#FF6000] uppercase">
+          <span className="text-[14px] font-bold tracking-wider text-[#D44B00] uppercase">
             Digi Güvenlik Alışveriş Rehberi
           </span>
           <h2 className="mt-1 text-[20px] font-bold text-[#212121] sm:text-[22px]">

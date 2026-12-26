@@ -65,7 +65,7 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
         <div className="rounded-2xl border border-[#E5E5E5] bg-white p-10 text-center shadow-2xs">
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-orange-50 text-[#FF6000]">
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-orange-50 text-[#D44B00]">
             <ShoppingBag className="h-10 w-10" />
           </div>
           <h1 className="text-[24px] font-bold text-[#212121]">
@@ -76,7 +76,7 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
           </p>
           <Link
             href="/urunler"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#FF6000] px-7 py-3 text-[16px] font-bold text-white shadow-sm transition hover:bg-[#e55500]"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#D44B00] px-7 py-3 text-[16px] font-bold text-white shadow-sm transition hover:bg-[#B84000]"
           >
             <span>Alışverişe Başla</span>
             <ArrowRight className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
               <div className="relative z-10 rounded-[13px] bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <span className="inline-block rounded-full bg-[#FF6000] px-2.5 py-0.5 text-[12px] font-extrabold text-white uppercase">
+                  <span className="inline-block rounded-full bg-[#D44B00] px-2.5 py-0.5 text-[12px] font-extrabold text-white uppercase">
                     🔥 2. ÜRÜNDE %20 İNDİRİM
                   </span>
                   <h2 className="mt-1 text-[17px] font-extrabold text-[#212121]">
@@ -138,13 +138,13 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
                   <button
                     type="button"
                     onClick={() => updateQuantity(cart[0].productId, cart[0].quantity + 1)}
-                    className="cursor-pointer rounded-xl bg-[#FF6000] px-4 py-2.5 text-[14px] font-extrabold text-white shadow-sm transition hover:bg-[#e55500]"
+                    className="cursor-pointer rounded-xl bg-[#D44B00] px-4 py-2.5 text-[14px] font-extrabold text-white shadow-sm transition hover:bg-[#B84000]"
                   >
                     +1 Adet Daha Ekle (−{formatTL(Math.round(cart[0].price * 0.2))} TL)
                   </button>
                   <Link
                     href="/urunler"
-                    className="inline-flex items-center gap-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-[14px] font-bold text-[#212121] hover:border-[#FF6000] hover:text-[#FF6000]"
+                    className="inline-flex items-center gap-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-[14px] font-bold text-[#212121] hover:border-[#FF6000] hover:text-[#D44B00]"
                   >
                     <span>Başka Ürün Seç</span>
                     <ArrowRight className="h-4 w-4" />
@@ -190,7 +190,7 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
                       {item.category}
                     </span>
                     <Link href={`/urun/${item.slug}`}>
-                      <h3 className="text-[16px] leading-[24px] font-medium text-[#212121] hover:text-[#FF6000]">
+                      <h3 className="text-[16px] leading-[24px] font-medium text-[#212121] hover:text-[#D44B00]">
                         {item.name}
                       </h3>
                     </Link>
@@ -253,7 +253,7 @@ export default function CartClient({ settings }: { settings: PublicSiteSettings 
               <span>Sepetinizdeki tüm ürünlerde kargo tamamen ücretsizdir!</span>
             </div>
             <div className="flex items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-3.5 text-[15px] font-semibold text-orange-900">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[#FF6000]" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#D44B00]" />
               <span>Önce teslim alın, ödemeyi kapıda nakit veya kartla yapın!</span>
             </div>
           </div>

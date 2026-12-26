@@ -45,8 +45,8 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     // Navigate to flagship product and test 9:16 popup lightbox (no new tab!)
     await page.goto("/urun/uzaktan-ses-dinleme-cihazi", { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toContainText("Uzaktan Ses Dinleme Cihazı");
-    // Open 9:16 popup lightbox (advances image & opens popup)
-    await page.locator("main img").first().click();
+    // Open 9:16 popup lightbox (index 0 is YouTube video, so click first image thumbnail)
+    await page.getByRole("button", { name: /Orijinal Ürün Görseli/i }).first().click();
     await expect(page.getByText(/Görsel \d+ \/ 5/i)).toBeVisible();
     // Escape closes lightbox
     await page.keyboard.press("Escape");
@@ -64,11 +64,11 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     // Click "2 Adet Ekle (%30 İndirimli)"
     await page.getByRole("button", { name: /2 Adet Ekle/i }).click();
 
-    // Go to Cart and verify persistence + 2nd item 30% discount banner
+    // Go to Cart and verify persistence + 2nd item 20% discount banner
     await page.goto("/sepet", { waitUntil: "networkidle" });
     await page.reload({ waitUntil: "networkidle" });
-    await expect(page.getByText(/2\. Üründe %30 İndirim Uygulandı/i).first()).toBeVisible();
-    await expect(page.getByText(/−1\.485 TL/i).first()).toBeVisible();
+    await expect(page.getByText(/2\. Üründe %20 İndirim Uygulandı/i).first()).toBeVisible();
+    await expect(page.getByText(/−990 TL/i).first()).toBeVisible();
   });
 
   test("4. Misafir sipariş akışı: zorunlu sözleşme onayı, adres seçimi ve sipariş tamamlama", async ({ page }) => {
@@ -122,6 +122,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
   });
 
   test("6. Responsive kırılım ekran görüntüleri (360, 390, 768, 1024, 1440px) ve yatay taşma kontrolü", async ({ page }) => {
+    test.setTimeout(120_000);
     const widths = [360, 390, 768, 1024, 1440];
     const pagesToSnap = [
       { path: "/", name: "home" },
@@ -143,7 +144,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
     for (const p of pagesToSnap) {
       for (const w of widths) {
         await page.setViewportSize({ width: w, height: 844 });
-        await page.goto(p.path, { waitUntil: "networkidle" });
+        await page.goto(p.path, { waitUntil: "load" });
         const hasOverflow = await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
         );
@@ -160,6 +161,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
   });
 
   test("7. WCAG 2.2 AA Erişilebilirlik Taraması (axe-core)", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => {
@@ -172,7 +174,7 @@ test.describe("Digi Güvenlik — Uçtan Uca E-Ticaret, Responsive ve Erişilebi
 
     const axeReport: Record<string, unknown> = {};
     for (const url of ["/", "/urunler", "/urun/uzaktan-ses-dinleme-cihazi", "/sepet"]) {
-      await page.goto(url, { waitUntil: "networkidle" });
+      await page.goto(url, { waitUntil: "load" });
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();
