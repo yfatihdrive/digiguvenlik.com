@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T17:32:57.745Z",
+  "updatedAt": "2026-12-26T16:51:44.022Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -356,6 +356,45 @@
         "facebook": {
           "status": "uploaded",
           "id": "2368666633711049"
+        },
+        "instagram": {
+          "status": "failed",
+          "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:w630-4k-hd-chatgpt-yarim-cerceve-ai-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "w630-4k-hd-chatgpt-yarim-cerceve-ai-akilli-gozluk-kamera",
+      "title": "W630 4K HD ChatGPT Yarım Çerçeve Profesyonel AI Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "lhESEn4kEpU",
+      "shortsId9x16": "wzPn7moRacg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lhESEn4kEpU",
+      "shortsUrl": "https://www.youtube.com/shorts/wzPn7moRacg",
+      "publishedAt": "2026-12-26T16:51:44.022Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1208700171736754"
         },
         "instagram": {
           "status": "failed",
