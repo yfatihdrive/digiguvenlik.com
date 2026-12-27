@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:51:44.022Z",
+  "updatedAt": "2026-12-27T17:20:01.066Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -399,6 +399,45 @@
         "instagram": {
           "status": "failed",
           "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:g19-sony-8mp-2k-toplanti-notu-ai-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "g19-sony-8mp-2k-toplanti-notu-ai-akilli-gozluk-kamera",
+      "title": "G19 Sony 8MP 2K Toplantı Notu & DeepSeek AI Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "RPZCYNOvgCE",
+      "shortsId9x16": "T10bS9eSmhE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RPZCYNOvgCE",
+      "shortsUrl": "https://www.youtube.com/shorts/T10bS9eSmhE",
+      "publishedAt": "2026-12-27T17:20:01.066Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1908378490161096"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "17881096107582518"
         },
         "tiktok": {
           "status": "skipped",
