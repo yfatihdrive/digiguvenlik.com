@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:20:01.066Z",
+  "updatedAt": "2026-12-28T21:23:46.339Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -438,6 +438,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "17881096107582518"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:y03-13mp-mavi-isik-filtreli-ai-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "y03-13mp-mavi-isik-filtreli-ai-akilli-gozluk-kamera",
+      "title": "Y03 13MP Mavi Işık Filtreli AI Görüntü Tanıyan Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": null,
+      "shortsId9x16": null,
+      "youtubeUrl": null,
+      "shortsUrl": null,
+      "publishedAt": "2026-12-28T21:23:46.338Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1628270352440880"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18106603343540400"
         },
         "tiktok": {
           "status": "skipped",
