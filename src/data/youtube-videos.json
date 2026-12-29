@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:23:46.339Z",
+  "updatedAt": "2026-12-29T18:32:18.927Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -477,6 +477,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "18106603343540400"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:uv400-acik-kulak-8mp-60-saat-kayit-akilli-gunes-gozlugu-kamera",
+      "type": "product",
+      "slug": "uv400-acik-kulak-8mp-60-saat-kayit-akilli-gunes-gozlugu-kamera",
+      "title": "UV400 Açık Kulak 8MP Tek Tuş Video AI Akıllı Güneş Gözlüğü Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": null,
+      "shortsId9x16": null,
+      "youtubeUrl": null,
+      "shortsUrl": null,
+      "publishedAt": "2026-12-29T18:32:18.927Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1887735099213449"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18007874270809437"
         },
         "tiktok": {
           "status": "skipped",
