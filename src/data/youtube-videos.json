@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:32:18.927Z",
+  "updatedAt": "2026-12-30T18:16:49.264Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -516,6 +516,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "18007874270809437"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:w610-pro-sesli-aktivasyon-8mp-nesne-tanima-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "w610-pro-sesli-aktivasyon-8mp-nesne-tanima-akilli-gozluk-kamera",
+      "title": "W610 Pro Sesli Aktivasyon 8MP Nesne Tanıyan AI Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": null,
+      "shortsId9x16": null,
+      "youtubeUrl": null,
+      "shortsUrl": null,
+      "publishedAt": "2026-12-30T18:16:49.263Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1727198862385140"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18087538973773112"
         },
         "tiktok": {
           "status": "skipped",
