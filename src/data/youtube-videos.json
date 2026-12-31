@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:16:49.264Z",
+  "updatedAt": "2026-12-31T18:27:31.024Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -555,6 +555,45 @@
         "instagram": {
           "status": "uploaded",
           "id": "18087538973773112"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:v03-ai-1080p-32mp-bt53-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "v03-ai-1080p-32mp-bt53-akilli-gozluk-kamera",
+      "title": "V03 AI 1080P 32MP Bluetooth 5.3 Çevirili Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "zMc9uZJwOR8",
+      "shortsId9x16": "ElXqwqmeeGg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zMc9uZJwOR8",
+      "shortsUrl": "https://www.youtube.com/shorts/ElXqwqmeeGg",
+      "publishedAt": "2026-12-31T18:27:31.024Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "1216166257759724"
+        },
+        "instagram": {
+          "status": "failed",
+          "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
         },
         "tiktok": {
           "status": "skipped",
