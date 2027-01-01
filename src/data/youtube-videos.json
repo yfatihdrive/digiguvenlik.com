@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:27:31.024Z",
+  "updatedAt": "2027-01-01T18:46:35.891Z",
   "channelId": "UC1gllxZhl-nhveP3txDMHJg",
   "items": [
     {
@@ -594,6 +594,45 @@
         "instagram": {
           "status": "failed",
           "error": "Instagram rupload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+        },
+        "tiktok": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "pinterest": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "x": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        },
+        "linkedin": {
+          "status": "skipped",
+          "reason": "missing_credentials"
+        }
+      }
+    },
+    {
+      "key": "product:v06-spor-13mp-4k-6-eksen-eis-akilli-gozluk-kamera",
+      "type": "product",
+      "slug": "v06-spor-13mp-4k-6-eksen-eis-akilli-gozluk-kamera",
+      "title": "V06 Spor 13MP 4K 6 Eksen EIS Bisiklet & Outdoor Akıllı Gözlük Kamera",
+      "categorySlug": "akilli-gozluk-gizli-kameralar",
+      "videoId16x9": "GHugEs4ZJYQ",
+      "shortsId9x16": "KgSN4ITOLqU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GHugEs4ZJYQ",
+      "shortsUrl": "https://www.youtube.com/shorts/KgSN4ITOLqU",
+      "publishedAt": "2027-01-01T18:46:35.890Z",
+      "source": "hyperframes-automation",
+      "social": {
+        "facebook": {
+          "status": "uploaded",
+          "id": "2161207254560138"
+        },
+        "instagram": {
+          "status": "uploaded",
+          "id": "18003063887882218"
         },
         "tiktok": {
           "status": "skipped",
